@@ -1,4 +1,6 @@
 "use client";
+import { useDeliveryAddress } from "../../../packages/ui/use-delivery-address";
+import { api } from "./ui";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   confirmedDeliveryPin,
@@ -9,7 +11,11 @@ import {
 } from "../../../packages/business-rules/src/delivery-pin";
 import "leaflet/dist/leaflet.css";
 
-import { deliveryPinAreaError, deliveryAreaBounds, type DeliveryMapArea } from "../../../packages/business-rules/src/delivery-pin-area";
+import {
+  deliveryPinAreaError,
+  deliveryAreaBounds,
+  type DeliveryMapArea,
+} from "../../../packages/business-rules/src/delivery-pin-area";
 
 export default function DeliveryPinPicker({
   street,
@@ -27,13 +33,20 @@ export default function DeliveryPinPicker({
   disabled?: boolean;
 }) {
   const id = useId(),
-    valid = confirmedDeliveryPin(value, street, zone) && !deliveryPinAreaError(value, area ?? zone) ? confirmedDeliveryPin(value, street, zone) : null;
-  const [point, setPoint] = useState<DeliveryPoint | null>(confirmedDeliveryPin(value, street, zone)),
+    valid =
+      confirmedDeliveryPin(value, street, zone) &&
+      !deliveryPinAreaError(value, area ?? zone)
+        ? confirmedDeliveryPin(value, street, zone)
+        : null;
+  const [point, setPoint] = useState<DeliveryPoint | null>(
+      confirmedDeliveryPin(value, street, zone),
+    ),
     [open, setOpen] = useState(false),
     [text, setText] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const key = deliveryAddressKey(street, zone),
+    previousKey = useRef(key),
     lastKey = useRef(key),
     alive = useRef(true),
     host = useRef<HTMLDivElement>(null),
@@ -41,6 +54,7 @@ export default function DeliveryPinPicker({
     marker = useRef<import("leaflet").CircleMarker | null>(null),
     latest = useRef({ disabled, onChange });
   latest.current = { disabled, onChange };
+  lastKey.current = key;
   useEffect(() => {
     alive.current = true;
     return () => {
@@ -48,8 +62,8 @@ export default function DeliveryPinPicker({
     };
   }, []);
   useEffect(() => {
-    if (lastKey.current !== key) {
-      lastKey.current = key;
+    if (previousKey.current !== key) {
+      previousKey.current = key;
       setPoint(confirmedDeliveryPin(value, street, zone));
       setError("");
     }
@@ -58,9 +72,21 @@ export default function DeliveryPinPicker({
     const bound = confirmedDeliveryPin(value, street, zone);
     if (bound) setPoint(bound);
   }, [value?.latitude, value?.longitude, value?.addressKey, value?.confirmed]);
+  const search = useDeliveryAddress({
+    street,
+    zone,
+    confirmed: !!valid,
+    disabled,
+    lookup: (street, zone) => api("delivery-address-search", { street, zone }),
+    onSingle: (p) => {
+      setPoint({ latitude: p.latitude, longitude: p.longitude });
+      setOpen(true);
+    },
+  });
   function choose(p: DeliveryPoint) {
     if (disabled) return;
-    setPoint(p);
+    search.stop();
+    setPoint({ latitude: p.latitude, longitude: p.longitude });
     onChange(undefined);
     setError("");
   }
@@ -71,7 +97,14 @@ export default function DeliveryPinPicker({
     void import("leaflet")
       .then((L) => {
         if (!live || !host.current) return;
-        const centre = point ?? (bounds ? {latitude:(bounds.south+bounds.north)/2,longitude:(bounds.west+bounds.east)/2} : { latitude: 6.5244, longitude: 3.3792 }),
+        const centre =
+            point ??
+            (bounds
+              ? {
+                  latitude: (bounds.south + bounds.north) / 2,
+                  longitude: (bounds.west + bounds.east) / 2,
+                }
+              : { latitude: 6.5244, longitude: 3.3792 }),
           m = L.map(host.current).setView(
             [centre.latitude, centre.longitude],
             point ? 17 : 11,
@@ -96,6 +129,7 @@ export default function DeliveryPinPicker({
           .addTo(m);
         m.on("click", (event: import("leaflet").LeafletMouseEvent) => {
           if (latest.current.disabled) return;
+          search.stop();
           setPoint({ latitude: event.latlng.lat, longitude: event.latlng.lng });
           latest.current.onChange(undefined);
           setError("");
@@ -159,7 +193,17 @@ export default function DeliveryPinPicker({
         if (!alive.current) return;
         setBusy(false);
         if (lastKey.current !== requestedKey) return;
-        choose({ latitude: p.coords.latitude, longitude: p.coords.longitude });
+        const candidate = {
+          latitude: p.coords.latitude,
+          longitude: p.coords.longitude,
+        };
+        if (deliveryPinAreaError(candidate, area ?? zone)) {
+          setError(
+            `Your current location is outside ${zone}. You can order from anywhere: find the entered delivery address or choose its map pin instead.`,
+          );
+          return;
+        }
+        choose(candidate);
         setOpen(true);
       },
       () => {
@@ -173,7 +217,8 @@ export default function DeliveryPinPicker({
     );
   }
   const areaError = point ? deliveryPinAreaError(point, area ?? zone) : "";
-  const canConfirm = !!point && !areaError && street.trim().length >= 8 && !!zone.trim();
+  const canConfirm =
+    !!point && !areaError && street.trim().length >= 8 && !!zone.trim();
   return (
     <section
       className="delivery-pin-picker"
@@ -190,8 +235,59 @@ export default function DeliveryPinPicker({
       <p style={{ margin: 0 }}>
         {valid
           ? "Delivery pin confirmed for this address."
-          : "Choose the delivery address on the map. Current location is only suitable when you are there."}
+          : "We find the delivery address you enter. You can order for Lagos from anywhere. Confirm the suggested pin before continuing."}
       </p>
+      {(search.searching || search.message) && (
+        <p role="status" style={{ margin: 0 }}>
+          {search.searching ? "Finding your delivery address…" : search.message}
+        </p>
+      )}
+      {search.suggestions.length > 0 && (
+        <div
+          aria-label="Suggested delivery locations"
+          style={{ display: "grid", gap: 8 }}
+        >
+          {search.suggestions.map((p, i) => (
+            <button
+              key={i}
+              type="button"
+              className="button secondary"
+              disabled={disabled}
+              onClick={() => {
+                choose(p);
+                setOpen(true);
+              }}
+            >
+              {p.label}
+              {p.precision === "street" ? " — approximate street location" : ""}
+            </button>
+          ))}
+        </div>
+      )}
+      <small>
+        Address suggestions:{" "}
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noreferrer"
+        >
+          © OpenStreetMap contributors
+        </a>{" "}
+        · Photon. Check the building or entrance before confirming.
+      </small>
+      <button
+        type="button"
+        className="button secondary"
+        disabled={
+          disabled ||
+          search.searching ||
+          street.trim().length < 8 ||
+          !zone.trim()
+        }
+        onClick={search.search}
+      >
+        Find entered address
+      </button>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <button
           type="button"

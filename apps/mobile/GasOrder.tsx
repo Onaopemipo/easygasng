@@ -1010,6 +1010,7 @@ export default function GasOrder({
               onChange={(v) => patchContact("street", v)}
             />
             <DeliveryPinPicker
+              lookup={(street, zone) => api("delivery-address-search", {street, zone})}
               area={area}
               street={contact.street}
               zone={area?.name ?? ""}

@@ -1,3 +1,7 @@
+import {
+  useDeliveryAddress,
+  type DeliveryAddressLookup,
+} from "../../packages/ui/use-delivery-address";
 import React, { useEffect, useRef, useState } from "react";
 import { View, Switch, Platform } from "react-native";
 import * as Location from "expo-location";
@@ -12,7 +16,11 @@ import {
   type DeliveryPoint,
 } from "../../packages/business-rules/src/delivery-pin";
 
-import { deliveryPinAreaError, deliveryAreaBounds, type DeliveryMapArea } from "../../packages/business-rules/src/delivery-pin-area";
+import {
+  deliveryPinAreaError,
+  deliveryAreaBounds,
+  type DeliveryMapArea,
+} from "../../packages/business-rules/src/delivery-pin-area";
 
 export default function DeliveryPinPicker({
   street,
@@ -21,6 +29,7 @@ export default function DeliveryPinPicker({
   area,
   onChange,
   disabled = false,
+  lookup,
 }: {
   street: string;
   zone: string;
@@ -28,11 +37,18 @@ export default function DeliveryPinPicker({
   area?: DeliveryMapArea;
   onChange: (pin: ConfirmedDeliveryPin | undefined) => void;
   disabled?: boolean;
+  lookup?: DeliveryAddressLookup;
 }) {
   const { colors } = useTheme(),
-    valid = confirmedDeliveryPin(value, street, zone) && !deliveryPinAreaError(value, area ?? zone) ? confirmedDeliveryPin(value, street, zone) : null,
+    valid =
+      confirmedDeliveryPin(value, street, zone) &&
+      !deliveryPinAreaError(value, area ?? zone)
+        ? confirmedDeliveryPin(value, street, zone)
+        : null,
     key = deliveryAddressKey(street, zone);
-  const [point, setPoint] = useState<DeliveryPoint | null>(confirmedDeliveryPin(value, street, zone)),
+  const [point, setPoint] = useState<DeliveryPoint | null>(
+      confirmedDeliveryPin(value, street, zone),
+    ),
     [showMap, setShowMap] = useState(false),
     [manual, setManual] = useState(false),
     [text, setText] = useState(""),
@@ -55,9 +71,21 @@ export default function DeliveryPinPicker({
     const bound = confirmedDeliveryPin(value, street, zone);
     if (bound) setPoint(bound);
   }, [value?.latitude, value?.longitude, value?.addressKey, value?.confirmed]);
+  const search = useDeliveryAddress({
+    street,
+    zone,
+    confirmed: !!valid,
+    disabled,
+    lookup: lookup,
+    onSingle: (p) => {
+      setPoint({ latitude: p.latitude, longitude: p.longitude });
+      setShowMap(true);
+    },
+  });
   function choose(p: DeliveryPoint) {
     if (disabled) return;
-    setPoint(p);
+    search.stop();
+    setPoint({ latitude: p.latitude, longitude: p.longitude });
     onChange(undefined);
     setError("");
   }
@@ -89,7 +117,17 @@ export default function DeliveryPinPicker({
         ),
       ]);
       if (alive.current && current.current === requested) {
-        choose({ latitude: p.coords.latitude, longitude: p.coords.longitude });
+        const candidate = {
+          latitude: p.coords.latitude,
+          longitude: p.coords.longitude,
+        };
+        if (deliveryPinAreaError(candidate, area ?? zone)) {
+          setError(
+            `Your current location is outside ${zone}. You can order from anywhere: find the entered delivery address or choose its map pin instead.`,
+          );
+          return;
+        }
+        choose(candidate);
         setShowMap(true);
       }
     } catch (e: any) {
@@ -110,7 +148,8 @@ export default function DeliveryPinPicker({
   }
   const bounds = deliveryAreaBounds(area ?? zone);
   const areaError = point ? deliveryPinAreaError(point, area ?? zone) : "";
-  const canConfirm = !!point && !areaError && street.trim().length >= 8 && !!zone.trim();
+  const canConfirm =
+    !!point && !areaError && street.trim().length >= 8 && !!zone.trim();
   return (
     <View
       style={{
@@ -131,8 +170,44 @@ export default function DeliveryPinPicker({
       <Copy>
         {valid
           ? "Delivery pin confirmed for this address."
-          : "Choose the exact delivery location so your driver can find you."}
+          : "We find the delivery address you enter. You can order for Lagos from anywhere. Confirm the suggested pin before continuing."}
       </Copy>
+      {(search.searching || !!search.message) && (
+        <View accessibilityLiveRegion="polite">
+          <Copy>
+            {search.searching
+              ? "Finding your delivery address…"
+              : search.message}
+          </Copy>
+        </View>
+      )}
+      {search.suggestions.map((p, i) => (
+        <Button
+          key={i}
+          label={`${p.label}${p.precision === "street" ? " — approximate street location" : ""}`}
+          secondary
+          disabled={disabled}
+          onPress={() => {
+            choose(p);
+            setShowMap(true);
+          }}
+        />
+      ))}
+      <Copy>
+        Address suggestions: © OpenStreetMap contributors · Photon. Check the
+        building or entrance before confirming.
+      </Copy>
+      <Button
+        label="Find entered address"
+        secondary
+        disabled={
+          disabled ||
+          search.searching ||
+          street.trim().length < 8 ||
+          !zone.trim()
+        }
+        onPress={search.search}
+      />
       <Button
         label={busy ? "Finding location…" : "Use my current location"}
         secondary
@@ -154,8 +229,12 @@ export default function DeliveryPinPicker({
             accessibilityLabel="Choose delivery map location"
             style={{ height: 260, width: "100%" }}
             region={{
-              latitude: point?.latitude ?? (bounds ? (bounds.south+bounds.north)/2 : 6.5244),
-              longitude: point?.longitude ?? (bounds ? (bounds.west+bounds.east)/2 : 3.3792),
+              latitude:
+                point?.latitude ??
+                (bounds ? (bounds.south + bounds.north) / 2 : 6.5244),
+              longitude:
+                point?.longitude ??
+                (bounds ? (bounds.west + bounds.east) / 2 : 3.3792),
               latitudeDelta: point ? 0.015 : 0.15,
               longitudeDelta: point ? 0.015 : 0.15,
             }}
@@ -234,7 +313,11 @@ export default function DeliveryPinPicker({
           This pin matches my delivery address.
         </Text>
       </View>
-      {!!areaError && <Text accessibilityRole="alert" style={{ color: colors.text }}>{areaError}</Text>}
+      {!!areaError && (
+        <Text accessibilityRole="alert" style={{ color: colors.text }}>
+          {areaError}
+        </Text>
+      )}
       {!!error && (
         <Text accessibilityRole="alert" style={{ color: colors.text }}>
           {error}
