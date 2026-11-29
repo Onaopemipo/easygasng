@@ -28,8 +28,9 @@
       ],
       "evidence": [
         "docs/settings-simple-20261129/final-source-controls.txt",
-        "docs/settings-simple-20261129/traceability-validation.txt",
-        "docs/settings-simple-20261129/regression-register.json"
+        "docs/settings-simple-20261129/matrix-recheck.txt",
+        "docs/settings-simple-20261129/regression-register.json",
+        "docs/settings-simple-20261129/full-suite-final.txt"
       ],
       "testIds": [
         "SIMPLE29-SOURCE",
@@ -37,10 +38,10 @@
       ],
       "negativeTests": [],
       "acceptanceGate": "SIMPLE29-01-G",
-      "status": "PARTIAL",
-      "reason": "Retained failures individually repaired; final broad suite and failed-case reruns pending.",
-      "testResult": "PARTIAL — Retained failures individually repaired; final broad suite and failed-case reruns pending.",
-      "outstandingWork": "Final retained suite, exact release and hosted verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "All38 inherited failures reconciled to passing executed cases; clean suite1456/1456 and separate source-integrity case pass,0skips/exclusions.",
+      "testResult": "PASS — All38 inherited failures reconciled to passing executed cases; clean suite1456/1456 and separate source-integrity case pass,0skips/exclusions.",
+      "outstandingWork": "None for bounded local Settings implementation. Broader physical/provider/multi-branch release holds remain in original matrices."
     },
     {
       "id": "SIMPLE29-02",
@@ -208,24 +209,29 @@
       "evidence": [
         "docs/settings-simple-20261129/traceability-validation.txt",
         "docs/settings-simple-20261129/build.txt",
-        "docs/settings-simple-20261129/web-types.txt",
-        "docs/settings-simple-20261129/native-types.txt"
+        "docs/settings-simple-20261129/typechecks.json",
+        "docs/settings-simple-20261129/full-suite-final.txt",
+        "docs/settings-simple-20261129/final-source-controls.txt",
+        "docs/settings-simple-20261129/candidate-hosted.json",
+        "docs/settings-simple-20261129/stable-hosted.json",
+        "docs/settings-simple-20261129/deployed-source.json",
+        "docs/settings-simple-20261129/release.json"
       ],
       "testIds": [
         "RTM-01–07"
       ],
       "negativeTests": [],
       "acceptanceGate": "SIMPLE29-06-G",
-      "status": "PARTIAL",
-      "reason": "Types/build/local browser pass; final broad regression and existing-demo acceptance pending. Original release holds retained.",
-      "testResult": "PARTIAL — Types/build/local browser pass; final broad regression and existing-demo acceptance pending. Original release holds retained.",
-      "outstandingWork": "Final retained suite, exact release and hosted verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Clean1456-case retained suite plus isolated source-integrity case pass; types/build and six checks each on candidate/stable pass,528/528 source hashes match. Existing business settings unchanged and original holds retained.",
+      "testResult": "PASS — Clean1456-case retained suite plus isolated source-integrity case pass; types/build and six checks each on candidate/stable pass,528/528 source hashes match. Existing business settings unchanged and original holds retained.",
+      "outstandingWork": "None for bounded local Settings implementation. Broader physical/provider/multi-branch release holds remain in original matrices."
     }
   ],
   "gates": [
     {
       "id": "SIMPLE29-01-G",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "SIMPLE29-02-G",
@@ -245,13 +251,13 @@
     },
     {
       "id": "SIMPLE29-06-G",
-      "status": "PENDING"
+      "status": "PASS"
     }
   ],
   "coverage": {
     "total": 6,
-    "verified": 4,
-    "partial": 2,
+    "verified": 6,
+    "partial": 0,
     "excluded": 0
   },
   "changeLog": [
