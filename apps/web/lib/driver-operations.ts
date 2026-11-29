@@ -305,36 +305,110 @@ export async function driverOperations(
   }
   if (action === "dispatch.assignToday") {
     allow(user, ["owner", "manager"]);
-    const d = z.object({ orderId: uid, runId: uid, version: z.number().int().nonnegative() }).strict().parse(input);
-    const o = await one(tx, "SELECT * FROM orders WHERE id=$1 FOR UPDATE", [d.orderId]);
+    const d = z
+      .object({
+        orderId: uid,
+        runId: uid,
+        version: z.number().int().nonnegative(),
+      })
+      .strict()
+      .parse(input);
+    const o = await one(tx, "SELECT * FROM orders WHERE id=$1 FOR UPDATE", [
+      d.orderId,
+    ]);
     if (!o) throw new AppError(404, "Order not found.");
     allow(user, ["owner", "manager"], o.branch_id);
-    if (Number(o.tracking_version) !== d.version || !["placed", "accepted", "preparing", "assigned"].includes(o.status))
-      throw new AppError(409, "This order changed or delivery has started. Refresh before assigning.");
-    const run = await one(tx, "SELECT * FROM daily_delivery_runs WHERE branch_id=$1 AND state='active' FOR UPDATE", [o.branch_id]);
-    if (!run || run.id !== d.runId) throw new AppError(409, "Today’s delivery day changed. Refresh the order before assigning.");
-    if (await one(tx, "SELECT order_id FROM order_items WHERE order_id=$1 LIMIT 1", [o.id]) ||
-        await one(tx, "SELECT order_id FROM bulk_lpg_allocations WHERE order_id=$1 AND state IN ('allocated','dispensed')", [o.id]))
-      throw new AppError(409, "Use the existing product or LPG handover workflow for this order.");
-    const reason = "Office assigned today’s delivery driver and reserved the order gas";
+    if (
+      Number(o.tracking_version) !== d.version ||
+      !["placed", "accepted", "preparing", "assigned"].includes(o.status)
+    )
+      throw new AppError(
+        409,
+        "This order changed or delivery has started. Refresh before assigning.",
+      );
+    const run = await one(
+      tx,
+      "SELECT * FROM daily_delivery_runs WHERE branch_id=$1 AND state='active' FOR UPDATE",
+      [o.branch_id],
+    );
+    if (!run || run.id !== d.runId)
+      throw new AppError(
+        409,
+        "Today’s delivery day changed. Refresh the order before assigning.",
+      );
+    if (
+      (await one(
+        tx,
+        "SELECT order_id FROM order_items WHERE order_id=$1 LIMIT 1",
+        [o.id],
+      )) ||
+      (await one(
+        tx,
+        "SELECT order_id FROM bulk_lpg_allocations WHERE order_id=$1 AND state IN ('allocated','dispensed')",
+        [o.id],
+      ))
+    )
+      throw new AppError(
+        409,
+        "Use the existing product or LPG handover workflow for this order.",
+      );
+    const reason =
+      "Office assigned today’s delivery driver and reserved the order gas";
     if (o.status === "assigned" && o.driver_id === run.driver_id) {
-      const prior = await one(tx, "SELECT * FROM delivery_attempts WHERE order_id=$1 ORDER BY assignment_version DESC LIMIT 1 FOR UPDATE", [o.id]);
+      const prior = await one(
+        tx,
+        "SELECT * FROM delivery_attempts WHERE order_id=$1 ORDER BY assignment_version DESC LIMIT 1 FOR UPDATE",
+        [o.id],
+      );
       if (!prior || prior.state !== "assigned" || prior.picked_up_at)
-        throw new AppError(409, "This delivery has already started. Refresh the order.");
+        throw new AppError(
+          409,
+          "This delivery has already started. Refresh the order.",
+        );
       await attachDailyOrder(tx, user, o);
       await fulfilmentReady(tx, o);
-      await tx.query("INSERT INTO order_events(id,order_id,status,actor_id,note) VALUES($1,$2,'assigned',$3,$4)", [id(), o.id, user.id, reason]);
+      await tx.query(
+        "INSERT INTO order_events(id,order_id,status,actor_id,note) VALUES($1,$2,'assigned',$3,$4)",
+        [id(), o.id, user.id, reason],
+      );
     } else {
-      await driverOperations(tx, user, o.status === "assigned" ? "dispatch.reassign" : "dispatch.assign", {
-        orderId: o.id, driverId: run.driver_id, version: d.version, reason,
-        ...(o.status !== "assigned" ? { prepare: true } : {}),
-      });
+      await driverOperations(
+        tx,
+        user,
+        o.status === "assigned" ? "dispatch.reassign" : "dispatch.assign",
+        {
+          orderId: o.id,
+          driverId: run.driver_id,
+          version: d.version,
+          reason,
+          ...(o.status !== "assigned" ? { prepare: true } : {}),
+        },
+      );
     }
     const allocation = await dailyAllocation(tx, o.id);
-    if (!allocation || allocation.run_id !== run.id || allocation.driver_id !== run.driver_id || allocation.state !== "allocated")
-      throw new AppError(409, "Gas could not be reserved on today’s vehicle. Refresh the order and try again.");
-    await audit(tx, user, action, o.id, "success", { previousDriver: o.driver_id, driverId: run.driver_id, runId: run.id, grams: Number(allocation.grams) });
-    return { ok: true, driverId: run.driver_id, runId: run.id, message: "Assigned to today’s driver and gas reserved. The driver can accept and start delivery." };
+    if (
+      !allocation ||
+      allocation.run_id !== run.id ||
+      allocation.driver_id !== run.driver_id ||
+      allocation.state !== "allocated"
+    )
+      throw new AppError(
+        409,
+        "Gas could not be reserved on today’s vehicle. Refresh the order and try again.",
+      );
+    await audit(tx, user, action, o.id, "success", {
+      previousDriver: o.driver_id,
+      driverId: run.driver_id,
+      runId: run.id,
+      grams: Number(allocation.grams),
+    });
+    return {
+      ok: true,
+      driverId: run.driver_id,
+      runId: run.id,
+      message:
+        "Assigned to today’s driver and gas reserved. The driver can accept and start delivery.",
+    };
   }
   if (["dispatch.assign", "dispatch.reassign"].includes(action)) {
     allow(user, ["owner", "manager"]);
@@ -568,6 +642,52 @@ export async function driverOperations(
     });
     return { ok: true };
   }
+  if (action === "trip.location.enable") {
+    const d = z
+      .object({
+        tripId: uid,
+        version: z.number().int().positive(),
+        consent: z.literal(true),
+      })
+      .strict()
+      .parse(input);
+    const trip = await one(
+      tx,
+      "SELECT * FROM driver_trips WHERE id=$1 FOR UPDATE",
+      [d.tripId],
+    );
+    if (!trip) throw new AppError(404, "Trip not found.");
+    allow(user, ["driver"], trip.branch_id);
+    if (trip.driver_id !== user.id) throw new AppError(404, "Trip not found.");
+    if (
+      !(await one(tx, "SELECT id FROM branches WHERE id=$1 AND active=true", [
+        trip.branch_id,
+      ]))
+    )
+      throw new AppError(403, "An active driver branch is required.");
+    if (trip.ended_at) throw new AppError(409, "This work trip has ended.");
+    if (Number(trip.version) !== d.version)
+      throw new AppError(
+        409,
+        "Trip changed. Refresh location controls and try again.",
+      );
+    if (!trip.location_consent) {
+      await tx.query(
+        "UPDATE driver_trips SET location_consent=true,version=version+1 WHERE id=$1",
+        [trip.id],
+      );
+      await audit(tx, user, action, trip.id, "success", {
+        consent: true,
+        purpose: "active_work_trip",
+        previousVersion: d.version,
+      });
+    }
+    return {
+      ok: true,
+      tripId: trip.id,
+      version: d.version + (trip.location_consent ? 0 : 1),
+    };
+  }
   const d = z
     .object({
       tripId: uid,
@@ -606,7 +726,17 @@ export async function driverOperations(
     return { ok: true, stopLocation: true };
   }
   if (action === "trip.end") {
-    if(await one(tx,"SELECT id FROM daily_delivery_runs WHERE driver_id=$1 AND state='active'",[user.id]))throw new AppError(409,"Ask the office to record the closing gas weight and close today’s delivery day.");
+    if (
+      await one(
+        tx,
+        "SELECT id FROM daily_delivery_runs WHERE driver_id=$1 AND state='active'",
+        [user.id],
+      )
+    )
+      throw new AppError(
+        409,
+        "Ask the office to record the closing gas weight and close today’s delivery day.",
+      );
     if (d.endOdometer === undefined || d.endOdometer < Number(t.start_odometer))
       throw new AppError(400, "End odometer must be at least the start.");
     if (t.ended_at) throw new AppError(409, "Trip already ended.");

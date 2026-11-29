@@ -571,6 +571,7 @@ export async function dispatch(
         process.env.EASYGAS_FIELD_OPERATIONS_ENABLED !== "true" &&
         [
           "trip.start",
+          "trip.location.enable",
           "trip.end",
           "trip.sync",
           "dispatch.assign",

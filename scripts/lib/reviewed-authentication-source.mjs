@@ -1,3 +1,4 @@
+import {reviewedDailyGPSSourceHash} from './reviewed-daily-gps-source.mjs';
 import {reviewedCurrentSourceHash} from "./reviewed-current-source.mjs";
 import {reviewedSeamlessSourceHash} from "./reviewed-seamless-source.mjs";
 import { reviewedAssignmentAcceptanceSourceHash } from "./reviewed-assignment-acceptance-source.mjs";
@@ -125,6 +126,10 @@ export async function assertReviewedAuthenticationNativeScope(historicalBase) {
     ...Object.keys(iosJourney.files),
     ...Object.keys(readiness.files),
   ].filter((f) => f.startsWith("apps/mobile/"));
+  const gps=JSON.parse(await readFile('docs/daily-driver-location-fix-20261129/source-changes.json','utf8'));
+  const gpsNative=Object.keys(gps.sourceFiles).filter(f=>f.startsWith('apps/mobile/'));
+  for(const f of gpsNative) await reviewedDailyGPSSourceHash(f,gps.sourceFiles[f].before);
+  expected.push(...gpsNative);
   const uniqueExpected = [...new Set(expected)].sort();
   assert.deepEqual(
     [...new Set([...diff, ...untracked])].sort(),

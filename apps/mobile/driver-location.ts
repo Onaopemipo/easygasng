@@ -19,27 +19,101 @@ export const driverLocationTask = "easygas-consented-driver-gps-v1";
 const leaseKey = "easygas.driverGps.lease";
 const errorKey = "easygas.driverGps.error";
 let captureGeneration = 0;
+let captureDisabled = false;
+let foregroundWatch: Location.LocationSubscription | null = null;
+type DriverLease = LocationLease & { mode?: "foreground" | "background" };
+async function recordLocation(
+  lease: LocationLease,
+  fix: Location.LocationObject,
+  generation?: number,
+) {
+  if (captureDisabled) return;
+  const current = (await driverLocationState()).lease;
+  if (
+    !current ||
+    current.userId !== lease.userId ||
+    current.tripId !== lease.tripId ||
+    (generation !== undefined && generation !== captureGeneration)
+  )
+    return;
+  if (!authorisedOfflineFix(current, fix, Date.now())) {
+    if (current.expiresAt <= Date.now()) await stopDriverLocation();
+    return;
+  }
+  const hash = await digestStringAsync(
+    CryptoDigestAlgorithm.SHA256,
+    `${lease.userId}:${lease.tripId}:${fix.timestamp}`,
+  );
+  const operationKey = `${hash.slice(0, 8)}-${hash.slice(8, 12)}-4${hash.slice(13, 16)}-a${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
+  const latest = (await driverLocationState()).lease;
+  if (
+    captureDisabled ||
+    !latest ||
+    latest.userId !== lease.userId ||
+    latest.tripId !== lease.tripId ||
+    (generation !== undefined && generation !== captureGeneration)
+  )
+    return;
+  await captureFieldEvent(
+    lease.userId,
+    lease.tripId,
+    latest.nextSequence,
+    "gps",
+    {
+      lat: fix.coords.latitude,
+      lng: fix.coords.longitude,
+      accuracy: fix.coords.accuracy,
+    },
+    operationKey,
+    new Date(fix.timestamp).toISOString(),
+  );
+}
+async function captureFailed() {
+  await SecureStore.setItemAsync(
+    errorKey,
+    "Location recording stopped. Check permission, GPS reception and storage, then enable it again. Queued points are retained.",
+    options,
+  );
+  await stopDriverLocation();
+}
 const options = {
   keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
 };
 export async function driverLocationState(): Promise<{
-  lease: LocationLease | null;
+  lease: DriverLease | null;
   error: string | null;
 }> {
   const raw = await SecureStore.getItemAsync(leaseKey);
+  const saved: DriverLease | null = raw ? JSON.parse(raw) : null;
+  if (saved?.mode === "foreground" && !foregroundWatch)
+    return {
+      lease: null,
+      error:
+        "Location stopped after the app restarted. Enable it again for this work trip.",
+    };
   return {
-    lease: raw ? JSON.parse(raw) : null,
+    lease: saved,
     error: await SecureStore.getItemAsync(errorKey),
   };
 }
 export async function stopDriverLocation() {
   captureGeneration++;
-  // Revoke local authority before asking the operating system to stop callbacks.
-  await SecureStore.deleteItemAsync(leaseKey);
-  if (!TaskManager) return;
-  if (await Location.hasStartedLocationUpdatesAsync(driverLocationTask))
-    await Location.stopLocationUpdatesAsync(driverLocationTask);
+  captureDisabled = true;
+  foregroundWatch?.remove();
+  foregroundWatch = null;
+  // Stop callbacks even if secure storage cannot remove the local lease.
+  try {
+    await SecureStore.deleteItemAsync(leaseKey);
+  } finally {
+    if (
+      TaskManager &&
+      (await TaskManager.isAvailableAsync()) &&
+      (await Location.hasStartedLocationUpdatesAsync(driverLocationTask))
+    )
+      await Location.stopLocationUpdatesAsync(driverLocationTask);
+  }
 }
+
 TaskManager?.defineTask<{ locations: Location.LocationObject[] }>(
   driverLocationTask,
   async ({ data, error }) => {
@@ -53,35 +127,11 @@ TaskManager?.defineTask<{ locations: Location.LocationObject[] }>(
         await stopDriverLocation();
         return;
       }
+      const generation = captureGeneration;
       for (const fix of [...(data?.locations ?? [])].sort(
         (a, b) => a.timestamp - b.timestamp,
       )) {
-        const current = (await driverLocationState()).lease;
-        if (
-          !current ||
-          current.userId !== lease.userId ||
-          current.tripId !== lease.tripId
-        )
-          return;
-        if (!authorisedOfflineFix(current, fix, Date.now())) continue;
-        const hash = await digestStringAsync(
-          CryptoDigestAlgorithm.SHA256,
-          `${lease.userId}:${lease.tripId}:${fix.timestamp}`,
-        );
-        const operationKey = `${hash.slice(0, 8)}-${hash.slice(8, 12)}-4${hash.slice(13, 16)}-a${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
-        await captureFieldEvent(
-          lease.userId,
-          lease.tripId,
-          current.nextSequence,
-          "gps",
-          {
-            lat: fix.coords.latitude,
-            lng: fix.coords.longitude,
-            accuracy: fix.coords.accuracy,
-          },
-          operationKey,
-          new Date(fix.timestamp).toISOString(),
-        );
+        await recordLocation(lease, fix, generation);
       }
     } catch {
       await SecureStore.setItemAsync(
@@ -109,24 +159,24 @@ export async function startDriverLocation(userId: string, trip: any) {
     trip.location_consent !== true
   )
     throw new Error("A current consented driver trip is required.");
-  if (!TaskManager || !(await TaskManager.isAvailableAsync()))
-    throw new Error(
-      "Background tracking requires an EasyGas native build with background location enabled.",
-    );
   if ((await Location.requestForegroundPermissionsAsync()).status !== "granted")
     throw new Error("Location permission was not granted.");
-  if ((await Location.requestBackgroundPermissionsAsync()).status !== "granted")
-    throw new Error(
-      "Background location permission was not granted. No background tracking started.",
-    );
+  currentRequest();
+  const backgroundAvailable = Boolean(
+    TaskManager && (await TaskManager.isAvailableAsync()),
+  );
+  const backgroundGranted =
+    backgroundAvailable &&
+    (await Location.requestBackgroundPermissionsAsync()).status === "granted";
   currentRequest();
   await prepareBackgroundFieldQueue(userId);
   currentRequest();
-  const lease: LocationLease = {
+  const lease: DriverLease = {
+    mode: backgroundGranted ? "background" : "foreground",
     userId,
     tripId: trip.id,
     nextSequence: trip.nextSequence,
-    startedAt: trip.started_at,
+    startedAt: new Date().toISOString(),
     expiresAt: Date.now() + locationLeaseMs,
   };
   await SecureStore.setItemAsync(leaseKey, JSON.stringify(lease), options);
@@ -135,21 +185,52 @@ export async function startDriverLocation(userId: string, trip: any) {
     throw new Error("GPS start cancelled.");
   }
   await SecureStore.deleteItemAsync(errorKey);
+  captureDisabled = false;
   try {
-    await Location.startLocationUpdatesAsync(driverLocationTask, {
+    if (backgroundGranted) {
+      await Location.startLocationUpdatesAsync(driverLocationTask, {
+        accuracy: Location.Accuracy.Balanced,
+        distanceInterval: 30,
+        timeInterval: 30000,
+        deferredUpdatesInterval: 60000,
+        pausesUpdatesAutomatically: false,
+        showsBackgroundLocationIndicator: true,
+        foregroundService: {
+          notificationTitle: "EasyGas trip GPS recording",
+          notificationBody:
+            "Recording your consented work trip. Offline points upload after reconnection.",
+          killServiceOnDestroy: true,
+        },
+      });
+    } else {
+      const watch = await Location.watchPositionAsync(
+        {
+          accuracy: Location.Accuracy.Balanced,
+          timeInterval: 15000,
+          distanceInterval: 15,
+        },
+        (fix) => {
+          if (requested !== captureGeneration) return;
+          void recordLocation(lease, fix, requested).catch(() => {
+            if (requested === captureGeneration) return captureFailed();
+          });
+        },
+        () => {
+          if (requested === captureGeneration) void captureFailed();
+        },
+      );
+      if (requested !== captureGeneration) {
+        watch.remove();
+        throw new Error("GPS start cancelled.");
+      }
+      foregroundWatch = watch;
+    }
+    // Publish one genuine observation promptly; subsequent points come from the OS watcher/task.
+    void Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.Balanced,
-      distanceInterval: 30,
-      timeInterval: 30000,
-      deferredUpdatesInterval: 60000,
-      pausesUpdatesAutomatically: false,
-      showsBackgroundLocationIndicator: true,
-      foregroundService: {
-        notificationTitle: "EasyGas trip GPS recording",
-        notificationBody:
-          "Recording your consented work trip. Offline points upload after reconnection.",
-        killServiceOnDestroy: true,
-      },
-    });
+    })
+      .then((fix) => recordLocation(lease, fix, requested))
+      .catch(() => {});
   } catch (e) {
     await stopDriverLocation();
     throw e;

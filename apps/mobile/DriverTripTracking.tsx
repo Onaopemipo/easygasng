@@ -13,25 +13,33 @@ export default function DriverTripTracking({
   api,
   userId,
   visible = true,
+  enabled = true,
 }: {
   api: CustomerAPI;
   userId: string;
   visible?: boolean;
+  enabled?: boolean;
 }) {
   const [data, setData] = useState<any>(null),
     [lease, setLease] = useState<any>(null),
     [pending, setPending] = useState(0),
-    [message, setMessage] = useState("");
+    [message, setMessage] = useState(""),
+    [working, setWorking] = useState(false);
+  const actionBusy = useRef(false);
+  const scopeEpoch = useRef(0);
   const busy = useRef(false),
     mounted = useRef(true);
   async function refresh() {
-    if (busy.current || !mounted.current) return;
+    if (busy.current || !mounted.current || !enabled) return;
     busy.current = true;
+    const epoch = scopeEpoch.current;
+    const live = () =>
+      mounted.current && scopeEpoch.current === epoch && enabled;
     try {
       const next = await api("driver.location");
-      if (!mounted.current) return;
+      if (!live()) return;
       const state = await driverLocationState();
-      if (!mounted.current) return;
+      if (!live()) return;
       if (
         state.lease &&
         (state.lease.userId !== userId ||
@@ -42,7 +50,7 @@ export default function DriverTripTracking({
         await stopDriverLocation();
       // Upload only this driver's trip GPS. Other field workflows retain their own recovery controls.
       const recovered = await syncFieldQueue(userId, api, undefined, true);
-      if (mounted.current) {
+      if (live()) {
         setData(next);
         setLease((await driverLocationState()).lease);
         setPending(
@@ -52,10 +60,10 @@ export default function DriverTripTracking({
         setMessage(recovered.conflicts.join(" ") || state.error || "");
       }
     } catch (e: any) {
-      if (!mounted.current) return;
+      if (!live()) return;
       if ([401, 403].includes(e?.status)) {
         await stopDriverLocation();
-        if (mounted.current) {
+        if (live()) {
           setLease(null);
           setMessage(
             "GPS stopped: current account authority could not be verified.",
@@ -63,7 +71,7 @@ export default function DriverTripTracking({
         }
         return;
       }
-      if (mounted.current) {
+      if (live()) {
         try {
           setLease((await driverLocationState()).lease);
           setPending(
@@ -85,133 +93,171 @@ export default function DriverTripTracking({
     }
   }
   useEffect(() => {
+    ++scopeEpoch.current;
     mounted.current = true;
+    if (!enabled) {
+      void stopDriverLocation();
+      setLease(null);
+      setData(null);
+      return () => {
+        ++scopeEpoch.current;
+        mounted.current = false;
+      };
+    }
     void refresh();
     const timer = setInterval(() => {
       if (AppState.currentState === "active") void refresh();
     }, 30000);
     return () => {
+      ++scopeEpoch.current;
       mounted.current = false;
       clearInterval(timer);
       void stopDriverLocation();
     };
-  }, [userId]);
+  }, [userId, enabled]);
   const trip = data?.trip;
   if (!visible) return null;
   return (
     <Card>
       <Copy>
-        Trip GPS · {lease ? "local recording enabled" : "stopped"} · {pending}{" "}
-        pending GPS points
+        Driver location ·{" "}
+        {lease
+          ? lease.mode === "foreground"
+            ? "on while app is open"
+            : "recording enabled"
+          : "off"}{" "}
+        · {pending} pending GPS points
       </Copy>
       <Copy>
-        Offline GPS is stored encrypted and uploaded after reconnection. It is
-        not live tracking. Recording expires after 8 hours; recheck the trip
-        online to renew. Phone permissions, GPS reception and operating-system
-        restrictions can interrupt recording.
+        Choose Enable driver location to share your work-trip position with the
+        office. It stays on while you use other driver screens. Offline points
+        are encrypted and upload after reconnection. Background recording needs
+        a supported native build and phone permission; Expo Go records only
+        while the app is open.
       </Copy>
       <Feedback error={message} />
       {!trip && data && (
-        <NativeForm
-          title="Start consented vehicle trip"
-          action="trip.start"
-          api={api}
-          onDone={refresh}
-          fields={[
-            {
-              name: "vehicleId",
-              label: "Vehicle",
-              options: data.vehicles.map((v: any) => ({
-                value: v.id,
-                label: v.label,
-              })),
-            },
-            {
-              name: "startOdometer",
-              label: "Start odometer (km)",
-              type: "number",
-            },
-            {
-              name: "locationConsent",
-              label: "Allow GPS recording during this work trip",
-              type: "checkbox",
-            },
-          ]}
-        />
+        <Copy>
+          The office starts today’s delivery day. Location controls appear here
+          when your vehicle trip is ready.
+        </Copy>
       )}
       {trip && (
         <>
-          {trip.location_consent && (
+          {
             <>
               <Button
                 label={
                   lease
-                    ? "Renew authorised GPS recording"
-                    : "Enable offline/background GPS"
+                    ? "Refresh location permission"
+                    : "Enable driver location"
                 }
+                disabled={working}
                 onPress={async () => {
+                  if (actionBusy.current) return;
+                  actionBusy.current = true;
+                  setWorking(true);
+                  const epoch = scopeEpoch.current;
+                  const live = () =>
+                    mounted.current && scopeEpoch.current === epoch && enabled;
                   try {
-                    const current = await api("driver.location");
+                    let current = await api("driver.location");
+                    if (!current.trip)
+                      throw new Error(
+                        "The office must start today’s delivery day first.",
+                      );
+                    if (!current.trip.location_consent) {
+                      await api("trip.location.enable", {
+                        tripId: current.trip.id,
+                        version: Number(current.trip.version),
+                        consent: true,
+                        operationKey: randomUUID(),
+                      });
+                      current = await api("driver.location");
+                    }
+                    if (!live()) return;
+                    setData(current);
                     await startDriverLocation(userId, current.trip);
                     await refresh();
                   } catch (e: any) {
-                    setMessage(e.message);
+                    if (live()) setMessage(e.message);
+                  } finally {
+                    actionBusy.current = false;
+                    if (mounted.current) setWorking(false);
                   }
                 }}
               />
-              <Button
-                label="Stop GPS and withdraw trip consent"
-                secondary
-                onPress={async () => {
-                  try {
-                    await stopDriverLocation();
-                    setLease(null);
-                    await api("trip.location.revoke", {
-                      tripId: trip.id,
-                      operationKey: randomUUID(),
-                    });
-                    setData((previous: any) => ({
-                      ...previous,
-                      trip: { ...trip, location_consent: false },
-                    }));
-                    await refresh();
-                  } catch {
-                    setMessage(
-                      "Couldn’t confirm withdrawal. Reconnect and try again to stop sharing the last recorded location.",
-                    );
-                  }
-                }}
-              />
+              {trip.location_consent && (
+                <Button
+                  label="Stop sharing location"
+                  secondary
+                  disabled={working}
+                  onPress={async () => {
+                    if (actionBusy.current) return;
+                    actionBusy.current = true;
+                    setWorking(true);
+                    try {
+                      await stopDriverLocation();
+                      setLease(null);
+                      await api("trip.location.revoke", {
+                        tripId: trip.id,
+                        operationKey: randomUUID(),
+                      });
+                      setData((previous: any) => ({
+                        ...previous,
+                        trip: { ...trip, location_consent: false },
+                      }));
+                      await refresh();
+                    } catch {
+                      setMessage(
+                        "Couldn’t confirm withdrawal. Reconnect and try again to stop sharing the last recorded location.",
+                      );
+                    } finally {
+                      actionBusy.current = false;
+                      if (mounted.current) setWorking(false);
+                    }
+                  }}
+                />
+              )}
             </>
+          }
+          {!trip.location_consent && (
+            <Copy>Location is off until you choose to enable it.</Copy>
           )}
-          {!trip.location_consent && <Copy>GPS is off for this trip.</Copy>}
-          <NativeForm
-            title="End trip after synchronising GPS"
-            action="trip.end"
-            api={async (a, d) => {
-              await stopDriverLocation();
-              if (
-                (await fieldQueue(userId, true)).some(
-                  (e) =>
-                    e.tripId === trip.id &&
-                    (e.kind !== "gps" || trip.location_consent),
+          {data.dailyRun ? (
+            <Copy>
+              The office closes today’s trip after recording the remaining gas
+              weight.
+            </Copy>
+          ) : (
+            <NativeForm
+              title="End trip after synchronising GPS"
+              action="trip.end"
+              api={async (a, d) => {
+                await stopDriverLocation();
+                if (
+                  (await fieldQueue(userId, true)).some(
+                    (e) =>
+                      e.tripId === trip.id &&
+                      (e.kind !== "gps" || trip.location_consent),
+                  )
                 )
-              )
-                throw new Error(
-                  "Synchronise pending trip records before ending the trip.",
-                );
-              return api(a, d);
-            }}
-            onDone={refresh}
-            fields={[
-              { name: "tripId", label: "Trip", value: trip.id },
-              {
-                name: "endOdometer",
-                label: "End odometer (km)",
-                type: "number",
-              },
-            ]}
-          />
+                  throw new Error(
+                    "Synchronise pending trip records before ending the trip.",
+                  );
+                return api(a, d);
+              }}
+              onDone={refresh}
+              fields={[
+                { name: "tripId", label: "Trip", value: trip.id },
+                {
+                  name: "endOdometer",
+                  label: "End odometer (km)",
+                  type: "number",
+                },
+              ]}
+            />
+          )}
         </>
       )}
       <Button

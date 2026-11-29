@@ -20,7 +20,10 @@
         "apps/mobile/app.json",
         "apps/mobile/package.json",
         "apps/mobile/package-lock.json",
-        "packages/business-rules/src/offline-location.ts"
+        "packages/business-rules/src/offline-location.ts",
+        "apps/mobile/metro.config.cjs",
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/driver-workspace.ts"
       ],
       "dataSource": "Existing driver_trips/trip_events, GPS observation timestamp and server created_at; encrypted field queue and device-only secure local lease/counter",
       "securityControl": "Explicit driver/trip/background permission, eight-hour local bound, no API token in task lease, original timestamps, role/branch/ownership, GPS-only restricted sync, canonical replay, no invented live position",
@@ -31,7 +34,9 @@
         "tests/operations-completion.test.ts",
         "tests/driver-location-audit-20261129.test.ts",
         "tests/driver-location-ui-audit-20261129.test.ts",
-        "tests/driver-location-callback-audit-20261129.test.ts"
+        "tests/driver-location-callback-audit-20261129.test.ts",
+        "tests/daily-driver-location.test.ts",
+        "tests/daily-driver-location-postgres.test.ts"
       ],
       "testIds": [
         "GPS-OFF01",
@@ -51,12 +56,14 @@
         "docs/production-completion/evidence/offline-gps-build.txt",
         "docs/driver-location-test-20261129/final-tests.txt",
         "docs/driver-location-test-20261129/hosted-readonly.json",
-        "docs/driver-location-test-20261129/report.json"
+        "docs/driver-location-test-20261129/report.json",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json",
+        "docs/daily-driver-location-fix-20261129/final-focused-tests.txt"
       ],
-      "testResult": "26/26 low-level/reproduction controls pass; daily-workflow acceptance FAILS. Hosted current daily trip has no consent/location; no synthetic position was written to the hosted demo.",
-      "status": "DEFECTIVE",
-      "reason": "29Nov audit reproduces daily trip consent dead end and GPS lifecycle unmount/stop when leaving Earlier trip.",
-      "outstandingWork": "Implement explicit consent for the existing daily trip and persistent tracking across driver screens, then perform native/physical offline/background/restart/permission/device acceptance.",
+      "testResult": "PASS: explicit existing-trip opt-in, simulator foreground capture across Deliveries, office coordinates/accuracy/time, withdrawal clearing and sign-out. Physical background recording remains unverified.",
+      "status": "PARTIAL",
+      "reason": "Daily consent and across-screen lifecycle defects repaired and observed in actual Expo Go iOS simulator; physical/offline/background OS acceptance remains separate.",
+      "outstandingWork": "Signed/physical iOS/Android background/locked-screen/airplane-mode/restart/battery/storage acceptance; no new binary in this phase.",
       "acceptanceGate": "GPS-G01",
       "auditDate": "2026-11-29"
     },
@@ -82,7 +89,9 @@
         "tests/operations-completion.test.ts",
         "tests/driver-location-audit-20261129.test.ts",
         "tests/driver-location-ui-audit-20261129.test.ts",
-        "tests/driver-location-callback-audit-20261129.test.ts"
+        "tests/driver-location-callback-audit-20261129.test.ts",
+        "tests/daily-driver-location.test.ts",
+        "tests/daily-driver-location-postgres.test.ts"
       ],
       "testIds": [
         "GPS-OFF02"
@@ -99,7 +108,9 @@
         "docs/production-completion/evidence/offline-gps-build.txt",
         "docs/driver-location-test-20261129/final-tests.txt",
         "docs/driver-location-test-20261129/hosted-readonly.json",
-        "docs/driver-location-test-20261129/report.json"
+        "docs/driver-location-test-20261129/report.json",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json",
+        "docs/daily-driver-location-fix-20261129/final-focused-tests.txt"
       ],
       "testResult": "PASS: 29Nov: 26/26 focused controls/reproductions pass with disposable PostgreSQL,0skips. Delayed timestamp/replay, ownership, withdrawal, stale/future/invalid location and GPS-only session controls remain passing.",
       "status": "VERIFIED_COMPLETE",
@@ -129,11 +140,15 @@
         "tests/operations-completion.test.ts",
         "tests/driver-location-audit-20261129.test.ts",
         "tests/driver-location-ui-audit-20261129.test.ts",
-        "tests/driver-location-callback-audit-20261129.test.ts"
+        "tests/driver-location-callback-audit-20261129.test.ts",
+        "tests/daily-driver-location.test.ts",
+        "tests/daily-driver-location-postgres.test.ts"
       ],
       "testIds": [
         "GPS-OFF01",
-        "GPS-OFF02"
+        "GPS-OFF02",
+        "DAYGPS-IOS-OFFICE",
+        "DAYGPS-IOS-STOP"
       ],
       "negativeTests": [
         "expiresAt: now",
@@ -146,12 +161,14 @@
         "docs/production-completion/evidence/offline-gps-build.txt",
         "docs/driver-location-test-20261129/final-tests.txt",
         "docs/driver-location-test-20261129/hosted-readonly.json",
-        "docs/driver-location-test-20261129/report.json"
+        "docs/driver-location-test-20261129/report.json",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json",
+        "docs/daily-driver-location-fix-20261129/final-focused-tests.txt"
       ],
-      "testResult": "29Nov read-only hosted office read succeeds and honestly reports unavailable: all5 open demo trips have no location consent or position. Positive map rendering is not proven.",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Read model and negative/fallback behaviour confirmed; normal daily capture is defective and positive map/device acceptance remains unverified.",
-      "outstandingWork": "Fix daily capture and execute actual positive office/browser map/time/accuracy behaviour and privacy review.",
+      "testResult": "PASS: actual authorised office browser and normal iOS app, two simulated OS observations with original timestamps/5m accuracy, second point uploaded while Deliveries remains selected; role/branch/privacy contracts pass.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual local office Fleet & trips shows second native observation/accuracy/time/history; primary Dispatch view clears current points after withdrawal.",
+      "outstandingWork": "None within bounded recorded-observation office view; physical/device/provider/production holds remain in original gates.",
       "acceptanceGate": "GPS-G03",
       "auditDate": "2026-11-29"
     },
@@ -174,7 +191,9 @@
         "tests/operations-completion.test.ts",
         "tests/driver-location-audit-20261129.test.ts",
         "tests/driver-location-ui-audit-20261129.test.ts",
-        "tests/driver-location-callback-audit-20261129.test.ts"
+        "tests/driver-location-callback-audit-20261129.test.ts",
+        "tests/daily-driver-location.test.ts",
+        "tests/daily-driver-location-postgres.test.ts"
       ],
       "testIds": [
         "GPS-OFF01",
@@ -192,12 +211,14 @@
         "docs/production-completion/evidence/offline-gps-build.txt",
         "docs/driver-location-test-20261129/final-tests.txt",
         "docs/driver-location-test-20261129/hosted-readonly.json",
-        "docs/driver-location-test-20261129/report.json"
+        "docs/driver-location-test-20261129/report.json",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json",
+        "docs/daily-driver-location-fix-20261129/final-focused-tests.txt"
       ],
-      "testResult": "BLOCKED: Device Hub visibly shows a Metro react resolution redbox before the driver UI. Simulated callback tests pass but do not establish native device capture.",
+      "testResult": "BLOCKED for physical/background scope; simulator foreground-to-office consent/navigation/withdrawal/sign-out passes. No new signed binary in this phase.",
       "status": "BLOCKED",
-      "reason": "29Nov current Expo preview startup is blocked by shared React module resolution. Physical/signed-installed capture and OS offline/background journey remain untested.",
-      "outstandingWork": "Repair preview module resolution; then signed/physical iOS/Android driving, permission deny/revoke, airplane mode, lock/restart/reconnect/logout/lease/device-storage acceptance. No new native build performed by this audit.",
+      "reason": "Current preview startup is repaired and actual iOS simulator foreground capture passes; physical/signed-installed background/offline OS acceptance has not been executed.",
+      "outstandingWork": "Signed/physical iOS/Android driving, permission deny/revoke, airplane mode, lock/restart/reconnect/logout/lease/device-storage acceptance. Original production NO-GO remains.",
       "acceptanceGate": "GPS-G04",
       "auditDate": "2026-11-29"
     }
@@ -205,8 +226,8 @@
   "gates": [
     {
       "id": "GPS-G01",
-      "status": "DEFECTIVE",
-      "reason": "29Nov audit reproduces daily trip consent dead end and GPS lifecycle unmount/stop when leaving Earlier trip."
+      "status": "PARTIAL",
+      "reason": "Daily consent and across-screen lifecycle defects repaired and observed in actual Expo Go iOS simulator; physical/offline/background OS acceptance remains separate."
     },
     {
       "id": "GPS-G02",
@@ -215,21 +236,21 @@
     },
     {
       "id": "GPS-G03",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Read model and negative/fallback behaviour confirmed; normal daily capture is defective and positive map/device acceptance remains unverified."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual local office Fleet & trips shows second native observation/accuracy/time/history; primary Dispatch view clears current points after withdrawal."
     },
     {
       "id": "GPS-G04",
       "status": "BLOCKED",
-      "reason": "29Nov current Expo preview startup is blocked by shared React module resolution. Physical/signed-installed capture and OS offline/background journey remain untested."
+      "reason": "Current preview startup is repaired and actual iOS simulator foreground capture passes; physical/signed-installed background/offline OS acceptance has not been executed."
     }
   ],
   "coverage": {
     "requirements": 4,
-    "verifiedRequirements": 1,
+    "verifiedRequirements": 2,
     "denominator": 4,
     "nativePhysicalAcceptance": 0,
-    "note": "All4 requirements retained:1 verified backend contract,1 defective daily capture,1 implemented-unverified office display,1 blocked physical/native acceptance. Passing defect reproductions do not mean end-to-end tracking passed."
+    "note": "All4 retained:2bounded verified (backend and office recorded view),1partial native/background capture and1blocked physical acceptance. Actual simulator foreground flow passes; physical background is not inferred."
   },
   "changeLog": [
     {
@@ -239,6 +260,14 @@
     {
       "date": "2026-11-29",
       "change": "Read-only current-demo and isolated latest-source audit. GPS-R01 downgraded to DEFECTIVE after actual daily consent/lifecycle regressions were reproduced; GPS-R02 backend controls reconfirmed. All4 IDs/gates and wider holds retained. No product code, hosted location, stock, order, policy or deployment mutation."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "User authorised repair of daily consent, persistent tracking and Metro startup, with actual iOS/office retest. Existing GPS-R01..04 and all prior defects/physical holds retained until executed acceptance."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "User-approved repair: all3daily/preview defects resolved in source and actual iOS simulator/office foreground acceptance. GPS-R01 returns to PARTIAL for remaining physical/background gates; GPS-R03 positive office observation is verified. Original audit remains retained; demo release acceptance is tracked separately in DAYGPS29."
     }
   ]
 }

@@ -741,6 +741,12 @@ export default function DriverWorkspace({
             alignSelf: "stretch",
           }}
         >
+          <DriverTripTracking
+            api={api}
+            userId={user.id}
+            enabled={!!snapshot && !revoked}
+            visible={!!snapshot && !revoked && !selected && !historyRow && (page === "home" || (page === "trip" && tripTab === "Daily gas"))}
+          />
           {!!snapshot && page === "trip" && !selected && (
             <>
               <NextIntro
@@ -778,11 +784,7 @@ export default function DriverWorkspace({
                 ))}
               </View>
               {tripTab === "Earlier trip" ? (
-                <DriverTripTracking
-                  api={api}
-                  userId={user.id}
-                  visible={!revoked}
-                />
+                <Card><Copy>Location controls are on Today and Daily gas. Recording stays active while you use other driver screens. Earlier-trip custody remains separate.</Copy></Card>
               ) : tripTab === "Daily gas" ? (
                 <BulkLPG api={api} />
               ) : (

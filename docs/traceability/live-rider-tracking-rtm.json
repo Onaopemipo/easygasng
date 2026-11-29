@@ -37,10 +37,10 @@
       "route": "trip.sync / trip.location.revoke",
       "dataSource": "Driver trip, consent and device fixes",
       "securityControl": "Current actor, owner, branch, lock and consent",
-      "status": "DEFECTIVE",
-      "reason": "29Nov daily tracking audit reproduces no opt-in for existing daily trips and GPS stopping when leaving the legacy GPS screen.",
-      "testResult": "Backend consent/withdrawal and synthetic callback controls pass; daily native capture fails end-to-end acceptance. See DTRACK29 findings.",
-      "outstandingWork": "Explicit opt-in for existing daily trip, persistent capture across driver screens, Metro startup repair and physical permission/lifecycle/signed-device acceptance.",
+      "status": "PARTIAL",
+      "reason": "Daily opt-in and navigation lifecycle defects repaired; actual iOS simulator foreground and office observation/withdrawal pass.",
+      "testResult": "PASS: DAYGPS-IOS consent, navigation, office and stop cases. Actual physical/signed background and independent server lease acceptance remain open.",
+      "outstandingWork": "Physical/signed native permission/background/locked/offline/restart journey and independent server capture lease.",
       "acceptanceGate": "LRT-G02",
       "implementationFiles": [
         "apps/mobile/DriverTripTracking.tsx",
@@ -64,7 +64,8 @@
         "docs/live-rider-tracking/evidence/focused.txt",
         "docs/live-rider-tracking/04-native-driver-gps.md",
         "docs/driver-location-test-20261129/final-tests.txt",
-        "docs/driver-location-test-20261129/report.json"
+        "docs/driver-location-test-20261129/report.json",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json"
       ]
     },
     {
@@ -591,8 +592,8 @@
     {
       "id": "LRT-G02",
       "gate": "Consent and lifecycle",
-      "status": "DEFECTIVE",
-      "reason": "29Nov daily tracking audit reproduces no opt-in for existing daily trips and GPS stopping when leaving the legacy GPS screen."
+      "status": "PARTIAL",
+      "reason": "Daily opt-in and navigation lifecycle defects repaired; actual iOS simulator foreground and office observation/withdrawal pass."
     },
     {
       "id": "LRT-G03",
@@ -734,6 +735,10 @@
     {
       "date": "2026-11-29",
       "change": "LRT-002/G02 marked DEFECTIVE after current daily consent/lifecycle reproduction; original26scenarios/24gates and production holds retained. No product implementation/deployment in this audit."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "LRT-002/G02 daily defects repaired and simulator foreground-to-office journey observed; status PARTIAL retains original physical/server-lease scope. No original scenarios/gates removed."
     }
   ]
 }

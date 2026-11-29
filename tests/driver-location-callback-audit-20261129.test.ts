@@ -10,7 +10,7 @@ const temp = await fs.mkdtemp(path.join(os.tmpdir(), "easygas-gps-callback-"));
 after(() => fs.rm(temp, { recursive: true, force: true }));
 await fs.writeFile(
   path.join(temp, "native.ts"),
-  `import{createHash}from'node:crypto';const state=()=>globalThis.gpsCallbackAudit;export const AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY='device-only';export const getItemAsync=async k=>state().storage[k]??null;export const setItemAsync=async(k,v)=>{state().storage[k]=v;};export const deleteItemAsync=async k=>{delete state().storage[k];};export const defineTask=(name,fn)=>{state().callback=fn;};export const isAvailableAsync=async()=>state().available;export const hasStartedLocationUpdatesAsync=async()=>state().started;export const stopLocationUpdatesAsync=async()=>{state().started=false;};export const requestForegroundPermissionsAsync=async()=>({status:state().foreground});export const requestBackgroundPermissionsAsync=async()=>({status:state().background});export const startLocationUpdatesAsync=async()=>{state().started=true;};export const Accuracy={Balanced:3};export const CryptoDigestAlgorithm={SHA256:'sha256'};export const digestStringAsync=async(_,s)=>createHash('sha256').update(s).digest('hex');export const prepareBackgroundFieldQueue=async()=>{};export const captureFieldEvent=async(...args)=>{state().events.push(args);};`,
+  `import{createHash}from'node:crypto';const state=()=>globalThis.gpsCallbackAudit;export const AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY='device-only';export const getItemAsync=async k=>state().storage[k]??null;export const setItemAsync=async(k,v)=>{state().storage[k]=v;};export const deleteItemAsync=async k=>{delete state().storage[k];};export const defineTask=(name,fn)=>{state().callback=fn;};export const isAvailableAsync=async()=>state().available;export const hasStartedLocationUpdatesAsync=async()=>state().started;export const stopLocationUpdatesAsync=async()=>{state().started=false;};export const requestForegroundPermissionsAsync=async()=>({status:state().foreground});export const requestBackgroundPermissionsAsync=async()=>({status:state().background});export const startLocationUpdatesAsync=async()=>{state().started=true;};export const watchPositionAsync=async(_,fn)=>{state().foregroundCallback=fn;state().foregroundStarted=true;return{remove(){state().foregroundStarted=false;}};};export const getCurrentPositionAsync=async()=>{throw Error('Synthetic initial GPS unavailable');};export const Accuracy={Balanced:3};export const CryptoDigestAlgorithm={SHA256:'sha256'};export const digestStringAsync=async(_,s)=>createHash('sha256').update(s).digest('hex');export const prepareBackgroundFieldQueue=async()=>{};export const captureFieldEvent=async(...args)=>{state().events.push(args);};`,
 );
 const saved = (globalThis as any).gpsCallbackAudit;
 (globalThis as any).gpsCallbackAudit = {
@@ -46,7 +46,7 @@ const GPS = req(path.join(temp, "callback.cjs"));
 after(() => {
   (globalThis as any).gpsCallbackAudit = saved;
 });
-test("DTRACK29-CALLBACK: actual background callback preserves observation time, has no API token, rejects expired/revoked capture and denied permissions", async () => {
+test("DTRACK29-CALLBACK: actual background callback preserves observation time, has no API token, rejects expired/revoked capture, supports foreground fallback and respects denied permissions", async () => {
   const s = (globalThis as any).gpsCallbackAudit;
   const now = Date.now();
   const trip = {
@@ -61,7 +61,7 @@ test("DTRACK29-CALLBACK: actual background callback preserves observation time, 
   const lease = JSON.parse(s.storage["easygas.driverGps.lease"]);
   assert(!Object.keys(lease).some((k) => /token|password|secret/i.test(k)));
   const point = {
-    timestamp: now - 1000,
+    timestamp: Date.now(),
     coords: { latitude: 6.45, longitude: 3.4, accuracy: 12 },
   };
   await s.callback({ data: { locations: [point] } });
@@ -80,17 +80,28 @@ test("DTRACK29-CALLBACK: actual background callback preserves observation time, 
   assert.equal(s.events.length, 1);
   assert(!s.storage["easygas.driverGps.lease"]);
   s.background = "denied";
-  await assert.rejects(
-    () => GPS.startDriverLocation("synthetic-driver", trip),
-    /Background location permission was not granted/,
-  );
-  assert(!s.storage["easygas.driverGps.lease"]);
+  const fallback = await GPS.startDriverLocation("synthetic-driver", trip);
+  assert.equal(fallback.mode, "foreground");
+  assert(s.foregroundStarted);
+  assert(!s.started);
+  await s.foregroundCallback({ ...point, timestamp: Date.now() });
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(s.events.length, 2);
+  await GPS.stopDriverLocation();
+  assert(!s.foregroundStarted);
   s.background = "granted";
   s.available = false;
+  assert.equal(
+    (await GPS.startDriverLocation("synthetic-driver", trip)).mode,
+    "foreground",
+  );
+  await GPS.stopDriverLocation();
+  s.foreground = "denied";
   await assert.rejects(
     () => GPS.startDriverLocation("synthetic-driver", trip),
-    /native build/,
+    /Location permission was not granted/,
   );
+  s.foreground = "granted";
   await assert.rejects(
     () => GPS.startDriverLocation("wrong-driver", trip),
     /current consented driver trip/,

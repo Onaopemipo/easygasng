@@ -38,6 +38,7 @@ const allowed = new Set([
   "trip.end",
   "trip.sync",
   "trip.location.revoke",
+  "trip.location.enable",
   "driver.restrict",
   "driver.availability",
   "driver.complete",
@@ -129,7 +130,15 @@ export async function driverWorkspace(
       "SELECT t.*,(SELECT COALESCE(max(e.sequence),0)+1 FROM trip_events e WHERE e.trip_id=t.id) AS next_sequence FROM driver_trips t WHERE t.driver_id=$1 AND t.branch_id=$2 AND t.ended_at IS NULL",
       [user.id, user.branch_id],
     );
+    const daily = trip
+      ? await one(
+          tx,
+          "SELECT id FROM daily_delivery_runs WHERE trip_id=$1 AND driver_id=$2 AND state='active'",
+          [trip.id, user.id],
+        )
+      : null;
     return {
+      dailyRun: Boolean(daily),
       trip: trip ? { ...trip, nextSequence: Number(trip.next_sequence) } : null,
       vehicles: (
         await tx.query(

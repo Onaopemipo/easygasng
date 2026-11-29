@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "DAYGPS-IOS-START",
+      "status": "PASS",
+      "detail": "Actual normal Expo Go App opens with native dependency resolution; guest to driver sign-in succeeds."
+    },
+    {
+      "id": "DAYGPS-IOS-CONSENT",
+      "status": "PASS",
+      "detail": "Driver enables location for the existing office-opened daily trip, grants foreground permission and keeps background permission limited to While Using. UI reports on while app is open."
+    },
+    {
+      "id": "DAYGPS-IOS-NAV",
+      "status": "PASS",
+      "detail": "After navigating to Deliveries and hiding GPS controls, second OS-simulated point is captured, encrypted/queued and automatically uploaded through normal trip.sync. No manual GPS refresh."
+    },
+    {
+      "id": "DAYGPS-IOS-OFFICE",
+      "status": "PASS",
+      "detail": "Office Fleet & trips > Trip details visibly shows second coordinates, accuracy5m, observation/receipt time and two-point history. Office Fleet Refresh used; Dispatch overview separately auto-refreshes."
+    },
+    {
+      "id": "DAYGPS-IOS-STOP",
+      "status": "PASS",
+      "detail": "Stop sharing revokes consent; further simulated movement creates no new event. Office Dispatch overview shows no rider location / GPS unavailable. Native and web sessions return to signed-out screens."
+    }
+  ],
+  "runtime": "EasyGas First Sign-In QA \u2014 iOS26.5 / Expo Go",
+  "normalAppEntry": true,
+  "sourceManifest": "docs/daily-driver-location-fix-20261129/source-changes.json",
+  "apiOrigin": "http://127.0.0.1:3196",
+  "syntheticOnly": true,
+  "hostedBusinessWrites": 0,
+  "hostedLocationWrites": 0,
+  "firstObservation": {
+    "lat": 6.4501,
+    "lng": 3.4001,
+    "accuracy": 5,
+    "recordedAt": "2026-11-29T12:44:12.666Z",
+    "receivedAt": "2026-11-29T12:44:12.734Z",
+    "ageSeconds": 5,
+    "delayedUpload": false
+  },
+  "observationAfterLeavingControls": {
+    "lat": 6.4506,
+    "lng": 3.4006,
+    "accuracy": 5,
+    "recordedAt": "2026-11-29T12:45:28.557Z",
+    "receivedAt": "2026-11-29T12:45:54.132Z",
+    "ageSeconds": 26,
+    "delayedUpload": false
+  },
+  "finalEventCount": 2,
+  "sameDailyTrip": true,
+  "recordingMode": "foreground",
+  "signedBinaryUpdated": false,
+  "physicalOrLockedBackgroundAcceptance": false,
+  "screenshots": [
+    "docs/daily-driver-location-fix-20261129/ios-location-enabled.png",
+    "docs/daily-driver-location-fix-20261129/ios-deliveries-recording.png",
+    "docs/daily-driver-location-fix-20261129/office-location.png"
+  ]
+}
