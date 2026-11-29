@@ -8,12 +8,15 @@
       "requirement": "Paid ready queue with clear exceptions and office-controlled one-step assignment/reservation",
       "priority": "P0",
       "scope": "One-vehicle daily gas refill; office controls assignment. Product/legacy custody history preserved.",
-      "uiReference": "User approved three priority improvements plus web and driver iOS full-flow testing.",
+      "uiReference": "Actual office and browser driver /admin/deliveries; iOS normal App \u2192 DriverWorkspace \u2192 Deliveries. Approved three priorities; office assignment only.",
       "route": [
         "/admin/deliveries",
-        "/driver",
         "/api/daily.fulfilment",
-        "/api/daily.followup"
+        "/api/daily.followup",
+        "/api/dispatch.assignToday",
+        "/api/daily.refill.record",
+        "/api/media",
+        "/api/driver.complete"
       ],
       "dataSource": "Canonical orders, verified payments, active daily run/allocations, current attempts/responses/refills/photos and operational incidents.",
       "securityControl": "Existing role/branch/privilege/version/idempotency/payment/refill/photo controls; explicit consent and completion; no assignment from a timer.",
@@ -24,149 +27,203 @@
       ],
       "testFiles": [
         "tests/daily-fulfilment.test.ts",
+        "tests/daily-fulfilment-source.test.ts",
+        "tests/daily-fulfilment-postgres.test.ts",
         "tests/daily-proof-autoupload.test.ts",
-        "tests/daily-fulfilment-source.test.ts"
+        "tests/daily-ready-queue-components.test.ts"
       ],
       "testIds": [
-        "DF29-QUEUE"
+        "DF29-QUEUE",
+        "DF29-QUEUE-UI",
+        "DF29-WEB-QUEUE"
       ],
       "negativeTests": [
         "DF29-SECURITY"
       ],
       "evidence": [
-        "docs/daily-fulfilment-20261129/targeted-tests.txt"
+        "docs/daily-fulfilment-20261129/final-focused-tests.txt",
+        "docs/daily-fulfilment-20261129/queue-ui-tests.txt",
+        "docs/daily-fulfilment-20261129/postgres-tests.txt",
+        "docs/daily-fulfilment-20261129/web-ios-acceptance.json",
+        "docs/daily-fulfilment-20261129/compatibility-tests.txt"
       ],
       "acceptanceGate": "DF29-01-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implementation and acceptance in progress",
-      "testResult": "PENDING",
-      "outstandingWork": "Implement, execute security/full-flow UI checks and update final acceptance."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented over canonical daily records. Actual office-controlled assignment and web/iOS paid refill flows passed; deduplicated notices and revoked-recipient exclusion verified.",
+      "testResult": "PASS \u2014 focused security/queue/proof/real PostgreSQL worker cases and actual synthetic web/iOS/office UI acceptance.",
+      "outstandingWork": "None within bounded one-vehicle prepaid workflow and local web/iOS simulator acceptance. Closed-office alerts require the existing maintenance worker to run. Physical camera/signed-installed/offline acceptance and original production holds remain separate."
     },
     {
       "id": "DF29-02",
       "requirement": "One guided daily driver screen showing only the next action on web and iOS",
       "priority": "P1",
       "scope": "One-vehicle daily gas refill; office controls assignment. Product/legacy custody history preserved.",
-      "uiReference": "User approved three priority improvements plus web and driver iOS full-flow testing.",
+      "uiReference": "Actual office and browser driver /admin/deliveries; iOS normal App \u2192 DriverWorkspace \u2192 Deliveries. Approved three priorities; office assignment only.",
       "route": [
         "/admin/deliveries",
-        "/driver",
         "/api/daily.fulfilment",
-        "/api/daily.followup"
+        "/api/daily.followup",
+        "/api/dispatch.assignToday",
+        "/api/daily.refill.record",
+        "/api/media",
+        "/api/driver.complete"
       ],
       "dataSource": "Canonical orders, verified payments, active daily run/allocations, current attempts/responses/refills/photos and operational incidents.",
       "securityControl": "Existing role/branch/privilege/version/idempotency/payment/refill/photo controls; explicit consent and completion; no assignment from a timer.",
       "implementationFiles": [
         "apps/mobile/DailyDriverGuide.tsx",
         "packages/business-rules/src/daily-driver-guide.ts",
-        "apps/web/components/driver-delivery-controls.tsx"
+        "apps/web/components/driver-delivery-controls.tsx",
+        "apps/web/components/driver-experience.tsx",
+        "apps/mobile/DriverWorkspace.tsx"
       ],
       "testFiles": [
         "tests/daily-fulfilment.test.ts",
+        "tests/daily-fulfilment-source.test.ts",
+        "tests/daily-fulfilment-postgres.test.ts",
         "tests/daily-proof-autoupload.test.ts",
-        "tests/daily-fulfilment-source.test.ts"
+        "tests/daily-ready-queue-components.test.ts"
       ],
       "testIds": [
-        "DF29-GUIDE"
+        "DF29-GUIDE",
+        "DF29-WEB-FLOW",
+        "DF29-IOS-FLOW"
       ],
       "negativeTests": [],
       "evidence": [
-        "docs/daily-fulfilment-20261129/targeted-tests.txt"
+        "docs/daily-fulfilment-20261129/final-focused-tests.txt",
+        "docs/daily-fulfilment-20261129/queue-ui-tests.txt",
+        "docs/daily-fulfilment-20261129/postgres-tests.txt",
+        "docs/daily-fulfilment-20261129/web-ios-acceptance.json",
+        "docs/daily-fulfilment-20261129/compatibility-tests.txt"
       ],
       "acceptanceGate": "DF29-02-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implementation and acceptance in progress",
-      "testResult": "PENDING",
-      "outstandingWork": "Implement, execute security/full-flow UI checks and update final acceptance."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented over canonical daily records. Actual office-controlled assignment and web/iOS paid refill flows passed; deduplicated notices and revoked-recipient exclusion verified.",
+      "testResult": "PASS \u2014 focused security/queue/proof/real PostgreSQL worker cases and actual synthetic web/iOS/office UI acceptance.",
+      "outstandingWork": "None within bounded one-vehicle prepaid workflow and local web/iOS simulator acceptance. Closed-office alerts require the existing maintenance worker to run. Physical camera/signed-installed/offline acceptance and original production holds remain separate."
     },
     {
       "id": "DF29-03",
       "requirement": "Immediate encrypted photo sync with visible progress and safe retry; completion remains explicit",
       "priority": "P0",
       "scope": "One-vehicle daily gas refill; office controls assignment. Product/legacy custody history preserved.",
-      "uiReference": "User approved three priority improvements plus web and driver iOS full-flow testing.",
+      "uiReference": "Actual office and browser driver /admin/deliveries; iOS normal App \u2192 DriverWorkspace \u2192 Deliveries. Approved three priorities; office assignment only.",
       "route": [
         "/admin/deliveries",
-        "/driver",
         "/api/daily.fulfilment",
-        "/api/daily.followup"
+        "/api/daily.followup",
+        "/api/dispatch.assignToday",
+        "/api/daily.refill.record",
+        "/api/media",
+        "/api/driver.complete"
       ],
       "dataSource": "Canonical orders, verified payments, active daily run/allocations, current attempts/responses/refills/photos and operational incidents.",
       "securityControl": "Existing role/branch/privilege/version/idempotency/payment/refill/photo controls; explicit consent and completion; no assignment from a timer.",
       "implementationFiles": [
         "apps/mobile/DriverProof.tsx",
-        "apps/mobile/DriverWorkspace.tsx"
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/mobile/field-queue.ts",
+        "apps/web/lib/delivery-photos.ts",
+        "apps/web/lib/daily-delivery.ts",
+        "apps/web/lib/delivery.ts"
       ],
       "testFiles": [
         "tests/daily-fulfilment.test.ts",
+        "tests/daily-fulfilment-source.test.ts",
+        "tests/daily-fulfilment-postgres.test.ts",
         "tests/daily-proof-autoupload.test.ts",
-        "tests/daily-fulfilment-source.test.ts"
+        "tests/daily-ready-queue-components.test.ts"
       ],
       "testIds": [
-        "DF29-PHOTO"
+        "DF29-PHOTO",
+        "DF29-IOS-FLOW"
       ],
       "negativeTests": [
+        "DF29-PHOTO",
         "DF29-SECURITY"
       ],
       "evidence": [
-        "docs/daily-fulfilment-20261129/targeted-tests.txt"
+        "docs/daily-fulfilment-20261129/final-focused-tests.txt",
+        "docs/daily-fulfilment-20261129/queue-ui-tests.txt",
+        "docs/daily-fulfilment-20261129/postgres-tests.txt",
+        "docs/daily-fulfilment-20261129/web-ios-acceptance.json",
+        "docs/daily-fulfilment-20261129/compatibility-tests.txt"
       ],
       "acceptanceGate": "DF29-03-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implementation and acceptance in progress",
-      "testResult": "PENDING",
-      "outstandingWork": "Implement, execute security/full-flow UI checks and update final acceptance."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented over canonical daily records. Actual office-controlled assignment and web/iOS paid refill flows passed; deduplicated notices and revoked-recipient exclusion verified.",
+      "testResult": "PASS \u2014 focused security/queue/proof/real PostgreSQL worker cases and actual synthetic web/iOS/office UI acceptance.",
+      "outstandingWork": "None within bounded one-vehicle prepaid workflow and local web/iOS simulator acceptance. Closed-office alerts require the existing maintenance worker to run. Physical camera/signed-installed/offline acceptance and original production holds remain separate."
     },
     {
       "id": "DF29-04",
       "requirement": "Deduplicated automatic office follow-up for unaccepted assignment, missing evidence and low available gas",
       "priority": "P0",
       "scope": "One-vehicle daily gas refill; office controls assignment. Product/legacy custody history preserved.",
-      "uiReference": "User approved three priority improvements plus web and driver iOS full-flow testing.",
+      "uiReference": "Actual office and browser driver /admin/deliveries; iOS normal App \u2192 DriverWorkspace \u2192 Deliveries. Approved three priorities; office assignment only.",
       "route": [
         "/admin/deliveries",
-        "/driver",
         "/api/daily.fulfilment",
-        "/api/daily.followup"
+        "/api/daily.followup",
+        "/api/dispatch.assignToday",
+        "/api/daily.refill.record",
+        "/api/media",
+        "/api/driver.complete"
       ],
       "dataSource": "Canonical orders, verified payments, active daily run/allocations, current attempts/responses/refills/photos and operational incidents.",
       "securityControl": "Existing role/branch/privilege/version/idempotency/payment/refill/photo controls; explicit consent and completion; no assignment from a timer.",
       "implementationFiles": [
         "apps/web/lib/daily-fulfilment.ts",
         "scripts/worker.ts",
-        "apps/web/lib/dispatch-escalation.ts"
+        "apps/web/lib/dispatch-escalation.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/components/daily-ready-queue.tsx"
       ],
       "testFiles": [
         "tests/daily-fulfilment.test.ts",
+        "tests/daily-fulfilment-source.test.ts",
+        "tests/daily-fulfilment-postgres.test.ts",
         "tests/daily-proof-autoupload.test.ts",
-        "tests/daily-fulfilment-source.test.ts"
+        "tests/daily-ready-queue-components.test.ts"
       ],
       "testIds": [
-        "DF29-ALERTS"
+        "DF29-ALERTS",
+        "DF29-RECIPIENTS",
+        "DF29-PG",
+        "DF29-FOLLOWUP-UI"
       ],
       "negativeTests": [
+        "DF29-RECIPIENTS",
         "DF29-SECURITY"
       ],
       "evidence": [
-        "docs/daily-fulfilment-20261129/targeted-tests.txt"
+        "docs/daily-fulfilment-20261129/final-focused-tests.txt",
+        "docs/daily-fulfilment-20261129/queue-ui-tests.txt",
+        "docs/daily-fulfilment-20261129/postgres-tests.txt",
+        "docs/daily-fulfilment-20261129/web-ios-acceptance.json",
+        "docs/daily-fulfilment-20261129/compatibility-tests.txt"
       ],
       "acceptanceGate": "DF29-04-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implementation and acceptance in progress",
-      "testResult": "PENDING",
-      "outstandingWork": "Implement, execute security/full-flow UI checks and update final acceptance."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented over canonical daily records. Actual office-controlled assignment and web/iOS paid refill flows passed; deduplicated notices and revoked-recipient exclusion verified.",
+      "testResult": "PASS \u2014 focused security/queue/proof/real PostgreSQL worker cases and actual synthetic web/iOS/office UI acceptance.",
+      "outstandingWork": "None within bounded one-vehicle prepaid workflow and local web/iOS simulator acceptance. Closed-office alerts require the existing maintenance worker to run. Physical camera/signed-installed/offline acceptance and original production holds remain separate."
     },
     {
       "id": "DF29-05",
       "requirement": "Full actual web and iOS simulator delivery acceptance with measured refill, photo and completion",
       "priority": "P1",
       "scope": "One-vehicle daily gas refill; office controls assignment. Product/legacy custody history preserved.",
-      "uiReference": "User approved three priority improvements plus web and driver iOS full-flow testing.",
+      "uiReference": "Actual office and browser driver /admin/deliveries; iOS normal App \u2192 DriverWorkspace \u2192 Deliveries. Approved three priorities; office assignment only.",
       "route": [
         "/admin/deliveries",
-        "/driver",
         "/api/daily.fulfilment",
-        "/api/daily.followup"
+        "/api/daily.followup",
+        "/api/dispatch.assignToday",
+        "/api/daily.refill.record",
+        "/api/media",
+        "/api/driver.complete"
       ],
       "dataSource": "Canonical orders, verified payments, active daily run/allocations, current attempts/responses/refills/photos and operational incidents.",
       "securityControl": "Existing role/branch/privilege/version/idempotency/payment/refill/photo controls; explicit consent and completion; no assignment from a timer.",
@@ -175,34 +232,44 @@
       ],
       "testFiles": [
         "tests/daily-fulfilment.test.ts",
+        "tests/daily-fulfilment-source.test.ts",
+        "tests/daily-fulfilment-postgres.test.ts",
         "tests/daily-proof-autoupload.test.ts",
-        "tests/daily-fulfilment-source.test.ts"
+        "tests/daily-ready-queue-components.test.ts"
       ],
       "testIds": [
-        "DF29-QUEUE",
-        "DF29-GUIDE"
+        "DF29-WEB-FLOW",
+        "DF29-IOS-FLOW",
+        "DF29-OFFICE-RESULT"
       ],
       "negativeTests": [],
       "evidence": [
-        "docs/daily-fulfilment-20261129/targeted-tests.txt"
+        "docs/daily-fulfilment-20261129/final-focused-tests.txt",
+        "docs/daily-fulfilment-20261129/queue-ui-tests.txt",
+        "docs/daily-fulfilment-20261129/postgres-tests.txt",
+        "docs/daily-fulfilment-20261129/web-ios-acceptance.json",
+        "docs/daily-fulfilment-20261129/compatibility-tests.txt"
       ],
       "acceptanceGate": "DF29-05-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implementation and acceptance in progress",
-      "testResult": "PENDING",
-      "outstandingWork": "Implement, execute security/full-flow UI checks and update final acceptance."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented over canonical daily records. Actual office-controlled assignment and web/iOS paid refill flows passed; deduplicated notices and revoked-recipient exclusion verified.",
+      "testResult": "PASS \u2014 focused security/queue/proof/real PostgreSQL worker cases and actual synthetic web/iOS/office UI acceptance.",
+      "outstandingWork": "None within bounded one-vehicle prepaid workflow and local web/iOS simulator acceptance. Closed-office alerts require the existing maintenance worker to run. Physical camera/signed-installed/offline acceptance and original production holds remain separate."
     },
     {
       "id": "DF29-06",
       "requirement": "Security/regression/source integrity, guarded integration and honest release/physical limits",
       "priority": "P0",
       "scope": "One-vehicle daily gas refill; office controls assignment. Product/legacy custody history preserved.",
-      "uiReference": "User approved three priority improvements plus web and driver iOS full-flow testing.",
+      "uiReference": "Actual office and browser driver /admin/deliveries; iOS normal App \u2192 DriverWorkspace \u2192 Deliveries. Approved three priorities; office assignment only.",
       "route": [
         "/admin/deliveries",
-        "/driver",
         "/api/daily.fulfilment",
-        "/api/daily.followup"
+        "/api/daily.followup",
+        "/api/dispatch.assignToday",
+        "/api/daily.refill.record",
+        "/api/media",
+        "/api/driver.complete"
       ],
       "dataSource": "Canonical orders, verified payments, active daily run/allocations, current attempts/responses/refills/photos and operational incidents.",
       "securityControl": "Existing role/branch/privilege/version/idempotency/payment/refill/photo controls; explicit consent and completion; no assignment from a timer.",
@@ -212,8 +279,10 @@
       ],
       "testFiles": [
         "tests/daily-fulfilment.test.ts",
+        "tests/daily-fulfilment-source.test.ts",
+        "tests/daily-fulfilment-postgres.test.ts",
         "tests/daily-proof-autoupload.test.ts",
-        "tests/daily-fulfilment-source.test.ts"
+        "tests/daily-ready-queue-components.test.ts"
       ],
       "testIds": [
         "DF29-SOURCE",
@@ -223,7 +292,11 @@
         "DF29-SECURITY"
       ],
       "evidence": [
-        "docs/daily-fulfilment-20261129/targeted-tests.txt"
+        "docs/daily-fulfilment-20261129/final-focused-tests.txt",
+        "docs/daily-fulfilment-20261129/queue-ui-tests.txt",
+        "docs/daily-fulfilment-20261129/postgres-tests.txt",
+        "docs/daily-fulfilment-20261129/web-ios-acceptance.json",
+        "docs/daily-fulfilment-20261129/compatibility-tests.txt"
       ],
       "acceptanceGate": "DF29-06-G",
       "status": "IMPLEMENTED_UNVERIFIED",
@@ -235,23 +308,23 @@
   "gates": [
     {
       "id": "DF29-01-G",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "DF29-02-G",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "DF29-03-G",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "DF29-04-G",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "DF29-05-G",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "DF29-06-G",
@@ -260,13 +333,18 @@
   ],
   "coverage": {
     "total": 6,
-    "verified": 0,
-    "excluded": 0
+    "verified": 5,
+    "excluded": 0,
+    "note": "Final regression/source-control/demo release gate pending; physical/native/provider/hosting holds retained separately."
   },
   "changeLog": [
     {
       "date": "2026-11-29",
       "change": "Register all six approved implementation/acceptance controls; no automatic assignment, fabricated measurement, external messaging activation or signed binary release."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Actual web/iOS paid-flow and timed office-alert acceptance passed; preserve COD exception collector when enabled. Correct initial placeholder /driver to actual browser /admin/deliveries and native DriverWorkspace. No requirement dropped."
     }
   ]
 }
