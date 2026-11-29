@@ -1,6 +1,6 @@
 # Delivery-address lookup traceability
 
-All five requirements retained: four verified and one partial pending release/device evidence. Original production NO-GO retained.
+All five requirements retained: four verified and one partial for fresh signed/physical native acceptance. The existing demo release and hosted browser/API acceptance pass. Original production NO-GO retained.
 
 | ID | Requirement | Status |
 |---|---|---|
@@ -11,3 +11,5 @@ All five requirements retained: four verified and one partial pending release/de
 | ADDR29-05 | Execute API, component, browser and checkout verification; record release and outstanding device gates. | PARTIAL |
 
 [Machine matrix](delivery-address-20261129-rtm.json) · [Report](../delivery-address-20261129/README.md).
+
+23/23 final release tests and 23/23 working-copy tests pass. Web/native types and production build pass. [Executed phase validation](../delivery-address-20261129/traceability.txt). Native source is ready; no new TestFlight build is claimed.
