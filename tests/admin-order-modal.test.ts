@@ -193,6 +193,19 @@ test("AORD-SCOPE: canonical staff provisional flag is scoped, absent from custom
   }
 });
 
+test("AORD-REFILL-FORM: tanker refill completion requests full supply/photo handover without a customer code or cylinder serial registration", async () => {
+  const html=await renderClientOrder(React.createElement(AdminOrderDetails,{order:{...order,status:'out_for_delivery',items:[]},user:owner,initialAction:'complete',onClose(){},onChanged(){}}));
+  assert.match(html,/current-visit refill photo/);
+  assert.match(html.match(/<input[^>]*name="handover"[^>]*>/)?.[0]??"",/required/);
+  assert.doesNotMatch(html,/name="code"|cylinder serials|customer&#x27;s code/);
+});
+test("AORD-PRODUCT-FORM: physical product completion retains the required six-digit customer code and full handover", async () => {
+  const html=await renderClientOrder(React.createElement(AdminOrderDetails,{order:{...order,status:'out_for_delivery',gas_lines:[],items:[{product_id:'hose',quantity:1}]},user:owner,initialAction:'complete',onClose(){},onChanged(){}}));
+  assert.match(html.match(/<input[^>]*name="code"[^>]*>/)?.[0]??"",/required/);
+  assert.match(html,/pattern="\[0-9\]\{6\}"/);
+  assert.match(html.match(/<input[^>]*name="handover"[^>]*>/)?.[0]??"",/required/);
+});
+
 test('DAY-MODAL: daily office actions wait for driver start, scale supply and current photo without offering unusable pickup actions',async()=>{
  const view=(status:string,supplied:number,photo:boolean)=>renderClientOrder(React.createElement(AdminOrderDetails,{order:{...order,status,driver_id:'driver',daily_run:{grams:6000,supplied_grams:supplied,photo_ready:photo}},user:owner,onClose(){},onChanged(){}}));
  assert.match(await view('assigned',0,false),/disabled=""[^>]*>Awaiting driver start/);assert.match(await view('out_for_delivery',0,false),/disabled=""[^>]*>Awaiting driver refill/);assert.match(await view('out_for_delivery',6000,false),/disabled=""[^>]*>Awaiting refill photo/);assert.match(await view('out_for_delivery',6000,true),/>Confirm delivery<\/button>/);assert.doesNotMatch(await view('assigned',0,false),/Renew meter calibration|Issue LPG load/);
