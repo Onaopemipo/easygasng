@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "base": "https://easygas-client-demo.vercel.app",
+  "stage": "stable",
+  "businessWrites": 0,
+  "cases": [
+    {
+      "id": "MSR29-HOST-AUTH",
+      "status": "PASS",
+      "detail": "Anonymous and customer sessions cannot read Admin search"
+    },
+    {
+      "id": "MSR29-HOST-ORDER",
+      "status": "PASS",
+      "detail": "Exact persisted order reference ranks first and links to its identity"
+    },
+    {
+      "id": "MSR29-HOST-CUSTOMER",
+      "status": "PASS",
+      "detail": "Customer lookup and authorised detail read use the same record"
+    },
+    {
+      "id": "MSR29-HOST-SCOPE",
+      "status": "PASS",
+      "detail": "Daily task shortcut works and caller cannot inject branch scope"
+    },
+    {
+      "id": "MSR29-HOST-BROWSER",
+      "status": "PASS",
+      "detail": "Published search opens and reopens the actual persisted order"
+    },
+    {
+      "id": "MSR29-HOST-PHONE",
+      "status": "PASS",
+      "detail": "Published task shortcut and phone layout work without runtime errors"
+    }
+  ],
+  "sessionsRevoked": [
+    200,
+    200
+  ],
+  "total": 6,
+  "passed": 6,
+  "failed": 0
+}
