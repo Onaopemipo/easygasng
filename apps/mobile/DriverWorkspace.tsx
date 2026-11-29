@@ -927,7 +927,7 @@ export default function DriverWorkspace({
                       origin={origin}
                       token={token}
                     />
-                  ) : order.daily_run && ["assigned","out_for_delivery"].includes(order.status) ? (
+                  ) : order.daily_run && !collectCOD && ["assigned","out_for_delivery"].includes(order.status) ? (
                     <DailyDriverGuide key={order.id+":"+order.attempt?.id} order={order} userId={user.id} api={api} decision={response} disabled={busy || !connected || revoked} galleryApproved={snapshot.galleryApproved} refresh={refresh} write={run} upload={sync} navigate={()=>navigate(order.destination)} callCustomer={()=>{const phone=order.address?.phone;if(/^\+?[0-9]{10,15}$/.test(phone??""))void Linking.openURL("tel:"+phone).catch(()=>setError("Calling is unavailable on this device."));else setError("Contact the office for the customer’s phone number.");}}/>
                   ) : phase === "detail" ? (
                     <>
