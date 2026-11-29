@@ -1,4 +1,5 @@
 "use client";
+import {clearSearchSelection} from "./search-selection";
 import { initialUserBranch } from "../../../packages/business-rules/src/user-branch";
 import PhoneOrderPaymentActions from "./phone-order-payment-actions";
 import { FieldCaption } from "./field-caption";
@@ -40,7 +41,7 @@ function positionActions(panel: HTMLElement) {
   panel.style.top = `${Math.max(gap, Math.min(top, viewport.clientHeight - height - gap))}px`;
 }
 
-export default function CustomerManagement() {
+export default function CustomerManagement({searchTarget}:{searchTarget?:string}={}) {
   const openActions = useRef<HTMLElement | null>(null);
   const [data, setData] = useState<any>(null),
     [error, setError] = useState(""),
@@ -63,13 +64,17 @@ export default function CustomerManagement() {
       setError(e.message);
     }
   }
+  useEffect(() => { void load(); }, []);
   useEffect(() => {
-    load();
-    const customerId = new URLSearchParams(window.location.search).get(
-      "customerId",
-    );
-    if (customerId) void detail(customerId);
-  }, []);
+    const customerId = searchTarget ?? new URLSearchParams(window.location.search).get("customerId");
+    if (!customerId) {setBusy(false);return;}
+    let live=true;const controller=new AbortController();setModal(null);setBusy(true);
+    api("customers.detail?id="+encodeURIComponent(customerId),undefined,{signal:controller.signal})
+      .then(detail=>{if(live)setModal({detail});})
+      .catch(e=>{if(live)setMessage(e.message);})
+      .finally(()=>{if(live)setBusy(false);});
+    return()=>{live=false;controller.abort();};
+  }, [searchTarget]);
   useEffect(() => {
     const dismissActions = (event: Event) => {
       const panel = openActions.current;
@@ -576,7 +581,7 @@ export default function CustomerManagement() {
                 ? "Edit customer"
                 : "Add Customer"
           }
-          onClose={() => setModal(null)}
+          onClose={() => {setModal(null);clearSearchSelection("customerId");}}
         >
           {modal.detail ? (
             <>

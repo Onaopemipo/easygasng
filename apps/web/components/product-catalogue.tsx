@@ -1,6 +1,7 @@
 "use client";
+import {clearSearchSelection} from "./search-selection";
 import { FieldCaption } from "./field-caption";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "./workspace-link";
 import {
   Search,
@@ -43,7 +44,7 @@ function group(p: any) {
         ? "materials"
         : "accessories";
 }
-export default function ProductCatalogue({ user }: { user: any }) {
+export default function ProductCatalogue({ user,searchTarget,searchBranch }: { user: any;searchTarget?:string;searchBranch?:string }) {
   const [data, setData] = useState<any>(null),
     [gas, setGas] = useState<any>(null),
     [error, setError] = useState(""),
@@ -62,10 +63,14 @@ export default function ProductCatalogue({ user }: { user: any }) {
     [importError, setImportError] = useState(""),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
+  const openedSearch=useRef("");
+  const [loadedScope,setLoadedScope]=useState("");
   const owner = user.role === "owner",
-    branch = location || user.branchId || "lagos";
+    branch = (searchTarget && searchBranch) || location || user.branchId || "lagos";
+  useEffect(()=>{if(searchTarget && searchBranch)setLocation(searchBranch);},[searchTarget,searchBranch]);
   useEffect(() => {
     let live = true;
+    setError("");
     Promise.all([
       api("products.manage?" + new URLSearchParams({ branchId: branch })),
       api("gas.catalogue?" + new URLSearchParams({ branchId: branch })),
@@ -73,6 +78,7 @@ export default function ProductCatalogue({ user }: { user: any }) {
       .then(([products, g]) => {
         if (live) {
           setData(products);
+          setLoadedScope(branch);
           setGas(g);
           setError("");
         }
@@ -84,6 +90,14 @@ export default function ProductCatalogue({ user }: { user: any }) {
       live = false;
     };
   }, [version, branch]);
+  useEffect(()=>{
+    if(!searchTarget){openedSearch.current="";return;}
+    const identity=branch+":"+searchTarget;
+    if(!data||loadedScope!==branch||openedSearch.current===identity)return;
+    openedSearch.current=identity;
+    const record=data.products.find((p:any)=>p.id===searchTarget);
+    if(record){setTarget(record);setModal("details");}else setMessage("This product is unavailable in your authorised branch.");
+  },[searchTarget,branch,loadedScope,data]);
   const open = (mode: string, p: any = null) => {
     setTarget(p);
     setModal(mode);
@@ -94,8 +108,9 @@ export default function ProductCatalogue({ user }: { user: any }) {
     if (modal === "tools") setVersion((v) => v + 1);
     setModal("");
     setTarget(null);
+    clearSearchSelection("productId");
   };
-  if (!data)
+  if (!data || loadedScope!==branch)
     return error ? <Notice type="error" message={error} /> : <Loading />;
   const productStatus = (p: any) =>
     p.archived ? "archived" : p.published ? "published" : "draft";

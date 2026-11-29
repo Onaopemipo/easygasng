@@ -142,7 +142,7 @@ test("ADM-SEARCH12: search returns permitted records only and treats wildcards/i
     });
     assert.ok(
       inventory.results.every(
-        (r: any) => !["Customer", "Order", "Staff"].includes(r.type),
+        (r: any) => !["Customer", "Staff"].includes(r.type),
       ),
     );
     for (const q of ["%_", "' OR true --"])

@@ -1,4 +1,5 @@
 "use client";
+import {clearSearchSelection} from "./search-selection";
 import {simpleGasGroups} from "../../../packages/business-rules/src/simple-gas-settings";
 import SimpleSettingsSetup from "./simple-settings-setup";
 import { useRecordsData as useData } from "./use-records-data";
@@ -129,6 +130,7 @@ export default function Admin({
     [verify, setVerify] = useState(false),
     [verified, setVerified] = useState(false);
   const router = useRouter();
+  const workspaceParams = useSearchParams();
   const signingOut = useRef(false);
   const closeMenu = useCallback(() => setMenu(false), []);
   useEffect(() => {
@@ -245,7 +247,7 @@ export default function Admin({
             <Menu />
           </button>
           <AdminSearch
-            identity={`${user?.id}:${user?.role}:${user?.branchId}`}
+            identity={`${user?.id}:${user?.role}:${user?.branchId}:${access?.allowed?.join(",")}`}
           />
           <div className="admin-header-actions">
             <ThemeToggle />
@@ -366,9 +368,9 @@ export default function Admin({
           ) : section === "support" ? (
             <SupportDesk staff />
           ) : section === "customers" ? (
-            <CustomerManagement />
+            <CustomerManagement searchTarget={workspaceParams.get("customerId") ?? ""} />
           ) : section === "staff" ? (
-            <StaffManagement user={user} refresh={refresh} />
+            <StaffManagement user={user} refresh={refresh} searchTarget={workspaceParams.get("staffId") ?? ""} />
           ) : section === "settings" ? (
             <Settings
               user={user}
@@ -393,7 +395,7 @@ export default function Admin({
           ) : section === "audit" ? (
             <AuditHistory refresh={refresh} />
           ) : section === "products" ? (
-            <ProductCatalogue user={user} />
+            <ProductCatalogue user={user} searchTarget={workspaceParams.get("productId") ?? ""} searchBranch={workspaceParams.get("branchId") ?? ""} />
           ) : (
             <Records
               key={JSON.stringify([section, user.id, user.role, user.branch_id ?? user.branchId])}
@@ -1894,6 +1896,9 @@ function Records({
   );
   const params = useSearchParams();
   const targetOrder = params.get("orderId");
+  const targetQuery = params.get("q") ?? "";
+  const targetRecord = section === "cylinders" && query === targetQuery ? params.get("recordId") : null;
+  useEffect(() => {if(section === "cylinders") setQuery(targetQuery);},[section,targetQuery]);
   useEffect(() => setMessage(""), [selected?.id]);
   useEffect(() => {
     let live = true;
@@ -1943,7 +1948,7 @@ function Records({
                   ? "See how your business is doing."
                   : "Every naira, accounted for.";
   const rows = data?.filter((r: any) =>
-    JSON.stringify(r).toLowerCase().includes(query.toLowerCase()),
+    (!targetRecord || r.id === targetRecord) && JSON.stringify(r).toLowerCase().includes(query.toLowerCase()),
   );
   async function exportCsv() {
     if (!data) return;
@@ -2231,7 +2236,7 @@ function Records({
         <CylinderForm user={user} onDone={() => { setSelected(null); onChange(); }} />
       </Modal>}
       {selected && !selected.newCylinder && <AdminOrderDetails key={selected.id} order={selected} user={user}
-        drivers={staff.data ?? []} onClose={() => setSelected(null)} onChanged={(options) => {
+        drivers={staff.data ?? []} onClose={() => {setSelected(null);clearSearchSelection("orderId");}} onChanged={(options) => {
           if (options?.keepOpen) {
             const orderId = selected.id;
             void api("orders?id=" + encodeURIComponent(orderId))

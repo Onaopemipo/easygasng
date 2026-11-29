@@ -1,4 +1,5 @@
 "use client";
+import {clearSearchSelection} from "./search-selection";
 import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
 
 import { DialogDraft, RecordPages, WorkspaceDialog } from "./compact-workspace";
@@ -432,7 +433,7 @@ export default function ProfessionalServices({
     );
   }
   if (staff && !technician && !publicPage && ["catalogue", "bookings", "quotations"].includes(mode))
-    return <StaffServiceWorkspace mode={mode} user={user} catalogue={workspace?.services ?? catalogue} bookings={bookings} manager={Boolean(manager)} reload={reload} revision={version} />;
+    return <StaffServiceWorkspace mode={mode} user={user} catalogue={workspace?.services ?? catalogue} bookings={bookings} manager={Boolean(manager)} reload={reload} revision={version} searchTarget={search.get("serviceId") ?? ""} searchBranch={search.get("branchId") ?? ""} />;
   return (
     <div className="service-workspace product-workspace">
       <div className="page-heading">
@@ -637,6 +638,8 @@ export function StaffServiceWorkspace({
   manager,
   reload,
   revision,
+  searchTarget,
+  searchBranch,
 }: {
   mode: string;
   user: any;
@@ -645,10 +648,14 @@ export function StaffServiceWorkspace({
   manager: boolean;
   reload: () => void;
   revision: number;
+  searchTarget?: string;
+  searchBranch?: string;
 }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const targetService=searchTarget ?? null;
+  useEffect(()=>{setSelectedId(targetService);},[targetService]);
   const isCatalogue = mode === "catalogue";
   const source = isCatalogue
     ? catalogue
@@ -673,7 +680,7 @@ export function StaffServiceWorkspace({
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
-  const selected = source.find((r) => r.id === selectedId);
+  const selected = source.find((r) => r.id === selectedId && (!searchTarget || !searchBranch || r.branch_id === searchBranch));
   const states = isCatalogue
     ? ["active", "draft"]
     : [...new Set(source.map((r) => r.status))];
@@ -857,13 +864,13 @@ export function StaffServiceWorkspace({
         <Modal
           className="compact-dialog"
           title={isCatalogue ? selected.name : selected.reference}
-          onClose={() => setSelectedId(null)}
+          onClose={() => {setSelectedId(null);clearSearchSelection("serviceId");}}
         >
-          <DialogDraft key={`${selected.id}:${revision}`}>
+          <DialogDraft key={`${selected.id}:${selected.branch_id}:${revision}`}>
           {isCatalogue ? (
             manager ? (
               <ServiceEditor
-                key={`${selected.id}:${revision}`}
+                key={`${selected.id}:${selected.branch_id}:${revision}`}
                 service={selected}
                 done={reload}
                 expanded

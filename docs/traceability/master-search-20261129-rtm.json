@@ -1,0 +1,226 @@
+{
+  "phase": "Smart master search",
+  "date": "2026-11-29",
+  "productionDecision": "Existing production NO-GO and unrelated holds preserved",
+  "requirements": [
+    {
+      "id": "MSR29-01",
+      "requirement": "Find business records by reference, public customer ID, names, email or formatted phone; rank exact matches first and paginate honestly.",
+      "priority": "P1",
+      "scope": "Existing Admin master search; one-vehicle business with optional modules retained",
+      "uiReference": "User asks: Make the master search smart and functional",
+      "route": [
+        "/admin",
+        "/api/admin.search"
+      ],
+      "dataSource": "orders joined to users; users public_customer_id/contact_phone/name/email; cylinders serial/status; service_catalogue id/name/branch; inventory joined to products name/SKU/category.",
+      "securityControl": "Read-only server role/branch scope, bounded parameterised SQL and current session validation",
+      "implementationFiles": [
+        "apps/web/lib/master-search.ts"
+      ],
+      "testFiles": [
+        "tests/master-search.test.ts"
+      ],
+      "testIds": [
+        "MSR29-MATCH",
+        "MSR29-PAGES"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/master-search-20261129/final-focused-stable.txt",
+        "docs/master-search-20261129/browser.json"
+      ],
+      "acceptanceGate": "MSR29-01-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified within the approved master-search scope",
+      "testResult": "PASS \u2014 executed backend, HTTP, component and synthetic browser acceptance",
+      "outstandingWork": "None for bounded implementation; final demo release verification remains in MSR29-05"
+    },
+    {
+      "id": "MSR29-02",
+      "requirement": "Restrict every result and shortcut to current server permissions/branch; literal parameterised search never mutates records.",
+      "priority": "P0",
+      "scope": "Existing Admin master search; one-vehicle business with optional modules retained",
+      "uiReference": "User asks: Make the master search smart and functional",
+      "route": [
+        "/admin",
+        "/api/admin.search"
+      ],
+      "dataSource": "Current server actor/session, navigationAccess allowed modules and canonical branch identity; existing persistent per-user rate limit.",
+      "securityControl": "Read-only server role/branch scope, bounded parameterised SQL and current session validation",
+      "implementationFiles": [
+        "apps/web/lib/master-search.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "apps/web/lib/navigation.ts"
+      ],
+      "testFiles": [
+        "tests/master-search.test.ts",
+        "tests/admin-dashboard-http.test.ts"
+      ],
+      "testIds": [
+        "MSR29-SECURITY",
+        "ADM-HTTP18"
+      ],
+      "negativeTests": [
+        "MSR29-SECURITY"
+      ],
+      "evidence": [
+        "docs/master-search-20261129/final-focused-stable.txt",
+        "docs/master-search-20261129/browser.json"
+      ],
+      "acceptanceGate": "MSR29-02-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified within the approved master-search scope",
+      "testResult": "PASS \u2014 executed backend, HTTP, component and synthetic browser acceptance",
+      "outstandingWork": "None for bounded implementation; final demo release verification remains in MSR29-05"
+    },
+    {
+      "id": "MSR29-03",
+      "requirement": "Provide accessible keyboard selection, clear/loading/empty/error/retry states, and stale-response/identity isolation.",
+      "priority": "P1",
+      "scope": "Existing Admin master search; one-vehicle business with optional modules retained",
+      "uiReference": "User asks: Make the master search smart and functional",
+      "route": [
+        "/admin",
+        "/api/admin.search"
+      ],
+      "dataSource": "Fresh GET /api/admin.search response; in-memory query/page/access identity only, no protected-result persistence.",
+      "securityControl": "Read-only server role/branch scope, bounded parameterised SQL and current session validation",
+      "implementationFiles": [
+        "apps/web/components/admin-search.tsx",
+        "apps/web/components/master-search.css"
+      ],
+      "testFiles": [
+        "tests/master-search-components.test.ts"
+      ],
+      "testIds": [
+        "MSR29-ASYNC",
+        "MSR29-KEYBOARD"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/master-search-20261129/final-focused-stable.txt",
+        "docs/master-search-20261129/browser.json"
+      ],
+      "acceptanceGate": "MSR29-03-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified within the approved master-search scope",
+      "testResult": "PASS \u2014 executed backend, HTTP, component and synthetic browser acceptance",
+      "outstandingWork": "None for bounded implementation; final demo release verification remains in MSR29-05"
+    },
+    {
+      "id": "MSR29-04",
+      "requirement": "Open the selected authorised record or exact scoped list destination, including records beyond initial list pages.",
+      "priority": "P1",
+      "scope": "Existing Admin master search; one-vehicle business with optional modules retained",
+      "uiReference": "User asks: Make the master search smart and functional",
+      "route": [
+        "/admin",
+        "/api/admin.search"
+      ],
+      "dataSource": "Existing authorised orders?id, customers.detail, staff.manage, products.manage, services.workspace and scoped cylinders reads.",
+      "securityControl": "Read-only server role/branch scope, bounded parameterised SQL and current session validation",
+      "implementationFiles": [
+        "apps/web/components/admin.tsx",
+        "apps/web/components/customer-management.tsx",
+        "apps/web/components/staff-management.tsx",
+        "apps/web/components/product-catalogue.tsx",
+        "apps/web/components/professional-services.tsx",
+        "apps/web/components/search-selection.ts"
+      ],
+      "testFiles": [
+        "tests/master-search.test.ts",
+        "tests/master-search-components.test.ts"
+      ],
+      "testIds": [
+        "MSR29-NAV",
+        "MSR29-BROWSER-ORDER"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/master-search-20261129/final-focused-stable.txt",
+        "docs/master-search-20261129/browser.json"
+      ],
+      "acceptanceGate": "MSR29-04-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified within the approved master-search scope",
+      "testResult": "PASS \u2014 executed backend, HTTP, component and synthetic browser acceptance",
+      "outstandingWork": "None for bounded implementation; final demo release verification remains in MSR29-05"
+    },
+    {
+      "id": "MSR29-05",
+      "requirement": "Verify backend, HTTP, UI and deployed navigation; retain traceability, unrelated work and existing production NO-GO holds.",
+      "priority": "P1",
+      "scope": "Existing Admin master search; one-vehicle business with optional modules retained",
+      "uiReference": "User asks: Make the master search smart and functional",
+      "route": [
+        "/admin",
+        "/api/admin.search"
+      ],
+      "dataSource": "Existing canonical records and navigationAccess permissions; no new business data",
+      "securityControl": "Read-only server role/branch scope, bounded parameterised SQL and current session validation",
+      "implementationFiles": [
+        "scripts/lib/reviewed-current-source.mjs",
+        "scripts/lib/reviewed-master-search-source.mjs",
+        "scripts/verify-master-search-browser-20261129.mjs"
+      ],
+      "testFiles": [
+        "tests/master-search-source.test.ts",
+        "tests/reviewed-current-source.test.ts"
+      ],
+      "testIds": [
+        "MSR29-SOURCE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/master-search-20261129/final-focused-stable.txt",
+        "docs/master-search-20261129/browser.json"
+      ],
+      "acceptanceGate": "MSR29-05-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implemented; final acceptance and existing-demo rollout in progress",
+      "testResult": "PENDING final acceptance",
+      "outstandingWork": "Final browser, regression, release and deployed acceptance"
+    }
+  ],
+  "gates": [
+    {
+      "id": "MSR29-01-G",
+      "status": "PASS"
+    },
+    {
+      "id": "MSR29-02-G",
+      "status": "PASS"
+    },
+    {
+      "id": "MSR29-03-G",
+      "status": "PASS"
+    },
+    {
+      "id": "MSR29-04-G",
+      "status": "PASS"
+    },
+    {
+      "id": "MSR29-05-G",
+      "status": "PENDING"
+    }
+  ],
+  "coverage": {
+    "total": 5,
+    "implemented": 5,
+    "verified": 4,
+    "criticalTotal": 1,
+    "criticalVerified": 1,
+    "routesTotal": 2,
+    "routesVerified": 2,
+    "gatesTotal": 5,
+    "gatesPassed": 4,
+    "excluded": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-11-29",
+      "change": "Retain all five approved requirements. Add permission-aware product lookup and task shortcuts. No migration, loyalty policy activation, mutation authority or native release change."
+    }
+  ]
+}
