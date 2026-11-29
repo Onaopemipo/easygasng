@@ -37,10 +37,10 @@
       "route": "trip.sync / trip.location.revoke",
       "dataSource": "Driver trip, consent and device fixes",
       "securityControl": "Current actor, owner, branch, lock and consent",
-      "status": "PARTIAL",
-      "reason": "PASS scoped withdrawal, duplicate write and deny-after-withdrawal.",
-      "testResult": "PASS scoped withdrawal, duplicate write and deny-after-withdrawal.",
-      "outstandingWork": "Physical permission/lifecycle, and independent server capture lease.",
+      "status": "DEFECTIVE",
+      "reason": "29Nov daily tracking audit reproduces no opt-in for existing daily trips and GPS stopping when leaving the legacy GPS screen.",
+      "testResult": "Backend consent/withdrawal and synthetic callback controls pass; daily native capture fails end-to-end acceptance. See DTRACK29 findings.",
+      "outstandingWork": "Explicit opt-in for existing daily trip, persistent capture across driver screens, Metro startup repair and physical permission/lifecycle/signed-device acceptance.",
       "acceptanceGate": "LRT-G02",
       "implementationFiles": [
         "apps/mobile/DriverTripTracking.tsx",
@@ -48,17 +48,23 @@
         "apps/web/lib/driver-operations.ts"
       ],
       "testFiles": [
-        "tests/live-rider-tracking.test.ts"
+        "tests/live-rider-tracking.test.ts",
+        "tests/driver-location-audit-20261129.test.ts",
+        "tests/driver-location-ui-audit-20261129.test.ts"
       ],
       "testIds": [
-        "LRT-T008"
+        "LRT-T008",
+        "DTRACK29-DAY-REPRO",
+        "DTRACK29-UI-REPRO"
       ],
       "negativeTests": [
         "revoked consent and sessions"
       ],
       "evidence": [
         "docs/live-rider-tracking/evidence/focused.txt",
-        "docs/live-rider-tracking/04-native-driver-gps.md"
+        "docs/live-rider-tracking/04-native-driver-gps.md",
+        "docs/driver-location-test-20261129/final-tests.txt",
+        "docs/driver-location-test-20261129/report.json"
       ]
     },
     {
@@ -585,8 +591,8 @@
     {
       "id": "LRT-G02",
       "gate": "Consent and lifecycle",
-      "status": "PARTIAL",
-      "reason": "Server withdrawal is tested; device lifecycle acceptance remains open."
+      "status": "DEFECTIVE",
+      "reason": "29Nov daily tracking audit reproduces no opt-in for existing daily trips and GPS stopping when leaving the legacy GPS screen."
     },
     {
       "id": "LRT-G03",
@@ -724,6 +730,10 @@
   "changeLog": [
     {
       "change": "Reuses existing trips, attempts, orders, access checks, SSE and OSRM. Adds native configuration as an explicit approved scope delta, and retains all 26 scenarios and 24 gates."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "LRT-002/G02 marked DEFECTIVE after current daily consent/lifecycle reproduction; original26scenarios/24gates and production holds retained. No product implementation/deployment in this audit."
     }
   ]
 }

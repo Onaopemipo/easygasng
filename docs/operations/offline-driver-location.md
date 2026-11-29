@@ -1,5 +1,7 @@
 # Driver offline GPS recording and delayed history
 
+**29 November 2026 audit:** the current daily workflow cannot enable consent on the already-open trip, and navigating away from the legacy GPS screen stops its tracker. The current Expo preview also has a startup module-resolution error. These instructions describe intended capability; they do not establish working daily tracking. See the [audit and required fixes](../driver-location-test-20261129/README.md).
+
 8 November 2026. Source implementation extends existing driver trips, encrypted field queue and trip_events. It does not create another delivery or customer system. Production NO-GO remains. The user deferred mobile builds and server deployment; neither was performed here.
 
 ## What offline tracking means

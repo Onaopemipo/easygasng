@@ -28,11 +28,17 @@
         "tests/offline-driver-location.test.ts",
         "tests/trip-location-evidence.test.ts",
         "tests/driver-workspace.test.ts",
-        "tests/operations-completion.test.ts"
+        "tests/operations-completion.test.ts",
+        "tests/driver-location-audit-20261129.test.ts",
+        "tests/driver-location-ui-audit-20261129.test.ts",
+        "tests/driver-location-callback-audit-20261129.test.ts"
       ],
       "testIds": [
         "GPS-OFF01",
-        "GPS-OFF03"
+        "GPS-OFF03",
+        "DTRACK29-DAY-REPRO",
+        "DTRACK29-UI-REPRO",
+        "DTRACK29-CALLBACK"
       ],
       "negativeTests": [
         "expiresAt: now",
@@ -42,13 +48,17 @@
         "docs/production-completion/evidence/offline-gps-tests.txt",
         "docs/production-completion/evidence/offline-gps-native-types.txt",
         "docs/production-completion/evidence/offline-gps-web-types.txt",
-        "docs/production-completion/evidence/offline-gps-build.txt"
+        "docs/production-completion/evidence/offline-gps-build.txt",
+        "docs/driver-location-test-20261129/final-tests.txt",
+        "docs/driver-location-test-20261129/hosted-readonly.json",
+        "docs/driver-location-test-20261129/report.json"
       ],
-      "testResult": "Bounded checks pass; native/visual/physical acceptance not inferred. Native source/types implemented; actual background tasks, locked-screen/file/keychain/callback/race/storage behaviour not exercised.",
-      "status": "PARTIAL",
-      "reason": "Native source/types implemented; actual background tasks, locked-screen/file/keychain/callback/race/storage behaviour not exercised.",
-      "outstandingWork": "New native build and actual offline/background/restart/permission/force-quit/device/battery/storage acceptance. No mobile build performed.",
-      "acceptanceGate": "GPS-G01"
+      "testResult": "26/26 low-level/reproduction controls pass; daily-workflow acceptance FAILS. Hosted current daily trip has no consent/location; no synthetic position was written to the hosted demo.",
+      "status": "DEFECTIVE",
+      "reason": "29Nov audit reproduces daily trip consent dead end and GPS lifecycle unmount/stop when leaving Earlier trip.",
+      "outstandingWork": "Implement explicit consent for the existing daily trip and persistent tracking across driver screens, then perform native/physical offline/background/restart/permission/device acceptance.",
+      "acceptanceGate": "GPS-G01",
+      "auditDate": "2026-11-29"
     },
     {
       "id": "GPS-R02",
@@ -69,7 +79,10 @@
         "tests/offline-driver-location.test.ts",
         "tests/trip-location-evidence.test.ts",
         "tests/driver-workspace.test.ts",
-        "tests/operations-completion.test.ts"
+        "tests/operations-completion.test.ts",
+        "tests/driver-location-audit-20261129.test.ts",
+        "tests/driver-location-ui-audit-20261129.test.ts",
+        "tests/driver-location-callback-audit-20261129.test.ts"
       ],
       "testIds": [
         "GPS-OFF02"
@@ -83,13 +96,17 @@
         "docs/production-completion/evidence/offline-gps-tests.txt",
         "docs/production-completion/evidence/offline-gps-native-types.txt",
         "docs/production-completion/evidence/offline-gps-web-types.txt",
-        "docs/production-completion/evidence/offline-gps-build.txt"
+        "docs/production-completion/evidence/offline-gps-build.txt",
+        "docs/driver-location-test-20261129/final-tests.txt",
+        "docs/driver-location-test-20261129/hosted-readonly.json",
+        "docs/driver-location-test-20261129/report.json"
       ],
-      "testResult": "PASS: 27/27 focused domain/backend/security checks, web build and web/native types. PASS: delayed sync/replay, canonical observed time, ownership and restricted GPS-only role guards exercised.",
+      "testResult": "PASS: 29Nov: 26/26 focused controls/reproductions pass with disposable PostgreSQL,0skips. Delayed timestamp/replay, ownership, withdrawal, stale/future/invalid location and GPS-only session controls remain passing.",
       "status": "VERIFIED_COMPLETE",
-      "reason": "PASS: delayed sync/replay, canonical observed time, ownership and restricted GPS-only role guards exercised.",
+      "reason": "Bounded backend safety contract reconfirmed; this is not working daily native capture acceptance.",
       "outstandingWork": "None within bounded backend contract; full physical/native and production gates remain separate.",
-      "acceptanceGate": "GPS-G02"
+      "acceptanceGate": "GPS-G02",
+      "auditDate": "2026-11-29"
     },
     {
       "id": "GPS-R03",
@@ -109,7 +126,10 @@
         "tests/offline-driver-location.test.ts",
         "tests/trip-location-evidence.test.ts",
         "tests/driver-workspace.test.ts",
-        "tests/operations-completion.test.ts"
+        "tests/operations-completion.test.ts",
+        "tests/driver-location-audit-20261129.test.ts",
+        "tests/driver-location-ui-audit-20261129.test.ts",
+        "tests/driver-location-callback-audit-20261129.test.ts"
       ],
       "testIds": [
         "GPS-OFF01",
@@ -123,13 +143,17 @@
         "docs/production-completion/evidence/offline-gps-tests.txt",
         "docs/production-completion/evidence/offline-gps-native-types.txt",
         "docs/production-completion/evidence/offline-gps-web-types.txt",
-        "docs/production-completion/evidence/offline-gps-build.txt"
+        "docs/production-completion/evidence/offline-gps-build.txt",
+        "docs/driver-location-test-20261129/final-tests.txt",
+        "docs/driver-location-test-20261129/hosted-readonly.json",
+        "docs/driver-location-test-20261129/report.json"
       ],
-      "testResult": "Bounded checks pass; native/visual/physical acceptance not inferred. DTO/history and web build/typecheck pass; this phase did not execute dispatcher browser visual interaction.",
+      "testResult": "29Nov read-only hosted office read succeeds and honestly reports unavailable: all5 open demo trips have no location consent or position. Positive map rendering is not proven.",
       "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "DTO/history and web build/typecheck pass; this phase did not execute dispatcher browser visual interaction.",
-      "outstandingWork": "Actual role-scoped browser interaction and customer/location-disclosure review.",
-      "acceptanceGate": "GPS-G03"
+      "reason": "Read model and negative/fallback behaviour confirmed; normal daily capture is defective and positive map/device acceptance remains unverified.",
+      "outstandingWork": "Fix daily capture and execute actual positive office/browser map/time/accuracy behaviour and privacy review.",
+      "acceptanceGate": "GPS-G03",
+      "auditDate": "2026-11-29"
     },
     {
       "id": "GPS-R04",
@@ -147,7 +171,10 @@
         "tests/offline-driver-location.test.ts",
         "tests/trip-location-evidence.test.ts",
         "tests/driver-workspace.test.ts",
-        "tests/operations-completion.test.ts"
+        "tests/operations-completion.test.ts",
+        "tests/driver-location-audit-20261129.test.ts",
+        "tests/driver-location-ui-audit-20261129.test.ts",
+        "tests/driver-location-callback-audit-20261129.test.ts"
       ],
       "testIds": [
         "GPS-OFF01",
@@ -162,35 +189,39 @@
         "docs/production-completion/evidence/offline-gps-tests.txt",
         "docs/production-completion/evidence/offline-gps-native-types.txt",
         "docs/production-completion/evidence/offline-gps-web-types.txt",
-        "docs/production-completion/evidence/offline-gps-build.txt"
+        "docs/production-completion/evidence/offline-gps-build.txt",
+        "docs/driver-location-test-20261129/final-tests.txt",
+        "docs/driver-location-test-20261129/hosted-readonly.json",
+        "docs/driver-location-test-20261129/report.json"
       ],
-      "testResult": "Bounded checks pass; native/visual/physical acceptance not inferred. Native builds remain deferred by the user; physical phone capture/OS behaviour cannot be verified from source/typechecking.",
+      "testResult": "BLOCKED: Device Hub visibly shows a Metro react resolution redbox before the driver UI. Simulated callback tests pass but do not establish native device capture.",
       "status": "BLOCKED",
-      "reason": "Native builds remain deferred by the user; physical phone capture/OS behaviour cannot be verified from source/typechecking.",
-      "outstandingWork": "Build and physical iOS/Android airplane-mode/lock/restart/reconnect/logout/lease/device-storage acceptance; existing production NO-GO unchanged.",
-      "acceptanceGate": "GPS-G04"
+      "reason": "29Nov current Expo preview startup is blocked by shared React module resolution. Physical/signed-installed capture and OS offline/background journey remain untested.",
+      "outstandingWork": "Repair preview module resolution; then signed/physical iOS/Android driving, permission deny/revoke, airplane mode, lock/restart/reconnect/logout/lease/device-storage acceptance. No new native build performed by this audit.",
+      "acceptanceGate": "GPS-G04",
+      "auditDate": "2026-11-29"
     }
   ],
   "gates": [
     {
       "id": "GPS-G01",
-      "status": "PARTIAL",
-      "reason": "Native source/types implemented; actual background tasks, locked-screen/file/keychain/callback/race/storage behaviour not exercised."
+      "status": "DEFECTIVE",
+      "reason": "29Nov audit reproduces daily trip consent dead end and GPS lifecycle unmount/stop when leaving Earlier trip."
     },
     {
       "id": "GPS-G02",
       "status": "VERIFIED_COMPLETE",
-      "reason": "PASS: delayed sync/replay, canonical observed time, ownership and restricted GPS-only role guards exercised."
+      "reason": "Bounded backend safety contract reconfirmed; this is not working daily native capture acceptance."
     },
     {
       "id": "GPS-G03",
       "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "DTO/history and web build/typecheck pass; this phase did not execute dispatcher browser visual interaction."
+      "reason": "Read model and negative/fallback behaviour confirmed; normal daily capture is defective and positive map/device acceptance remains unverified."
     },
     {
       "id": "GPS-G04",
       "status": "BLOCKED",
-      "reason": "Native builds remain deferred by the user; physical phone capture/OS behaviour cannot be verified from source/typechecking."
+      "reason": "29Nov current Expo preview startup is blocked by shared React module resolution. Physical/signed-installed capture and OS offline/background journey remain untested."
     }
   ],
   "coverage": {
@@ -198,12 +229,16 @@
     "verifiedRequirements": 1,
     "denominator": 4,
     "nativePhysicalAcceptance": 0,
-    "note": "Blocked/unverified requirements retained. Backend contract is not installed-device acceptance."
+    "note": "All4 requirements retained:1 verified backend contract,1 defective daily capture,1 implemented-unverified office display,1 blocked physical/native acceptance. Passing defect reproductions do not mean end-to-end tracking passed."
   },
   "changeLog": [
     {
       "date": "2026-11-08",
       "change": "Extend existing encrypted queue/trip system with consented local background lease, observation timestamps and persistent sequence floor; GPS-only restricted trip lifecycle and dedicated own-trip read added. Force-quit/OS/physical/native acceptance retained; no new location/customer/delivery ledger."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Read-only current-demo and isolated latest-source audit. GPS-R01 downgraded to DEFECTIVE after actual daily consent/lifecycle regressions were reproduced; GPS-R02 backend controls reconfirmed. All4 IDs/gates and wider holds retained. No product code, hosted location, stock, order, policy or deployment mutation."
     }
   ]
 }
