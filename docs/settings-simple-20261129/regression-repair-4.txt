@@ -1,0 +1,45 @@
+(node:36454) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ RTM-01–07: every phase matrix has unique requirements, actual implementation and executed evidence, security negatives, gates and honest coverage (8.136292ms)
+✔ RTM customer phase retains all 65 IDs, all 15 routes and every CD acceptance gate (1.829375ms)
+(node:36456) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ LAG-TRACE: all four stable requirements retain implementation, security, negative tests, executed evidence, outstanding rollout and original NO-GO (6.382291ms)
+✔ LAG-SOURCE: only the twelve reviewed paths differ from the last exact demo source; all 490 dry-run files match their on-disk hashes (141.378ms)
+(node:36529) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ LOAD-ORDERS: full published contracts match for owner, branch staff, driver and customers while list query count stays bounded (4871.833292ms)
+✔ LOAD-CUSTODY: fleet and manifest batches retain published data, serials, custody history and scoped driver results (985.742ms)
+(node:36555) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ SVERIFY-ROLES: all seven canonical roles retain recent-password, permission, branch, expiry, idempotency and throttling controls (1655.444875ms)
+✔ SVERIFY-AUDIT: retained guard inventory covers server sites and all browser transports; historical source and opaque session context remain fail closed (120.218ms)
+(node:36607) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ SIMPLE29-UNITS: naira and percent edits round-trip exact integer kobo/basis points; malformed, excess precision and out-of-range inputs fail (0.543792ms)
+✔ SIMPLE29-VIEW: default groups expose only gas-business controls; optional and protected controls remain in the original input (0.427083ms)
+✔ SIMPLE29-AUTHORITY: real scoped checklist is read-only; wrong-branch/driver/revoked access denied; Admin price change activates once with audit (1149.552125ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10542.992083
+
+✖ failing tests:
+
+test at tests/customer-traceability.test.ts:1:308
+✖ RTM-01–07: every phase matrix has unique requirements, actual implementation and executed evidence, security negatives, gates and honest coverage (8.136292ms)
+  AssertionError [ERR_ASSERTION]: HAP-02: negative test Anonymous and cross-branch staff mutations denied; customer cannot add points or decide credit; own privilege and own technical qualification escalation denied; duplicate payment/credit writes prevented. must map to executable test source
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/settings-regressions-20261129/source/tests/customer-traceability.test.ts:64:54)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,420 @@
+{
+  "phase": "Same-visit extra order and clear dispatch readiness",
+  "date": "2026-11-25",
+  "requirements": [
+    {
+      "id": "VISIT-01",
+      "requirement": "Separate order preparation from driver readiness, with direct resolution actions",
+      "priority": "P1",
+      "scope": "Web Dispatch order-preparation clarity and separate same-visit extra orders. Existing mobile binaries, unrelated changes and production NO-GO preserved.",
+      "uiReference": "User 25 November request: extra order while driver is on the way or with the customer, no new delivery fee.",
+      "route": "/admin/orders and /admin/deliveries",
+      "implementationFiles": [
+        "apps/web/lib/dispatch-centre.ts",
+        "apps/web/components/driver-assignment.tsx",
+        "apps/web/components/admin-order-details.tsx",
+        "apps/web/components/dispatch-centre.tsx"
+      ],
+      "dataSource": "orders, order_gas_lines, inspection records, delivery_attempts, users, driver_trips, driver_vehicles; canonical fulfilmentReady and driver readiness queries.",
+      "securityControl": "Scoped owner/manager reads; shared order probe and independent driver/trip checks; final assignment revalidates original financial, inspection, branch and custody controls.",
+      "testFiles": [
+        "tests/same-visit-orders.test.ts",
+        "tests/same-visit-components.test.ts"
+      ],
+      "testIds": [
+        "VISIT-GAS",
+        "VISIT-PREP-UI"
+      ],
+      "negativeTests": [
+        "Shared inspection blocker cannot be bypassed by choosing another driver."
+      ],
+      "evidence": [
+        "docs/same-visit-orders/evidence/focused.txt",
+        "docs/same-visit-orders/evidence/01-order-readiness.jpg",
+        "docs/same-visit-orders/evidence/final-suite.txt",
+        "docs/same-visit-orders/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "VISIT-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual assignment UI shows one shared preparation blocker with direct inspection/coverage/invoice actions, separately selectable ready/busy drivers, compact driver blockers; direct inspection action verified in browser.",
+      "testResult": "PASS \u2014 full repository:1303 passed/0 failed/0 skipped with independent local PostgreSQL checks enabled;12 focused/13 source proof/2 traceability checks passed; web build/typecheck and actual browser verified. Existing demo publication additionally verified in VISIT-07.",
+      "outstandingWork": "None within this bounded software/client-demo release. Existing commercial production NO-GO and real provider/physical/device/import/retain-all gates remain outside this approval."
+    },
+    {
+      "id": "VISIT-02",
+      "requirement": "Create an independently priced extra order linked to an active same-customer/address driver visit, charging zero additional delivery",
+      "priority": "P1",
+      "scope": "Web Dispatch order-preparation clarity and separate same-visit extra orders. Existing mobile binaries, unrelated changes and production NO-GO preserved.",
+      "uiReference": "User 25 November request: extra order while driver is on the way or with the customer, no new delivery fee.",
+      "route": "/admin/orders and /admin/deliveries",
+      "implementationFiles": [
+        "apps/web/lib/same-visit-orders.ts",
+        "apps/web/lib/order-visit-context.ts",
+        "apps/web/lib/operations.ts",
+        "database/migrations/082_same_visit_orders.sql"
+      ],
+      "dataSource": "orders, order_visit_links, delivery_attempts, driver_trips, canonical catalogue/fee/quantity policies, checkout/payment ledgers.",
+      "securityControl": "Server binds original customer/address/branch/date/window/driver/trip; fee waiver has immutable linked evidence. Strict request schemas, fresh server prices, ordinary coverage and checkout controls. Original order, payment and invoice unchanged; staff cannot spend customer wallet/rewards.",
+      "testFiles": [
+        "tests/same-visit-orders.test.ts"
+      ],
+      "testIds": [
+        "VISIT-CREATE",
+        "VISIT-CAPACITY"
+      ],
+      "negativeTests": [
+        "Client-supplied fee/customer/address/driver overrides rejected; normal different-visit fees retained."
+      ],
+      "evidence": [
+        "docs/same-visit-orders/evidence/focused.txt",
+        "docs/same-visit-orders/evidence/02-extra-order-quote.jpg",
+        "docs/same-visit-orders/evidence/03-extra-order-assigned.jpg",
+        "docs/same-visit-orders/evidence/final-suite.txt",
+        "docs/same-visit-orders/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "VISIT-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Separate extra order has zero additional delivery fee and same driver while original is assigned/outbound. Existing delivery fee and paid/invoiced records remain unchanged; normal new-visit pricing/capacity controls pass.",
+      "testResult": "PASS \u2014 full repository:1303 passed/0 failed/0 skipped with independent local PostgreSQL checks enabled;12 focused/13 source proof/2 traceability checks passed; web build/typecheck and actual browser verified. Existing demo publication additionally verified in VISIT-07.",
+      "outstandingWork": "None within this bounded software/client-demo release. Existing commercial production NO-GO and real provider/physical/device/import/retain-all gates remain outside this approval."
+    },
+    {
+      "id": "VISIT-03",
+      "requirement": "Enforce trusted parent/trip/driver, immutable scope, role/branch, idempotency and stale quote controls",
+      "priority": "P1",
+      "scope": "Web Dispatch order-preparation clarity and separate same-visit extra orders. Existing mobile binaries, unrelated changes and production NO-GO preserved.",
+      "uiReference": "User 25 November request: extra order while driver is on the way or with the customer, no new delivery fee.",
+      "route": "/admin/orders and /admin/deliveries",
+      "implementationFiles": [
+        "apps/web/lib/same-visit-orders.ts",
+        "apps/web/lib/order-visit-context.ts",
+        "apps/web/lib/order-visit-stock.ts",
+        "database/migrations/082_same_visit_orders.sql",
+        "packages/business-rules/src/staff-privileges.ts"
+      ],
+      "dataSource": "Canonical active parent/attempt/driver/trip, immutable order_visit_links request hash, scoped stock manifests and versions.",
+      "securityControl": "Owner/authorised manager branch/privilege enforcement; parent/trip and stock locks plus actor/request advisory lock; immutable fee/quantity identity; forced RLS and minimum table grants; stale state rejected and replay returns original result without another reservation/fee.",
+      "testFiles": [
+        "tests/same-visit-orders.test.ts",
+        "tests/same-visit-postgres.test.ts"
+      ],
+      "testIds": [
+        "VISIT-NEG",
+        "VISIT-CANCEL",
+        "VISIT-PG"
+      ],
+      "negativeTests": [
+        "Wrong roles/branches/revoked privileges, stale quotes/versions, closed visits, changed replay contents, parent reassignment and immutable link changes denied; real PG competing last stock admits one request."
+      ],
+      "evidence": [
+        "docs/same-visit-orders/evidence/focused.txt",
+        "docs/same-visit-orders/evidence/final-suite.txt",
+        "docs/same-visit-orders/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "VISIT-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Positive/revocation/stale/replay tests and independent PostgreSQL connection races pass: duplicate creates one child; competing stock never oversells. Existing parent cannot move while children unresolved.",
+      "testResult": "PASS \u2014 full repository:1303 passed/0 failed/0 skipped with independent local PostgreSQL checks enabled;12 focused/13 source proof/2 traceability checks passed; web build/typecheck and actual browser verified. Existing demo publication additionally verified in VISIT-07.",
+      "outstandingWork": "None within this bounded software/client-demo release. Existing commercial production NO-GO and real provider/physical/device/import/retain-all gates remain outside this approval."
+    },
+    {
+      "id": "VISIT-04",
+      "requirement": "Support multiple simultaneous orders on one driver trip while preserving payment, inventory, safety, custody and trip reconciliation",
+      "priority": "P1",
+      "scope": "Web Dispatch order-preparation clarity and separate same-visit extra orders. Existing mobile binaries, unrelated changes and production NO-GO preserved.",
+      "uiReference": "User 25 November request: extra order while driver is on the way or with the customer, no new delivery fee.",
+      "route": "/admin/orders and /admin/deliveries",
+      "implementationFiles": [
+        "apps/web/lib/order-visit-stock.ts",
+        "apps/web/lib/cylinder-allocation.ts",
+        "apps/web/lib/order-tracking.ts",
+        "apps/web/lib/delivery.ts",
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/dispatch-trip.ts",
+        "apps/web/lib/operations.ts"
+      ],
+      "dataSource": "order_visit_products, vehicle_product_loads/serials/events, bulk_lpg_loads/allocations/events, canonical inventory/gas stock/movements, cylinder_allocations, invoice/payment/proof/cash reconciliation and driver_trips.",
+      "securityControl": "Acknowledged vehicle stock only, transfer reservation once, exact safe serial allocation; own inspection/invoice/verified payment/metering/acknowledgement/proof; independent collection/reconciliation and safe return/cancellation. All live linked orders and original physical custody must resolve before trip end/change. No GPS consent, cash or operational bypass.",
+      "testFiles": [
+        "tests/same-visit-orders.test.ts",
+        "tests/same-visit-postgres.test.ts",
+        "tests/dispatch-journey.test.ts",
+        "tests/dispatch-trip.test.ts",
+        "tests/vehicle-products.test.ts"
+      ],
+      "testIds": [
+        "VISIT-JOURNEY",
+        "VISIT-LPG",
+        "VISIT-SERIAL",
+        "VISIT-STOCK",
+        "VISIT-CANCEL"
+      ],
+      "negativeTests": [
+        "Unacknowledged/insufficient stock, unpaid gas dispensing, missing inspection, wrong confirmation code, unresolved extras and unreconciled product/LPG custody fail closed."
+      ],
+      "evidence": [
+        "docs/same-visit-orders/evidence/focused.txt",
+        "docs/same-visit-orders/evidence/final-suite.txt",
+        "docs/same-visit-orders/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "VISIT-G04",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Two orders on the active customer visit independently acknowledge/deliver/confirm/collect and reconcile; surplus product and LPG independently returned, then trip ends. Gas negative unpaid check precedes a labelled verified-payment fixture; this is not live provider/physical acceptance.",
+      "testResult": "PASS \u2014 full repository:1303 passed/0 failed/0 skipped with independent local PostgreSQL checks enabled;12 focused/13 source proof/2 traceability checks passed; web build/typecheck and actual browser verified. Existing demo publication additionally verified in VISIT-07.",
+      "outstandingWork": "None within this bounded software/client-demo release. Existing commercial production NO-GO and real provider/physical/device/import/retain-all gates remain outside this approval."
+    },
+    {
+      "id": "VISIT-05",
+      "requirement": "Expose simple extra-order review/create/assign steps and clear linked references in order details",
+      "priority": "P1",
+      "scope": "Web Dispatch order-preparation clarity and separate same-visit extra orders. Existing mobile binaries, unrelated changes and production NO-GO preserved.",
+      "uiReference": "User 25 November request: extra order while driver is on the way or with the customer, no new delivery fee.",
+      "route": "/admin/orders and /admin/deliveries",
+      "implementationFiles": [
+        "apps/web/components/same-visit-order.tsx",
+        "apps/web/components/admin-order-details.tsx",
+        "apps/web/lib/order-records.ts",
+        "apps/web/app/product-ui.css"
+      ],
+      "dataSource": "Bounded order-record visit links and references; order.visit.context/quote/create server authority.",
+      "securityControl": "Locked server identity/fee scope, scoped read metadata, no secrets/proof codes exposed; safe retry idempotency and submit busy controls; original assignment control retained.",
+      "testFiles": [
+        "tests/same-visit-components.test.ts",
+        "tests/same-visit-orders.test.ts"
+      ],
+      "testIds": [
+        "VISIT-UI",
+        "VISIT-CREATE"
+      ],
+      "negativeTests": [
+        "Review required before create; unchanged request identity survives uncertain failure; unready child remains Preparing with blocker, not falsely assigned."
+      ],
+      "evidence": [
+        "docs/same-visit-orders/evidence/focused.txt",
+        "docs/same-visit-orders/evidence/01-order-readiness.jpg",
+        "docs/same-visit-orders/evidence/02-extra-order-quote.jpg",
+        "docs/same-visit-orders/evidence/03-extra-order-assigned.jpg",
+        "docs/same-visit-orders/evidence/final-suite.txt",
+        "docs/same-visit-orders/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "VISIT-G05",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual browser created separate \u20a63,500 hose extra assigned to original driver, no new fee; original \u20a68,500 untouched. Component tests verify review/create/retry and open actual child order.",
+      "testResult": "PASS \u2014 full repository:1303 passed/0 failed/0 skipped with independent local PostgreSQL checks enabled;12 focused/13 source proof/2 traceability checks passed; web build/typecheck and actual browser verified. Existing demo publication additionally verified in VISIT-07.",
+      "outstandingWork": "None within this bounded software/client-demo release. Existing commercial production NO-GO and real provider/physical/device/import/retain-all gates remain outside this approval."
+    },
+    {
+      "id": "VISIT-06",
+      "requirement": "Execute connected and negative acceptance; update manual and matrix with release limitations",
+      "priority": "P1",
+      "scope": "Web Dispatch order-preparation clarity and separate same-visit extra orders. Existing mobile binaries, unrelated changes and production NO-GO preserved.",
+      "uiReference": "User 25 November request: extra order while driver is on the way or with the customer, no new delivery fee.",
+      "route": "/admin/orders and /admin/deliveries",
+      "implementationFiles": [
+        "docs/user-manual/same-visit-orders.md",
+        "docs/user-manual/dispatch-setup.md",
+        "docs/user-manual/order-to-delivery.md",
+        "docs/same-visit-orders/README.md",
+        "docs/traceability/same-visit-orders-rtm.json",
+        "docs/traceability/same-visit-orders-rtm.md",
+        "scripts/lib/reviewed-same-visit-source.mjs",
+        "docs/same-visit-orders/reviewed-source-changes.json"
+      ],
+      "dataSource": "Executed component/service/PostgreSQL tests, actual browser screenshots, build/type logs, fixed source manifest and authorised source manual.",
+      "securityControl": "Stable requirement/gate IDs, exact approved source continuation retains previous baselines; no unrelated auth/mobile deployment or secrets/provider enablement. Evidence explicitly separates software fixtures from live financial/physical acceptance.",
+      "testFiles": [
+        "tests/same-visit-orders.test.ts",
+        "tests/same-visit-components.test.ts",
+        "tests/same-visit-postgres.test.ts",
+        "tests/same-visit-source.test.ts",
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [
+        "VISIT-JOURNEY",
+        "VISIT-PG",
+        "VISIT-SOURCE"
+      ],
+      "negativeTests": [
+        "Separate source proof rejects unreviewed bytes, retains historical baselines; blocked hosted migration kept in denominator."
+      ],
+      "evidence": [
+        "docs/same-visit-orders/evidence/focused.txt",
+        "docs/same-visit-orders/evidence/compatibility.txt",
+        "docs/same-visit-orders/evidence/source-integrity.txt",
+        "docs/same-visit-orders/evidence/build.txt",
+        "docs/same-visit-orders/evidence/typecheck.txt",
+        "docs/same-visit-orders/evidence/final-suite.txt",
+        "docs/same-visit-orders/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "VISIT-G06",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Manual/matrix map actual implementation, authoritative controls and honest local/hosted boundaries.1303 full regressions,13 source checks, traceability, build/types, actual local/browser and hosted demo acceptance pass. Hosted publication complete in VISIT-07; unrelated authentication/mobile work excluded.",
+      "testResult": "PASS \u2014 full repository:1303 passed/0 failed/0 skipped with independent local PostgreSQL checks enabled;12 focused/13 source proof/2 traceability checks passed; web build/typecheck and actual browser verified. Existing demo publication additionally verified in VISIT-07.",
+      "outstandingWork": "None within this bounded software/client-demo release. Existing commercial production NO-GO and real provider/physical/device/import/retain-all gates remain outside this approval."
+    },
+    {
+      "id": "VISIT-07",
+      "requirement": "Apply additive schema082 with authorised migration-owner access, publish the isolated approved web release and verify hosted acceptance without changing unrelated source or data",
+      "priority": "P1",
+      "scope": "Existing client-demo publication only. Added release dependency discovered when restricted runtime account correctly refused schema migration; no new database/provider/mobile deployment.",
+      "uiReference": "User 25 November request: extra order while driver is on the way or with the customer, no new delivery fee.",
+      "route": "/admin/orders and /admin/deliveries",
+      "implementationFiles": [
+        "database/migrations/082_same_visit_orders.sql",
+        "deploy/same-visit-schema-check.ts",
+        "docs/same-visit-orders/operator-migration.sql"
+      ],
+      "dataSource": "Existing Neon project silent-sun-90759854/easygas-client-demo-db; schema_migrations and pg_class/grants; Vercel candidate/stable deployment metadata.",
+      "securityControl": "Operator-only additive migration; runtime never gains DDL; forced RLS/minimum server grants; readonly build preflight; exact published-source isolation; preserve all existing business records, production NO-GO and disabled providers.",
+      "testFiles": [
+        "tests/same-visit-source.test.ts",
+        "scripts/verify-same-visit-hosted.mjs"
+      ],
+      "testIds": [
+        "VISIT-SOURCE",
+        "VISIT-H-READY",
+        "VISIT-H-PREPARATION",
+        "VISIT-H-SECURITY",
+        "VISIT-H-PRESERVATION",
+        "VISIT-H-CLEANUP"
+      ],
+      "negativeTests": [
+        "Runtime has no schema_migrations LOCK/DDL authority; candidate failed before migration writes and was not promoted."
+      ],
+      "evidence": [
+        "docs/same-visit-orders/evidence/hosted-release-status.json",
+        "docs/same-visit-orders/evidence/source-integrity.txt",
+        "docs/same-visit-orders/operator-migration.sql",
+        "docs/same-visit-orders/evidence/release-source-isolation.json",
+        "docs/same-visit-orders/evidence/prepared-upload-files.json",
+        "docs/same-visit-orders/evidence/migration-before.json",
+        "docs/same-visit-orders/evidence/migration-after.json",
+        "docs/same-visit-orders/evidence/migration-preservation.json",
+        "docs/same-visit-orders/evidence/business-table-historical.json",
+        "docs/same-visit-orders/evidence/business-table-current.json",
+        "docs/same-visit-orders/evidence/users-before-historical.json",
+        "docs/same-visit-orders/evidence/users-after.json",
+        "docs/same-visit-orders/evidence/deployed-source-integrity.json",
+        "docs/same-visit-orders/evidence/before-hosted.txt",
+        "docs/same-visit-orders/evidence/before-hosted.json",
+        "docs/same-visit-orders/evidence/candidate-hosted.txt",
+        "docs/same-visit-orders/evidence/candidate-hosted.json",
+        "docs/same-visit-orders/evidence/stable-hosted.txt",
+        "docs/same-visit-orders/evidence/stable-hosted.json",
+        "docs/same-visit-orders/evidence/cleanup-hosted.txt",
+        "docs/same-visit-orders/evidence/cleanup-hosted.json",
+        "docs/same-visit-orders/evidence/browser-hosted.json",
+        "docs/same-visit-orders/evidence/browser-cleanup.json",
+        "docs/same-visit-orders/evidence/04-live-order-readiness.jpg",
+        "docs/same-visit-orders/evidence/05-live-inspection-action.jpg"
+      ],
+      "acceptanceGate": "VISIT-G07",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Existing authorised Neon operator applied082 and verified forced RLS/minimum runtime access.150 full existing tables match historical snapshot;37 user records match except normal driver heartbeat; original audit prefix preserved. Exact460-file source archive verified; Ready candidate/stable hosted role/read/preservation checks, actual owner UI/direct action and own-session cleanup pass. Existing demo alias resolves to verified deployment.",
+      "testResult": "PASS \u2014 operator schema082/security/preservation,460 actual deployed source hashes,3 baseline/4 candidate/4 stable/1 cleanup hosted groups, actual owner browser and direct inspection form; stable Ready deployment dpl_95Us3kGA1S9YdXWPnHUegeoHDb9n. No hosted business mutation or new mobile binary.",
+      "outstandingWork": "None within this bounded client-demo publication. Original commercial production NO-GO, real provider/physical/device/import/retain-all gates remain outside this approval."
+    }
+  ],
+  "gates": [
+    {
+      "id": "VISIT-G01",
+      "description": "Separate order preparation from driver readiness, with direct resolution actions",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual assignment UI shows one shared preparation blocker with direct inspection/coverage/invoice actions, separately selectable ready/busy drivers, compact driver blockers; direct inspection action verified in browser."
+    },
+    {
+      "id": "VISIT-G02",
+      "description": "Create an independently priced extra order linked to an active same-customer/address driver visit, charging zero additional delivery",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Separate extra order has zero additional delivery fee and same driver while original is assigned/outbound. Existing delivery fee and paid/invoiced records remain unchanged; normal new-visit pricing/capacity controls pass."
+    },
+    {
+      "id": "VISIT-G03",
+      "description": "Enforce trusted parent/trip/driver, immutable scope, role/branch, idempotency and stale quote controls",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Positive/revocation/stale/replay tests and independent PostgreSQL connection races pass: duplicate creates one child; competing stock never oversells. Existing parent cannot move while children unresolved."
+    },
+    {
+      "id": "VISIT-G04",
+      "description": "Support multiple simultaneous orders on one driver trip while preserving payment, inventory, safety, custody and trip reconciliation",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Two orders on the active customer visit independently acknowledge/deliver/confirm/collect and reconcile; surplus product and LPG independently returned, then trip ends. Gas negative unpaid check precedes a labelled verified-payment fixture; this is not live provider/physical acceptance."
+    },
+    {
+      "id": "VISIT-G05",
+      "description": "Expose simple extra-order review/create/assign steps and clear linked references in order details",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual browser created separate \u20a63,500 hose extra assigned to original driver, no new fee; original \u20a68,500 untouched. Component tests verify review/create/retry and open actual child order."
+    },
+    {
+      "id": "VISIT-G06",
+      "description": "Execute connected and negative acceptance; update manual and matrix with release limitations",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Manual/matrix map actual implementation, authoritative controls and honest local/hosted boundaries.1303 full regressions,13 source checks, traceability, build/types, actual local/browser and hosted demo acceptance pass. Hosted publication complete in VISIT-07; unrelated authentication/mobile work excluded."
+    },
+    {
+      "id": "VISIT-G07",
+      "description": "Apply additive schema082 with authorised migration-owner access, publish the isolated approved web release and verify hosted acceptance without changing unrelated source or data",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Existing authorised Neon operator applied082 and verified forced RLS/minimum runtime access.150 full existing tables match historical snapshot;37 user records match except normal driver heartbeat; original audit prefix preserved. Exact460-file source archive verified; Ready candidate/stable hosted role/read/preservation checks, actual owner UI/direct action and own-session cleanup pass. Existing demo alias resolves to verified deployment."
+    }
+  ],
+  "coverage": {
+    "total": 7,
+    "verified": 7,
+    "partial": 0,
+    "blocked": 0,
+    "defective": 0,
+    "untested": 0,
+    "excluded": 0
+  },
+  "productionDecision": "Existing NO-GO/import/retain-all and unrelated provider/physical/device gates preserved.",
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "Approved separate extra orders during existing assignments; zero additional fee only for server-linked active same-customer visit. Earlier pre-assignment additions remain supported."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "VISIT-07 added explicitly: existing Neon migration-owner access and hosted publication remain blocked. Six local software requirements verified; blocked publication retained in total7. Original production NO-GO/import/retain-all and unrelated pending staff-storage work preserved."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Migration access blocker resolved by existing authorised Neon SQL Editor. Applied additive082, retained runtime DDL restriction. Historical per-table comparison:150 whole tables unchanged;37 user records unchanged except existing driver heartbeat; original audit history unchanged, ordinary security.denied rows appended. Ready isolated candidate actual archive460/460 hashes verified; hosted publication remains pending."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Resolved VISIT-07 without dropping its denominator: operator082 applied, preservation/security verified; actual460-file remote source archive matches; candidate/stable API and owner UI checks pass; existing stable demo promoted to dpl_95Us3kGA1S9YdXWPnHUegeoHDb9n. Only own7 API plus1 browser sessions revoked; user Expo remains. Seven bounded requirements/gates verified,0excluded; original global NO-GO retained."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Explicit user correction DRF-01\u201308 supersedes customer refill-cylinder registration/inspection and prepaid-only dispensing assumptions in VISIT-01/VISIT-04. Current pure gas flow uses acknowledged tanker mass and fresh photo without OTP, approved branch COD collection followed by independent finance, and unchanged current destination coverage. Historical evidence and stable IDs/gates retained; current correction/release acceptance tracked separately in doorstep-refill-rtm.json."
+    }
+  ],
+  "scopeAmendment": {
+    "authority": "User doorstep tanker-refill correction,25 November2026",
+    "currentMatrix": "docs/traceability/doorstep-refill-rtm.json",
+    "historicalProof": "Existing evidence remains dated proof of the earlier implemented behavior, not authority for superseded cylinder-registration requirements."
+  },
+  "currentScopeAmendments": [
+    {
+      "date": "2026-11-25",
+      "requirements": [
+        "VISIT-02",
+        "VISIT-04",
+        "VISIT-05",
+        "VISIT-06"
+      ],
+      "approvedChange": "PPAY supersedes phone-order COD and immediate unpaid extra assignment: every phone order requires customer profile/address and verified prepayment, while fee-free same-visit/original driver and doorstep dispense/photo remain. Historical evidence and stable IDs retained; self-service COD and original production holds unchanged.",
+      "currentMatrix": "phone-order-payments-rtm.json"
+    },
+    {
+      "date": "2026-11-25",
+      "requirements": [
+        "VISIT-01"
+      ],
+      "approvedChange": "DSEL-01 explicitly allows draft selection of a driver-ready candidate before order preparation is complete. Supersedes only the earlier VISIT-PREP-UI disabled-radio expectation; combined submission/server readiness still required.",
+      "currentMatrix": "driver-selection-rtm.json"
+    }
+  ]
+}

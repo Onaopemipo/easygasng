@@ -1,0 +1,53 @@
+(node:36254) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ RTM-01–07: every phase matrix has unique requirements, actual implementation and executed evidence, security negatives, gates and honest coverage (12.518625ms)
+✔ RTM customer phase retains all 65 IDs, all 15 routes and every CD acceptance gate (2.018167ms)
+(node:36255) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ SIMPLE29-UNITS: naira and percent edits round-trip exact integer kobo/basis points; malformed, excess precision and out-of-range inputs fail (0.5085ms)
+✔ SIMPLE29-VIEW: default groups expose only gas-business controls; optional and protected controls remain in the original input (0.374958ms)
+✖ SIMPLE29-AUTHORITY: real scoped checklist is read-only; wrong-branch/driver/revoked access denied; Admin price change activates once with audit (1022.0365ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1413.92625
+
+✖ failing tests:
+
+test at tests/customer-traceability.test.ts:1:308
+✖ RTM-01–07: every phase matrix has unique requirements, actual implementation and executed evidence, security negatives, gates and honest coverage (12.518625ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(tests.includes(name))
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/settings-regressions-20261129/source/tests/customer-traceability.test.ts:64:54)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/simple-gas-settings.test.ts:1:1583
+✖ SIMPLE29-AUTHORITY: real scoped checklist is read-only; wrong-branch/driver/revoked access denied; Admin price change activates once with audit (1022.0365ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/settings-regressions-20261129/source/tests/simple-gas-settings.test.ts:21:118)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

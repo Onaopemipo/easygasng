@@ -1,0 +1,11 @@
+# Order status workflow stays in one modal — 25 November 2026
+
+Every successful status action now uses the existing keep-open refresh path, including acceptance, preparation, assignment, departure, failed delivery and cancellation. Successful delivery completion uses the same path. The modal returns to Overview, clears the saved form's dirty state, displays the saved result and refreshes the canonical status/version/driver and next actions. Terminal delivered/cancelled records remain available for review. Failed submissions retain the current form and errors without a false success message; Close remains explicit.
+
+Twenty-two focused checks and web types pass. Actual Orders/details/status/assignment/completion components execute the full placed → accepted → preparing → assigned → out_for_delivery → delivered sequence in one dialog with a fresh canonical version for each submission. Cancellation/failure recovery actions and denied departure/completion retries are covered. Previous address/assignment continuity, role/scoped history checks and historical source proofs are retained. API transport is synthetic; no hosted customer order was updated during verification.
+
+Published to the existing [client demo](https://easygas-client-demo.vercel.app), Ready deployment `dpl_HvuVyCG9iapsm6yYUrjeKUsxGJEi`. All 480 uploaded paths and hashes match the reviewed snapshot: one changed UI file, 479 retained, zero additions/removals. Stable alias and authenticated candidate/public stable API ready/demo responses verified. [Release evidence](release.json). Existing server role/branch/version/readiness/payment/load/proof/reconciliation controls remain unchanged. No new backend/database/native change or mobile binary. Original commercial production NO-GO, actual-import, retain-all, native/physical/provider/accessibility and unrelated acceptance holds remain.
+
+[Executed regressions](regression.txt), [web types](types.txt), [reviewed source](reviewed-source.json), [stable traceability matrix](../../../traceability/admin-order-modal-rtm.md).
+
+Final [all-phase traceability validation](traceability.txt):2 passed,0 failures/skips. All four stable requirements and gates retained, zero exclusions.

@@ -1,3 +1,4 @@
+import {settingsSetup} from "./settings-setup";
 import { dailyDelivery } from "./daily-delivery";
 import { DEFAULT_USER_BRANCH_ID } from "../../../packages/business-rules/src/user-branch";
 import { addRewardPoints, rewardAdditionOutcome } from "./rewards-direct";
@@ -1248,6 +1249,7 @@ export async function dispatch(
         return { ok: true, id: requestId };
       }
       if (action === "rewards.customers") return rewardsCustomers(tx, user, input);
+      if (action === "settings.setup") return settingsSetup(tx,user,input);
       if (action === "settings") {
         const d = z.object({ scope: scopeSchema }).strict().parse(input);
         allow(user, ["owner", "manager", "finance"], d.scope);

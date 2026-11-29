@@ -1,0 +1,298 @@
+{
+  "phase": "Assignment acceptance simplification",
+  "scopeChange": "Supersedes mandatory free text for assignment acceptance only. Existing canonical acknowledged decision and all other workflow evidence remain.",
+  "requirements": [
+    {
+      "id": "ACCEPT-01",
+      "requirement": "Driver accepts assigned order in one tap without acknowledgement text.",
+      "status": "VERIFIED_COMPLETE",
+      "evidence": [
+        "docs/assignment-acceptance/evidence/api-tests.txt",
+        "docs/assignment-acceptance/evidence/final-acceptance.txt",
+        "docs/assignment-acceptance/evidence/technician-regression-recheck.txt",
+        "docs/assignment-acceptance/evidence/source-checks.txt",
+        "docs/assignment-acceptance/evidence/web-types.txt",
+        "docs/assignment-acceptance/evidence/mobile-types.txt",
+        "docs/assignment-acceptance/evidence/web-build.txt",
+        "docs/assignment-acceptance/evidence/ios-bundle.txt",
+        "docs/assignment-acceptance/evidence/remote-source.json",
+        "docs/assignment-acceptance/evidence/before-hosted.json",
+        "docs/assignment-acceptance/evidence/candidate-hosted.json",
+        "docs/assignment-acceptance/evidence/stable-hosted.json",
+        "docs/assignment-acceptance/evidence/cleanup-hosted.json",
+        "docs/assignment-acceptance/evidence/regression-resolution.json",
+        "docs/assignment-acceptance/evidence/release-verification.json",
+        "docs/assignment-acceptance/evidence/pickup-repair-tests.txt",
+        "docs/assignment-acceptance/evidence/pickup-source-acceptance.txt"
+      ],
+      "acceptanceGate": "ACCEPT-G01",
+      "priority": "P1",
+      "scope": "Existing canonical mobile and web assignment acceptance; no new binary or schema",
+      "uiReference": "User screenshot of mandatory acknowledgement note",
+      "route": [
+        "Expo Go driver and technician assigned-order screens",
+        "/admin/orders",
+        "/admin/deliveries",
+        "/admin/bookings"
+      ],
+      "dataSource": "Authenticated orders/delivery_attempts/dispatch_responses and service_bookings/service_booking_events",
+      "securityControl": "Ownership, role, branch, version, expiry, qualification and progression gates; audit actor/time; stable operation keys; concurrency lock; decline reason",
+      "reason": "Bounded one-tap acceptance verified in actual React controls and disposable canonical API journeys; exact-source demo deployed READY and hosted rejection-only checks pass.",
+      "implementationFiles": [
+        "apps/mobile/AssignmentResponseActions.tsx",
+        "apps/web/components/assignment-response-actions.tsx",
+        "apps/web/lib/assignment-response.ts",
+        "apps/mobile/DriverAssignmentAlerts.tsx",
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/mobile/OrderVisit.tsx",
+        "apps/web/components/driver-experience.tsx",
+        "apps/web/components/order-operations.tsx",
+        "apps/web/lib/driver-operations.ts"
+      ],
+      "testFiles": [
+        "tests/assignment-acceptance.test.ts",
+        "tests/assignment-acceptance-components.test.ts",
+        "tests/driver-assignment-alerts.test.ts",
+        "tests/technician-work.test.ts",
+        "tests/assignment-acceptance-source.test.ts",
+        "tests/pickup-confirmation-input.test.ts"
+      ],
+      "testIds": [
+        "ACCEPT-01/03"
+      ],
+      "negativeTests": [],
+      "testResult": "PASS 18-case final acceptance,4 technician regression cases,14 focused API cases and12 source checks (overlapping); types/web build/iOS JavaScript export and hosted guards pass.",
+      "outstandingWork": "No outstanding work in the bounded acceptance change. Physical-device/signed-binary acceptance,35 existing environment-dependent skips and original production/provider/import/native holds are not claimed complete."
+    },
+    {
+      "id": "ACCEPT-02",
+      "requirement": "Technician accepts assigned job in one tap without acknowledgement text.",
+      "status": "VERIFIED_COMPLETE",
+      "evidence": [
+        "docs/assignment-acceptance/evidence/api-tests.txt",
+        "docs/assignment-acceptance/evidence/final-acceptance.txt",
+        "docs/assignment-acceptance/evidence/technician-regression-recheck.txt",
+        "docs/assignment-acceptance/evidence/source-checks.txt",
+        "docs/assignment-acceptance/evidence/web-types.txt",
+        "docs/assignment-acceptance/evidence/mobile-types.txt",
+        "docs/assignment-acceptance/evidence/web-build.txt",
+        "docs/assignment-acceptance/evidence/ios-bundle.txt",
+        "docs/assignment-acceptance/evidence/remote-source.json",
+        "docs/assignment-acceptance/evidence/before-hosted.json",
+        "docs/assignment-acceptance/evidence/candidate-hosted.json",
+        "docs/assignment-acceptance/evidence/stable-hosted.json",
+        "docs/assignment-acceptance/evidence/cleanup-hosted.json",
+        "docs/assignment-acceptance/evidence/regression-resolution.json",
+        "docs/assignment-acceptance/evidence/release-verification.json",
+        "docs/assignment-acceptance/evidence/pickup-repair-tests.txt",
+        "docs/assignment-acceptance/evidence/pickup-source-acceptance.txt"
+      ],
+      "acceptanceGate": "ACCEPT-G02",
+      "priority": "P1",
+      "scope": "Existing canonical mobile and web assignment acceptance; no new binary or schema",
+      "uiReference": "User screenshot of mandatory acknowledgement note",
+      "route": [
+        "Expo Go driver and technician assigned-order screens",
+        "/admin/orders",
+        "/admin/deliveries",
+        "/admin/bookings"
+      ],
+      "dataSource": "Authenticated orders/delivery_attempts/dispatch_responses and service_bookings/service_booking_events",
+      "securityControl": "Ownership, role, branch, version, expiry, qualification and progression gates; audit actor/time; stable operation keys; concurrency lock; decline reason",
+      "reason": "Bounded one-tap acceptance verified in actual React controls and disposable canonical API journeys; exact-source demo deployed READY and hosted rejection-only checks pass.",
+      "implementationFiles": [
+        "apps/mobile/AssignmentResponseActions.tsx",
+        "apps/web/components/assignment-response-actions.tsx",
+        "apps/web/lib/assignment-response.ts",
+        "apps/mobile/TechnicianWorkspace.tsx",
+        "apps/web/components/technician-workspace.tsx",
+        "apps/web/lib/professional-services.ts"
+      ],
+      "testFiles": [
+        "tests/assignment-acceptance.test.ts",
+        "tests/assignment-acceptance-components.test.ts",
+        "tests/driver-assignment-alerts.test.ts",
+        "tests/technician-work.test.ts",
+        "tests/assignment-acceptance-source.test.ts",
+        "tests/pickup-confirmation-input.test.ts"
+      ],
+      "testIds": [
+        "ACCEPT-02/03"
+      ],
+      "negativeTests": [],
+      "testResult": "PASS 18-case final acceptance,4 technician regression cases,14 focused API cases and12 source checks (overlapping); types/web build/iOS JavaScript export and hosted guards pass.",
+      "outstandingWork": "No outstanding work in the bounded acceptance change. Physical-device/signed-binary acceptance,35 existing environment-dependent skips and original production/provider/import/native holds are not claimed complete."
+    },
+    {
+      "id": "ACCEPT-03",
+      "requirement": "Acceptance retains ownership, branch, version, expiry, audit and idempotency controls; decline still needs a reason.",
+      "status": "VERIFIED_COMPLETE",
+      "evidence": [
+        "docs/assignment-acceptance/evidence/api-tests.txt",
+        "docs/assignment-acceptance/evidence/final-acceptance.txt",
+        "docs/assignment-acceptance/evidence/technician-regression-recheck.txt",
+        "docs/assignment-acceptance/evidence/source-checks.txt",
+        "docs/assignment-acceptance/evidence/web-types.txt",
+        "docs/assignment-acceptance/evidence/mobile-types.txt",
+        "docs/assignment-acceptance/evidence/web-build.txt",
+        "docs/assignment-acceptance/evidence/ios-bundle.txt",
+        "docs/assignment-acceptance/evidence/remote-source.json",
+        "docs/assignment-acceptance/evidence/before-hosted.json",
+        "docs/assignment-acceptance/evidence/candidate-hosted.json",
+        "docs/assignment-acceptance/evidence/stable-hosted.json",
+        "docs/assignment-acceptance/evidence/cleanup-hosted.json",
+        "docs/assignment-acceptance/evidence/regression-resolution.json",
+        "docs/assignment-acceptance/evidence/release-verification.json",
+        "docs/assignment-acceptance/evidence/pickup-repair-tests.txt",
+        "docs/assignment-acceptance/evidence/pickup-source-acceptance.txt"
+      ],
+      "acceptanceGate": "ACCEPT-G03",
+      "priority": "P0",
+      "scope": "Existing canonical mobile and web assignment acceptance; no new binary or schema",
+      "uiReference": "User screenshot of mandatory acknowledgement note",
+      "route": [
+        "Expo Go driver and technician assigned-order screens",
+        "/admin/orders",
+        "/admin/deliveries",
+        "/admin/bookings"
+      ],
+      "dataSource": "Authenticated orders/delivery_attempts/dispatch_responses and service_bookings/service_booking_events",
+      "securityControl": "Ownership, role, branch, version, expiry, qualification and progression gates; audit actor/time; stable operation keys; concurrency lock; decline reason",
+      "reason": "Acceptance remains note-free. Follow-up reproduced hidden pickup-note dependency, restored the separate visible input, and verified that canonical pickup still precedes departure.",
+      "implementationFiles": [
+        "apps/mobile/AssignmentResponseActions.tsx",
+        "apps/web/components/assignment-response-actions.tsx",
+        "apps/web/lib/assignment-response.ts",
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/professional-services.ts",
+        "scripts/lib/reviewed-assignment-acceptance-source.mjs",
+        "docs/assignment-acceptance/reviewed-source-changes.json"
+      ],
+      "testFiles": [
+        "tests/assignment-acceptance.test.ts",
+        "tests/assignment-acceptance-components.test.ts",
+        "tests/driver-assignment-alerts.test.ts",
+        "tests/technician-work.test.ts",
+        "tests/assignment-acceptance-source.test.ts",
+        "tests/pickup-confirmation-input.test.ts"
+      ],
+      "testIds": [
+        "ACCEPT-01/03",
+        "ACCEPT-02/03",
+        "PICKUP-INPUT",
+        "PICKUP-GUARD"
+      ],
+      "negativeTests": [
+        "foreign/stale/expired assignments",
+        "missing decline reason"
+      ],
+      "testResult": "PASS 2 pickup repair cases and17 source/acceptance cases, plus prior scoped acceptance; mobile types/current iOS JavaScript export pass. Counts overlap.",
+      "outstandingWork": "No outstanding work in bounded acceptance/pickup input repair. Physical-device/signed-binary acceptance and original production/provider/import/native holds remain outside this bounded verification. Existing35 environment-dependent skips remain unverified."
+    }
+  ],
+  "holds": "Existing production NO-GO, provider, import and native release gates preserved.",
+  "gates": [
+    {
+      "id": "ACCEPT-G01",
+      "status": "VERIFIED_COMPLETE",
+      "requirementIds": [
+        "ACCEPT-01"
+      ],
+      "criterion": "Driver accepts assigned order in one tap without acknowledgement text."
+    },
+    {
+      "id": "ACCEPT-G02",
+      "status": "VERIFIED_COMPLETE",
+      "requirementIds": [
+        "ACCEPT-02"
+      ],
+      "criterion": "Technician accepts assigned job in one tap without acknowledgement text."
+    },
+    {
+      "id": "ACCEPT-G03",
+      "status": "VERIFIED_COMPLETE",
+      "requirementIds": [
+        "ACCEPT-03"
+      ],
+      "criterion": "Acceptance retains ownership, branch, version, expiry, audit and idempotency controls; decline still needs a reason."
+    }
+  ],
+  "coverage": {
+    "total": 3,
+    "implemented": 3,
+    "verified": 3,
+    "partial": 0,
+    "excluded": 0,
+    "criticalTotal": 1,
+    "criticalVerified": 1,
+    "routesTotal": 3,
+    "routesCovered": 3,
+    "totalGates": 3,
+    "verifiedGates": 3
+  },
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "User-approved scope amendment: mandatory free-text assignment acknowledgement replaced by explicit one-tap acceptance. Canonical acknowledged decisions and all stock/payment/proof/work gates remain."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Broad regression exposed heavy web form dependency; replaced it with a local decline form. Extended exact native source proofs through this approved phase, adapted native host test adapters, refreshed shifted guard-inventory line references, and supplied missing DSEL matrix metadata without dropping previous requirements."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Follow-up: explain missing pickup state in admin Start delivery and restore separate driver pickup note hidden by acceptance-note removal. Acceptance stays one-tap; no backend guard changes."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Pickup follow-up verified: visible field binds to existing note gate/request, no-text acceptance retained, server rejects departure until driver pickup. Mobile-only correction; web deployment remains unchanged."
+    }
+  ],
+  "release": {
+    "status": "PASS",
+    "deployment": "dpl_BQ3UeUiZmKtGgF9F4cmaGoL3oXra",
+    "url": "https://easygas-client-demo.vercel.app",
+    "sourceFilesVerified": 474,
+    "reviewedChangedFiles": 5,
+    "reviewedAddedFiles": 2,
+    "retainedPublishedFiles": 467,
+    "localAcceptance": {
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "technicianRecheck": {
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "targetedAPIRegression": {
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "sourceChecks": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "countsOverlap": true,
+    "webProductionBuild": "PASS",
+    "webTypes": "PASS",
+    "mobileTypes": "PASS",
+    "iosJavaScriptExport": "PASS; no signed binary",
+    "hosted": "Before/candidate/stable/cleanup PASS; rejection-only API guards, no business mutations",
+    "limitations": [
+      "No actual driver or technician assignment accepted on hosted demo during verification",
+      "No physical-device or signed-binary runtime acceptance performed in this phase",
+      "Broad run failures corrected and affected suites rerun;35 prior environment-dependent skips remain unverified",
+      "Original production/provider/import/physical/native release holds retained"
+    ],
+    "ownSessionCleanup": "Three verifier-owned API sessions logged out and invalidation verified; user Expo session and servers retained",
+    "finishedAt": "2026-11-24T23:10:08.041626+00:00"
+  }
+}

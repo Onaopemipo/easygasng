@@ -10,12 +10,16 @@ import {
 import { ActionForm } from "./workflows";
 export default function GasDeliveryAdmin({
   user,
+  active = true,
+  scope,
   settings,
   onEdit,
   refresh,
   onRefresh,
 }: {
   user: any;
+  active?: boolean;
+  scope?: string;
   settings: any[];
   onEdit: (s: any) => void;
   refresh: number;
@@ -28,15 +32,16 @@ export default function GasDeliveryAdmin({
     [add, setAdd] = useState(false),
     [tick, setTick] = useState(0);
   useEffect(() => {
+    if (!active) return;
     if (["owner", "manager", "finance"].includes(user.role))
       api("delivery.locations.manage")
-        .then(setLocations)
+        .then(rows=>setLocations(scope?rows.filter((r:any)=>r.branch_id===scope):rows))
         .catch((e) => setError(e.message));
     if (["owner", "manager", "finance"].includes(user.role))
       api("gas.stock")
-        .then(setStock)
+        .then(rows=>setStock(scope?rows.filter((r:any)=>r.branch_id===scope):rows))
         .catch((e) => setError(e.message));
-  }, [refresh, tick, user.role]);
+  }, [active, scope, refresh, tick, user.role]);
   return (
     <section className="surface">
       <h2>Gas pricing & delivery</h2>

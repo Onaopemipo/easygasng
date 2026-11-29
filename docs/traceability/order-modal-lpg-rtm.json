@@ -1,0 +1,264 @@
+{
+  "phase": "Order-modal LPG setup —25 November 2026",
+  "requirements": [
+    {
+      "priority": "P0",
+      "scope": "Direct current-order web modal calibration/loading with canonical server safeguards; hosted physical evidence remains user-entered",
+      "uiReference": "User asks for direct renewal/loading actions without leaving the order,25 November 2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries",
+        "/api/bulk.summary",
+        "/api/bulk.meter.recalibrate",
+        "/api/bulk.load.issue"
+      ],
+      "dataSource": "Existing scoped orders/tracking versions, current driver_trips/vehicles, bulk_lpg_meters, loads/allocations and immutable audit/operation results",
+      "securityControl": "Existing authenticated role/branch/ownership, recent verification and independent qualifications retained. Explicit order/trip/version context; canonical order-first locks, optimistic certificate evidence, actual capacity/calibration/custody/receipt/reconciliation and replay controls remain. No hosted measurements fabricated.",
+      "testFiles": [
+        "tests/order-modal-lpg.test.ts",
+        "tests/ios-driver-supply.test.ts"
+      ],
+      "evidence": [
+        "docs/order-modal-lpg/README.md",
+        "docs/order-modal-lpg/evidence/targeted-tests.txt",
+        "docs/order-modal-lpg/evidence/regression.txt",
+        "docs/order-modal-lpg/evidence/web-types.txt",
+        "docs/order-modal-lpg/evidence/web-build.txt",
+        "docs/settings-simple-20261129/order-load-retirement-tests.txt",
+        "docs/settings-simple-20261129/ios-legacy-retest.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Historical modal release remains recorded. Current replacement/deep-link behavior verified by actual current components and canonical scoped data.",
+      "testResult": "PASS — current daily replacement/old-link/retry/late-close checks pass; historical pre-daily release evidence retained.",
+      "outstandingWork": "No remaining bounded software work. Hosted acceptance is OMLPG-04; actual measured hosted setup remains DLREADY-04.",
+      "id": "OMLPG-01",
+      "requirement": "Following the user-approved simplified daily process, old meter/load modal links resolve to daily setup without reintroducing hidden load/calibration writes; same-order read retry and close behavior remain safe.",
+      "implementationFiles": [
+        "apps/web/components/admin-order-details.tsx",
+        "apps/web/components/order-lpg-setup.tsx",
+        "apps/web/components/lpg-load-issue.tsx",
+        "apps/web/components/operations-completion.tsx"
+      ],
+      "testIds": [
+        "OMLPG-JOURNEY",
+        "OMLPG-RETRY",
+        "OMLPG-DRAFT"
+      ],
+      "negativeTests": [
+        "OMLPG-RETRY",
+        "OMLPG-DRAFT"
+      ],
+      "acceptanceGate": "OMLPG-G-01",
+      "originalNegativeTests": [
+        "pending saves block navigation",
+        "driver receipt remains independent"
+      ],
+      "originalCriterion": "Expose calibration renewal and measured load directly in the same order modal, preselect its context, retain modal and refresh the next step",
+      "scopeChange": "User explicitly retired per-order LPG/calibration forms for daily deliveries. Original criterion and three original test bodies retained in docs/settings-simple-20261129/retired-order-modal-tests.json; stable IDs and denominator retained."
+    },
+    {
+      "priority": "P0",
+      "scope": "Direct current-order web modal calibration/loading with canonical server safeguards; hosted physical evidence remains user-entered",
+      "uiReference": "User asks for direct renewal/loading actions without leaving the order,25 November 2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries",
+        "/api/bulk.summary",
+        "/api/bulk.meter.recalibrate",
+        "/api/bulk.load.issue"
+      ],
+      "dataSource": "Existing scoped orders/tracking versions, current driver_trips/vehicles, bulk_lpg_meters, loads/allocations and immutable audit/operation results",
+      "securityControl": "Existing authenticated role/branch/ownership, recent verification and independent qualifications retained. Explicit order/trip/version context; canonical order-first locks, optimistic certificate evidence, actual capacity/calibration/custody/receipt/reconciliation and replay controls remain. No hosted measurements fabricated.",
+      "testFiles": [
+        "tests/order-modal-lpg.test.ts"
+      ],
+      "evidence": [
+        "docs/order-modal-lpg/README.md",
+        "docs/order-modal-lpg/evidence/targeted-tests.txt",
+        "docs/order-modal-lpg/evidence/regression.txt",
+        "docs/order-modal-lpg/evidence/web-types.txt",
+        "docs/order-modal-lpg/evidence/web-build.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual shared order modal/forms execute the full synthetic canonical renewal/loading/independent receipt sequence while retaining one modal; positive and negative checks pass.",
+      "testResult": "PASS —6 targeted tests and 51 overlapping regressions, zero failures/skips; web types/build pass.",
+      "outstandingWork": "No remaining bounded software work. Hosted acceptance is OMLPG-04; actual measured hosted setup remains DLREADY-04.",
+      "id": "OMLPG-02",
+      "requirement": "Read only the current order/trip/vehicle context and reject stale identity, role or branch access",
+      "implementationFiles": [
+        "apps/web/lib/bulk-lpg.ts",
+        "apps/web/components/order-lpg-setup.tsx"
+      ],
+      "testIds": [
+        "OMLPG-SCOPE",
+        "OMLPG-STALE"
+      ],
+      "negativeTests": [
+        "anonymous, customer, foreign branch",
+        "late old-order reads"
+      ],
+      "acceptanceGate": "OMLPG-G-02"
+    },
+    {
+      "priority": "P0",
+      "scope": "Direct current-order web modal calibration/loading with canonical server safeguards; hosted physical evidence remains user-entered",
+      "uiReference": "User asks for direct renewal/loading actions without leaving the order,25 November 2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries",
+        "/api/bulk.summary",
+        "/api/bulk.meter.recalibrate",
+        "/api/bulk.load.issue"
+      ],
+      "dataSource": "Existing scoped orders/tracking versions, current driver_trips/vehicles, bulk_lpg_meters, loads/allocations and immutable audit/operation results",
+      "securityControl": "Existing authenticated role/branch/ownership, recent verification and independent qualifications retained. Explicit order/trip/version context; canonical order-first locks, optimistic certificate evidence, actual capacity/calibration/custody/receipt/reconciliation and replay controls remain. No hosted measurements fabricated.",
+      "testFiles": [
+        "tests/order-modal-lpg.test.ts",
+        "tests/ios-driver-supply.test.ts"
+      ],
+      "evidence": [
+        "docs/order-modal-lpg/README.md",
+        "docs/order-modal-lpg/evidence/targeted-tests.txt",
+        "docs/order-modal-lpg/evidence/regression.txt",
+        "docs/order-modal-lpg/evidence/web-types.txt",
+        "docs/order-modal-lpg/evidence/web-build.txt",
+        "docs/settings-simple-20261129/order-load-retirement-tests.txt",
+        "docs/settings-simple-20261129/ios-legacy-retest.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual shared order modal/forms execute the full synthetic canonical renewal/loading/independent receipt sequence while retaining one modal; positive and negative checks pass.",
+      "testResult": "PASS —6 targeted tests and 51 overlapping regressions, zero failures/skips; web types/build pass.",
+      "outstandingWork": "No remaining bounded software work. Hosted acceptance is OMLPG-04; actual measured hosted setup remains DLREADY-04.",
+      "id": "OMLPG-03",
+      "requirement": "Preserve genuine certificates/measurements and all canonical qualifications, reauthentication, optimistic context, custody, reconciliation and retry protections",
+      "implementationFiles": [
+        "apps/web/lib/bulk-lpg.ts",
+        "apps/web/components/order-lpg-setup.tsx",
+        "apps/web/components/lpg-load-issue.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "scripts/lib/reviewed-order-modal-lpg-source.mjs",
+        "docs/sensitive-action-verification/inventory.json"
+      ],
+      "testIds": [
+        "OMLPG-GUARDS",
+        "OMLPG-RETRY"
+      ],
+      "negativeTests": [
+        "OMLPG-GUARDS",
+        "IOSDRV-SUPPLY-CANONICAL"
+      ],
+      "acceptanceGate": "OMLPG-G-03",
+      "originalNegativeTests": [
+        "expired-meter and active-custody",
+        "same form and logical operation"
+      ]
+    },
+    {
+      "priority": "P1",
+      "scope": "Direct current-order web modal calibration/loading with canonical server safeguards; hosted physical evidence remains user-entered",
+      "uiReference": "User asks for direct renewal/loading actions without leaving the order,25 November 2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries",
+        "/api/bulk.summary",
+        "/api/bulk.meter.recalibrate",
+        "/api/bulk.load.issue"
+      ],
+      "dataSource": "Existing scoped orders/tracking versions, current driver_trips/vehicles, bulk_lpg_meters, loads/allocations and immutable audit/operation results",
+      "securityControl": "Existing authenticated role/branch/ownership, recent verification and independent qualifications retained. Explicit order/trip/version context; canonical order-first locks, optimistic certificate evidence, actual capacity/calibration/custody/receipt/reconciliation and replay controls remain. No hosted measurements fabricated.",
+      "testFiles": [
+        "tests/order-modal-lpg-evidence.test.ts"
+      ],
+      "evidence": [
+        "docs/order-modal-lpg/README.md",
+        "docs/order-modal-lpg/evidence/targeted-tests.txt",
+        "docs/order-modal-lpg/evidence/regression.txt",
+        "docs/order-modal-lpg/evidence/web-types.txt",
+        "docs/order-modal-lpg/evidence/web-build.txt",
+        "docs/order-modal-lpg/evidence/evidence-validation.txt",
+        "docs/order-modal-lpg/evidence/release-source.json",
+        "docs/order-modal-lpg/evidence/candidate-hosted.json",
+        "docs/order-modal-lpg/evidence/stable-hosted.json",
+        "docs/order-modal-lpg/evidence/browser-result.json",
+        "docs/order-modal-lpg/evidence/live-overview.jpg",
+        "docs/order-modal-lpg/evidence/live-calibration.txt",
+        "docs/order-modal-lpg/evidence/live-load.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Reviewed 5-path release is live as dpl_Dipvay3ZGtCfmWJVvFCDbZhL9i2n. All483 uploaded source hashes match; candidate/stable scoped-context/guard/state-preservation probes pass, and both actions were observed inside the same actual order modal without physical writes.",
+      "testResult": "PASS — OMLPG-SOURCE and OMLPG-RELEASE; four hosted check groups pass on candidate and stable; real same-modal browser navigation verified.",
+      "outstandingWork": "No remaining bounded demo software work. Actual renewed certificate, measured load and independent driver receipt remain user-entered under DLREADY-04; physical/provider/signed-device and production NO-GO gates unchanged.",
+      "id": "OMLPG-04",
+      "requirement": "Publish only the reviewed order-modal changes to the existing demo and verify live action navigation/source/state preservation without entering real evidence",
+      "implementationFiles": [
+        "apps/web/components/admin-order-details.tsx",
+        "apps/web/components/order-lpg-setup.tsx",
+        "docs/order-modal-lpg/README.md",
+        "scripts/verify-order-modal-lpg-hosted.mjs",
+        "scripts/lib/reviewed-order-modal-lpg-source.mjs",
+        "docs/user-manual/dispatch-setup.md",
+        "docs/user-manual/seamless-ordering.md"
+      ],
+      "testIds": [
+        "OMLPG-SOURCE",
+        "OMLPG-RELEASE"
+      ],
+      "negativeTests": [
+        "rejects unknown historical hashes",
+        "without physical writes"
+      ],
+      "acceptanceGate": "OMLPG-G-04"
+    }
+  ],
+  "gates": [
+    {
+      "id": "OMLPG-G-01",
+      "status": "PASS",
+      "reason": "Historical modal release remains recorded. Current replacement/deep-link behavior verified by actual current components and canonical scoped data."
+    },
+    {
+      "id": "OMLPG-G-02",
+      "status": "PASS",
+      "reason": "Actual shared order modal/forms execute the full synthetic canonical renewal/loading/independent receipt sequence while retaining one modal; positive and negative checks pass."
+    },
+    {
+      "id": "OMLPG-G-03",
+      "status": "PASS",
+      "reason": "Actual shared order modal/forms execute the full synthetic canonical renewal/loading/independent receipt sequence while retaining one modal; positive and negative checks pass."
+    },
+    {
+      "id": "OMLPG-G-04",
+      "status": "PASS",
+      "reason": "Reviewed 5-path release is live as dpl_Dipvay3ZGtCfmWJVvFCDbZhL9i2n. All483 uploaded source hashes match; candidate/stable scoped-context/guard/state-preservation probes pass, and both actions were observed inside the same actual order modal without physical writes."
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "implemented": 4,
+    "verified": 4,
+    "unverified": 0,
+    "excluded": 0,
+    "criticalTotal": 3,
+    "criticalVerified": 3,
+    "totalGates": 4,
+    "verifiedGates": 4,
+    "routesTotal": 5,
+    "routesMapped": 5,
+    "hostedBrowserRoutesVerified": 1
+  },
+  "productionDecision": "NO-GO unchanged; prior provider/physical/signed-native/import/retain-all and unrelated gates retained.",
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "User approved direct calibration/loading actions inside the existing order modal. Continue AORD/ONOTE/DLREADY/BULK IDs and evidence; retain actual hosted setup as DLREADY-04 rather than filling invented measurements."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Published exact isolated 483-file release and verified real order modal actions; 6 targeted,51 overlapping regressions,19 overlapping journey checks,2 source/release checks pass. Browser and hosted probes made zero physical business writes; DLREADY-04 remains PARTIAL."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "LPGACCESS-01–03 continues discoverability after Service Manager screenshots showed hidden forms and a journey-only Trip details dialog. Preserve owner-verified OMLPG proof and all physical/role restrictions; add notices and active-trip order links."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "phase": "Delivery map area mismatch \u2014 28 November 2026",
+  "phase": "Delivery map area mismatch — 28 November 2026",
   "requirements": [
     {
       "id": "PINAREA-01",
@@ -47,7 +47,26 @@
       "acceptanceGate": "PINAREA-G1",
       "status": "VERIFIED_COMPLETE",
       "reason": "24 focused and regression tests, native/web types, production build and actual browser picker rejection/correction passed.",
-      "outstandingWork": "No outstanding work within bounded geographic rectangle scope. Complex boundaries/property verification and physical/signed native release are not claimed."
+      "outstandingWork": "No outstanding work within bounded geographic rectangle scope. Complex boundaries/property verification and physical/signed native release are not claimed.",
+      "scope": "Geographic rectangle guard, not reverse-geocoding, polygon or street-level coverage proof.",
+      "uiReference": "Delivery map area mismatch — 28 November 2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/gas-order",
+        "/checkout",
+        "/phone-order",
+        "/admin/settings"
+      ],
+      "dataSource": [
+        "delivery_locations",
+        "settings location.<id> mapBounds",
+        "Versioned initial coarse locality guards; no claim of property verification"
+      ],
+      "securityControl": "Unconfirmed/out-of-area pins cannot enable order confirmation; current-address binding preserved.",
+      "testFiles": [
+        "tests/delivery-pin-area.test.ts",
+        "tests/delivery-pin-area-components.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; 24 focused and regression tests, native/web types, production build and actual browser picker rejection/correction passed."
     },
     {
       "id": "PINAREA-02",
@@ -91,7 +110,26 @@
       "acceptanceGate": "PINAREA-G2",
       "status": "VERIFIED_COMPLETE",
       "reason": "24 focused and regression tests, native/web types, production build and actual browser picker rejection/correction passed.",
-      "outstandingWork": "No outstanding work within bounded geographic rectangle scope. Complex boundaries/property verification and physical/signed native release are not claimed."
+      "outstandingWork": "No outstanding work within bounded geographic rectangle scope. Complex boundaries/property verification and physical/signed native release are not claimed.",
+      "scope": "Geographic rectangle guard, not reverse-geocoding, polygon or street-level coverage proof.",
+      "uiReference": "Delivery map area mismatch — 28 November 2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/gas-order",
+        "/checkout",
+        "/phone-order",
+        "/admin/settings"
+      ],
+      "dataSource": [
+        "delivery_locations",
+        "settings location.<id> mapBounds",
+        "Versioned initial coarse locality guards; no claim of property verification"
+      ],
+      "securityControl": "Server resolves location ID/name/branch and governed settings; client bounds/checkbox cannot override; reject before stock/payment/destination mutation.",
+      "testFiles": [
+        "tests/delivery-pin-area.test.ts",
+        "tests/delivery-pin-area-components.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; 24 focused and regression tests, native/web types, production build and actual browser picker rejection/correction passed."
     },
     {
       "id": "PINAREA-03",
@@ -133,7 +171,26 @@
       "acceptanceGate": "PINAREA-G3",
       "status": "VERIFIED_COMPLETE",
       "reason": "24 focused and regression tests, native/web types, production build and actual browser picker rejection/correction passed.",
-      "outstandingWork": "No outstanding work within bounded geographic rectangle scope. Complex boundaries/property verification and physical/signed native release are not claimed."
+      "outstandingWork": "No outstanding work within bounded geographic rectangle scope. Complex boundaries/property verification and physical/signed native release are not claimed.",
+      "scope": "Geographic rectangle guard, not reverse-geocoding, polygon or street-level coverage proof.",
+      "uiReference": "Delivery map area mismatch — 28 November 2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/gas-order",
+        "/checkout",
+        "/phone-order",
+        "/admin/settings"
+      ],
+      "dataSource": [
+        "delivery_locations",
+        "settings location.<id> mapBounds",
+        "Versioned initial coarse locality guards; no claim of property verification"
+      ],
+      "securityControl": "Existing owner approval/audit and location versioning; no new grants, migrations, provider activation or automatic coverage approval.",
+      "testFiles": [
+        "tests/delivery-pin-area.test.ts",
+        "tests/delivery-pin-area-components.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; 24 focused and regression tests, native/web types, production build and actual browser picker rejection/correction passed."
     },
     {
       "id": "PINAREA-04",
@@ -157,12 +214,27 @@
         "docs/delivery-pin-area/evidence/deployment.json",
         "docs/delivery-pin-area/evidence/source-verification.json",
         "docs/delivery-pin-area/evidence/stable-smoke.json",
-        "docs/delivery-pin-area/evidence/traceability.txt"
+        "docs/delivery-pin-area/evidence/traceability.txt",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
       ],
       "acceptanceGate": "PINAREA-G4",
       "status": "VERIFIED_COMPLETE",
       "reason": "Ready demo deployment dpl_5M6LnCtYVxv7CHoRy7Lb3rn9Rqru; all507 remote source hashes plus downloaded geographic guard match tested21f2a43. Stable health, catalogue, gas-order and401 checkout denial pass.",
-      "outstandingWork": "None for bounded existing-demo rollout. No new signed mobile release or change to original production NO-GO."
+      "outstandingWork": "None for bounded existing-demo rollout. No new signed mobile release or change to original production NO-GO.",
+      "scope": "Geographic rectangle guard, not reverse-geocoding, polygon or street-level coverage proof.",
+      "uiReference": "Delivery map area mismatch — 28 November 2026 — existing recorded UI/API acceptance",
+      "route": [
+        "https://easygas-client-demo.vercel.app/gas-order"
+      ],
+      "dataSource": [
+        "Exact committed source and Vercel deployment readiness"
+      ],
+      "securityControl": "Existing demo project/environment only; no migration, credentials, role or live operational configuration changes.",
+      "testFiles": [
+        "tests/delivery-pin-area.test.ts",
+        "tests/delivery-pin-area-components.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; Ready demo deployment dpl_5M6LnCtYVxv7CHoRy7Lb3rn9Rqru; all507 remote source hashes plus downloaded geographic guard match tested21f2a43. Stable health, catalogue, gas-order and401 checkout denial pass."
     }
   ],
   "coverage": {
@@ -182,7 +254,11 @@
   "changeLog": [
     "Initial scope: reject mismatched selected pin and explain correction; preserve absent-pin legacy records and prior safety/coverage checks.",
     "Added explicit same-demo deployment gate; retained coarse-boundary precision limit and existing NO-GO.",
-    "21f2a43 published to existing demo after exact-source verification.24 focused/regression,13 merged-workspace and18 daily/Admin preservation checks pass; one traceability validation retained separately. Native source only, no signed binary."
+    "21f2a43 published to existing demo after exact-source verification.24 focused/regression,13 merged-workspace and18 daily/Admin preservation checks pass; one traceability validation retained separately. Native source only, no signed binary.",
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    }
   ],
   "gates": [
     {

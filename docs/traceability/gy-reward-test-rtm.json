@@ -1,0 +1,200 @@
+{
+  "phase": "GY reward addition and customer app acceptance —27 November2026",
+  "requirements": [
+    {
+      "id": "GYR-01",
+      "requirement": "Credit GY once with a clearly labelled100-point demo award in Lagos, using the existing Admin direct-add flow",
+      "critical": true,
+      "priority": "P0",
+      "scope": "Existing Vercel demo, public customer EGC-F67BF504D0CE49B8A9C4ADD61A1EA5D6; customer-app acceptance continuation of RADD and LAG; no new mobile build",
+      "dataSource": "users.branch_id, reward_entries, reward_entry_details, business_operation_results, audit_events, authenticated rewards.summary; actual iOS screen",
+      "securityControl": "Existing Admin session with recent verification; exact public ID; persistent operation UUID; no direct SQL, credential reset, session impersonation or extra positive award. Customer session must be GY.",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/rewards.ts",
+        "apps/mobile/EasyRewards.tsx"
+      ],
+      "testFiles": [
+        "scripts/test-gy-reward-points.mjs",
+        "tests/gy-reward-test-evidence.test.ts",
+        "tests/admin-reward-points.test.ts"
+      ],
+      "evidence": [
+        "docs/gy-reward-test/evidence/admin-addition.json",
+        "docs/gy-reward-test/evidence/admin-credit-test.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "negativeTests": [
+        "RADD-GUARDS",
+        "RADD-REPLAY"
+      ],
+      "acceptanceGate": "GYR-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual demo100-point award committed, exact audit matched, same-key replay returned original entry and balance; other rewards and approvals/settings/finance unchanged.",
+      "outstandingWork": "None for this backend acceptance step.",
+      "uiReference": "GY reward addition and customer app acceptance —27 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/admin/settings",
+        "/rewards"
+      ],
+      "testResult": "PASS — historical executed evidence retained; Actual demo100-point award committed, exact audit matched, same-key replay returned original entry and balance; other rewards and approvals/settings/finance unchanged.",
+      "testIds": [
+        "RADD-GUARDS",
+        "RADD-REPLAY"
+      ],
+      "negativeTestDescriptions": [
+        "Existing RADD permission and duplicate-operation controls; actual same-key replay planned"
+      ]
+    },
+    {
+      "id": "GYR-02",
+      "requirement": "Verify one immutable award/audit and idempotent replay, preserving other customers, approvals, settings and finance balances",
+      "critical": true,
+      "priority": "P0",
+      "scope": "Existing Vercel demo, public customer EGC-F67BF504D0CE49B8A9C4ADD61A1EA5D6; customer-app acceptance continuation of RADD and LAG; no new mobile build",
+      "dataSource": "users.branch_id, reward_entries, reward_entry_details, business_operation_results, audit_events, authenticated rewards.summary; actual iOS screen",
+      "securityControl": "Existing Admin session with recent verification; exact public ID; persistent operation UUID; no direct SQL, credential reset, session impersonation or extra positive award. Customer session must be GY.",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/rewards.ts",
+        "apps/mobile/EasyRewards.tsx"
+      ],
+      "testFiles": [
+        "scripts/test-gy-reward-points.mjs",
+        "tests/gy-reward-test-evidence.test.ts",
+        "tests/admin-reward-points.test.ts"
+      ],
+      "evidence": [
+        "docs/gy-reward-test/evidence/admin-addition.json",
+        "docs/gy-reward-test/evidence/admin-credit-test.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "negativeTests": [
+        "RADD-GUARDS",
+        "RADD-REPLAY"
+      ],
+      "acceptanceGate": "GYR-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual demo100-point award committed, exact audit matched, same-key replay returned original entry and balance; other rewards and approvals/settings/finance unchanged.",
+      "outstandingWork": "None for this backend acceptance step.",
+      "uiReference": "GY reward addition and customer app acceptance —27 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/admin/settings",
+        "/rewards"
+      ],
+      "testResult": "PASS — historical executed evidence retained; Actual demo100-point award committed, exact audit matched, same-key replay returned original entry and balance; other rewards and approvals/settings/finance unchanged.",
+      "testIds": [
+        "RADD-GUARDS",
+        "RADD-REPLAY"
+      ],
+      "negativeTestDescriptions": [
+        "Existing RADD permission and duplicate-operation controls; actual same-key replay planned"
+      ]
+    },
+    {
+      "id": "GYR-03",
+      "requirement": "At user request, verify a saved demo customer receives a separate100-point test award and sees the authenticated updated balance and activity in the iOS app",
+      "critical": false,
+      "priority": "P1",
+      "scope": "Existing Vercel demo, public customer EGC-F67BF504D0CE49B8A9C4ADD61A1EA5D6; customer-app acceptance continuation of RADD and LAG; no new mobile build; user replaced GY native sign-in with a saved alternate customer because GY password is unavailable",
+      "dataSource": "users.branch_id, reward_entries, reward_entry_details, business_operation_results, audit_events, authenticated rewards.summary; actual iOS screen",
+      "securityControl": "Existing Admin session with recent verification; exact public ID; persistent operation UUID; no direct SQL, credential reset, session impersonation or extra positive award. Customer session must be GY.",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/rewards.ts",
+        "apps/mobile/EasyRewards.tsx"
+      ],
+      "testFiles": [
+        "scripts/test-gy-reward-points.mjs",
+        "tests/gy-reward-test-evidence.test.ts",
+        "scripts/test-demo-customer-reward-app.mjs"
+      ],
+      "evidence": [
+        "docs/gy-reward-test/evidence/admin-addition.json",
+        "docs/gy-reward-test/evidence/admin-credit-test.txt",
+        "docs/gy-reward-test/evidence/demo-customer-api.json",
+        "docs/gy-reward-test/evidence/demo-credit-test.txt",
+        "docs/gy-reward-test/evidence/customer-app.json",
+        "docs/gy-reward-test/evidence/customer-before.jpg",
+        "docs/gy-reward-test/evidence/customer-after.jpg",
+        "docs/gy-reward-test/evidence/customer-history.jpg",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
+      ],
+      "negativeTests": [
+        "Existing RADD permission and duplicate-operation controls; actual same-key replay planned"
+      ],
+      "acceptanceGate": "GYR-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "User-approved alternate Demo QA10Nov customer authenticated against its own me/rewards.summary; native app observed0→100afterRefresh rewards and+100history. Actual GY native visibility is not claimed.",
+      "outstandingWork": "None within the user-amended acceptance scope.",
+      "originalCriterion": "Confirm the exact GY customer account sees the new balance and award in the iOS app",
+      "acceptanceCustomerPublicId": "EGC-220192AEC484443DA911B3640A49619B",
+      "uiReference": "GY reward addition and customer app acceptance —27 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/admin/settings",
+        "/rewards"
+      ],
+      "testResult": "PASS — historical executed evidence retained; User-approved alternate Demo QA10Nov customer authenticated against its own me/rewards.summary; native app observed0→100afterRefresh rewards and+100history. Actual GY native visibility is not claimed.",
+      "testIds": [
+        "GYR-APP"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "GYR-G01",
+      "status": "PASS",
+      "reason": "Executed actual shared-demo audit/ledger/replay evidence"
+    },
+    {
+      "id": "GYR-G02",
+      "status": "PASS",
+      "reason": "Executed actual shared-demo audit/ledger/replay evidence"
+    },
+    {
+      "id": "GYR-G03",
+      "status": "PASS",
+      "reason": "Actual alternate-customer iOS before/after balance and history observed and matched to its authenticated API and immutable entry."
+    }
+  ],
+  "coverage": {
+    "total": 3,
+    "verified": 3,
+    "criticalTotal": 2,
+    "criticalVerified": 2,
+    "excluded": 0,
+    "totalGates": 3,
+    "verifiedGates": 3
+  },
+  "productionDecision": "Existing production NO-GO and provider/native/import/retain-all holds unchanged. This is an explicitly authorised demo points test, not programme activation.",
+  "changeLog": [
+    {
+      "date": "2026-11-27",
+      "change": "User requested actual GY award and customer-app balance verification after Lagos assignment. Use100points from prior demo example, label synthetic, keep one persistent operation reference."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "Actual GY award100 committed with persistent UUIDe1003af1-b7b2-47f9-9ca9-e3d61a38b1b9; balance0→100. One audit, same-key replay no duplicate, other customer rewards/approvals/settings/finance unchanged. iOS sign-in requested; native gate remains pending."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "User: \"Use a different customer because I do not have her password\". Preserve actual GY100-point credit and its audit. GYR-03 now verifies a separately labelled100-point award and actual native visibility using an existing saved demo customer. Original GY-device criterion retained here as historical scope and is not claimed verified."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "Alternate demo customer EGC-220192AEC484443DA911B3640A49619B credited separately100points with one audit/idempotent replay. Its authenticated own summary and actual iOS screen show0→100and+100history after refresh. GY remains backend-verified100points; no GY-device claim or new binary."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
+    }
+  ],
+  "validationEvidence": "docs/gy-reward-test/evidence/traceability-tests.txt"
+}

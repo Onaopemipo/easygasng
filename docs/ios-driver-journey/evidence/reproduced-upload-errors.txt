@@ -1,0 +1,10 @@
+Observed in the disposable QA Expo Go runtime, through Metro native logs during actual iOS synchronisation.
+
+Before transport repair:
+WARN QA_UPLOAD_FAILURE Error: Unsupported FormDataPart implementation
+WARN QA_QUEUE_FAILURE Error: Unsupported FormDataPart implementation
+
+During the rejected File-slice approach, subsequently removed:
+WARN QA_QUEUE_FAILURE Error: Creating blobs from 'ArrayBuffer' and 'ArrayBufferView' are not supported
+
+The final implementation sends Expo File directly, without a URI-shaped object or slice. Final native readback contains media503 followed by media200 and driver.complete200. These are retained diagnostic observations, not passing test results or production-device evidence.

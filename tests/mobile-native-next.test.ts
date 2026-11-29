@@ -25,7 +25,7 @@ after(() => fs.rm(tmp, { recursive: true, force: true }));
 await build({
   stdin: {
     contents:
-      "export {ContextSheet} from './apps/mobile/ContextSheet';export {GuestNextAccount} from './apps/mobile/AccountHub';export {NativeForm} from './apps/mobile/Workflows';export * from './apps/mobile/HostedPayment';export * from './apps/mobile/CustomerCheckoutDraft';export * from './apps/mobile/MobileNextUI';export * from './apps/mobile/FinanceOverview';export * from './apps/mobile/MobileNextCatalogue';export * from './apps/mobile/MobileNextWorkspaces';export * from './apps/mobile/MobileNextFieldWork';export {default as CustomerHome} from './apps/mobile/CustomerHome';export {default as CombinedCheckout} from './apps/mobile/CombinedCheckout';export {default as GasOrder} from './apps/mobile/GasOrder';export * as host from './tests/helpers/mobile-next-hosts';",
+      "export {ContextSheet} from './apps/mobile/ContextSheet';export {GuestNextAccount} from './apps/mobile/AccountHub';export {NativeForm} from './apps/mobile/Workflows';export * from './apps/mobile/HostedPayment';export * from './apps/mobile/CustomerCheckoutDraft';export * from './apps/mobile/MobileNextUI';export * from './apps/mobile/FinanceOverview';export * from './apps/mobile/MobileNextCatalogue';export * from './apps/mobile/MobileNextWorkspaces';export * from './apps/mobile/MobileNextFieldWork';export {default as MobileNextOrders} from './apps/mobile/MobileNextOrders';export {default as CustomerHome} from './apps/mobile/CustomerHome';export {default as CombinedCheckout} from './apps/mobile/CombinedCheckout';export {default as GasOrder} from './apps/mobile/GasOrder';export * as host from './tests/helpers/mobile-next-hosts';",
     resolveDir: process.cwd(),
     loader: "tsx",
   },
@@ -43,6 +43,7 @@ await build({
           path: req.resolve(a.path),
           external: true,
         }));
+        b.onResolve({filter:/^react-native-maps$/},()=>({path:"react-native-maps",external:true}));
         b.onResolve({ filter: /^react-native-svg$/ }, () => ({
           path: path.resolve("tests/helpers/native-svg-host.tsx"),
         }));
@@ -333,6 +334,7 @@ test("NXT-REAL-CHECKOUT: actual native form and bearer routes quote physical pro
           name: user.name,
           phone: "08012345678",
           street: "12 Synthetic Street",
+          deliveryPin:{latitude:6.45,longitude:3.46,confirmed:true,addressKey:"12 synthetic street|lekki"},
         },
         locationId: location.id,
         date: new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10),
@@ -647,6 +649,7 @@ test("NXT-GAS-CHECKOUT: the actual three-step native refill uses current catalog
           name: user.name,
           phone: "08012345678",
           street: "12 Synthetic Street",
+          deliveryPin:{latitude:6.45,longitude:3.46,confirmed:true,addressKey:"12 synthetic street|lekki"},
         },
         locationId: area.id,
         date: new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10),
@@ -1098,4 +1101,17 @@ test("NXT-ANDROID-KEYBOARD: focused sheets allocate height above the Android key
   } finally {
     m.host.Platform.OS = original;
   }
+});
+
+test("SEAM-REPEAT-NATIVE: actual Order again action opens a fresh checkout beside an old receipt, retains quantities/contact and requires a new delivery date",async()=>{
+ const f=await fixture();let tree:any;try{
+ m.host.storage.clear();m.host.files.clear();const o=await f.make();await f.db.query("UPDATE orders SET status='cancelled' WHERE id=$1",[o.id]);
+ const tasks:Promise<any>[]=[];const api=(endpoint:string,d?:any)=>{const [a,q]=endpoint.split('?');const task=f.call('customer',a,d??Object.fromEntries(new URLSearchParams(q)));tasks.push(task);return task;};const drain=async()=>{for(let n=0;n<4;n++)await act(async()=>{await Promise.allSettled(tasks.splice(0));});};const orders=await api('orders'),user={id:f.actors.customer.id,role:'customer',name:'Synthetic customer'};let draft:any;
+ tree=await mount(m.MobileNextOrders,{orders,user,selectedId:o.id,onSelect(){},api,origin:'http://127.0.0.1:3003',token:null,navigate(){},reload(){},onRepeat(d:any){draft=d;}});
+ await click(tree,'Order again');await drain();assert.equal(draft.repeat,true);assert.equal(draft.date,'');assert.equal(draft.window,'');assert.equal(draft.items[0].productId,'hose');
+ await act(async()=>tree.unmount());tree=null;await m.saveCheckoutDraft({userId:user.id,order:o});const gas=await api('gas.catalogue');
+ tree=await mount(m.GasOrder,{api,user,initialDraft:draft,gasEnabled:false,cart:draft.items,catalogue:{gas,products:[{id:'hose',category:'Accessories',price_kobo:350000}]},done(){},viewServices(){}});await drain();
+ assert.match(text(tree),/Where should/);assert(!text(tree).includes(o.reference));assert.match(text(tree),/Choose date/);
+ assert.equal(tree.root.findAllByType('TextInput').find((x:any)=>x.props.accessibilityLabel==='Street address').props.value,draft.address.street);
+ }finally{if(tree)await act(async()=>tree.unmount());await f.db.close?.();}
 });

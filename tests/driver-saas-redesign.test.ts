@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import { reviewedBlockerSourceHash } from "../scripts/lib/reviewed-blocker-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -81,14 +82,14 @@ test("DRVS-NEXT: the next card only selects current assigned attempts, prioritis
     ]),
     null,
   );
-  assert.equal(driverNextAction(row("new")), "Review assignment");
+  assert.equal(driverNextAction(row("new")), "Accept order");
   assert.equal(
     driverNextAction(row("ack"), "acknowledged"),
-    "Review pickup requirements",
+    "Start delivery",
   );
   assert.equal(
     driverNextAction(row("arrival", "out_for_delivery", "arrived")),
-    "Review handover requirements",
+    "Record supply and photo",
   );
   assert.deepEqual(
     driverAssignmentSummary({
@@ -183,13 +184,13 @@ test("DRVS-PRESERVED: historical business baselines retain explicitly reviewed n
       createHash("sha256")
         .update(await readFile(file))
         .digest("hex"),
-      await reviewedBlockerSourceHash(file, device.files[file] ?? authority.files[file] ?? nativeText.files[file] ?? nativeLogo.files[file] ?? settingsAcceptance.files[file] ?? adminSettingsContinuation.files[file] ?? categoryContinuation.files[file] ?? walletContinuation.files[file] ?? settingsContinuation.files[file] ?? nativeContinuation.files[file] ?? auditContinuations.files[file] ?? lpgContinuation.files[file] ?? serviceContinuation.files[file] ?? technicianContinuation.files[file] ?? notificationCorrection.files[file] ?? hash),
+      await reviewedCurrentSourceHash(file, await reviewedBlockerSourceHash(file, device.files[file] ?? authority.files[file] ?? nativeText.files[file] ?? nativeLogo.files[file] ?? settingsAcceptance.files[file] ?? adminSettingsContinuation.files[file] ?? categoryContinuation.files[file] ?? walletContinuation.files[file] ?? settingsContinuation.files[file] ?? nativeContinuation.files[file] ?? auditContinuations.files[file] ?? lpgContinuation.files[file] ?? serviceContinuation.files[file] ?? technicianContinuation.files[file] ?? notificationCorrection.files[file] ?? hash)),
       file,
     );
   }
   for (const [file, hash] of Object.entries(notificationCorrection.files))
-    assert.equal(createHash("sha256").update(await readFile(file)).digest("hex"), await reviewedBlockerSourceHash(file, device.files[file] ?? authority.files[file] ?? nativeText.files[file] ?? nativeLogo.files[file] ?? settingsAcceptance.files[file] ?? adminSettingsContinuation.files[file] ?? categoryContinuation.files[file] ?? walletContinuation.files[file] ?? settingsContinuation.files[file] ?? auditContinuations.files[file] ?? lpgContinuation.files[file] ?? serviceContinuation.files[file] ?? technicianContinuation.files[file] ?? hash), file);
+    assert.equal(createHash("sha256").update(await readFile(file)).digest("hex"), await reviewedCurrentSourceHash(file, await reviewedBlockerSourceHash(file, device.files[file] ?? authority.files[file] ?? nativeText.files[file] ?? nativeLogo.files[file] ?? settingsAcceptance.files[file] ?? adminSettingsContinuation.files[file] ?? categoryContinuation.files[file] ?? walletContinuation.files[file] ?? settingsContinuation.files[file] ?? auditContinuations.files[file] ?? lpgContinuation.files[file] ?? serviceContinuation.files[file] ?? technicianContinuation.files[file] ?? hash)), file);
   for (const [file, hash] of Object.entries(technicianContinuation.files))
-    assert.equal(createHash("sha256").update(await readFile(file)).digest("hex"), await reviewedBlockerSourceHash(file, device.files[file] ?? authority.files[file] ?? nativeText.files[file] ?? nativeLogo.files[file] ?? settingsAcceptance.files[file] ?? adminSettingsContinuation.files[file] ?? categoryContinuation.files[file] ?? walletContinuation.files[file] ?? settingsContinuation.files[file] ?? auditContinuations.files[file] ?? lpgContinuation.files[file] ?? serviceContinuation.files[file] ?? hash), file);
+    assert.equal(createHash("sha256").update(await readFile(file)).digest("hex"), await reviewedCurrentSourceHash(file, await reviewedBlockerSourceHash(file, device.files[file] ?? authority.files[file] ?? nativeText.files[file] ?? nativeLogo.files[file] ?? settingsAcceptance.files[file] ?? adminSettingsContinuation.files[file] ?? categoryContinuation.files[file] ?? walletContinuation.files[file] ?? settingsContinuation.files[file] ?? auditContinuations.files[file] ?? lpgContinuation.files[file] ?? serviceContinuation.files[file] ?? hash)), file);
 });
 

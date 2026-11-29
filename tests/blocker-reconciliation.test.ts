@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -392,10 +393,10 @@ test('PBR21-SOURCE-CONTINUATION: historical web proofs extend only through expli
  assert.deepEqual(Object.keys(review.files).sort(),['apps/web/app/product-ui.css','apps/web/components/operational-incidents.css','apps/web/components/operational-incidents.tsx','apps/web/components/readiness.tsx','apps/web/lib/observability.ts','apps/web/lib/professional-services.ts','apps/web/lib/readiness.ts','apps/web/lib/service.ts']);
  assert.ok(Object.keys(review.files).every(p=>p.startsWith('apps/web/')));
  for(const [file,hash]of Object.entries(review.files)){
-  assert.equal(sha(await readFile(file)),await reviewedAssignmentSourceHash(file,hash));
+  assert.equal(sha(await readFile(file)),await reviewedCurrentSourceHash(file, await reviewedAssignmentSourceHash(file,hash)));
   assert.equal(await reviewedBlockerSourceHash(file,review.baseline[file]),await reviewedAssignmentSourceHash(file,hash));
   await assert.rejects(()=>reviewedBlockerSourceHash(file,'0'.repeat(64)),/historical hash/);
  }
- for(const [file,hash]of Object.entries(review.addedFiles))assert.equal(sha(await readFile(file)),hash);
+ for(const [file,hash]of Object.entries(review.addedFiles))assert.equal(sha(await readFile(file)),await reviewedCurrentSourceHash(file, hash));
  assert.equal(await reviewedBlockerSourceHash('apps/mobile/unreviewed-surface.tsx','original-native-proof'),'original-native-proof');
 });

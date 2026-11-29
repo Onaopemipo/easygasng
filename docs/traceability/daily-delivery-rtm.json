@@ -11,7 +11,7 @@
       "route": [
         "/admin/deliveries",
         "/api/daily.*",
-        "Driver \u2192 Deliveries"
+        "Driver → Deliveries"
       ],
       "implementationFiles": [
         "apps/web/lib/daily-delivery.ts",
@@ -36,19 +36,14 @@
         "DAY08",
         "DAY-UI-SETUP",
         "DAY-MODAL-SETUP",
-        "DAY-PG concurrent attach"
+        "DAY-PG",
+        "DAY03",
+        "DAY05"
       ],
       "negativeTests": [
-        "Wrong role/driver/branch",
-        "Explicit privilege denial",
-        "Stale version",
-        "Mismatching or invalid weights",
-        "Premature/missing photo",
-        "Duplicate requests",
-        "Manager variance cannot impersonate Admin",
-        "Driver cannot bypass office close",
-        "Forced RLS denies a non-server reader even with SELECT",
-        "Server cannot update immutable readings"
+        "DAY03",
+        "DAY05",
+        "DAY-PG"
       ],
       "evidence": [
         "docs/daily-delivery/evidence/daily-tests.txt",
@@ -91,12 +86,26 @@
         "docs/daily-delivery/evidence/start-day-fix/deployment.json",
         "docs/daily-delivery/evidence/start-day-fix/build.txt",
         "docs/daily-delivery/evidence/start-day-fix/root-types.txt",
-        "docs/daily-delivery/evidence/start-day-fix/root-tests.txt"
+        "docs/daily-delivery/evidence/start-day-fix/root-tests.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "DAY-G-01",
       "status": "VERIFIED_COMPLETE",
       "reason": "Start Day capacity is visible and validated in kg; assigned orders are prioritised.20 focused renderer/workflow tests, real PostgreSQL concurrent recovery/RLS,22 legacy regressions and17 shared-workspace tests pass. Stable demo505-file source match; actual affected order recovered through canonical Admin UI with modal open and Awaiting driver start.",
-      "outstandingWork": "None within bounded startup/reservation repair; actual driver supply must be measured by the driver."
+      "outstandingWork": "None within bounded startup/reservation repair; actual driver supply must be measured by the driver.",
+      "testResult": "PASS — historical executed evidence retained; Start Day capacity is visible and validated in kg; assigned orders are prioritised.20 focused renderer/workflow tests, real PostgreSQL concurrent recovery/RLS,22 legacy regressions and17 shared-workspace tests pass. Stable demo505-file source match; actual affected order recovered through canonical Admin UI with modal open and Awaiting driver start.",
+      "negativeTestDescriptions": [
+        "Wrong role/driver/branch",
+        "Explicit privilege denial",
+        "Stale version",
+        "Mismatching or invalid weights",
+        "Premature/missing photo",
+        "Duplicate requests",
+        "Manager variance cannot impersonate Admin",
+        "Driver cannot bypass office close",
+        "Forced RLS denies a non-server reader even with SELECT",
+        "Server cannot update immutable readings"
+      ]
     },
     {
       "id": "DAY-02",
@@ -107,7 +116,7 @@
       "route": [
         "/admin/deliveries",
         "/api/daily.*",
-        "Driver \u2192 Deliveries"
+        "Driver → Deliveries"
       ],
       "implementationFiles": [
         "apps/web/lib/tanker-orders.ts",
@@ -135,19 +144,14 @@
         "DAY08",
         "DAY-UI-SETUP",
         "DAY-MODAL-SETUP",
-        "DAY-PG concurrent attach"
+        "DAY-PG",
+        "DAY03",
+        "DAY05"
       ],
       "negativeTests": [
-        "Wrong role/driver/branch",
-        "Explicit privilege denial",
-        "Stale version",
-        "Mismatching or invalid weights",
-        "Premature/missing photo",
-        "Duplicate requests",
-        "Manager variance cannot impersonate Admin",
-        "Driver cannot bypass office close",
-        "Forced RLS denies a non-server reader even with SELECT",
-        "Server cannot update immutable readings"
+        "DAY03",
+        "DAY05",
+        "DAY-PG"
       ],
       "evidence": [
         "docs/daily-delivery/evidence/daily-tests.txt",
@@ -190,12 +194,26 @@
         "docs/daily-delivery/evidence/start-day-fix/deployment.json",
         "docs/daily-delivery/evidence/start-day-fix/build.txt",
         "docs/daily-delivery/evidence/start-day-fix/root-types.txt",
-        "docs/daily-delivery/evidence/start-day-fix/root-tests.txt"
+        "docs/daily-delivery/evidence/start-day-fix/root-tests.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "DAY-G-02",
       "status": "VERIFIED_COMPLETE",
       "reason": "Executed service, renderer, PostgreSQL security/concurrency and existing-flow regressions pass. Actual physical/native-device acceptance remains separate.",
-      "outstandingWork": "None within the bounded server workflow; actual business measurements and production acceptance are not fabricated."
+      "outstandingWork": "None within the bounded server workflow; actual business measurements and production acceptance are not fabricated.",
+      "testResult": "PASS — historical executed evidence retained; Executed service, renderer, PostgreSQL security/concurrency and existing-flow regressions pass. Actual physical/native-device acceptance remains separate.",
+      "negativeTestDescriptions": [
+        "Wrong role/driver/branch",
+        "Explicit privilege denial",
+        "Stale version",
+        "Mismatching or invalid weights",
+        "Premature/missing photo",
+        "Duplicate requests",
+        "Manager variance cannot impersonate Admin",
+        "Driver cannot bypass office close",
+        "Forced RLS denies a non-server reader even with SELECT",
+        "Server cannot update immutable readings"
+      ]
     },
     {
       "id": "DAY-03",
@@ -206,7 +224,7 @@
       "route": [
         "/admin/deliveries",
         "/api/daily.*",
-        "Driver \u2192 Deliveries"
+        "Driver → Deliveries"
       ],
       "implementationFiles": [
         "apps/web/lib/daily-delivery.ts",
@@ -230,19 +248,14 @@
         "DAY01",
         "DAY05",
         "DDI-PHOTO01",
-        "Browser real private PNG upload"
+        "Browser",
+        "DAY03",
+        "DAY-PG"
       ],
       "negativeTests": [
-        "Wrong role/driver/branch",
-        "Explicit privilege denial",
-        "Stale version",
-        "Mismatching or invalid weights",
-        "Premature/missing photo",
-        "Duplicate requests",
-        "Manager variance cannot impersonate Admin",
-        "Driver cannot bypass office close",
-        "Forced RLS denies a non-server reader even with SELECT",
-        "Server cannot update immutable readings"
+        "DAY03",
+        "DAY05",
+        "DAY-PG"
       ],
       "evidence": [
         "docs/daily-delivery/evidence/daily-tests.txt",
@@ -271,12 +284,27 @@
         "docs/daily-delivery/evidence/root-mobile-types.txt",
         "docs/daily-delivery/evidence/root-workflow-tests.txt",
         "docs/daily-delivery/evidence/final-hosted-verification.txt",
-        "docs/daily-delivery/evidence/root-daily-final-tests.txt"
+        "docs/daily-delivery/evidence/root-daily-final-tests.txt",
+        "docs/settings-simple-20261129/security-regressions.txt",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
       ],
       "acceptanceGate": "DAY-G-03",
       "status": "VERIFIED_COMPLETE",
       "reason": "Executed service, renderer, PostgreSQL security/concurrency and existing-flow regressions pass. Actual physical/native-device acceptance remains separate.",
-      "outstandingWork": "None within the bounded server workflow; actual business measurements and production acceptance are not fabricated."
+      "outstandingWork": "None within the bounded server workflow; actual business measurements and production acceptance are not fabricated.",
+      "testResult": "PASS — historical executed evidence retained; Executed service, renderer, PostgreSQL security/concurrency and existing-flow regressions pass. Actual physical/native-device acceptance remains separate.",
+      "negativeTestDescriptions": [
+        "Wrong role/driver/branch",
+        "Explicit privilege denial",
+        "Stale version",
+        "Mismatching or invalid weights",
+        "Premature/missing photo",
+        "Duplicate requests",
+        "Manager variance cannot impersonate Admin",
+        "Driver cannot bypass office close",
+        "Forced RLS denies a non-server reader even with SELECT",
+        "Server cannot update immutable readings"
+      ]
     },
     {
       "id": "DAY-04",
@@ -287,7 +315,7 @@
       "route": [
         "/admin/deliveries",
         "/api/daily.*",
-        "Driver \u2192 Deliveries"
+        "Driver → Deliveries"
       ],
       "implementationFiles": [
         "apps/web/lib/daily-delivery.ts",
@@ -307,19 +335,13 @@
         "DAY02",
         "DAY03",
         "DAY05",
-        "DAY06"
+        "DAY06",
+        "DAY-PG"
       ],
       "negativeTests": [
-        "Wrong role/driver/branch",
-        "Explicit privilege denial",
-        "Stale version",
-        "Mismatching or invalid weights",
-        "Premature/missing photo",
-        "Duplicate requests",
-        "Manager variance cannot impersonate Admin",
-        "Driver cannot bypass office close",
-        "Forced RLS denies a non-server reader even with SELECT",
-        "Server cannot update immutable readings"
+        "DAY03",
+        "DAY05",
+        "DAY-PG"
       ],
       "evidence": [
         "docs/daily-delivery/evidence/daily-tests.txt",
@@ -348,12 +370,26 @@
         "docs/daily-delivery/evidence/root-mobile-types.txt",
         "docs/daily-delivery/evidence/root-workflow-tests.txt",
         "docs/daily-delivery/evidence/final-hosted-verification.txt",
-        "docs/daily-delivery/evidence/root-daily-final-tests.txt"
+        "docs/daily-delivery/evidence/root-daily-final-tests.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "DAY-G-04",
       "status": "VERIFIED_COMPLETE",
       "reason": "Executed service, renderer, PostgreSQL security/concurrency and existing-flow regressions pass. Actual physical/native-device acceptance remains separate.",
-      "outstandingWork": "None within the bounded server workflow; actual business measurements and production acceptance are not fabricated."
+      "outstandingWork": "None within the bounded server workflow; actual business measurements and production acceptance are not fabricated.",
+      "testResult": "PASS — historical executed evidence retained; Executed service, renderer, PostgreSQL security/concurrency and existing-flow regressions pass. Actual physical/native-device acceptance remains separate.",
+      "negativeTestDescriptions": [
+        "Wrong role/driver/branch",
+        "Explicit privilege denial",
+        "Stale version",
+        "Mismatching or invalid weights",
+        "Premature/missing photo",
+        "Duplicate requests",
+        "Manager variance cannot impersonate Admin",
+        "Driver cannot bypass office close",
+        "Forced RLS denies a non-server reader even with SELECT",
+        "Server cannot update immutable readings"
+      ]
     },
     {
       "id": "DAY-05",
@@ -364,7 +400,7 @@
       "route": [
         "/admin/deliveries",
         "/api/daily.*",
-        "Driver \u2192 Deliveries"
+        "Driver → Deliveries"
       ],
       "implementationFiles": [
         "apps/web/components/daily-delivery.tsx",
@@ -401,12 +437,12 @@
       "testIds": [
         "DAY-UI",
         "DAY-MODAL",
-        "DAY-UI live day refresh",
+        "DAY-UI",
         "DAY07",
         "DAY08",
         "DAY-UI-SETUP",
         "DAY-MODAL-SETUP",
-        "DAY-PG concurrent attach",
+        "DAY-PG",
         "DIO-01",
         "DIO-02",
         "DIO-03",
@@ -485,8 +521,9 @@
       ],
       "acceptanceGate": "DAY-G-05",
       "status": "PARTIAL",
-      "reason": "Full Expo Go/iOS26.5 daily acceptance\u2192direct departure\u2192arrival\u2192scale\u2192consented gallery photo\u2192503 retry\u2192server-confirmed completion verified, with zero meter/load records or calls. Native Work/Home/vehicle views corrected; same-version office allocation refresh unlocks departure. Parent remains partial solely for physical camera/new signed-device and offline acceptance.",
-      "outstandingWork": "Physical iOS/Android camera/scale acceptance; full offline scale/photo queueing remains unverified and scale saves need connectivity. No new signed/TestFlight binary requested or built."
+      "reason": "Full Expo Go/iOS26.5 daily acceptance→direct departure→arrival→scale→consented gallery photo→503 retry→server-confirmed completion verified, with zero meter/load records or calls. Native Work/Home/vehicle views corrected; same-version office allocation refresh unlocks departure. Parent remains partial solely for physical camera/new signed-device and offline acceptance.",
+      "outstandingWork": "Physical iOS/Android camera/scale acceptance; full offline scale/photo queueing remains unverified and scale saves need connectivity. No new signed/TestFlight binary requested or built.",
+      "testResult": "PARTIAL — retained incomplete acceptance; Full Expo Go/iOS26.5 daily acceptance→direct departure→arrival→scale→consented gallery photo→503 retry→server-confirmed completion verified, with zero meter/load records or calls. Native Work/Home/vehicle views corrected; same-version office allocation refresh unlocks departure. Parent remains partial solely for physical camera/new signed-device and offline acceptance."
     },
     {
       "id": "DAY-06",
@@ -497,7 +534,7 @@
       "route": [
         "/admin/deliveries",
         "/api/daily.*",
-        "Driver \u2192 Deliveries"
+        "Driver → Deliveries"
       ],
       "implementationFiles": [
         "database/migrations/086_daily_delivery.sql",
@@ -527,20 +564,12 @@
         "DAY07",
         "DAY08",
         "DAY-UI-SETUP",
-        "DAY-MODAL-SETUP",
-        "DAY-PG concurrent attach"
+        "DAY-MODAL-SETUP"
       ],
       "negativeTests": [
-        "Wrong role/driver/branch",
-        "Explicit privilege denial",
-        "Stale version",
-        "Mismatching or invalid weights",
-        "Premature/missing photo",
-        "Duplicate requests",
-        "Manager variance cannot impersonate Admin",
-        "Driver cannot bypass office close",
-        "Forced RLS denies a non-server reader even with SELECT",
-        "Server cannot update immutable readings"
+        "DAY03",
+        "DAY05",
+        "DAY-PG"
       ],
       "evidence": [
         "docs/daily-delivery/evidence/daily-tests.txt",
@@ -583,12 +612,26 @@
         "docs/daily-delivery/evidence/start-day-fix/deployment.json",
         "docs/daily-delivery/evidence/start-day-fix/build.txt",
         "docs/daily-delivery/evidence/start-day-fix/root-types.txt",
-        "docs/daily-delivery/evidence/start-day-fix/root-tests.txt"
+        "docs/daily-delivery/evidence/start-day-fix/root-tests.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "DAY-G-06",
       "status": "VERIFIED_COMPLETE",
       "reason": "Executed service, renderer, PostgreSQL security/concurrency and existing-flow regressions pass. Actual physical/native-device acceptance remains separate.",
-      "outstandingWork": "None within the bounded server workflow; actual business measurements and production acceptance are not fabricated."
+      "outstandingWork": "None within the bounded server workflow; actual business measurements and production acceptance are not fabricated.",
+      "testResult": "PASS — historical executed evidence retained; Executed service, renderer, PostgreSQL security/concurrency and existing-flow regressions pass. Actual physical/native-device acceptance remains separate.",
+      "negativeTestDescriptions": [
+        "Wrong role/driver/branch",
+        "Explicit privilege denial",
+        "Stale version",
+        "Mismatching or invalid weights",
+        "Premature/missing photo",
+        "Duplicate requests",
+        "Manager variance cannot impersonate Admin",
+        "Driver cannot bypass office close",
+        "Forced RLS denies a non-server reader even with SELECT",
+        "Server cannot update immutable readings"
+      ]
     },
     {
       "id": "DAY-07",
@@ -599,7 +642,7 @@
       "route": [
         "/admin/deliveries",
         "/api/daily.*",
-        "Driver \u2192 Deliveries"
+        "Driver → Deliveries"
       ],
       "implementationFiles": [
         "docs/user-manual/daily-delivery.md",
@@ -627,7 +670,7 @@
       "testIds": [
         "DAY01",
         "DAY-PG",
-        "schema082\u2013086 gates",
+        "schema082–086",
         "PR-SCHEMA-01",
         "PR-02",
         "DAY06",
@@ -635,7 +678,7 @@
         "DAY08",
         "DAY-UI-SETUP",
         "DAY-MODAL-SETUP",
-        "DAY-PG concurrent attach"
+        "DAY-PG"
       ],
       "negativeTests": [
         "Wrong role/driver/branch",
@@ -690,12 +733,14 @@
         "docs/daily-delivery/evidence/start-day-fix/deployment.json",
         "docs/daily-delivery/evidence/start-day-fix/build.txt",
         "docs/daily-delivery/evidence/start-day-fix/root-types.txt",
-        "docs/daily-delivery/evidence/start-day-fix/root-tests.txt"
+        "docs/daily-delivery/evidence/start-day-fix/root-tests.txt",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
       ],
       "acceptanceGate": "DAY-G-07",
       "status": "VERIFIED_COMPLETE",
       "reason": "Existing schema086 supports repair without permission/schema changes. Stable demo READY,505/505 source files match runtime5545a0f. Full guide, immutable original matrices/evidence and production NO-GO retained.",
-      "outstandingWork": "No outstanding bounded release/manual work. Existing production NO-GO, actual operations/provider and signed-device gates remain separately open."
+      "outstandingWork": "No outstanding bounded release/manual work. Existing production NO-GO, actual operations/provider and signed-device gates remain separately open.",
+      "testResult": "PASS — historical executed evidence retained; Existing schema086 supports repair without permission/schema changes. Stable demo READY,505/505 source files match runtime5545a0f. Full guide, immutable original matrices/evidence and production NO-GO retained."
     }
   ],
   "gates": [
@@ -748,7 +793,7 @@
     "gates": 7,
     "gatesPassed": 6
   },
-  "productionDecision": "NO-GO \u2014 existing commercial/provider/native/import/retention holds remain",
+  "productionDecision": "NO-GO — existing commercial/provider/native/import/retention holds remain",
   "changeLog": [
     {
       "date": "2026-11-28",
@@ -784,7 +829,15 @@
     },
     {
       "date": "2026-11-28",
-      "change": "Daily native simulator journey verified against zero legacy loads/meters, including encrypted gallery upload503 retry and completion with exactly one stock debit. Removed normal Work/Home/vehicle meter/pickup/code/driver-close shortcuts, fixed stale readiness after same-version office reservation, and replaced stale acceptance/pickup labels. Focused DIO01\u201304 all verified; physical camera/signed/offline holds remain within DAY-05. No hosted business changes or new binary."
+      "change": "Daily native simulator journey verified against zero legacy loads/meters, including encrypted gallery upload503 retry and completion with exactly one stock debit. Removed normal Work/Home/vehicle meter/pickup/code/driver-close shortcuts, fixed stale readiness after same-version office reservation, and replaced stale acceptance/pickup labels. Focused DIO01–04 all verified; physical camera/signed/offline holds remain within DAY-05. No hosted business changes or new binary."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
     }
   ]
 }

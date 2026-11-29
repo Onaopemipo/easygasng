@@ -1,5 +1,5 @@
 {
-  "phase": "Default Lagos user branch \u2014 27 November 2026",
+  "phase": "Default Lagos user branch — 27 November 2026",
   "requirements": [
     {
       "id": "LAG-01",
@@ -45,16 +45,30 @@
         "docs/lagos-default/evidence/stable-hosted.json",
         "docs/lagos-default/evidence/pushed-source-tests.txt",
         "docs/lagos-default/evidence/git-push.json",
-        "docs/lagos-default/evidence/pushed-regression.txt"
+        "docs/lagos-default/evidence/pushed-regression.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "negativeTests": [
-        "LAG-REGISTER forged branch/role and inactive Lagos rejected",
-        "LAG-CREATE cross-branch Manager default rejected"
+        "LAG-REGISTER",
+        "LAG-EDIT",
+        "LAG-GUARD",
+        "LAG-OPERATOR"
       ],
       "acceptanceGate": "LAG-G01",
       "status": "VERIFIED_COMPLETE",
       "reason": "55 regression cases, actual isolated Admin UI save/reopen/default forms, guarded shared084 commit, exact490-file upload and candidate/stable hosted acceptance pass.",
-      "outstandingWork": "None within this bounded demo branch-default phase. Whole-system production holds remain."
+      "outstandingWork": "None within this bounded demo branch-default phase. Whole-system production holds remain.",
+      "testResult": "PASS — historical executed evidence retained; 55 regression cases, actual isolated Admin UI save/reopen/default forms, guarded shared084 commit, exact490-file upload and candidate/stable hosted acceptance pass.",
+      "testIds": [
+        "LAG-REGISTER",
+        "LAG-EDIT",
+        "LAG-GUARD",
+        "LAG-OPERATOR"
+      ],
+      "negativeTestDescriptions": [
+        "LAG-REGISTER forged branch/role and inactive Lagos rejected",
+        "LAG-CREATE cross-branch Manager default rejected"
+      ]
     },
     {
       "id": "LAG-02",
@@ -96,16 +110,30 @@
         "docs/lagos-default/evidence/stable-hosted.json",
         "docs/lagos-default/evidence/pushed-source-tests.txt",
         "docs/lagos-default/evidence/git-push.json",
-        "docs/lagos-default/evidence/pushed-regression.txt"
+        "docs/lagos-default/evidence/pushed-regression.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "negativeTests": [
-        "LAG-GUARD inactive Lagos aborts without false audits",
-        "LAG-OPERATOR changed target count and duplicate application abort"
+        "LAG-REGISTER",
+        "LAG-EDIT",
+        "LAG-GUARD",
+        "LAG-OPERATOR"
       ],
       "acceptanceGate": "LAG-G02",
       "status": "VERIFIED_COMPLETE",
       "reason": "55 regression cases, actual isolated Admin UI save/reopen/default forms, guarded shared084 commit, exact490-file upload and candidate/stable hosted acceptance pass.",
-      "outstandingWork": "None within this bounded demo branch-default phase. Whole-system production holds remain."
+      "outstandingWork": "None within this bounded demo branch-default phase. Whole-system production holds remain.",
+      "testResult": "PASS — historical executed evidence retained; 55 regression cases, actual isolated Admin UI save/reopen/default forms, guarded shared084 commit, exact490-file upload and candidate/stable hosted acceptance pass.",
+      "testIds": [
+        "LAG-REGISTER",
+        "LAG-EDIT",
+        "LAG-GUARD",
+        "LAG-OPERATOR"
+      ],
+      "negativeTestDescriptions": [
+        "LAG-GUARD inactive Lagos aborts without false audits",
+        "LAG-OPERATOR changed target count and duplicate application abort"
+      ]
     },
     {
       "id": "LAG-03",
@@ -149,16 +177,30 @@
         "docs/lagos-default/evidence/stable-hosted.json",
         "docs/lagos-default/evidence/pushed-source-tests.txt",
         "docs/lagos-default/evidence/git-push.json",
-        "docs/lagos-default/evidence/pushed-regression.txt"
+        "docs/lagos-default/evidence/pushed-regression.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "negativeTests": [
-        "LAG-EDIT Manager cross-branch move, inactive/unknown destination, NULL branch and staff-account edit rejected",
-        "STAFF-PRIV role/branch changes invalidate grants"
+        "LAG-REGISTER",
+        "LAG-EDIT",
+        "LAG-GUARD",
+        "LAG-OPERATOR"
       ],
       "acceptanceGate": "LAG-G03",
       "status": "VERIFIED_COMPLETE",
       "reason": "55 regression cases, actual isolated Admin UI save/reopen/default forms, guarded shared084 commit, exact490-file upload and candidate/stable hosted acceptance pass.",
-      "outstandingWork": "None within this bounded demo branch-default phase. Whole-system production holds remain."
+      "outstandingWork": "None within this bounded demo branch-default phase. Whole-system production holds remain.",
+      "testResult": "PASS — historical executed evidence retained; 55 regression cases, actual isolated Admin UI save/reopen/default forms, guarded shared084 commit, exact490-file upload and candidate/stable hosted acceptance pass.",
+      "testIds": [
+        "LAG-REGISTER",
+        "LAG-EDIT",
+        "LAG-GUARD",
+        "LAG-OPERATOR"
+      ],
+      "negativeTestDescriptions": [
+        "LAG-EDIT Manager cross-branch move, inactive/unknown destination, NULL branch and staff-account edit rejected",
+        "STAFF-PRIV role/branch changes invalidate grants"
+      ]
     },
     {
       "id": "LAG-04",
@@ -208,7 +250,9 @@
       "acceptanceGate": "LAG-G04",
       "status": "VERIFIED_COMPLETE",
       "reason": "55 regression cases, actual isolated Admin UI save/reopen/default forms, guarded shared084 commit, exact490-file upload and candidate/stable hosted acceptance pass.",
-      "outstandingWork": "None within this bounded demo branch-default phase. Whole-system production holds remain."
+      "outstandingWork": "None within this bounded demo branch-default phase. Whole-system production holds remain.",
+      "testResult": "PASS — historical executed evidence retained; 55 regression cases, actual isolated Admin UI save/reopen/default forms, guarded shared084 commit, exact490-file upload and candidate/stable hosted acceptance pass.",
+      "testIds": []
     }
   ],
   "gates": [
@@ -254,6 +298,14 @@
     {
       "date": "2026-11-27",
       "change": "User approved migration and push/deploy at action time.084 committed, six missing customer branches filled with audits and guarded data preservation. Source9951623 pushed, exact490-file candidate/stable acceptance verified. No points credited, existing branch assignments retained, previous approval policies/production NO-GO and other holds unchanged."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
     }
   ],
   "coverage": {

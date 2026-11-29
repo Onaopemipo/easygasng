@@ -19,7 +19,7 @@ test(
     const url = new URL(process.env.EASYGAS_TEST_POSTGRES_URL!);
     assert(
       ["localhost", "127.0.0.1"].includes(url.hostname) &&
-        url.pathname === "/easygas_daily_qa",
+        url.pathname.startsWith("/easygas_test") && !process.env.DATABASE_URL,
     );
     const adminURL = new URL(url);
     adminURL.pathname = "/postgres";

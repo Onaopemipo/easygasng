@@ -1,0 +1,285 @@
+{
+  "phase": "Staff invitation encrypted storage configuration repair",
+  "date": "2026-11-24",
+  "baseCommit": "c3d4edb",
+  "productionDecision": "Original commercial production NO-GO, actual-import, retain-all and unrelated acceptance gates preserved. Email/provider delivery remains a separate gate.",
+  "requirements": [
+    {
+      "id": "SMSTORE-01",
+      "requirement": "Diagnose missing secure invitation storage and retain fail-closed confidentiality",
+      "priority": "P1",
+      "scope": "Existing Vercel client-demo staff invitation secure queue configuration. No plaintext fallback, real recipient invitation, SMTP/SMS/WhatsApp enablement, staff privilege activation, unrelated source publication or mobile binary.",
+      "uiReference": "Screenshot Add New Staff error: Secure messaging storage is not configured.",
+      "route": "/admin/staff -> staff.invite",
+      "implementationFiles": [
+        "apps/web/lib/accounts.ts",
+        "apps/web/lib/channel-messaging.ts",
+        "apps/web/lib/transactional-mail.ts",
+        "docs/staff-invitation-storage/README.md",
+        "docs/user-manual/authentication.md",
+        "docs/user-manual/owner-settings-complete.md"
+      ],
+      "dataSource": "Current Vercel variable metadata and encrypted-storage implementation; role-filtered owner mail/channel status and staff.manage; existing deployment source/identity.",
+      "securityControl": "AES-256-GCM retained; verify missing key and inspect/preserve existing queue before initial provisioning; secret provided over stdin and never logged; no user-shown recipient contacted; retain independent approval, active branch, password, token/temporary-password and no-privilege-on-acceptance controls.",
+      "testFiles": [
+        "tests/account-onboarding.test.ts",
+        "tests/staff-management.test.ts",
+        "tests/transactional-mail.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/staff-messaging-storage.test.ts"
+      ],
+      "testIds": [
+        "SMSTORE-FAIL-CLOSED",
+        "SMSTORE-ENCRYPTED",
+        "SMSTORE-RESEND"
+      ],
+      "negativeTests": [
+        "missing/malformed storage key rolls back",
+        "missing key cannot invalidate an existing invitation"
+      ],
+      "evidence": [
+        "docs/staff-invitation-storage/evidence/before-configuration.json",
+        "docs/staff-invitation-storage/evidence/secret-provisioned.json",
+        "docs/staff-invitation-storage/evidence/deployment.json",
+        "docs/staff-invitation-storage/evidence/storage-tests.txt",
+        "docs/staff-invitation-storage/evidence/hosted.json",
+        "docs/staff-invitation-storage/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "SMSTORE-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Missing first key provisioned as sensitive server configuration; exact published 453-file source redeployed; stable hosted synthetic queue creation/revocation and unchanged legacy metadata verified. Providers remain OFF.",
+      "testResult": "PASS: 14 focused tests, zero failures/skips; hosted secure queue, reauthentication denial, cleanup and same-source deployment passed.",
+      "outstandingWork": "No remaining work for this bounded configuration requirement. Actual SMTP delivery is separately BLOCKED in SMSTORE-05."
+    },
+    {
+      "id": "SMSTORE-02",
+      "requirement": "Configure a strong server-only key on the existing demo without rotating or exposing credentials",
+      "priority": "P1",
+      "scope": "Existing Vercel client-demo staff invitation secure queue configuration. No plaintext fallback, real recipient invitation, SMTP/SMS/WhatsApp enablement, staff privilege activation, unrelated source publication or mobile binary.",
+      "uiReference": "Screenshot Add New Staff error: Secure messaging storage is not configured.",
+      "route": "/admin/staff -> staff.invite",
+      "implementationFiles": [
+        "apps/web/lib/accounts.ts",
+        "apps/web/lib/channel-messaging.ts",
+        "apps/web/lib/transactional-mail.ts",
+        "docs/staff-invitation-storage/README.md",
+        "docs/user-manual/authentication.md",
+        "docs/user-manual/owner-settings-complete.md"
+      ],
+      "dataSource": "Current Vercel variable metadata and encrypted-storage implementation; role-filtered owner mail/channel status and staff.manage; existing deployment source/identity.",
+      "securityControl": "AES-256-GCM retained; verify missing key and inspect/preserve existing queue before initial provisioning; secret provided over stdin and never logged; no user-shown recipient contacted; retain independent approval, active branch, password, token/temporary-password and no-privilege-on-acceptance controls.",
+      "testFiles": [
+        "tests/account-onboarding.test.ts",
+        "tests/staff-management.test.ts",
+        "tests/transactional-mail.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/staff-messaging-storage.test.ts"
+      ],
+      "testIds": [
+        "SMSTORE-FAIL-CLOSED",
+        "SMSTORE-ENCRYPTED",
+        "SMSTORE-RESEND"
+      ],
+      "negativeTests": [
+        "missing/malformed storage key rolls back",
+        "missing key cannot invalidate an existing invitation"
+      ],
+      "evidence": [
+        "docs/staff-invitation-storage/evidence/before-configuration.json",
+        "docs/staff-invitation-storage/evidence/secret-provisioned.json",
+        "docs/staff-invitation-storage/evidence/deployment.json",
+        "docs/staff-invitation-storage/evidence/storage-tests.txt",
+        "docs/staff-invitation-storage/evidence/hosted.json",
+        "docs/staff-invitation-storage/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "SMSTORE-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Missing first key provisioned as sensitive server configuration; exact published 453-file source redeployed; stable hosted synthetic queue creation/revocation and unchanged legacy metadata verified. Providers remain OFF.",
+      "testResult": "PASS: 14 focused tests, zero failures/skips; hosted secure queue, reauthentication denial, cleanup and same-source deployment passed.",
+      "outstandingWork": "No remaining work for this bounded configuration requirement. Actual SMTP delivery is separately BLOCKED in SMSTORE-05."
+    },
+    {
+      "id": "SMSTORE-03",
+      "requirement": "Redeploy the unchanged published application and verify invitation queuing with safe synthetic recipients",
+      "priority": "P1",
+      "scope": "Existing Vercel client-demo staff invitation secure queue configuration. No plaintext fallback, real recipient invitation, SMTP/SMS/WhatsApp enablement, staff privilege activation, unrelated source publication or mobile binary.",
+      "uiReference": "Screenshot Add New Staff error: Secure messaging storage is not configured.",
+      "route": "/admin/staff -> staff.invite",
+      "implementationFiles": [
+        "apps/web/lib/accounts.ts",
+        "apps/web/lib/channel-messaging.ts",
+        "apps/web/lib/transactional-mail.ts",
+        "docs/staff-invitation-storage/README.md",
+        "docs/user-manual/authentication.md",
+        "docs/user-manual/owner-settings-complete.md"
+      ],
+      "dataSource": "Current Vercel variable metadata and encrypted-storage implementation; role-filtered owner mail/channel status and staff.manage; existing deployment source/identity.",
+      "securityControl": "AES-256-GCM retained; verify missing key and inspect/preserve existing queue before initial provisioning; secret provided over stdin and never logged; no user-shown recipient contacted; retain independent approval, active branch, password, token/temporary-password and no-privilege-on-acceptance controls.",
+      "testFiles": [
+        "tests/account-onboarding.test.ts",
+        "tests/staff-management.test.ts",
+        "tests/transactional-mail.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/staff-messaging-storage.test.ts"
+      ],
+      "testIds": [
+        "SMSTORE-FAIL-CLOSED",
+        "SMSTORE-ENCRYPTED",
+        "SMSTORE-RESEND"
+      ],
+      "negativeTests": [
+        "missing/malformed storage key rolls back",
+        "missing key cannot invalidate an existing invitation"
+      ],
+      "evidence": [
+        "docs/staff-invitation-storage/evidence/before-configuration.json",
+        "docs/staff-invitation-storage/evidence/secret-provisioned.json",
+        "docs/staff-invitation-storage/evidence/deployment.json",
+        "docs/staff-invitation-storage/evidence/storage-tests.txt",
+        "docs/staff-invitation-storage/evidence/hosted.json",
+        "docs/staff-invitation-storage/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "SMSTORE-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Missing first key provisioned as sensitive server configuration; exact published 453-file source redeployed; stable hosted synthetic queue creation/revocation and unchanged legacy metadata verified. Providers remain OFF.",
+      "testResult": "PASS: 14 focused tests, zero failures/skips; hosted secure queue, reauthentication denial, cleanup and same-source deployment passed.",
+      "outstandingWork": "No remaining work for this bounded configuration requirement. Actual SMTP delivery is separately BLOCKED in SMSTORE-05."
+    },
+    {
+      "id": "SMSTORE-04",
+      "requirement": "Document remaining mail delivery prerequisites and update traceability with actual evidence",
+      "priority": "P1",
+      "scope": "Existing Vercel client-demo staff invitation secure queue configuration. No plaintext fallback, real recipient invitation, SMTP/SMS/WhatsApp enablement, staff privilege activation, unrelated source publication or mobile binary.",
+      "uiReference": "Screenshot Add New Staff error: Secure messaging storage is not configured.",
+      "route": "/admin/staff -> staff.invite",
+      "implementationFiles": [
+        "apps/web/lib/accounts.ts",
+        "apps/web/lib/channel-messaging.ts",
+        "apps/web/lib/transactional-mail.ts",
+        "docs/staff-invitation-storage/README.md",
+        "docs/user-manual/authentication.md",
+        "docs/user-manual/owner-settings-complete.md"
+      ],
+      "dataSource": "Current Vercel variable metadata and encrypted-storage implementation; role-filtered owner mail/channel status and staff.manage; existing deployment source/identity.",
+      "securityControl": "AES-256-GCM retained; verify missing key and inspect/preserve existing queue before initial provisioning; secret provided over stdin and never logged; no user-shown recipient contacted; retain independent approval, active branch, password, token/temporary-password and no-privilege-on-acceptance controls.",
+      "testFiles": [
+        "tests/account-onboarding.test.ts",
+        "tests/staff-management.test.ts",
+        "tests/transactional-mail.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/staff-messaging-storage.test.ts"
+      ],
+      "testIds": [
+        "SMSTORE-FAIL-CLOSED",
+        "SMSTORE-ENCRYPTED",
+        "SMSTORE-RESEND"
+      ],
+      "negativeTests": [
+        "missing/malformed storage key rolls back",
+        "missing key cannot invalidate an existing invitation"
+      ],
+      "evidence": [
+        "docs/staff-invitation-storage/evidence/before-configuration.json",
+        "docs/staff-invitation-storage/evidence/secret-provisioned.json",
+        "docs/staff-invitation-storage/evidence/deployment.json",
+        "docs/staff-invitation-storage/evidence/storage-tests.txt",
+        "docs/staff-invitation-storage/evidence/hosted.json",
+        "docs/staff-invitation-storage/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "SMSTORE-G04",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Missing first key provisioned as sensitive server configuration; exact published 453-file source redeployed; stable hosted synthetic queue creation/revocation and unchanged legacy metadata verified. Providers remain OFF.",
+      "testResult": "PASS: 14 focused tests, zero failures/skips; hosted secure queue, reauthentication denial, cleanup and same-source deployment passed.",
+      "outstandingWork": "No remaining work for this bounded configuration requirement. Actual SMTP delivery is separately BLOCKED in SMSTORE-05."
+    },
+    {
+      "id": "SMSTORE-05",
+      "requirement": "Verify actual SMTP invitation delivery and recipient onboarding before claiming usable staff invitation email",
+      "priority": "P1",
+      "scope": "Operational follow-through retained in coverage; no real message sending is authorised by this diagnostic repair.",
+      "uiReference": "Screenshot Add New Staff error: Secure messaging storage is not configured.",
+      "route": "/admin/staff -> staff.invite",
+      "implementationFiles": [
+        "apps/web/lib/accounts.ts",
+        "apps/web/lib/channel-messaging.ts",
+        "apps/web/lib/transactional-mail.ts",
+        "docs/staff-invitation-storage/README.md",
+        "docs/user-manual/authentication.md",
+        "docs/user-manual/owner-settings-complete.md"
+      ],
+      "dataSource": "Current Vercel variable metadata and encrypted-storage implementation; role-filtered owner mail/channel status and staff.manage; existing deployment source/identity.",
+      "securityControl": "AES-256-GCM retained; verify missing key and inspect/preserve existing queue before initial provisioning; secret provided over stdin and never logged; no user-shown recipient contacted; retain independent approval, active branch, password, token/temporary-password and no-privilege-on-acceptance controls.",
+      "testFiles": [
+        "tests/account-onboarding.test.ts",
+        "tests/staff-management.test.ts",
+        "tests/transactional-mail.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/staff-messaging-storage.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/staff-invitation-storage/evidence/before-configuration.json",
+        "docs/staff-invitation-storage/evidence/secret-provisioned.json",
+        "docs/staff-invitation-storage/evidence/deployment.json",
+        "docs/staff-invitation-storage/evidence/storage-tests.txt",
+        "docs/staff-invitation-storage/evidence/hosted.json",
+        "docs/staff-invitation-storage/evidence/traceability.txt"
+      ],
+      "acceptanceGate": "SMSTORE-G05",
+      "status": "BLOCKED",
+      "reason": "No SMTP configuration; demo email sending/background jobs OFF. Actual approved-recipient delivery/acceptance not executed.",
+      "testResult": "NOT RUN: live SMTP delivery and actual recipient acceptance. Isolated transport regression tests are not provider acceptance.",
+      "outstandingWork": "Configure verified SMTP and supervised worker, review legacy queue, obtain approved recipient/send scope, then verify receipt, acceptance, password replacement and independent access approval."
+    }
+  ],
+  "gates": [
+    {
+      "id": "SMSTORE-G01",
+      "description": "Diagnose missing secure invitation storage and retain fail-closed confidentiality",
+      "status": "PASS",
+      "reason": "Missing first key provisioned as sensitive server configuration; exact published 453-file source redeployed; stable hosted synthetic queue creation/revocation and unchanged legacy metadata verified. Providers remain OFF."
+    },
+    {
+      "id": "SMSTORE-G02",
+      "description": "Configure a strong server-only key on the existing demo without rotating or exposing credentials",
+      "status": "PASS",
+      "reason": "Missing first key provisioned as sensitive server configuration; exact published 453-file source redeployed; stable hosted synthetic queue creation/revocation and unchanged legacy metadata verified. Providers remain OFF."
+    },
+    {
+      "id": "SMSTORE-G03",
+      "description": "Redeploy the unchanged published application and verify invitation queuing with safe synthetic recipients",
+      "status": "PASS",
+      "reason": "Missing first key provisioned as sensitive server configuration; exact published 453-file source redeployed; stable hosted synthetic queue creation/revocation and unchanged legacy metadata verified. Providers remain OFF."
+    },
+    {
+      "id": "SMSTORE-G04",
+      "description": "Document remaining mail delivery prerequisites and update traceability with actual evidence",
+      "status": "PASS",
+      "reason": "Missing first key provisioned as sensitive server configuration; exact published 453-file source redeployed; stable hosted synthetic queue creation/revocation and unchanged legacy metadata verified. Providers remain OFF."
+    },
+    {
+      "id": "SMSTORE-G05",
+      "description": "Verify actual SMTP invitation delivery and recipient onboarding before claiming usable staff invitation email",
+      "status": "BLOCKED",
+      "reason": "No SMTP configuration; demo email sending/background jobs OFF. Actual approved-recipient delivery/acceptance not executed."
+    }
+  ],
+  "coverage": {
+    "total": 5,
+    "verified": 4,
+    "partial": 0,
+    "blocked": 1,
+    "excluded": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-11-24",
+      "change": "Existing queue has three untouched pending emails and no staff invitations/channel groups. Status API intentionally hides bodies and Vercel sensitive database secret is non-exportable; no direct DB query performed. Provision first absent key, preserve all prior messages and leave all providers OFF; do not claim old body-format/decryption acceptance."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Four secure-storage repair requirements verified; retained actual SMTP delivery as a fifth blocked requirement, 4/5 verified. Hosted harness corrected existing ok response-field expectation; both synthetic invitations revoked and queued messages cancelled. No real recipient contacted. All existing holds preserved."
+    }
+  ]
+}

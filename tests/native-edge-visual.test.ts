@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -160,7 +161,7 @@ test("EDGE-VISUAL-PROOF: additive visual changes retain canvas and committed bas
       createHash("sha256")
         .update(await fs.readFile(file))
         .digest("hex"),
-      await reviewedNativeUxSourceHash(file, review.files[file]),
+      await reviewedCurrentSourceHash(file, await reviewedNativeUxSourceHash(file, review.files[file])),
     );
     await assert.rejects(
       () => reviewedNativeEdgeVisualSourceHash(file, "tampered"),
@@ -171,7 +172,7 @@ test("EDGE-VISUAL-PROOF: additive visual changes retain canvas and committed bas
   for (const [file, expected] of Object.entries(review.newFiles)) {
     assert.equal(
       createHash("sha256").update(await fs.readFile(file)).digest("hex"),
-      expected,
+      await reviewedCurrentSourceHash(file, expected),
     );
   }
 });

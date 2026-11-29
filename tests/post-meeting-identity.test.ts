@@ -1,3 +1,4 @@
+process.env.EASYGAS_MESSAGE_ENCRYPTION_KEY ??= "9".repeat(64);
 import { consolidatedRole } from "../packages/business-rules/src/staff-roles";
 import test from "node:test";
 import assert from "node:assert/strict";

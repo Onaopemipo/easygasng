@@ -1,5 +1,5 @@
 {
-  "phase": "Public price loading \u201428 November2026",
+  "phase": "Public price loading —28 November2026",
   "requirements": [
     {
       "id": "PLOAD-01",
@@ -47,7 +47,46 @@
         "Cache excludes user/token/quote fields",
         "Failed refresh retains figures and retry works",
         "Old quote rejected by canonical checkout without stock reservation"
-      ]
+      ],
+      "scope": "Public price loading —28 November2026",
+      "uiReference": "Public price loading —28 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        {
+          "path": "/",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Initial response plus actual browser navigation/reload price card"
+        },
+        {
+          "path": "/gas-order",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Shared full gas form price card server-rendered; bounded price rendering only"
+        },
+        {
+          "path": "/api/catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Canonical public catalogue SQL and payload test"
+        },
+        {
+          "path": "/api/gas.catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Hosted canonical branch price/fee snapshot GET"
+        },
+        {
+          "path": "/api/checkout",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Real stale-version handler denial/stock preservation and hosted unauthenticated401; no hosted purchase"
+        }
+      ],
+      "dataSource": [
+        "settings gas.price_per_kg/delivery.fee/gas.quantity_policy by branch",
+        "Server priceVersion/feeVersion/policyVersion and fetchedAt"
+      ],
+      "securityControl": "Public canonical settings only; private session/cart hydration remains separate; unavailable prices never invented.",
+      "testFiles": [
+        "tests/public-price-loading.test.ts",
+        "tests/public-price-loading-ui.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; 19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed."
     },
     {
       "id": "PLOAD-02",
@@ -95,7 +134,46 @@
         "Cache excludes user/token/quote fields",
         "Failed refresh retains figures and retry works",
         "Old quote rejected by canonical checkout without stock reservation"
-      ]
+      ],
+      "scope": "Public price loading —28 November2026",
+      "uiReference": "Public price loading —28 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        {
+          "path": "/",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Initial response plus actual browser navigation/reload price card"
+        },
+        {
+          "path": "/gas-order",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Shared full gas form price card server-rendered; bounded price rendering only"
+        },
+        {
+          "path": "/api/catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Canonical public catalogue SQL and payload test"
+        },
+        {
+          "path": "/api/gas.catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Hosted canonical branch price/fee snapshot GET"
+        },
+        {
+          "path": "/api/checkout",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Real stale-version handler denial/stock preservation and hosted unauthenticated401; no hosted purchase"
+        }
+      ],
+      "dataSource": [
+        "settings gas.price_per_kg/delivery.fee/gas.quantity_policy by branch",
+        "Server priceVersion/feeVersion/policyVersion and fetchedAt"
+      ],
+      "securityControl": "60-second freshness, monotonically versioned settings, branch isolation, bounded request, no user/session cache; authoritative quote/checkout remains.",
+      "testFiles": [
+        "tests/public-price-loading.test.ts",
+        "tests/public-price-loading-ui.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; 19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed."
     },
     {
       "id": "PLOAD-03",
@@ -131,7 +209,8 @@
         "docs/public-price-loading/evidence/reload-dom.txt",
         "docs/public-price-loading/evidence/browser-errors.json",
         "docs/public-price-loading/evidence/root-tests.txt",
-        "docs/public-price-loading/evidence/root-types.txt"
+        "docs/public-price-loading/evidence/root-types.txt",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
       ],
       "reason": "19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed.",
       "outstandingWork": "None in approved price-loading scope. Ordinary route-level page loading remains distinct from the removed repeated price spinners; no whole-app/mobile/production readiness claim.",
@@ -141,7 +220,46 @@
         "Cache excludes user/token/quote fields",
         "Failed refresh retains figures and retry works",
         "Old quote rejected by canonical checkout without stock reservation"
-      ]
+      ],
+      "scope": "Public price loading —28 November2026",
+      "uiReference": "Public price loading —28 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        {
+          "path": "/",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Initial response plus actual browser navigation/reload price card"
+        },
+        {
+          "path": "/gas-order",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Shared full gas form price card server-rendered; bounded price rendering only"
+        },
+        {
+          "path": "/api/catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Canonical public catalogue SQL and payload test"
+        },
+        {
+          "path": "/api/gas.catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Hosted canonical branch price/fee snapshot GET"
+        },
+        {
+          "path": "/api/checkout",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Real stale-version handler denial/stock preservation and hosted unauthenticated401; no hosted purchase"
+        }
+      ],
+      "dataSource": [
+        "settings gas.price_per_kg/delivery.fee/gas.quantity_policy by branch",
+        "Server priceVersion/feeVersion/policyVersion and fetchedAt"
+      ],
+      "securityControl": "Gas price/fee/policy from one scoped SQL snapshot; existing backend payment/version/coverage controls remain. No setting mutation or migration.",
+      "testFiles": [
+        "tests/public-price-loading.test.ts",
+        "tests/public-price-loading-ui.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; 19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed."
     }
   ],
   "coverage": {
@@ -159,7 +277,11 @@
   "productionDecision": "Existing production NO-GO and unrelated holds preserved",
   "changeLog": [
     "Approved scope: early single loading state for gas price/flat fee; same-branch continuity and canonical checkout verification retained.",
-    "cf0031a published to existing demo only;510 source hashes match. Actual initial HTML now includes both figures (previously absent). Navigation and reload retain the pair; browser errors0.19 targeted checks pass; root18-case mirror/type checks pass before additional test-only assertions. No settings/order/payment mutation, migration or new native binary."
+    "cf0031a published to existing demo only;510 source hashes match. Actual initial HTML now includes both figures (previously absent). Navigation and reload retain the pair; browser errors0.19 targeted checks pass; root18-case mirror/type checks pass before additional test-only assertions. No settings/order/payment mutation, migration or new native binary.",
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    }
   ],
   "routes": [
     {

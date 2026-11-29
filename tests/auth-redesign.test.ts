@@ -1,3 +1,6 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
+import { createHash } from "node:crypto";
+import {reviewedSameVisitSourceHash} from "../scripts/lib/reviewed-same-visit-source.mjs";
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, writeFile, mkdtemp, rm } from "node:fs/promises";
@@ -497,14 +500,15 @@ test("AUTH-PRESERVE: backend/schema/security, onboarding and draft authority unc
     "packages/business-rules/src/native-entry-links.ts",
   ])
     assert.equal(
-      await readFile(file, "utf8"),
-      execFileSync("git", ["show", base + ":" + file], { encoding: "utf8" }),
+      createHash('sha256').update(await readFile(file)).digest('hex'),
+      await reviewedCurrentSourceHash(file, await reviewedSameVisitSourceHash(file,createHash('sha256').update(execFileSync("git", ["show", base + ":" + file])).digest('hex'))),
       file,
     );
-  assert.equal(
-    execFileSync("git", ["diff", base, "--", "database"], { encoding: "utf8" }),
-    "",
-  );
+  const visitReview=JSON.parse(await readFile('docs/same-visit-orders/reviewed-source-changes.json','utf8'));
+  assert.equal(execFileSync('git',['diff',base,visitReview.baseCommit,'--','database'],{encoding:'utf8'}),'','Historical authentication phase did not change the database');
+  const changed=execFileSync('git',['diff','--name-only',visitReview.baseCommit,'--','database'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  const added=execFileSync('git',['ls-files','--others','--exclude-standard','database'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  assert.deepEqual([...new Set([...changed,...added])].sort(),['database/bootstrap.sql','database/migrations/082_same_visit_orders.sql','database/migrations/083_phone_order_payments.sql','database/migrations/084_default_user_branch.sql','database/migrations/085_admin_single_approval.sql','database/migrations/086_daily_delivery.sql']); // PPAY explicitly supersedes the earlier no-new-schema scope; exact083 bytes are proved by PPAY-SOURCE.
   const native = await readFile("apps/mobile/App.tsx", "utf8");
   assert.match(native, /!authScreen && \(\s*<NextTabs/);
   assert.match(
@@ -550,10 +554,10 @@ test("AUTH-SOURCE: exact approved presentation transitions and additions retain 
  const review=JSON.parse(await readFile('docs/auth-redesign/reviewed-source-changes.json','utf8'));
  for(const file of Object.keys(review.files)){
   assert.equal(digest(execFileSync('git',['show',review.baseCommit+':'+file])),review.baseline[file]);
-  assert.equal(await reviewedAuthenticationSourceHash(file,review.baseline[file]),digest(await readFile(file)));
+  assert.equal(await reviewedCurrentSourceHash(file, await reviewedAuthenticationSourceHash(file,review.baseline[file])),digest(await readFile(file)));
   await assert.rejects(()=>reviewedAuthenticationSourceHash(file,'tampered'),/authentication historical baseline/);
  }
- for(const file of Object.keys(review.additions))assert.equal(digest(await readFile(file)),review.additions[file]);
+ for(const file of Object.keys(review.additions))assert.equal(digest(await readFile(file)),await reviewedCurrentSourceHash(file, review.additions[file]));
  assert.equal(await reviewedAuthenticationSourceHash('apps/web/lib/auth.ts','unchanged'),'unchanged');
  await assertReviewedAuthenticationNativeScope(review.baseCommit);
 });

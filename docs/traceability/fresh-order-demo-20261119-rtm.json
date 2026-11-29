@@ -24,7 +24,7 @@
         "DLPG-04"
       ],
       "negativeTests": [
-        "DLPG-04: customer checkout through serial registration, qualified inspection, assigned load, actual pickup and driver handover succeeds under bulk-enabled operations"
+        "DLPG-04: historical registered cylinders stay retained while bulk load, pickup and driver refill handover succeeds"
       ],
       "evidence": [
         "docs/deployment/evidence/20261119-fresh-order/normal-checkout-regression.txt",
@@ -63,7 +63,7 @@
         "DLPG-04"
       ],
       "negativeTests": [
-        "DLPG-04: customer checkout through serial registration, qualified inspection, assigned load, actual pickup and driver handover succeeds under bulk-enabled operations"
+        "DLPG-04: historical registered cylinders stay retained while bulk load, pickup and driver refill handover succeeds"
       ],
       "evidence": [
         "docs/deployment/evidence/20261119-fresh-order/normal-checkout-regression.txt",
@@ -103,7 +103,7 @@
         "DLPG-04"
       ],
       "negativeTests": [
-        "DLPG-04: customer checkout through serial registration, qualified inspection, assigned load, actual pickup and driver handover succeeds under bulk-enabled operations"
+        "DLPG-04: historical registered cylinders stay retained while bulk load, pickup and driver refill handover succeeds"
       ],
       "evidence": [
         "docs/deployment/evidence/20261119-fresh-order/normal-checkout-regression.txt",
@@ -220,6 +220,10 @@
     {
       "date": "2026-11-19",
       "change": "User approved one-hour inspection renewal; recorded forDemo finance byindependentDemo owner,expiry06:55Lagos. Existing bulk qualifications/meter not changed in this run; dispensing/reconciliation occurred before05:11UTCexpiry. Firstnoinvoice dispensing rejection retained and resolved by normalFinanceinvoice issuance. All4 bounded requirements/3critical/4gatespass. No scope dropped or commercial/native/physical/provider gate upgraded."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "DRF user-corrected doorstep workflow supersedes historical refill registry/inspection test descriptions; stable requirement/test IDs and historical evidence retained."
     }
   ]
 }

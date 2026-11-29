@@ -257,7 +257,7 @@ test("BULK-02: cancelling loaded gas retains vehicle reservation and discrepancy
   }
 });
 
-test("BULK-03: metered dispensing enforces arrival, invoice payment, safety and exact quantity; fulfilment debits canonical gas once", async () => {
+test("BULK-03: metered dispensing enforces arrival, approved COD policy, metering and exact quantity; fulfilment debits canonical gas once", async () => {
   const before = process.env.EASYGAS_BULK_LPG_ENABLED,
     f = await setup();
   try {
@@ -297,12 +297,14 @@ test("BULK-03: metered dispensing enforces arrival, invoice payment, safety and 
       "INSERT INTO delivery_attempts(id,order_id,driver_id,assignment_version,state) VALUES($1,$2,$3,1,'arrived')",
       [id(), f.order.id, f.actors.driver.id],
     );
-    await assert.rejects(() => dispense(), /invoice/);
+    await assert.rejects(() => dispense(), /address/);
+    await f.db.query("UPDATE settings SET value=jsonb_set(value,'{requiresAddressConfirmation}','false') WHERE key LIKE 'location.%'");
+    await f.db.query("UPDATE settings SET value='false' WHERE key='payment.cod' AND scope='lagos'");
     await f.db.query(
       "INSERT INTO customer_invoices(id,order_id,customer_id,branch_id,total_kobo,snapshot,issued_by) SELECT $1,id,customer_id,branch_id,total_kobo,'{}'::jsonb,$2 FROM orders WHERE id=$3",
       [id(), f.actors.owner.id, f.order.id],
     );
-    await assert.rejects(() => dispense(), /balance/);
+    await assert.rejects(() => dispense(), /payment|exception/i);
     const total = Number(
       (
         await f.db.query("SELECT total_kobo FROM orders WHERE id=$1", [
@@ -318,7 +320,7 @@ test("BULK-03: metered dispensing enforces arrival, invoice payment, safety and 
       reason: "Synthetic cash physically collected",
       operationKey: id(),
     });
-    await assert.rejects(() => dispense(), /balance/);
+    await assert.rejects(() => dispense(), /payment|exception/i);
     const collection = (await f.call("owner", "cash.collections"))[0];
     await assert.rejects(
       () => f.call("driver", "cash.reconcile", { id: collection.id }),

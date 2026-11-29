@@ -1,0 +1,623 @@
+{
+  "phase": "Seamless ordering end-to-end",
+  "priorityOrder": [
+    "Address and map pin at checkout",
+    "Single phone-order/payment-link journey and dispatch",
+    "Driver journey and reconciliation"
+  ],
+  "requirements": [
+    {
+      "id": "SEAM-01",
+      "requirement": "Capture and explicitly confirm an address-bound map pin on web/native checkout and the private phone-order page; permission-denied/manual alternatives work.",
+      "priority": "P0",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "apps/web/components/delivery-pin-picker.tsx",
+        "apps/web/components/checkout-delivery-fields.tsx",
+        "apps/mobile/DeliveryPinPicker.tsx",
+        "apps/mobile/GasOrder.tsx"
+      ],
+      "testFiles": [
+        "tests/seamless-components.test.ts",
+        "tests/seamless-location.test.ts",
+        "tests/mobile-native-next.test.ts"
+      ],
+      "testIds": [
+        "SEAM-NATIVE-PIN",
+        "SEAM-WEB-PIN",
+        "SEAM-PIN-DATA",
+        "SEAM-ADDRESS-FIELDS"
+      ],
+      "negativeTests": [
+        "permission denial",
+        "address invalidation"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt",
+        "docs/seamless-ordering/evidence/browser-acceptance.json"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-01-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    },
+    {
+      "id": "SEAM-02",
+      "requirement": "Persist customer-confirmed pins with saved addresses and automatically create private current-order destinations; address changes invalidate pins; staff cannot impersonate customer confirmation.",
+      "priority": "P0",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Owned account_addresses.details.deliveryPin and immutable dispatch_destinations, bound to the exact current order address; scoped phone capability only offers the matching customer\u2019s saved pin.",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "apps/web/lib/customer-delivery-pin.ts",
+        "apps/web/lib/operations.ts",
+        "apps/web/lib/accounts.ts",
+        "packages/business-rules/src/checkout-delivery.ts"
+      ],
+      "testFiles": [
+        "tests/seamless-location.test.ts"
+      ],
+      "testIds": [
+        "SEAM-PIN-CHECKOUT",
+        "SEAM-PIN-PHONE",
+        "SEAM-PIN-RETURNING-PHONE",
+        "SEAM-PIN-RUNTIME"
+      ],
+      "negativeTests": [
+        "mismatched pin",
+        "legacy missing-pin"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt",
+        "docs/seamless-ordering/evidence/browser-acceptance.json"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-02-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    },
+    {
+      "id": "SEAM-03",
+      "requirement": "Returning customers use saved delivery details/pins and can order again with a fresh price/payment review; minimal profile remains inside checkout.",
+      "priority": "P1",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "apps/web/lib/accounts.ts",
+        "apps/web/components/customer-orders.tsx",
+        "apps/web/components/gas-order.tsx",
+        "apps/mobile/MobileNextOrders.tsx",
+        "apps/mobile/App.tsx",
+        "apps/mobile/GasOrder.tsx"
+      ],
+      "testFiles": [
+        "tests/seamless-journey.test.ts",
+        "tests/mobile-native-next.test.ts"
+      ],
+      "testIds": [
+        "SEAM-REPEAT",
+        "SEAM-REPEAT-NATIVE"
+      ],
+      "negativeTests": [
+        "foreign and staff",
+        "still active"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-03-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    },
+    {
+      "id": "SEAM-04",
+      "requirement": "Phone ordering guides staff through find/add customer, quantity/review and payment-link sharing with saved details and no repeated operational text.",
+      "priority": "P1",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "apps/web/components/assisted-order.tsx",
+        "apps/web/lib/assisted-ordering.ts",
+        "apps/web/components/phone-order-payment-actions.tsx",
+        "packages/business-rules/src/phone-payment-share.ts"
+      ],
+      "testFiles": [
+        "tests/seamless-components.test.ts",
+        "tests/phone-order-payment-components.test.ts",
+        "tests/seamless-journey.test.ts"
+      ],
+      "testIds": [
+        "SEAM-PRESENTATION",
+        "PPAY-STAFF-UI",
+        "SEAM-LINK-REUSE"
+      ],
+      "negativeTests": [
+        "recipient-specific"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt",
+        "docs/seamless-ordering/evidence/browser-acceptance.json"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-04-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    },
+    {
+      "id": "SEAM-05",
+      "requirement": "One private customer link confirms basic profile/address/pin then verified payment; expiry, revocation, identity and invoice/amount protections remain.",
+      "priority": "P0",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "apps/web/lib/phone-order-payments.ts",
+        "apps/web/components/phone-order-payment.tsx",
+        "apps/web/lib/customer-delivery-pin.ts"
+      ],
+      "testFiles": [
+        "tests/seamless-location.test.ts",
+        "tests/phone-order-payments.test.ts"
+      ],
+      "testIds": [
+        "SEAM-PIN-PHONE",
+        "PPAY-SECURITY",
+        "SEAM-PIN-RUNTIME"
+      ],
+      "negativeTests": [
+        "revocation",
+        "wrong@example.test"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt",
+        "docs/seamless-ordering/evidence/browser-acceptance.json"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-05-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    },
+    {
+      "id": "SEAM-06",
+      "requirement": "Every phone order is prepaid and auto-confirms only after authoritative payment; same-visit extras retain original driver and zero added delivery fee.",
+      "priority": "P0",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "apps/web/lib/phone-order-payment-state.ts",
+        "apps/web/lib/phone-order-payments.ts",
+        "apps/web/lib/same-visit-orders.ts"
+      ],
+      "testFiles": [
+        "tests/phone-order-payments.test.ts"
+      ],
+      "testIds": [
+        "PPAY-JOURNEY",
+        "PPAY-EXTRA"
+      ],
+      "negativeTests": [
+        "unpaid",
+        "same-visit"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-06-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    },
+    {
+      "id": "SEAM-07",
+      "requirement": "Business sees awaiting payment, ready to assign, on the way and needs-attention views, ready drivers first and direct actions for missing prerequisites.",
+      "priority": "P1",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "apps/web/components/dispatch-centre.tsx",
+        "apps/web/components/confirm-delivery-address.tsx",
+        "apps/web/lib/dispatch-centre.ts",
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/gas-delivery.ts"
+      ],
+      "testFiles": [
+        "tests/seamless-journey.test.ts",
+        "tests/dispatch-centre-safety.test.ts"
+      ],
+      "testIds": [
+        "SEAM-DISPATCH"
+      ],
+      "negativeTests": [
+        "coverage changed",
+        "rolls everything back"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt",
+        "docs/seamless-ordering/evidence/browser-acceptance.json"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-07-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    },
+    {
+      "id": "SEAM-08",
+      "requirement": "Driver explicitly confirms the real load and starts delivery in one atomic/idempotent action after accepting; no routine pickup/arrival prose; all dispatch/custody/role/version checks remain.",
+      "priority": "P0",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "apps/web/lib/driver-journey.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/lib/business-operation.ts",
+        "apps/mobile/DriverDeparture.tsx",
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/web/components/driver-delivery-controls.tsx"
+      ],
+      "testFiles": [
+        "tests/seamless-journey.test.ts",
+        "tests/seamless-components.test.ts"
+      ],
+      "testIds": [
+        "SEAM-DEPART-GUARDS",
+        "SEAM-DEPART-UI",
+        "SEAM-JOURNEY"
+      ],
+      "negativeTests": [
+        "missing acceptance",
+        "stale manifest",
+        "coalesces repeat presses"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt",
+        "docs/seamless-ordering/evidence/browser-acceptance.json"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-08-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    },
+    {
+      "id": "SEAM-09",
+      "requirement": "Driver journey clearly guides accept, departure, arrival, measured supply/photo and completion; exceptions require reasons and actual proof/metering/payment remain.",
+      "priority": "P0",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Prior software/demo conclusion retained in its original acceptance scope. Subsequent actual iOS acceptance found and repaired native submission, camera capability, multipart upload, retry and stale guidance defects; full simulator journey now passes. This does not override physical/signed-device holds.",
+      "implementationFiles": [
+        "packages/business-rules/src/driver-presentation.ts",
+        "packages/business-rules/src/customer-orders.ts",
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/web/components/driver-delivery-controls.tsx",
+        "apps/web/lib/driver-journey.ts",
+        "apps/mobile/BulkLPG.tsx",
+        "apps/web/components/driver-lpg-controls.tsx",
+        "apps/mobile/Workflows.tsx",
+        "apps/mobile/DriverPhoto.tsx",
+        "apps/mobile/DriverProof.tsx",
+        "apps/mobile/DriverAssignmentAlerts.tsx",
+        "apps/mobile/app.config.js"
+      ],
+      "testFiles": [
+        "tests/seamless-journey.test.ts",
+        "tests/seamless-components.test.ts",
+        "tests/mobile-native-next.test.ts",
+        "tests/ios-driver-journey.test.ts",
+        "tests/ios-driver-supply.test.ts",
+        "tests/ios-driver-queue.test.ts",
+        "tests/ios-driver-evidence.test.ts"
+      ],
+      "testIds": [
+        "SEAM-JOURNEY",
+        "SEAM-PRESENTATION",
+        "SEAM-SUPPLY-UI"
+      ],
+      "negativeTests": [
+        "post-pickup failure",
+        "unpaid phone order"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt",
+        "docs/seamless-ordering/evidence/browser-acceptance.json",
+        "docs/ios-driver-journey/evidence/final-regression.txt",
+        "docs/ios-driver-journey/evidence/evidence-validation.txt",
+        "docs/ios-driver-journey/README.md"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-09-G",
+      "outstandingWork": "Current native source and full iOS simulator journey verified. Physical iPhone camera permission/capture/retake and a new signed EasyGas build/installed TestFlight acceptance remain open under IOSDRV-06; build5 lacks these source repairs. Original provider/concurrency/production/import/retain-all gates remain unchanged.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release.",
+      "iosDriverAcceptance20261125": {
+        "scopeChange": "Expanded the prior software/component scope with actual full iOS runtime acceptance. Defects found in native operation identity, camera capability and SDK multipart transport; source repaired. Physical camera and newly signed-device acceptance remain open.",
+        "priorStatus": "VERIFIED_COMPLETE",
+        "priorTestResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+        "matrix": "docs/traceability/ios-driver-journey-rtm.json",
+        "report": "docs/ios-driver-journey/README.md",
+        "signedBuildChanged": false,
+        "testFlightVersion": "0.1.0(5) unchanged"
+      }
+    },
+    {
+      "id": "SEAM-10",
+      "requirement": "Reuse real trip/load readiness without reloading per order; retain independent receipt, physical/cash reconciliation and trip-end checks.",
+      "priority": "P0",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "apps/web/lib/dispatch-trip.ts",
+        "apps/web/lib/dispatch-vehicle.ts",
+        "apps/web/lib/bulk-lpg.ts",
+        "apps/web/lib/tanker-orders.ts"
+      ],
+      "testFiles": [
+        "tests/seamless-journey.test.ts",
+        "tests/phone-order-payments.test.ts"
+      ],
+      "testIds": [
+        "SEAM-JOURNEY",
+        "PPAY-JOURNEY",
+        "PPAY-EXTRA"
+      ],
+      "negativeTests": [
+        "reconciliation",
+        "unpaid"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-10-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    },
+    {
+      "id": "SEAM-11",
+      "requirement": "Update manuals and exact source/requirements evidence; test real web/native components and canonical journeys, publish reviewed demo changes without new native binaries.",
+      "priority": "P1",
+      "scope": "Existing EasyGas customer web/native, phone payment and Dispatch/driver workflows",
+      "uiReference": "Approved simplified flows in this conversation",
+      "route": [
+        "/gas-order",
+        "/phone-order",
+        "/admin/orders",
+        "/admin/deliveries",
+        "Expo Go customer and driver"
+      ],
+      "dataSource": "Existing scoped account_addresses/orders/dispatch_destinations, phone links, canonical payment ledger, trip/load/evidence records",
+      "securityControl": "Server role/ownership/branch/version/idempotency; explicit pin/load confirmation; payment/custody/proof/reconciliation; no forged provider or physical evidence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified within the approved software/demo scope through actual components, canonical service journeys, restricted runtime grants, browser actions and exact-source hosted checks. This does not override production/provider/physical/signed-device holds.",
+      "implementationFiles": [
+        "docs/user-manual/seamless-ordering.md",
+        "scripts/lib/reviewed-seamless-source.mjs",
+        "docs/seamless-ordering/reviewed-source-changes.json",
+        "scripts/verify-seamless-source.mjs",
+        "scripts/verify-seamless-hosted.mjs",
+        "docs/seamless-ordering/implementation-report.md"
+      ],
+      "testFiles": [
+        "tests/seamless-components.test.ts",
+        "tests/seamless-journey.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/seamless-location.test.ts",
+        "tests/mobile-native-next.test.ts"
+      ],
+      "testIds": [
+        "SEAM-JOURNEY",
+        "SEAM-PIN-RUNTIME",
+        "SEAM-REPEAT-NATIVE"
+      ],
+      "negativeTests": [
+        "synthetic final status failure"
+      ],
+      "evidence": [
+        "docs/seamless-ordering/evidence/regression-final.txt",
+        "docs/seamless-ordering/evidence/release-verification.json",
+        "docs/seamless-ordering/evidence/source-upload.txt"
+      ],
+      "testResult": "PASS \u2014 final frozen regression1356 cases:1321 passed,0 failed,35 environment-dependent skips retained; current focused and hosted checks pass.",
+      "acceptanceGate": "SEAM-11-G",
+      "outstandingWork": "No outstanding implementation work in this approved software/demo phase. Existing real-provider, independent PostgreSQL concurrency, physical and signed-device acceptance remains in its original gates;35 skipped tests remain visible.",
+      "acceptanceScope": "Reviewed client-demo web software and current native source/component/JavaScript packaging; no real provider/physical operation or new signed mobile release."
+    }
+  ],
+  "gates": [
+    {
+      "id": "SEAM-01-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-02-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-03-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-04-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-05-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-06-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-07-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-08-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-09-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-10-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    },
+    {
+      "id": "SEAM-11-G",
+      "status": "PASS",
+      "reason": "Final software acceptance and reviewed demo release verified; commercial/provider/physical/signed-device holds remain separate."
+    }
+  ],
+  "coverage": {
+    "total": 11,
+    "verified": 11,
+    "partial": 0,
+    "blocked": 0,
+    "excluded": 0,
+    "criticalTotal": 7,
+    "criticalVerified": 7,
+    "gates": 11,
+    "gatesPassed": 11
+  },
+  "holds": "Existing commercial production NO-GO, actual-import, retain-all, live provider activation and physical/signed-device acceptance remain. No new mobile binary requested.",
+  "releaseEvidence": "docs/seamless-ordering/evidence/release-verification.json"
+}

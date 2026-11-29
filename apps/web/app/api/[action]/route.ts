@@ -115,6 +115,7 @@ const reads = new Set([
   "checkout.payment-options",
   "schedules",
   "settings",
+  "settings.setup",
   "setting.history",
   "approvals",
   "inventory",

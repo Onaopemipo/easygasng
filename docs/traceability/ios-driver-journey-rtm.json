@@ -1,0 +1,323 @@
+{
+  "phase": "iOS driver journey acceptance \u2014 25 November 2026",
+  "scope": "Disposable canonical PGlite backend, real current native components and iOS Expo Go simulator; no hosted records, provider or physical fulfilment; no signed release.",
+  "requirements": [
+    {
+      "id": "IOSDRV-01",
+      "requirement": "Accept current driver assignment and progress through departure and arrival",
+      "implementationFiles": [
+        "apps/mobile/AssignmentResponseActions.tsx",
+        "apps/mobile/DriverAssignmentAlerts.tsx",
+        "apps/mobile/DriverDeparture.tsx",
+        "apps/mobile/DriverWorkspace.tsx"
+      ],
+      "dataSource": "Existing scoped orders, assignment responses, delivery attempts, bulk_lpg_loads/allocations, private delivery photos, encrypted per-user field queue",
+      "securityControl": "Canonical authenticated role/branch/assignment checks, optimistic versions, explicit consent/measurements, verified payment and current-attempt proof; no bypasses",
+      "testFiles": [
+        "tests/assignment-acceptance-components.test.ts",
+        "tests/ios-driver-evidence.test.ts"
+      ],
+      "testIds": [
+        "ACCEPT-UI-POPUP",
+        "IOSDRV-IOS-JOURNEY"
+      ],
+      "evidence": [
+        "docs/ios-driver-journey/README.md",
+        "docs/ios-driver-journey/evidence/final-regression.txt",
+        "docs/ios-driver-journey/evidence/evidence-validation.txt",
+        "docs/ios-driver-journey/evidence/verified-journey.log",
+        "docs/ios-driver-journey/evidence/verified-server-readback.json",
+        "docs/ios-driver-journey/evidence/runtime-verification.json"
+      ],
+      "acceptanceGate": "IOSDRV-G-01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied.",
+      "outstandingWork": "No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates.",
+      "priority": "P0",
+      "scope": "Current native source and disposable canonical iOS simulator acceptance; physical/signed-build gates retained separately",
+      "uiReference": "User request to test iOS driver acceptance, refill, photo upload and completion,25 November2026",
+      "route": [
+        "iOS DriverWorkspace",
+        "/api/driver.complete",
+        "/api/media"
+      ],
+      "negativeTests": [
+        "busy/double-submit lock"
+      ],
+      "testResult": "PASS \u201469 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass."
+    },
+    {
+      "id": "IOSDRV-02",
+      "requirement": "Record full metered refill with current trip custody and explicit physical attestation",
+      "implementationFiles": [
+        "apps/mobile/Workflows.tsx",
+        "apps/mobile/BulkLPG.tsx",
+        "apps/web/lib/bulk-lpg.ts",
+        "apps/web/lib/business-operation.ts"
+      ],
+      "dataSource": "Existing scoped orders, assignment responses, delivery attempts, bulk_lpg_loads/allocations, private delivery photos, encrypted per-user field queue",
+      "securityControl": "Canonical authenticated role/branch/assignment checks, optimistic versions, explicit consent/measurements, verified payment and current-attempt proof; no bypasses",
+      "testFiles": [
+        "tests/ios-driver-supply.test.ts"
+      ],
+      "testIds": [
+        "IOSDRV-SUPPLY-CANONICAL"
+      ],
+      "evidence": [
+        "docs/ios-driver-journey/README.md",
+        "docs/ios-driver-journey/evidence/final-regression.txt",
+        "docs/ios-driver-journey/evidence/evidence-validation.txt",
+        "docs/ios-driver-journey/evidence/verified-journey.log",
+        "docs/ios-driver-journey/evidence/verified-server-readback.json",
+        "docs/ios-driver-journey/evidence/runtime-verification.json"
+      ],
+      "acceptanceGate": "IOSDRV-G-02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied.",
+      "outstandingWork": "No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates.",
+      "priority": "P0",
+      "scope": "Current native source and disposable canonical iOS simulator acceptance; physical/signed-build gates retained separately",
+      "uiReference": "User request to test iOS driver acceptance, refill, photo upload and completion,25 November2026",
+      "route": [
+        "iOS DriverWorkspace",
+        "/api/driver.complete",
+        "/api/media"
+      ],
+      "negativeTests": [
+        "lost response"
+      ],
+      "testResult": "PASS \u201469 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass."
+    },
+    {
+      "id": "IOSDRV-03",
+      "requirement": "Capture consented photo and upload encrypted proof; permission, cancellation and retry handling",
+      "implementationFiles": [
+        "apps/mobile/DriverPhoto.tsx",
+        "apps/mobile/DriverProof.tsx",
+        "apps/mobile/field-queue.ts",
+        "apps/web/app/api/media/route.ts",
+        "apps/web/lib/delivery-photos.ts"
+      ],
+      "dataSource": "Existing scoped orders, assignment responses, delivery attempts, bulk_lpg_loads/allocations, private delivery photos, encrypted per-user field queue",
+      "securityControl": "Canonical authenticated role/branch/assignment checks, optimistic versions, explicit consent/measurements, verified payment and current-attempt proof; no bypasses",
+      "testFiles": [
+        "tests/ios-driver-journey.test.ts",
+        "tests/ios-driver-queue.test.ts"
+      ],
+      "testIds": [
+        "IOSDRV-PROOF-NEGATIVE",
+        "IOSDRV-PROOF-REPEAT",
+        "IOSDRV-UPLOAD-RETRY",
+        "IOSDRV-UPLOAD-ATTEMPT"
+      ],
+      "evidence": [
+        "docs/ios-driver-journey/README.md",
+        "docs/ios-driver-journey/evidence/final-regression.txt",
+        "docs/ios-driver-journey/evidence/evidence-validation.txt",
+        "docs/ios-driver-journey/evidence/verified-journey.log",
+        "docs/ios-driver-journey/evidence/verified-server-readback.json",
+        "docs/ios-driver-journey/evidence/runtime-verification.json"
+      ],
+      "acceptanceGate": "IOSDRV-G-03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied.",
+      "outstandingWork": "No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates.",
+      "priority": "P0",
+      "scope": "Current native source and disposable canonical iOS simulator acceptance; physical/signed-build gates retained separately",
+      "uiReference": "User request to test iOS driver acceptance, refill, photo upload and completion,25 November2026",
+      "route": [
+        "iOS DriverWorkspace",
+        "/api/driver.complete",
+        "/api/media"
+      ],
+      "negativeTests": [
+        "denied permission",
+        "reassigned attempts"
+      ],
+      "testResult": "PASS \u201469 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass."
+    },
+    {
+      "id": "IOSDRV-04",
+      "requirement": "Complete paid refill without customer code; reject missing supply or current-attempt proof",
+      "implementationFiles": [
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/web/lib/driver-workspace.ts",
+        "apps/web/lib/delivery.ts"
+      ],
+      "dataSource": "Existing scoped orders, assignment responses, delivery attempts, bulk_lpg_loads/allocations, private delivery photos, encrypted per-user field queue",
+      "securityControl": "Canonical authenticated role/branch/assignment checks, optimistic versions, explicit consent/measurements, verified payment and current-attempt proof; no bypasses",
+      "testFiles": [
+        "tests/ios-driver-evidence.test.ts",
+        "tests/ios-driver-supply.test.ts"
+      ],
+      "testIds": [
+        "IOSDRV-IOS-JOURNEY"
+      ],
+      "evidence": [
+        "docs/ios-driver-journey/README.md",
+        "docs/ios-driver-journey/evidence/final-regression.txt",
+        "docs/ios-driver-journey/evidence/evidence-validation.txt",
+        "docs/ios-driver-journey/evidence/verified-journey.log",
+        "docs/ios-driver-journey/evidence/verified-server-readback.json",
+        "docs/ios-driver-journey/evidence/runtime-verification.json"
+      ],
+      "acceptanceGate": "IOSDRV-G-04",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied.",
+      "outstandingWork": "No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates.",
+      "priority": "P0",
+      "scope": "Current native source and disposable canonical iOS simulator acceptance; physical/signed-build gates retained separately",
+      "uiReference": "User request to test iOS driver acceptance, refill, photo upload and completion,25 November2026",
+      "route": [
+        "iOS DriverWorkspace",
+        "/api/driver.complete",
+        "/api/media"
+      ],
+      "negativeTests": [
+        "proof photo"
+      ],
+      "testResult": "PASS \u201469 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass."
+    },
+    {
+      "id": "IOSDRV-05",
+      "requirement": "Camera capability configured in shared iOS app, preserving permission and role controls",
+      "implementationFiles": [
+        "apps/mobile/app.config.js",
+        "apps/mobile/DriverProof.tsx"
+      ],
+      "dataSource": "Existing scoped orders, assignment responses, delivery attempts, bulk_lpg_loads/allocations, private delivery photos, encrypted per-user field queue",
+      "securityControl": "Canonical authenticated role/branch/assignment checks, optimistic versions, explicit consent/measurements, verified payment and current-attempt proof; no bypasses",
+      "testFiles": [
+        "tests/ios-driver-journey.test.ts"
+      ],
+      "testIds": [
+        "IOSDRV-CAMERA-CONFIG"
+      ],
+      "evidence": [
+        "docs/ios-driver-journey/README.md",
+        "docs/ios-driver-journey/evidence/final-regression.txt",
+        "docs/ios-driver-journey/evidence/evidence-validation.txt",
+        "docs/ios-driver-journey/evidence/verified-journey.log",
+        "docs/ios-driver-journey/evidence/verified-server-readback.json",
+        "docs/ios-driver-journey/evidence/runtime-verification.json",
+        "docs/ios-driver-journey/evidence/native-config-introspection.json"
+      ],
+      "acceptanceGate": "IOSDRV-G-05",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied.",
+      "outstandingWork": "No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates.",
+      "priority": "P1",
+      "scope": "Current native source and disposable canonical iOS simulator acceptance; physical/signed-build gates retained separately",
+      "uiReference": "User request to test iOS driver acceptance, refill, photo upload and completion,25 November2026",
+      "route": [
+        "iOS DriverWorkspace",
+        "/api/driver.complete",
+        "/api/media"
+      ],
+      "negativeTests": [],
+      "testResult": "PASS \u201469 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass."
+    },
+    {
+      "id": "IOSDRV-06",
+      "requirement": "Retain and complete physical iPhone camera and newly installed signed-build acceptance after the source repairs, without treating gallery simulation as physical capture.",
+      "implementationFiles": [
+        "scripts/preview-ios-driver-journey.ts",
+        "docs/ios-driver-journey/README.md"
+      ],
+      "dataSource": "Existing scoped orders, assignment responses, delivery attempts, bulk_lpg_loads/allocations, private delivery photos, encrypted per-user field queue",
+      "securityControl": "Canonical authenticated role/branch/assignment checks, optimistic versions, explicit consent/measurements, verified payment and current-attempt proof; no bypasses",
+      "testFiles": [
+        "tests/ios-driver-journey.test.ts",
+        "tests/ios-driver-evidence.test.ts"
+      ],
+      "testIds": [
+        "IOSDRV-CAMERA-CONFIG"
+      ],
+      "evidence": [
+        "docs/ios-driver-journey/README.md",
+        "docs/ios-driver-journey/evidence/final-regression.txt",
+        "docs/ios-driver-journey/evidence/evidence-validation.txt",
+        "docs/ios-driver-journey/evidence/verified-journey.log",
+        "docs/ios-driver-journey/evidence/verified-server-readback.json",
+        "docs/ios-driver-journey/evidence/runtime-verification.json"
+      ],
+      "acceptanceGate": "IOSDRV-G-06",
+      "status": "PARTIAL",
+      "reason": "Simulator approved-gallery capture, encryption, upload and completion passed. The simulator cannot take a physical camera photo; no new signed EasyGas build was requested in this phase.",
+      "outstandingWork": "Authorised new signed build and physical iPhone camera permission/capture/retake/upload checks; TestFlight0.1.0(5) remains unchanged.",
+      "priority": "P0",
+      "scope": "Current native source and disposable canonical iOS simulator acceptance; physical/signed-build gates retained separately",
+      "uiReference": "User request to test iOS driver acceptance, refill, photo upload and completion,25 November2026",
+      "route": [
+        "iOS DriverWorkspace",
+        "/api/driver.complete",
+        "/api/media"
+      ],
+      "negativeTests": [
+        "denied permission"
+      ],
+      "testResult": "PARTIAL \u2014 source camera capability and simulator journey verified; physical camera and new signed-build runtime untested."
+    }
+  ],
+  "productionDecision": "NO-GO unchanged; all prior production/provider/physical/native/accessibility/import/retain-all holds retained.",
+  "gates": [
+    {
+      "id": "IOSDRV-G-01",
+      "status": "PASS",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied."
+    },
+    {
+      "id": "IOSDRV-G-02",
+      "status": "PASS",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied."
+    },
+    {
+      "id": "IOSDRV-G-03",
+      "status": "PASS",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied."
+    },
+    {
+      "id": "IOSDRV-G-04",
+      "status": "PASS",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied."
+    },
+    {
+      "id": "IOSDRV-G-05",
+      "status": "PASS",
+      "reason": "Verified in the bounded source/simulator scope with actual native screens and canonical service state; no production or physical fulfilment implied."
+    },
+    {
+      "id": "IOSDRV-G-06",
+      "status": "PARTIAL",
+      "reason": "Simulator approved-gallery capture, encryption, upload and completion passed. The simulator cannot take a physical camera photo; no new signed EasyGas build was requested in this phase."
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "verified": 5,
+    "partial": 1,
+    "blocked": 0,
+    "excluded": 0,
+    "criticalTotal": 5,
+    "criticalVerified": 4,
+    "gates": 6,
+    "gatesPassed": 5
+  },
+  "diagnosticEvidence": [
+    "docs/ios-driver-journey/evidence/reproduced-double-capture.txt",
+    "docs/ios-driver-journey/evidence/reproduced-missing-operation-key.json",
+    "docs/ios-driver-journey/evidence/reproduced-upload-errors.txt"
+  ],
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "DLREADY continuation adds missing vehicle gas prerequisite guidance and direct LPG navigation. IOSDRV IDs/statuses and historical full-journey evidence remain unchanged; reviewed-source hashes explicitly continue the prior baseline. Actual reported hosted load/calibration setup remains partial in DLREADY-04.",
+      "traceability": "docs/traceability/driver-load-readiness-rtm.json"
+    },
+    {
+      "date": "2026-11-25",
+      "change": "ONOTE continuation makes routine operational commentary optional in shared forms/server; actual load/calibration/evidence and existing requirement statuses/gates remain. Historical runtime hashes retained; no new signed build.",
+      "traceability": "docs/traceability/optional-operation-notes-rtm.json"
+    }
+  ]
+}

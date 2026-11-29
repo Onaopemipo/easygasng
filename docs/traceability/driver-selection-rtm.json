@@ -1,0 +1,263 @@
+{
+  "phase": "Driver choice selection and visibility repair",
+  "date": "2026-11-25",
+  "requirements": [
+    {
+      "id": "DSEL-01",
+      "requirement": "Allow selecting a driver whose own readiness is true even when shared order preparation is incomplete; keep final assignment blocked and preserve server authority.",
+      "implementationFiles": [
+        "apps/web/components/driver-assignment.tsx",
+        "apps/web/app/product-ui.css"
+      ],
+      "dataSource": "Existing dispatch.candidates driverReady versus combined ready and orderReadiness; no new data or readiness override.",
+      "securityControl": "Only local selection is relaxed; current release/driver/loading gates and all server payment/address/stock/custody/vehicle checks remain.",
+      "testFiles": [
+        "tests/driver-selection.test.ts",
+        "tests/driver-assignment.test.ts",
+        "tests/dispatch-setup-components.test.ts",
+        "tests/same-visit-components.test.ts"
+      ],
+      "testIds": [
+        "DSEL-CHOICE",
+        "DSEL-GUARD",
+        "DASSIGN-NEG"
+      ],
+      "evidence": [
+        "docs/driver-selection/evidence/acceptance.txt",
+        "docs/driver-selection/evidence/source-checks.txt",
+        "docs/driver-selection/evidence/local-browser.json",
+        "docs/driver-selection/evidence/desktop-selected.jpg",
+        "docs/driver-selection/evidence/phone-selected.jpg",
+        "docs/driver-selection/evidence/source-isolation.json",
+        "docs/driver-selection/evidence/build.txt",
+        "docs/driver-selection/evidence/remote-source.json",
+        "docs/driver-selection/evidence/candidate-hosted.json",
+        "docs/driver-selection/evidence/stable-hosted.json",
+        "docs/driver-selection/evidence/cleanup-hosted.json",
+        "docs/driver-selection/evidence/published-selected.jpg",
+        "docs/driver-selection/evidence/release-verification.json"
+      ],
+      "acceptanceGate": "DSEL-G01",
+      "status": "VERIFIED",
+      "reason": "Actual pointer/keyboard/narrow Orders UI and connected guard tests pass. Local choice is now available without bypassing submission.",
+      "outstandingWork": "Original production/provider/native/physical holds remain separate.",
+      "negativeTests": [
+        "Combined order readiness remains required for submit",
+        "Blocked/unknown drivers and disabled release/global/loading state cannot select",
+        "Missing actual coverage still rejected by real server",
+        "Altered historical source hash rejected"
+      ],
+      "priority": "P1",
+      "scope": "Existing Orders and Dispatch ready-driver picker; final readiness guards unchanged",
+      "uiReference": "User screenshot of unclickable ready drivers and faint radio",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries"
+      ],
+      "testResult": "PASS bounded driver-selection API/UI/source suites and actual browser verification; see existing evidence"
+    },
+    {
+      "id": "DSEL-02",
+      "requirement": "Make the radio, full card hit area, selected state, keyboard focus and blocked/release-disabled states clearly visible in Orders and Dispatch.",
+      "implementationFiles": [
+        "apps/web/components/driver-assignment.tsx",
+        "apps/web/app/product-ui.css"
+      ],
+      "dataSource": "Existing dispatch.candidates driverReady versus combined ready and orderReadiness; no new data or readiness override.",
+      "securityControl": "Only local selection is relaxed; current release/driver/loading gates and all server payment/address/stock/custody/vehicle checks remain.",
+      "testFiles": [
+        "tests/driver-selection.test.ts",
+        "tests/driver-assignment.test.ts",
+        "tests/dispatch-setup-components.test.ts",
+        "tests/same-visit-components.test.ts"
+      ],
+      "testIds": [
+        "DSEL-CHOICE",
+        "DS-CHOICES",
+        "DSEL-B01\u201305"
+      ],
+      "evidence": [
+        "docs/driver-selection/evidence/acceptance.txt",
+        "docs/driver-selection/evidence/source-checks.txt",
+        "docs/driver-selection/evidence/local-browser.json",
+        "docs/driver-selection/evidence/desktop-selected.jpg",
+        "docs/driver-selection/evidence/phone-selected.jpg",
+        "docs/driver-selection/evidence/source-isolation.json",
+        "docs/driver-selection/evidence/build.txt",
+        "docs/driver-selection/evidence/remote-source.json",
+        "docs/driver-selection/evidence/candidate-hosted.json",
+        "docs/driver-selection/evidence/stable-hosted.json",
+        "docs/driver-selection/evidence/cleanup-hosted.json",
+        "docs/driver-selection/evidence/published-selected.jpg",
+        "docs/driver-selection/evidence/release-verification.json"
+      ],
+      "acceptanceGate": "DSEL-G02",
+      "status": "VERIFIED",
+      "reason": "Actual pointer/keyboard/narrow Orders UI and connected guard tests pass. Local choice is now available without bypassing submission.",
+      "outstandingWork": "Original production/provider/native/physical holds remain separate.",
+      "negativeTests": [
+        "Combined order readiness remains required for submit",
+        "Blocked/unknown drivers and disabled release/global/loading state cannot select",
+        "Missing actual coverage still rejected by real server",
+        "Altered historical source hash rejected"
+      ],
+      "priority": "P1",
+      "scope": "Existing Orders and Dispatch ready-driver picker; final readiness guards unchanged",
+      "uiReference": "User screenshot of unclickable ready drivers and faint radio",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries"
+      ],
+      "testResult": "PASS bounded driver-selection API/UI/source suites and actual browser verification; see existing evidence"
+    },
+    {
+      "id": "DSEL-03",
+      "requirement": "Verify actual pointer/keyboard/responsive UI and submission guards; publish isolated changes to existing demo, update manual/traceability, preserve business data and unrelated work.",
+      "implementationFiles": [
+        "apps/web/components/driver-assignment.tsx",
+        "apps/web/app/product-ui.css"
+      ],
+      "dataSource": "Existing dispatch.candidates driverReady versus combined ready and orderReadiness; no new data or readiness override.",
+      "securityControl": "Only local selection is relaxed; current release/driver/loading gates and all server payment/address/stock/custody/vehicle checks remain.",
+      "testFiles": [
+        "tests/driver-selection.test.ts",
+        "tests/driver-assignment.test.ts",
+        "tests/dispatch-setup-components.test.ts",
+        "tests/same-visit-components.test.ts"
+      ],
+      "testIds": [
+        "DSEL-SOURCE",
+        "PPAY-SOURCE",
+        "VISIT-SOURCE",
+        "DSEL-H-READY",
+        "DSEL-H-GUARDS",
+        "DSEL-H-PRESERVATION"
+      ],
+      "evidence": [
+        "docs/driver-selection/evidence/acceptance.txt",
+        "docs/driver-selection/evidence/source-checks.txt",
+        "docs/driver-selection/evidence/local-browser.json",
+        "docs/driver-selection/evidence/desktop-selected.jpg",
+        "docs/driver-selection/evidence/phone-selected.jpg",
+        "docs/driver-selection/evidence/source-isolation.json",
+        "docs/driver-selection/evidence/build.txt",
+        "docs/driver-selection/evidence/remote-source.json",
+        "docs/driver-selection/evidence/candidate-hosted.json",
+        "docs/driver-selection/evidence/stable-hosted.json",
+        "docs/driver-selection/evidence/cleanup-hosted.json",
+        "docs/driver-selection/evidence/published-selected.jpg",
+        "docs/driver-selection/evidence/release-verification.json"
+      ],
+      "acceptanceGate": "DSEL-G03",
+      "status": "VERIFIED",
+      "reason": "READY472-file archive exactly verified and promoted. Only2picker/style files differ;470published backend/schema/parent submission/native files unchanged.2baseline/3candidate/3stable/1cleanupgroups, actual published26pxradio/row click/selected state and own-session sign-out pass. No assignment/coverage submitted.",
+      "outstandingWork": "No remaining bounded web-repair gate. Original commercial NO-GO, provider/live-payment, native/physical and import/retain-all holds remain separate.",
+      "negativeTests": [
+        "Combined order readiness remains required for submit",
+        "Blocked/unknown drivers and disabled release/global/loading state cannot select",
+        "Missing actual coverage still rejected by real server",
+        "Altered historical source hash rejected"
+      ],
+      "priority": "P1",
+      "scope": "Existing Orders and Dispatch ready-driver picker; final readiness guards unchanged",
+      "uiReference": "User screenshot of unclickable ready drivers and faint radio",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries"
+      ],
+      "testResult": "PASS bounded driver-selection API/UI/source suites and actual browser verification; see existing evidence"
+    }
+  ],
+  "coverage": {
+    "total": 3,
+    "verified": 3,
+    "partial": 0,
+    "excluded": 0,
+    "totalGates": 3,
+    "verifiedGates": 3
+  },
+  "productionDecision": "Existing production NO-GO/import/retain-all, external messaging/live payment and native/physical gates retained; no business confirmation, assignment or mobile binary performed.",
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "User reports non-clickable ready drivers and faint radio in order with pending coverage. Explicit UI scope amendment: selection may precede preparation; assignment still may not. Supersedes only VISIT-PREP-UI disabled-selection expectation, not any server gate."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Published READY dpl_DBJyJsCPctaE8Jd6MNiUT6cU42Vv with472remote hashes verified;2fileschanged/470unchanged.14focused and13source checks pass. Actual local pointer/Space/focus/narrow UI plus published row click pass. Live target readiness was already complete, then original order observed assigned independently; no verifier assignment, coverage or other business write.3/3requirements/gatesverified,0excluded."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Add metadata required by the shared matrix validator; preserve every DSEL ID, status, evidence, gate and denominator."
+    }
+  ],
+  "gates": [
+    {
+      "id": "DSEL-G01",
+      "status": "VERIFIED",
+      "reason": "Actual pointer/keyboard/narrow Orders UI and connected guard tests pass. Local choice is now available without bypassing submission."
+    },
+    {
+      "id": "DSEL-G02",
+      "status": "VERIFIED",
+      "reason": "Actual pointer/keyboard/narrow Orders UI and connected guard tests pass. Local choice is now available without bypassing submission."
+    },
+    {
+      "id": "DSEL-G03",
+      "status": "VERIFIED",
+      "reason": "READY472-file archive exactly verified and promoted. Only2picker/style files differ;470published backend/schema/parent submission/native files unchanged.2baseline/3candidate/3stable/1cleanupgroups, actual published26pxradio/row click/selected state and own-session sign-out pass. No assignment/coverage submitted."
+    }
+  ],
+  "release": {
+    "status": "PASS",
+    "origin": "https://easygas-client-demo.vercel.app",
+    "deploymentId": "dpl_DBJyJsCPctaE8Jd6MNiUT6cU42Vv",
+    "readyState": "READY",
+    "archiveContentId": "a81193ca9e9dabb075b129ae0c55129446394afd",
+    "remoteFilesVerified": 472,
+    "changedFiles": [
+      "apps/web/components/driver-assignment.tsx",
+      "apps/web/app/product-ui.css"
+    ],
+    "unchangedPublishedFiles": 470,
+    "focusedTests": {
+      "pass": 14,
+      "fail": 0,
+      "skipped": 0
+    },
+    "sourceChecks": {
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0
+    },
+    "buildAndTypes": "PASS",
+    "hostedGroups": {
+      "baseline": 2,
+      "candidate": 3,
+      "stable": 3,
+      "cleanup": 1
+    },
+    "browser": {
+      "localCases": 6,
+      "publishedRadio": {
+        "pointerLabelClickSelected": true,
+        "dimensions": "26x26px",
+        "selectedBadgeVisible": true,
+        "normalReadySubmitAvailable": true
+      },
+      "publishedTestOrder": "EG-2026-027A088D",
+      "originalReportedOrderObserved": "EG-2026-73802ABD independently already Assigned to Demo QA Delivery Driver before any published picker interaction",
+      "draftChoiceDiscarded": true,
+      "ownSessionSignedOut": true
+    },
+    "businessWritesPerformed": 0,
+    "businessSnapshotsMatchedDuringHostedChecks": true,
+    "stateTimingNote": "Hosted acceptance snapshots matched. Later browser observation found the originally reported order already assigned; the verifier submitted no assignment/coverage confirmation and used another preparing demo order only for an unsent draft selection.",
+    "ownApiSessionsRevoked": 3,
+    "ownBrowserSessionsRevoked": 1,
+    "otherSessionsAnd3140And8086PreviewsPreserved": true,
+    "schemaOrBackendOrParentSubmissionOrNativeChanges": false,
+    "newMobileBinary": false,
+    "productionDecision": "Existing production NO-GO/import/retain-all/provider/native/physical holds unchanged."
+  }
+}

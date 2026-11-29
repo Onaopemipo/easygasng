@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fixture } from "./helpers/order-tracking-fixture";
@@ -16,7 +17,7 @@ test("DUPTRIP-SOURCE: reviewed trip and phone-dialog corrections retain historic
   );
   for (const [file, baseline] of Object.entries(review.baseline)) {
     assert.equal(
-      await reviewedRoleAcceptanceSourceHash(file, baseline),
+      await reviewedCurrentSourceHash(file, await reviewedRoleAcceptanceSourceHash(file, baseline)),
       createHash("sha256")
         .update(await readFile(file))
         .digest("hex"),

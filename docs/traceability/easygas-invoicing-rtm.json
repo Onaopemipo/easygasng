@@ -6,7 +6,7 @@
       "id": "INV-DOC-01",
       "requirement": "Preflight repository audit and baseline",
       "priority": "P1",
-      "scope": "User master specification sections0\u20131; all current order/service/receipt/wallet/admin/mobile document paths retained",
+      "scope": "User master specification sections0–1; all current order/service/receipt/wallet/admin/mobile document paths retained",
       "uiReference": "Approved_EasyGas_Receipt_Design.png; visual reference only, no sample legal identities/transactions",
       "route": "/orders, /wallet, /services, /admin/orders, /admin/reconciliation, /admin/settings, /admin/approvals, /api/invoices/[orderId], /api/payments/paystack/[operation], documents.list, native Invoices",
       "implementationFiles": [
@@ -75,8 +75,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -88,13 +87,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G02",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-03",
@@ -174,8 +178,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -187,13 +190,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G04",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-05",
@@ -223,8 +231,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -236,13 +243,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G06",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-06",
@@ -272,8 +284,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -285,17 +296,22 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G07",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-07",
-      "requirement": "All A\u2013K end-to-end document entry points",
+      "requirement": "All A–K end-to-end document entry points",
       "priority": "P0",
       "scope": "User master specification section7; all current order/service/receipt/wallet/admin/mobile document paths retained",
       "uiReference": "Approved_EasyGas_Receipt_Design.png; visual reference only, no sample legal identities/transactions",
@@ -322,8 +338,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -335,13 +350,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G11",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-08",
@@ -421,8 +441,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -434,13 +453,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G09",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-10",
@@ -519,8 +543,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -532,13 +555,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G16",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-12",
@@ -570,8 +598,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -583,13 +610,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G21",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-13",
@@ -714,8 +746,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -727,13 +758,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G26",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-16",
@@ -762,8 +798,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -775,13 +810,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G22",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     },
     {
       "id": "INV-DOC-17",
@@ -865,8 +905,7 @@
         "DOC-IDENTITY-APPROVAL"
       ],
       "negativeTests": [
-        "Self approval must never activate legal identity",
-        "DOC-RECEIPT-DENY-"
+        "DOC-IDENTITY-APPROVAL"
       ],
       "evidence": [
         "docs/easygas-invoicing/evidence/targeted-tests.txt",
@@ -878,13 +917,18 @@
         "docs/easygas-invoicing/evidence/build.txt",
         "docs/easygas-invoicing/evidence/browser-verification.json",
         "docs/easygas-invoicing/evidence/pdf-tests.txt",
-        "docs/easygas-invoicing/evidence/pdf-visual-review.json"
+        "docs/easygas-invoicing/evidence/pdf-visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "G25",
       "status": "PARTIAL",
       "reason": "Bounded existing-module implementation and local evidence delivered; complete specification acceptance is not met. Missing engineering and provider/legal/device/staging gates remain in denominator.",
       "testResult": "PASS:92 focused tests,46 application regression tests,3 independent PostgreSQL checks;74 overlapping final followups. Web/native types and web build recorded separately; no native build or live merchant call.",
-      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain."
+      "outstandingWork": "See08 dependency register,09 gate report and80-scenario registry: POS/manual-credit PDF, production-volume status-filter acceptance, document resend/attachments, provider refunds/settlements, native/device/accessibility/volume/staging and stakeholder acceptance remain.",
+      "negativeTestDescriptions": [
+        "Self approval must never activate legal identity",
+        "DOC-RECEIPT-DENY-"
+      ]
     }
   ],
   "scenarios": [
@@ -937,7 +981,7 @@
       "group": "baseline",
       "scenario": "Grouped sidebar29 routes",
       "status": "PASS",
-      "test": "RM-01\u201305,12,13",
+      "test": "RM-01–05,12,13",
       "evidence": [
         "docs/easygas-invoicing/evidence/application-regression.txt"
       ],
@@ -2080,6 +2124,10 @@
   ],
   "changeLog": [
     "2026-11-09: audit first; new canonical presentation adapter/versioned renderer and governed optional identity only; preserve existing models/numbering/ledgers. All18 scope rows,80 requested scenarios and26 gates retained.",
-    "Safe scope boundary: existing unfinished provider refund/settlement and resend/POS receipt engineering are explicitly retained, not silently declared complete."
+    "Safe scope boundary: existing unfinished provider refund/settlement and resend/POS receipt engineering are explicitly retained, not silently declared complete.",
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
+    }
   ]
 }

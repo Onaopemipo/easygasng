@@ -1,0 +1,182 @@
+{
+  "phase": "Dispatch LPG access continuation \u201425 November2026",
+  "requirements": [
+    {
+      "priority": "P0",
+      "scope": "Discoverable LPG forms and explicit existing role limits; no new privileges, physical data or native binary",
+      "uiReference": "User screenshots of Trip details and LPG custody as Service Manager,25 November2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Authenticated branch-scoped bulk.summary and actual role/active-trip driver/branch; canonical order form remains authoritative",
+      "securityControl": "No permission changes. Service Manager remains read-only for calibration/loading. Owner-only renewal, qualified owner/finance loading, reauthentication, actual evidence, independent driver receipt/reconciliation retained. Links filter driver+branch and late reads are ignored.",
+      "implementationFiles": [
+        "apps/web/components/lpg-setup-access.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/components/admin-order-details.tsx"
+      ],
+      "testFiles": [
+        "tests/dispatch-lpg-access.test.ts"
+      ],
+      "evidence": [
+        "docs/dispatch-lpg-access/README.md",
+        "docs/dispatch-lpg-access/evidence/targeted-tests.txt",
+        "docs/dispatch-lpg-access/evidence/regression.txt",
+        "docs/dispatch-lpg-access/evidence/web-types.txt",
+        "docs/dispatch-lpg-access/evidence/web-build.txt"
+      ],
+      "testResult": "PASS \u20143 targeted checks and59 overlapping regression cases; zero failures/skips after historical-source continuation. Web types/build pass.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual shared guidance and trip links render correct permission explanations,filter current context and avoid writes.",
+      "outstandingWork": "Demo rollout remains LPGACCESS-03. Actual meter/load details and independent receipt remain user-entered under DLREADY-04.",
+      "id": "LPGACCESS-01",
+      "requirement": "Explain missing forms for Service Manager/finance/driver at Orders,Trip details and LPG custody",
+      "testIds": [
+        "LPGACCESS-ROLE"
+      ],
+      "negativeTests": [
+        "does not grant calibration or load permissions"
+      ],
+      "acceptanceGate": "LPGACCESS-01-G"
+    },
+    {
+      "priority": "P0",
+      "scope": "Discoverable LPG forms and explicit existing role limits; no new privileges, physical data or native binary",
+      "uiReference": "User screenshots of Trip details and LPG custody as Service Manager,25 November2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Authenticated branch-scoped bulk.summary and actual role/active-trip driver/branch; canonical order form remains authoritative",
+      "securityControl": "No permission changes. Service Manager remains read-only for calibration/loading. Owner-only renewal, qualified owner/finance loading, reauthentication, actual evidence, independent driver receipt/reconciliation retained. Links filter driver+branch and late reads are ignored.",
+      "implementationFiles": [
+        "apps/web/components/lpg-setup-access.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/components/admin-order-details.tsx"
+      ],
+      "testFiles": [
+        "tests/dispatch-lpg-access.test.ts"
+      ],
+      "evidence": [
+        "docs/dispatch-lpg-access/README.md",
+        "docs/dispatch-lpg-access/evidence/targeted-tests.txt",
+        "docs/dispatch-lpg-access/evidence/regression.txt",
+        "docs/dispatch-lpg-access/evidence/web-types.txt",
+        "docs/dispatch-lpg-access/evidence/web-build.txt"
+      ],
+      "testResult": "PASS \u20143 targeted checks and59 overlapping regression cases; zero failures/skips after historical-source continuation. Web types/build pass.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual shared guidance and trip links render correct permission explanations,filter current context and avoid writes.",
+      "outstandingWork": "Demo rollout remains LPGACCESS-03. Actual meter/load details and independent receipt remain user-entered under DLREADY-04.",
+      "id": "LPGACCESS-02",
+      "requirement": "Link active trip directly to matching assigned gas order; retry read errors without showing stale/foreign context",
+      "testIds": [
+        "LPGACCESS-TRIP"
+      ],
+      "negativeTests": [
+        "stale reads and errors cannot expose another trip or submit writes"
+      ],
+      "acceptanceGate": "LPGACCESS-02-G"
+    },
+    {
+      "priority": "P1",
+      "scope": "Discoverable LPG forms and explicit existing role limits; no new privileges, physical data or native binary",
+      "uiReference": "User screenshots of Trip details and LPG custody as Service Manager,25 November2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Authenticated branch-scoped bulk.summary and actual role/active-trip driver/branch; canonical order form remains authoritative",
+      "securityControl": "No permission changes. Service Manager remains read-only for calibration/loading. Owner-only renewal, qualified owner/finance loading, reauthentication, actual evidence, independent driver receipt/reconciliation retained. Links filter driver+branch and late reads are ignored.",
+      "implementationFiles": [
+        "apps/web/components/lpg-setup-access.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/components/admin-order-details.tsx",
+        "scripts/verify-dispatch-lpg-access-hosted.mjs",
+        "scripts/lib/reviewed-dispatch-lpg-access-source.mjs",
+        "docs/user-manual/dispatch-setup.md"
+      ],
+      "testFiles": [
+        "tests/dispatch-lpg-access.test.ts",
+        "tests/dispatch-lpg-access-evidence.test.ts"
+      ],
+      "evidence": [
+        "docs/dispatch-lpg-access/README.md",
+        "docs/dispatch-lpg-access/evidence/targeted-tests.txt",
+        "docs/dispatch-lpg-access/evidence/release-validation.txt",
+        "docs/dispatch-lpg-access/evidence/release-source.json",
+        "docs/dispatch-lpg-access/evidence/candidate-hosted.json",
+        "docs/dispatch-lpg-access/evidence/stable-hosted.json",
+        "docs/dispatch-lpg-access/evidence/browser-result.json",
+        "docs/dispatch-lpg-access/evidence/live-manager-trip.jpg",
+        "docs/dispatch-lpg-access/evidence/live-manager-trip.txt",
+        "docs/dispatch-lpg-access/evidence/live-manager-order.txt",
+        "docs/dispatch-lpg-access/evidence/live-manager-custody.txt",
+        "docs/dispatch-lpg-access/evidence/live-owner-calibration.txt",
+        "docs/dispatch-lpg-access/evidence/web-build.txt",
+        "docs/dispatch-lpg-access/evidence/web-types.txt",
+        "docs/dispatch-lpg-access/evidence/regression.txt"
+      ],
+      "testResult": "PASS \u2014LPGACCESS-SOURCE and LPGACCESS-RELEASE;59 overlapping focused regressions and3 targeted cases; final24px layout refinement rechecked by3 targeted cases,exact source hashes,cloud build and live screenshot.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Final isolated dpl_7x8XBJxB6W3SB1sPbn5RUK7mjrki is live; all484 source hashes match. Candidate and stable each pass5 read/guard/state-preservation groups. Actual Service Manager trip/order/custody guidance,direct order navigation and owner calibration fields verified in browser with zero physical writes.",
+      "outstandingWork": "No remaining bounded visibility/navigation work. Actual renewed certificate,measured load and independent driver receipt remain user-entered under DLREADY-04. Original production NO-GO and physical/provider/signed-native/import/retain-all holds remain.",
+      "id": "LPGACCESS-03",
+      "requirement": "Publish only reviewed visibility/navigation changes and verify real Service Manager and owner entry routes",
+      "testIds": [
+        "LPGACCESS-SOURCE",
+        "LPGACCESS-RELEASE"
+      ],
+      "negativeTests": [
+        "rejects unknown baselines"
+      ],
+      "acceptanceGate": "LPGACCESS-03-G"
+    }
+  ],
+  "gates": [
+    {
+      "id": "LPGACCESS-01-G",
+      "status": "PASS",
+      "reason": "Actual shared guidance and trip links render correct permission explanations,filter current context and avoid writes."
+    },
+    {
+      "id": "LPGACCESS-02-G",
+      "status": "PASS",
+      "reason": "Actual shared guidance and trip links render correct permission explanations,filter current context and avoid writes."
+    },
+    {
+      "id": "LPGACCESS-03-G",
+      "status": "PASS",
+      "reason": "Final isolated dpl_7x8XBJxB6W3SB1sPbn5RUK7mjrki is live; all484 source hashes match. Candidate and stable each pass5 read/guard/state-preservation groups. Actual Service Manager trip/order/custody guidance,direct order navigation and owner calibration fields verified in browser with zero physical writes."
+    }
+  ],
+  "coverage": {
+    "total": 3,
+    "implemented": 3,
+    "verified": 3,
+    "unverified": 0,
+    "excluded": 0,
+    "routesTotal": 2,
+    "routesMapped": 2,
+    "hostedBrowserRoutesVerified": 2,
+    "totalGates": 3,
+    "verifiedGates": 3,
+    "criticalTotal": 2,
+    "criticalVerified": 2
+  },
+  "productionDecision": "NO-GO unchanged. Import hold,retain-all,provider/physical/signed-native gates and DLREADY-04 actual-data gap preserved.",
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "Screenshots show Service Manager silently loses write forms and Trip details has no entry route. Add explicit existing-role notices and active-trip order links. OMLPG-01\u201304 owner positive proof retained; no authorization expansion."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Published4-path484-file isolated release;59 focused regressions and final3 targeted/1release tests pass. Final layout-only refinement received a new cloud build,source verification and actual screenshot. No server changes,permissions expanded,mobile binaries or physical writes. Older fleet-addition proof follows explicit source continuation without rewriting historical hashes."
+    }
+  ]
+}

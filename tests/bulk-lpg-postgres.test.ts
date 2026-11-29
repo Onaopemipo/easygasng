@@ -185,8 +185,10 @@ test(
           }),
         ),
       );
-      assert.equal(approvals.filter((r) => r.status === "fulfilled").length, 1);
-      assert.equal(approvals.filter((r) => r.status === "rejected").length, 1);
+      // Admin retries replay the one completed approval (schema085); both callers may succeed, but physical writes remain exactly once.
+      assert.equal(approvals.filter((r) => r.status === "fulfilled").length, 2);
+      assert.equal(approvals.filter((r) => r.status === "rejected").length, 0);
+      assert.equal(Number((await db.query("SELECT count(*) n FROM approval_decisions WHERE request_id=$1 AND decision='approve'",[recovery.requestId])).rows[0].n),1);
       assert.equal(Number((await f.balance()).grams), 19000);
       assert.equal(Number((await f.balance()).reserved_grams), 6000);
       assert.equal(

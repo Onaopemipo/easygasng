@@ -1,4 +1,6 @@
 "use client";
+import {simpleGasGroups} from "../../../packages/business-rules/src/simple-gas-settings";
+import SimpleSettingsSetup from "./simple-settings-setup";
 import { useRecordsData as useData } from "./use-records-data";
 import { approvalStatusLabel } from "../../../packages/business-rules/src/approval-progress";
 import { FieldCaption } from "./field-caption";
@@ -774,10 +776,13 @@ function Settings({
 }) {
   const setupParams = useSearchParams();
   const settingsScope = setupParams.get("scope") || user.branchId || "lagos";
-  const { data, error } = useData(
+  const { data: loadedSettings, error } = useData(
       `settings?scope=${encodeURIComponent(settingsScope)}`,
       refresh,
     ),
+    [simple, setSimple] = useState(true),
+    [toolsOpen, setToolsOpen] = useState(false),
+    [toolsMounted, setToolsMounted] = useState(false),
     [category, setCategory] = useState(""),
     [query, setQuery] = useState(""),
     [editing, setEditing] = useState<any>(null),
@@ -787,14 +792,15 @@ function Settings({
     [historyError, setHistoryError] = useState(""),
     [message, setMessage] = useState(""),
     [actionError, setActionError] = useState("");
-  useEffect(() => { setQuery(setupParams.get("q") ?? ""); setCategory(setupParams.get("category") ?? ""); setEditing(null); setHistory(null); }, [setupParams]);
+  useEffect(() => { setQuery(setupParams.get("q") ?? ""); setCategory(setupParams.get("category") ?? ""); setSimple(!setupParams.get("q")&&!setupParams.get("category")); setEditing(null); setHistory(null); }, [setupParams]);
+  const data=loadedSettings?.every((s:any)=>s.scope===settingsScope)?loadedSettings:null;
   const categories = settingsCategories(data ?? []);
   const current = categories.includes(category) ? category : categories[0];
   return (
     <>
       <AdminHeading
         title="Business settings"
-        text="The right controls. The right people. Every change accounted for."
+        text="Simple settings for your gas delivery business. Every change is recorded."
         action={
           <button className="button secondary" onClick={verify}>
             <ShieldCheck size={17} />
@@ -802,17 +808,20 @@ function Settings({
           </button>
         }
       />
-      <p className="muted">Settings branch: {settingsScope}</p>
+      <SimpleSettingsSetup scope={settingsScope} refresh={refresh} onScope={scope=>window.location.assign("/admin/settings?scope="+encodeURIComponent(scope))}/>
+      <p className="muted">The daily process is Start Day → assign orders → driver refills → close and reconcile the day. No per-order LPG load form is needed.</p>
       {data && (
-        <details className="settings-tools">
+        <details className="settings-tools" onToggle={e=>{setToolsOpen(e.currentTarget.open);if(e.currentTarget.open)setToolsMounted(true);}}>
           <summary>Gas stock, pricing and delivery tools</summary>
-          <GasDeliveryAdmin
-            user={user}
+          {toolsMounted && <GasDeliveryAdmin
+            active={toolsOpen}
+            scope={settingsScope}
+            user={{...user,branchId:settingsScope}}
             settings={data}
             onEdit={setEditing}
             refresh={refresh}
             onRefresh={onChange}
-          />
+          />}
         </details>
       )}
       {message && <Notice type="success" message={message} />}
@@ -828,13 +837,16 @@ function Settings({
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          {categories.map((c: string) => (
+          <button className={simple&&!query?"active":""} aria-pressed={simple&&!query} onClick={()=>{setSimple(true);setQuery("");}}>Gas delivery basics</button>
+          <button className={!simple?"active":""} aria-pressed={!simple} onClick={()=>{setSimple(false);setQuery("");}}>All settings</button>
+          {(!simple || query.trim()) && categories.map((c: string) => (
             <button
               className={c === current ? "active" : ""}
               key={c}
               aria-pressed={c === current && !query}
               onClick={() => {
                 setCategory(c);
+                setSimple(false);
                 setQuery("");
               }}
             >
@@ -863,20 +875,20 @@ function Settings({
           ) : (
             <>
               <div className="section-heading">
-                <h2>{query.trim() ? "Search results" : current}</h2>
+                <h2>{query.trim() ? "Search results" : simple ? "Gas delivery basics" : current}</h2>
                 <span className="branch-badge">
                   <span />
-                  {user.branchId ?? "Lagos"}
+                  {settingsScope}
                 </span>
               </div>
-              {!query.trim() && settingsCategoryDescriptions[current] && <p className="settings-purpose-intro">{settingsCategoryDescriptions[current]}</p>}
+              {!query.trim() && !simple && settingsCategoryDescriptions[current] && <p className="settings-purpose-intro">{settingsCategoryDescriptions[current]}</p>}
               {query.trim() && !settingsGroups(data, current, query).length && (
                   <p className="settings-empty" role="status">
                     No settings match “{query}”. Try another word or choose a
                     category.
                   </p>
                 )}
-              {settingsGroups(data, current, query).map((group) => (
+              {(simple && !query.trim() ? simpleGasGroups(data) : settingsGroups(data, current, query)).map((group) => (
                 <SettingsPurposeGroup key={group.id} title={query.trim() && group.title !== group.category ? `${group.category} · ${group.title}` : group.title} advanced={group.advanced} searching={!!query.trim()}>
                 {group.settings.map((d: any) => (
                   <article className="setting-card" key={d.key}>
@@ -886,13 +898,13 @@ function Settings({
                         <p>{settingsDisplay(d).description}</p>
                       </div>
                       <span className={`risk risk-${d.risk}`} title={settingsApprovalBadge(d, user.role).detail}>
-                        {settingsApprovalBadge(d, user.role).label}
+                        {d.owner_auto_approval ? "Your confirmation" : settingsApprovalBadge(d, user.role).label}
                       </span>
                     </div>
                     <div className="setting-value-row" style={d.admin_reward_add ? { flexWrap: "wrap", alignItems: "flex-start" } : undefined}>
                       <div style={d.admin_reward_add ? { flex: "1 1 260px", maxWidth: "100%" } : undefined}>
                         <small>{d.admin_reward_add ? "ADMIN REWARD POINTS" : `ACTIVE VALUE · VERSION ${d.version}`}</small>
-                        {d.admin_reward_add ? <p>Add points directly to a selected customer. Every addition appears in Audit History.</p> : <SettingSummary value={d.value} type={d.value_type} />}
+                        {d.admin_reward_add ? <p>Add points directly to a selected customer. Every addition appears in Audit History.</p> : simple && !query.trim() && d.value_type === "payment_gateway" ? <p>{d.value?.enabled ? "Online checkout enabled" : "Online checkout disabled"} · Test mode<br />{d.value?.fee ? "Processing fee configured" : "Processing fee needs setup"}. Open Edit setting for payment options.</p> : <SettingSummary value={d.value} type={d.value_type} />}
                       </div>
                       <div className="setting-actions" style={d.admin_reward_add ? { flexWrap: "wrap", flex: "1 1 260px", minWidth: 0 } : undefined}>
                         {d.admin_reward_add && <Link href="/admin/audit" className="button secondary">View points audit trail</Link>}
@@ -930,7 +942,7 @@ function Settings({
                               } else setEditing(settingsDisplay(d));
                             }}
                           >
-                            {d.admin_reward_add ? "Add reward points" : d.key === "payment.integration" && d.value !== true ? "Open online payment settings" : d.risk === 1 ? "Edit Setting" : "Propose Change"}
+                            {d.admin_reward_add ? "Add reward points" : d.key === "payment.integration" && d.value !== true ? "Open online payment settings" : d.owner_auto_approval || d.risk === 1 ? "Edit setting" : "Propose Change"}
                             <ArrowRight size={14} />
                           </button>
                         )}
@@ -938,16 +950,14 @@ function Settings({
                     </div>
                     <div className="setting-owner">
                       <LockKeyhole size={12} />
-                      Owner: {d.owner_role} ·{" "}
+                      Responsible role: {roleLabel(d.owner_role)} ·{" "}
                       {d.admin_reward_add
                         ? "Admin additions apply directly with an audit trail; reversals retain approval checks"
-                        : d.owner_auto_approval
-                        ? "Admin requests: automatic approval; activation checks remain"
-                        : d.risk === 4
-                          ? "Two distinct authorised approvers + identity verification"
+                        : user.role === "owner"
+                          ? "Your confirmation is the final Admin approval. Audit and activation checks apply."
                           : d.risk === 1
-                            ? "Changes take effect immediately"
-                            : "Independent approval required"}
+                            ? "Changes take effect immediately with an audit record"
+                            : "One Admin approval is final; current values remain until activation"}
                     </div>
                   </article>
                 ))}

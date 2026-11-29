@@ -40,7 +40,7 @@
       ],
       "negativeTests": [
         "DLPG-01: restricted driver completes measured LPG acknowledgement, arrival, dispensing, proof, handover and return with one canonical debit",
-        "DLPG-04: customer checkout through serial registration, qualified inspection, assigned load, actual pickup and driver handover succeeds under bulk-enabled operations"
+        "DLPG-04: historical registered cylinders stay retained while bulk load, pickup and driver refill handover succeeds"
       ],
       "evidence": [
         "docs/deployment/evidence/20261119-all-fixes/final-ci-normalized-results.txt",
@@ -191,7 +191,7 @@
       ],
       "negativeTests": [
         "DLPG-01: restricted driver completes measured LPG acknowledgement, arrival, dispensing, proof, handover and return with one canonical debit",
-        "DLPG-04: customer checkout through serial registration, qualified inspection, assigned load, actual pickup and driver handover succeeds under bulk-enabled operations",
+        "DLPG-04: historical registered cylinders stay retained while bulk load, pickup and driver refill handover succeeds",
         "TAV-LPG: independent verification lists active branch loading and dispensing employees without changing qualification authority"
       ],
       "evidence": [
@@ -253,7 +253,7 @@
       ],
       "negativeTests": [
         "DLPG-01: restricted driver completes measured LPG acknowledgement, arrival, dispensing, proof, handover and return with one canonical debit",
-        "DLPG-04: customer checkout through serial registration, qualified inspection, assigned load, actual pickup and driver handover succeeds under bulk-enabled operations"
+        "DLPG-04: historical registered cylinders stay retained while bulk load, pickup and driver refill handover succeeds"
       ],
       "evidence": [
         "docs/deployment/evidence/20261119-all-fixes/ci-normalized-results.txt",
@@ -342,6 +342,10 @@
     {
       "date": "2026-11-19",
       "change": "Final stable source600b0fd/cloud run44457056157/artifact14498968107 verified.797 pass/0fail/0skip; Ready dpl_6MewDCoCGcTpw1UKyqpeVpdFBe2C promoted. Actual cancelled-request readback and post-promotion DriverHistory Delivered captured. All5 bounded release requirements and gates pass; critical4/4. No wider production/native/physical/provider/import/retention scope dropped or reclassified."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "DRF user-corrected doorstep workflow supersedes historical refill registry/inspection test descriptions; stable requirement/test IDs and historical evidence retained."
     }
   ]
 }

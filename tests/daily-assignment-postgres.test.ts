@@ -7,7 +7,7 @@ import { mismatched } from './helpers/daily-assignment-fixture';
 test('DAYASSIGN-PG real concurrent reassign/retries and competing orders reserve once without oversubscribing measured gas',{
  skip:!process.env.EASYGAS_TEST_POSTGRES_URL && 'Explicit disposable local PostgreSQL required'
 },async()=>{
- const url=new URL(process.env.EASYGAS_TEST_POSTGRES_URL!);assert(['localhost','127.0.0.1'].includes(url.hostname));assert.equal(url.pathname,'/easygas_daily_qa');
+ const url=new URL(process.env.EASYGAS_TEST_POSTGRES_URL!);assert(['localhost','127.0.0.1'].includes(url.hostname));assert(url.pathname.startsWith('/easygas_test')&&!process.env.DATABASE_URL,'Disposable local suite database only');
  const adminURL=new URL(url);adminURL.pathname='/postgres';const admin=new Pool({connectionString:adminURL.toString()});const name='easygas_dayassign_qa_'+Date.now();await admin.query('CREATE DATABASE '+name);url.pathname='/'+name;process.env.DATABASE_URL=url.toString();process.env.NODE_ENV='test';
  const db=await createDatabase();try{
  const f=await mismatched(db);const o=await f.snapshot(f.o.id),run=await f.summary();const req={orderId:o.id,runId:run.id,version:o.tracking_version,operationKey:id()};

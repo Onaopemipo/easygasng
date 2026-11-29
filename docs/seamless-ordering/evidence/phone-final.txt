@@ -1,0 +1,35 @@
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ PPAY-CUSTOMER-UI: actual first-time form clears URL secret, confirms basic/address details before payment and sends only a scoped key and exact fee acceptance (32.321125ms)
+✔ PPAY-STAFF-UI: staff exposes link/email/WhatsApp actions and does not claim a disabled-provider queue was sent (4.918666ms)
+✔ PPAY-JOURNEY: first-time phone customer completes scoped profile/address, pays, is confirmed once and receives tanker refill with photo before reconciliation/trip end (1955.298667ms)
+✔ PPAY-SECURITY: anonymous link cannot target another order/wallet, claim an account, alter scope/area or bypass incomplete profile, unpaid policy, expiry, revocation or changed source (1114.978792ms)
+✔ PPAY-MESSAGES: encrypted email and WhatsApp requests are retry-safe, honestly queued while disabled, and revoked email links are never delivered (1104.973583ms)
+✔ PPAY-VERIFY: pending, mismatched, or browser-asserted payment never confirms an order; exact verified provider evidence posts only once (1017.937417ms)
+✔ PPAY-EXTRA: a same-visit extra phone order charges no second delivery fee, stays unassigned until payment and then rejoins the original active driver (1112.857541ms)
+✔ PPAY-LEGACY: already-paid pre-migration phone orders remain paid; unpaid legacy COD requests convert explicitly to card without dispatch bypass (902.367417ms)
+✔ PPAY-ADDRESS: a customer address correction invalidates the prior coverage confirmation and still requires actual current address review (996.605958ms)
+✔ PPAY-ORIGIN: foreign origins and oversized or missing capabilities cannot access the private customer order (868.80925ms)
+✔ SEAM-JOURNEY: first-time phone customer completes scoped profile/address, pays, is confirmed once and receives tanker refill with photo before reconciliation/trip end (1951.876125ms)
+EasyGas incident diagnostic {
+  reference: 'db5c71dc-d667-4ba7-aef6-65581b760d23',
+  action: 'driver.depart',
+  sqlState: 'P0001'
+}
+✔ SEAM-DEPART-GUARDS: atomic load/departure rejects missing acceptance, foreign actor, stale manifest and post-pickup failure without partial state (1111.606042ms)
+✔ SEAM-REPEAT: owned terminal order gives fresh editable draft without old money or payment authority; active, foreign and staff requests are denied (1065.829583ms)
+✔ SEAM-DISPATCH: a paid placed order opens ready choices, explicit assignment prepares once, failed address check rolls everything back and versioned confirmation is retry-safe (1060.81125ms)
+✔ SEAM-LINK-REUSE: reopening an existing private payment link retains recipient-specific sharing actions and does not create another capability (954.010375ms)
+✔ SEAM-PIN-DATA: full-map/manual parsing validates finite coordinates, confirmation binds to address and saved checkout reuses only a matching pin (1.358584ms)
+✔ SEAM-PIN-CHECKOUT: real customer checkout saves directions and owned reusable address, rejects mismatched pin without reserving stock, and preserves legacy missing-pin behaviour (1591.238792ms)
+✔ SEAM-PIN-PHONE: private customer profile binds a new pin to the exact phone order before verified payment, rejects stale address and exposes driver directions without dispatch coordinate entry (1183.927875ms)
+✔ SEAM-PIN-RETURNING-PHONE: a matching saved customer pin is offered privately without inventing a new destination, and another address is not reused (1017.39375ms)
+✔ SEAM-PIN-RUNTIME: saved-pin private view and explicit current-order destination confirmation run under the existing restricted server grants (967.983791ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9778.87825

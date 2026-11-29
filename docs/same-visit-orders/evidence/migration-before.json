@@ -1,0 +1,13 @@
+{
+  "project": "silent-sun-90759854",
+  "branch": "br-old-cloud-baisdpke",
+  "database": "neondb",
+  "role": "neondb_owner",
+  "latestVersion": "081",
+  "migrationCount": 81,
+  "existingTables": 152,
+  "existingRowsChecksum": "d54b92da9dbcde5f4f3fd209d9eadb16",
+  "knownOrder": "EG-2026-73802ABD",
+  "newVisitTablesAbsent": true,
+  "query": "SELECT count(*) AS existing_tables, md5(string_agg(c.relname || ':' || query_to_xml(format('SELECT count(*) AS rows,md5(COALESCE(string_agg(to_jsonb(t)::text,%L ORDER BY to_jsonb(t)::text),%L)) AS digest FROM %I.%I t','','',n.nspname,c.relname),false,true,'')::text,'|' ORDER BY c.relname)) AS existing_rows_checksum FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='easygas_private' AND c.relkind='r' AND c.relname NOT IN ('schema_migrations','order_visit_links','order_visit_products');"
+}

@@ -1,0 +1,93 @@
+{
+  "original": "docs/owner-settings-audit/findings.json",
+  "total": 7,
+  "resolvedForCurrentScope": 6,
+  "deferred": 1,
+  "excluded": 0,
+  "findings": [
+    {
+      "id": "OSA-01",
+      "title": "Misleading selected-branch badge",
+      "originalStatus": "OPEN",
+      "status": "VERIFIED_LOCAL_IMPLEMENTATION",
+      "requirement": "SIMPLE29-04",
+      "resolution": "Selected authorised scope labels, selector and stale-scope read guard.",
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ]
+    },
+    {
+      "id": "OSA-02",
+      "title": "Approval copy conflicts with environment-specific authority",
+      "originalStatus": "OPEN",
+      "status": "VERIFIED_LOCAL_IMPLEMENTATION",
+      "requirement": "SIMPLE29-04",
+      "resolution": "Admin confirmation copy follows server metadata and never asks for another person.",
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ]
+    },
+    {
+      "id": "OSA-03",
+      "title": "Mixed money and percentage units",
+      "originalStatus": "OPEN",
+      "status": "VERIFIED_LOCAL_IMPLEMENTATION",
+      "requirement": "SIMPLE29-03",
+      "resolution": "Exact naira/percent fields and proposed-value review retain integer storage.",
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ]
+    },
+    {
+      "id": "OSA-04",
+      "title": "Stale rewards eligibility guidance",
+      "originalStatus": "OPEN",
+      "status": "VERIFIED_LOCAL_IMPLEMENTATION",
+      "requirement": "SIMPLE29-03",
+      "resolution": "Rewards helper reflects current gated referral/service policies.",
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ]
+    },
+    {
+      "id": "OSA-05",
+      "title": "Eager reads inside collapsed tools",
+      "originalStatus": "OPEN",
+      "status": "VERIFIED_LOCAL_IMPLEMENTATION",
+      "requirement": "SIMPLE29-05",
+      "resolution": "No collapsed-tool data reads; first-open load observed in browser, no broad latency claim.",
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ]
+    },
+    {
+      "id": "OSA-06",
+      "title": "Multi-branch/global authority assumptions",
+      "originalStatus": "OPEN",
+      "status": "DEFERRED_OUTSIDE_SINGLE_BRANCH_SCOPE",
+      "requirement": "SIMPLE29-06",
+      "resolution": "Multi-branch public catalogue/global authority rollout remains deferred; not required for the current one-vehicle Lagos operation.",
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ]
+    },
+    {
+      "id": "OSA-07",
+      "title": "Missing cross-system setup checklist",
+      "originalStatus": "OPEN",
+      "status": "VERIFIED_LOCAL_IMPLEMENTATION",
+      "requirement": "SIMPLE29-05",
+      "resolution": "Scoped eight-item read-only checklist links to existing setup screens.",
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ]
+    }
+  ]
+}

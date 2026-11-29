@@ -26,9 +26,8 @@
         "tests/owner-auto-approval.test.ts"
       ],
       "negativeTests": [
-        "Live must remain blocked",
-        "Self privilege change remains blocked",
-        "Another owner cannot impersonate requester"
+        "OWNER-AUTO07",
+        "OWNER-AUTO08"
       ],
       "evidence": [
         "docs/owner-auto-approval/audit.md",
@@ -41,15 +40,23 @@
         "docs/owner-auto-approval/evidence/final-followup-tests.txt",
         "docs/owner-auto-approval/evidence/hosted.txt",
         "docs/owner-auto-approval/evidence/deployment-final.txt",
-        "docs/owner-auto-approval/evidence/owner-action-live.png"
+        "docs/owner-auto-approval/evidence/owner-action-live.png",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "id": "OWNER-AUTO01",
       "requirement": "Automatically approve and safely apply authorised Business Owner new, saved-draft and rollback requests",
       "testIds": [
         "OWNER-AUTO01",
-        "OWNER-AUTO06"
+        "OWNER-AUTO06",
+        "OWNER-AUTO07",
+        "OWNER-AUTO08"
       ],
-      "acceptanceGate": "OWNER-AUTO01-G"
+      "acceptanceGate": "OWNER-AUTO01-G",
+      "negativeTestDescriptions": [
+        "Live must remain blocked",
+        "Self privilege change remains blocked",
+        "Another owner cannot impersonate requester"
+      ]
     },
     {
       "priority": "P0",
@@ -74,9 +81,8 @@
         "tests/owner-auto-approval.test.ts"
       ],
       "negativeTests": [
-        "Live must remain blocked",
-        "Self privilege change remains blocked",
-        "Another owner cannot impersonate requester"
+        "OWNER-AUTO07",
+        "OWNER-AUTO08"
       ],
       "evidence": [
         "docs/owner-auto-approval/audit.md",
@@ -89,15 +95,23 @@
         "docs/owner-auto-approval/evidence/final-followup-tests.txt",
         "docs/owner-auto-approval/evidence/hosted.txt",
         "docs/owner-auto-approval/evidence/deployment-final.txt",
-        "docs/owner-auto-approval/evidence/owner-action-live.png"
+        "docs/owner-auto-approval/evidence/owner-action-live.png",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "id": "OWNER-AUTO02",
       "requirement": "Expose existing own pending request action and truthful owner/staff messaging",
       "testIds": [
         "OWNER-AUTO02",
-        "OWNER-AUTO-UI"
+        "OWNER-AUTO-UI",
+        "OWNER-AUTO07",
+        "OWNER-AUTO08"
       ],
-      "acceptanceGate": "OWNER-AUTO02-G"
+      "acceptanceGate": "OWNER-AUTO02-G",
+      "negativeTestDescriptions": [
+        "Live must remain blocked",
+        "Self privilege change remains blocked",
+        "Another owner cannot impersonate requester"
+      ]
     },
     {
       "priority": "P0",
@@ -123,9 +137,8 @@
         "tests/owner-auto-approval-postgres.test.ts"
       ],
       "negativeTests": [
-        "Live must remain blocked",
-        "Self privilege change remains blocked",
-        "Another owner cannot impersonate requester"
+        "OWNER-AUTO07",
+        "OWNER-AUTO08"
       ],
       "evidence": [
         "docs/owner-auto-approval/audit.md",
@@ -138,7 +151,8 @@
         "docs/owner-auto-approval/evidence/final-followup-tests.txt",
         "docs/owner-auto-approval/evidence/hosted.txt",
         "docs/owner-auto-approval/evidence/deployment-final.txt",
-        "docs/owner-auto-approval/evidence/owner-action-live.png"
+        "docs/owner-auto-approval/evidence/owner-action-live.png",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "id": "OWNER-AUTO03",
       "requirement": "Retain current authority, scheduling, expiry, version, safety and exactly-once inventory controls",
@@ -146,11 +160,16 @@
         "OWNER-AUTO03",
         "OWNER-AUTO04",
         "OWNER-AUTO05",
-        "OWNER-AUTO04",
-        "OWNER-AUTO05",
-        "OWNER-AUTO-PG"
+        "OWNER-AUTO-PG",
+        "OWNER-AUTO07",
+        "OWNER-AUTO08"
       ],
-      "acceptanceGate": "OWNER-AUTO03-G"
+      "acceptanceGate": "OWNER-AUTO03-G",
+      "negativeTestDescriptions": [
+        "Live must remain blocked",
+        "Self privilege change remains blocked",
+        "Another owner cannot impersonate requester"
+      ]
     },
     {
       "id": "OWNER-AUTO07",
@@ -180,20 +199,25 @@
         "PM-T10"
       ],
       "negativeTests": [
-        "owner_auto_approval, false",
-        "'pending_approval'",
-        "/verif/i",
-        "Only the requester may use automatic approval",
-        "quote(created.id), { code: 'DELIVERY_COVERAGE_PENDING' }"
+        "OWNER-AUTO07",
+        "OWNER-AUTO08"
       ],
       "evidence": [
-        "docs/owner-auto-approval/evidence/owner-ordering-followup.txt"
+        "docs/owner-auto-approval/evidence/owner-ordering-followup.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "status": "VERIFIED_COMPLETE",
       "reason": "Verified locally for new and existing requests, including owners migrated from Administrator. The hosted demo still has the previous policy.",
       "testResult": "PASS — 25/25 targeted approval, gas ordering and phone-assisted order checks; web typecheck and build passed.",
       "outstandingWork": "Deploy to the demo and verify authenticated settings. The business must still confirm and enter actual coverage. No existing request or boundary was changed in the demo.",
-      "acceptanceGate": "OWNER-AUTO07-G"
+      "acceptanceGate": "OWNER-AUTO07-G",
+      "negativeTestDescriptions": [
+        "owner_auto_approval, false",
+        "'pending_approval'",
+        "/verif/i",
+        "Only the requester may use automatic approval",
+        "quote(created.id), { code: 'DELIVERY_COVERAGE_PENDING' }"
+      ]
     }
   ],
   "gates": [
@@ -241,5 +265,11 @@
     "date": "2026-11-19",
     "matrix": "docs/traceability/approval-clarity-rtm.json",
     "scopeChange": "User confirms one Admin/business owner. Approval Centre clarity phase APC-02 extends existing explicitly enabled owner authority to loyalty.policy only; old pending request needs explicit own-owner action and verification. Original ER/OWNER IDs, evidence, full scope denominators and independent financial-adjustment/qualified safety/access/payment controls retained. See approval-clarity-rtm.json for current implementation/deployment acceptance; no rewards activation or production/import/retention waiver inferred."
-  }
+  },
+  "changeLog": [
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
+    }
+  ]
 }

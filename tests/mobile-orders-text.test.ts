@@ -19,7 +19,7 @@ after(() => fs.rm(temp, { recursive: true, force: true }));
 const shim = path.join(temp, "hosts.tsx");
 await fs.writeFile(
   shim,
-  "import React from 'react';export const View='View',Text='Text',Pressable='Pressable',Image='Image';export const NativeForm=({title}:any)=>React.createElement(View,null,React.createElement(Text,null,title));",
+  "import React from 'react';export const View='View',Text='Text',Pressable='Pressable',Image='Image';export const randomUUID=()=>globalThis.crypto.randomUUID();export const Copy=({children}:any)=>React.createElement(Text,null,children);export const Button=({label,onPress,...props}:any)=>React.createElement(Pressable,{...props,onPress},React.createElement(Text,null,label));export const NativeForm=({title}:any)=>React.createElement(View,null,React.createElement(Text,null,title));",
 );
 const review = JSON.parse(
   await fs.readFile(
@@ -49,7 +49,10 @@ async function component(source: string, name: string) {
             external: true,
           }));
           b.onResolve(
-            { filter: /^(react-native|\.\/(typography|Workflows))$/ },
+            {
+              filter:
+                /^(react-native|expo-crypto|\.\/(typography|Workflows|CustomerUI))$/,
+            },
             () => ({ path: shim }),
           );
         },

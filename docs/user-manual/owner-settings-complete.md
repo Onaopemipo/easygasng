@@ -1,6 +1,11 @@
 # EasyGas Owner Settings and End-to-End Setup Manual
 
+**Phone-order amendment, 25 November 2026:** every staff-created phone order, including a same-visit extra with zero additional delivery fee, requires customer profile/address confirmation and provider-verified prepayment before assignment. Self-service COD policy is separate. Use the [phone-order payment guide](phone-order-payments.md). Earlier phone-COD/immediate-extra-assignment instructions are superseded.
+**25 November workflow correction:** doorstep refills use a vehicle tank, requested gas mass and photo completion. The business does not register or inspect customer cylinders. Follow [Doorstep gas refills](doorstep-gas-refills.md); the [correction matrix](../traceability/doorstep-refill-rtm.md) records verification and release status.
+
 Edition 1 - 24 November 2026 | Source baseline: `ad0400c` | Audience: Owner/Admin and authorised setup staff
+
+For a simpler starting sequence, use the [26 November step-by-step setup guide](go-live-step-by-step.md). It includes the current phone-prepayment, no-customer-cylinder-registration, same-modal LPG and role-permission corrections. The field reference below and its historical PDF retain earlier evidence; the new sequence does not certify a live deployment.
 
 ## 1. Start here
 
@@ -131,7 +136,7 @@ Enter the approved price in **naira per kilogram** in the money editor. Values a
 
 Set **Minimum quantity (kg)**, **Maximum quantity (kg)**, **Quantity increment (kg)**, **Decimal places**, and the comma-separated list of supported **Cylinder capacities (kg)**. Complete all operational quantity rules before enabling gas ordering, even where the editor allows an unconfigured blank. Minimum must not exceed maximum. Kilograms allow up to three decimal places; precision is 0-3; capacities must be distinct, positive and no more than 50 entries. Quantity/capacity values are bounded by the schema at 1,000 kg.
 
-Choose values approved by the business and qualified safety staff. A nominal cylinder capacity is not permission to fill: real eligibility still requires current inspection, appropriate headroom and equipment/custody checks. Test minimum, maximum, increment and precision boundaries in isolated checkout, including one invalid quantity.
+Choose values approved by the business and qualified safety staff. For doorstep tanker refills the business does not register or inspect customer cylinders. Quantity settings govern ordering; actual dispensing and tank/equipment/custody checks still apply. Test minimum, maximum, increment and precision boundaries in isolated checkout, including one invalid quantity.
 
 ### Product selling price and storefront visibility
 
@@ -232,7 +237,7 @@ Enter the approved naira funding ceiling: NGN 100-1,000,000 under the current de
 
 ### Cash on delivery - `payment.cod`
 
-Enable only if actual collection and independent cash verification can be performed. COD remains unpaid until the applicable cash-verification workflow completes. A driver's delivery completion, a recorded collection and a finance-confirmed receipt are distinct states. The restricted driver workspace does not gain finance or product-COD collection/verification privileges from this toggle.
+This COD toggle applies to eligible self-service orders; every phone order requires the private-link prepayment flow. Enable only if actual collection and independent cash verification can be performed. COD remains unpaid until the applicable cash-verification workflow completes. A driver's delivery completion, a recorded collection and a finance-confirmed receipt are distinct states. The restricted driver workspace does not gain finance or product-COD collection/verification privileges from this toggle.
 
 ### Settlement bank details - `payment.settlement`
 
@@ -266,7 +271,9 @@ Policy activation alone is insufficient: technical issuance and redemption flags
 
 ### Customer points adjustment - `loyalty.adjustment`
 
-This is an **evidenced one-time correction**, not a recurring global programme value. Select the correct customer UUID, a nonzero whole adjustment from -1,000,000 to 1,000,000 points, a reason of at least ten characters and evidence of at least ten characters. Review the branch/customer and obtain protected independent decisions. It posts an immutable points correction once; it does not move money into a wallet. Check history before resubmitting an uncertain request.
+**Current Admin addition flow (27 November 2026):** [Add positive points directly](admin-reward-points.md) using customer name/public ID and initial branch selection. No two-person approval for Admin additions; append-only points/audit records show actor, customer, branch, amount, before/after balance, reason/evidence and time. Finance requests, negative reversals and pre-existing pending requests retain their recorded approval workflow. The legacy correction details below apply to those governed requests.
+
+This is an **evidenced one-time correction**, not a recurring global programme value. Find and select the customer by name or public `EGC-…` ID. The Business Owner can assign an unassigned customer to an active branch in the same flow; branch assignment and points post together only on approval. Existing customer branches are retained. See [the step-by-step customer points guide](customer-reward-points.md). Enter a nonzero whole adjustment from -1,000,000 to 1,000,000 points, a reason of at least ten characters and evidence of at least ten characters. Review the branch/customer and obtain protected independent decisions. It posts an immutable points correction once; it does not move money into a wallet. Check history before resubmitting an uncertain request.
 
 ### Referral eligibility review - `loyalty.referral_review`
 
@@ -323,7 +330,7 @@ Provide different actual people for independent cash verification, stock/LPG rec
 
 ### Physical stock and equipment
 
-Receive genuine products/gas with supplier/physical evidence, approved counts and complete acquisition costs where valuation is needed. Register exact cylinder serials and genuine inspection status; reserve/allocate only the appropriate branch stock. Verify the loader/driver's required current qualifications and the meter's actual calibration/inspection. Settings capacity values and QA qualifications are not safety certificates.
+Receive genuine products/gas with supplier/physical evidence, approved counts and complete acquisition costs where valuation is needed. Register exact serials and genuine inspection status only for separately sold company cylinder products; do not register or inspect customer refill cylinders. Reserve/allocate appropriate branch stock, including acknowledged tanker buffer. Verify the loader/driver's required current qualifications and the meter's actual calibration/inspection. Settings capacity values and QA qualifications are not safety certificates.
 
 ### Register a vehicle
 
@@ -344,7 +351,7 @@ Drivers or vehicles already on a trip cannot be assigned a second active trip. U
 
 ### Assign a specific order
 
-Prepare the order and confirm actual-address coverage, approved payment/COD exception, current invoice balance, price, stock, cylinder inspection and applicable gas/product custody. Open assignment in Orders or Dispatch. Ready drivers appear first; expand **Blocked drivers** to see exact reasons and responsible people. Resolve them, **Refresh eligibility**, then select a ready driver and enter the reason. The server rechecks everything; a stale green option cannot override a current blocker.
+Prepare the order and confirm actual-address coverage, verified phone prepayment or an approved self-service payment/COD exception, current invoice balance, price, stock and applicable gas/product custody. Open assignment in Orders or Dispatch. Ready drivers appear first; expand **Blocked drivers** to see exact reasons and responsible people. Resolve them, **Refresh eligibility**, then select a ready driver and enter the reason. The server rechecks everything; a stale green option cannot override a current blocker.
 
 ## 14. Run an order through delivery, reconciliation and trip end
 
@@ -353,7 +360,7 @@ Use this sequence for training in an isolated environment before real operations
 | Step | Person and action | Required result |
 | --- | --- | --- |
 | 1. Customer checkout | Select actual quantities, supported cylinder, verified location/address, recipient/phone and available delivery date/window. Sign in when needed; review the current quote and consent. | One order with the correct branch, current quoted amount and explicit payment state. |
-| 2. Payment and invoice | Use a supported wallet/COD or authorised sandbox checkout. Finance resolves invoice corrections and required verification. | Server ledger/payment proof is authoritative; an online redirect or screenshot does not mark it paid. |
+| 2. Payment and invoice | Phone orders use confirmed profile/address and provider-verified prepayment through their link. Self-service orders may use supported wallet/COD or authorised sandbox checkout. Finance resolves invoice corrections and required verification. | Server ledger/payment proof is authoritative; an online redirect or screenshot does not mark it paid. |
 | 3. Prepare and inspect | Authorised sales/operations prepares; qualified inventory checks cylinder/gas eligibility and exact pickup manifest. Confirm coverage for this address/current location version where required. | No unresolved stock, payment, safety or address blocker. |
 | 4. Dispatch | Assign a ready driver with current trip. Driver acknowledges assignment. | Current order/driver/trip match; no duplicate or cross-branch custody. |
 | 5. Load and acknowledge | Qualified loader issues actual gas mass/start cumulative meter reading and/or product manifest. Driver independently checks and acknowledges custody. | Actual measured load within capacities, exact serials, current calibration and independent acknowledgement. |
@@ -392,7 +399,7 @@ The following are deployment tasks, **not switches that the Owner can finish fro
 | Core backend | Canonical `APP_URL` HTTPS origin, dedicated PostgreSQL `DATABASE_URL` with verified TLS, all required schema versions (through 081; 026 was never issued), least-privilege runtime, deployment revision and web/API health checks. Run the repository release checks for the exact candidate. |
 | Background work | Production web uses `EASYGAS_BACKGROUND_JOBS=false` with a separately supervised `npm run worker` process. Verify current heartbeat, restart, scheduling, retries and uncertain-send recovery. The client demo deliberately has jobs disabled and is not proof of a production worker outage. |
 | Owner approval mode | `EASYGAS_OWNER_AUTO_APPROVAL` controls eligible Owner business changes. Read current server metadata. Do not enable this to bypass protected access/payment or qualified safety review. |
-| Transactional email | `EASYGAS_EMAIL_ENABLED`, verified SMTP sender/host/user/password and TLS port 465 or required STARTTLS 587. Test real recovery/invitation/document delivery to approved recipients, failures and provider monitoring. A generic recovery response is not delivery evidence. |
+| Transactional email | Confidential invitation/recovery queue storage first requires server-only `EASYGAS_MESSAGE_ENCRYPTION_KEY` (32 random bytes / 64 hex characters), even with SMS/WhatsApp disabled. Delivery additionally requires `EASYGAS_EMAIL_ENABLED`, verified SMTP sender/host/user/password and TLS port 465 or required STARTTLS 587, plus supervised processing. Test real recovery/invitation/document delivery to approved recipients, failures and provider monitoring. A generic recovery response or queued invitation is not delivery evidence. See the [staff invitation configuration addendum](authentication.md#staff-invitation-storage-and-email-delivery). |
 | SMS/WhatsApp | Applicable `EASYGAS_SMS_ENABLED`/`EASYGAS_WHATSAPP_ENABLED`, approved Termii/Meta credentials/sender/templates/webhook verification, message encryption key, separate transactional/marketing consent and suppression. Verify controlled provider acceptance before sending. |
 | Customer bank funding | Branch-keyed `EASYGAS_WALLET_BANK_ACCOUNTS` with finance-verified destination. Confirm branch mapping and independent receipt checks. Settlement metadata alone does not populate it. |
 | Paystack sandbox only | `EASYGAS_PAYSTACK_ENABLED=true`, mode `test`, payment data class `synthetic`, server-only `PAYSTACK_TEST_SECRET_KEY`, canonical callback origin and explicit webhook signature mode/secrets. Verify quote/fees, return, signed webhook, duplicate/replay and ledger reconciliation in the isolated environment. Live credentials are rejected/unsupported. |
@@ -420,7 +427,7 @@ Run software training tests only in isolated synthetic data; provider tests requ
 | Schedule/coverage | Actual address and branch supported; invalid/expired window and full capacity rejected; location-version change handled. | Dispatch |
 | Payment/wallet | Correct branch destination/limits; reported bank transfer gives no credit before finance verification; sandbox callback/webhook verified once; duplicate/uncertain payment creates no double posting. | Finance + technical lead |
 | Driver/trip | Admin assigns without driver sign-in; own-password guard; unavailable/cross-branch/already-used vehicle rejected; GPS consent remains personal. | Owner/Dispatch |
-| Delivery | Valid payment/COD exception, invoice, stock, inspections, load acknowledgement, pickup, arrival, metering, fresh proof and code required in sequence. | Dispatch + driver + qualified inventory |
+| Delivery | Valid payment/COD exception, invoice, stock, load acknowledgement, pickup, arrival, metering and fresh proof; pure gas refill completion needs no customer code or cylinder registry/inspection. | Dispatch + driver + qualified inventory |
 | Return/retry | Failure retains custody; independent exact return required; new attempt/new proof; no repeated original charge/reservation. | Inventory + Dispatch |
 | Reconciliation/closure | Collector cannot verify own cash; remaining goods/LPG independently received; trip blocked until required reconciliation; atomic vehicle change and genuine odometers verified. | Finance + qualified receiver + Admin |
 | Services | Qualified checklist activation then booking/technician/quote/customer approval/report/materials/invoice; expired qualification or incomplete mandatory check blocked. | Service/safety lead |
@@ -446,7 +453,7 @@ Opening: check branch/ordering/service availability, actual stock, due appointme
 | Approved but old value remains | Check activation time, failed activation reason, current version, requester authority, qualification and worker/heartbeat. Approval is distinct from activation. |
 | Gas order unavailable | Positive per-kg price; fully configured quantity policy; genuine available gas; supported/inspected cylinder; published availability and delivery/location/window/fee configuration. |
 | Area appears but cannot be ordered | Genuine non-empty confirmed boundary, active/visible/non-archived area, active branch and current coverage request. Name alone is insufficient. |
-| Driver list empty/blocked | Active branch driver, on-duty availability, suitable available vehicle and active trip; assignment flags and order-specific payment/stock/inspection/custody conditions. Expand blockers and refresh. |
+| Driver list empty/blocked | Active branch driver, on-duty availability, suitable available vehicle and active trip; assignment flags and order-specific payment/stock/custody conditions. Expand blockers and refresh. |
 | Cannot register vehicle | Owner-only registration, active branch, true capacities/suitability/evidence and recent own-password verification. |
 | Cannot end trip/change vehicle | Unreconciled manifest/LPG, held goods/cylinders or assigned/in-transit work. Independently receive exact returns; refresh; choose a free suitable replacement. |
 | Online payment is unavailable | Sandbox only; server test configuration, approved gateway policy, channels/fees/reference, webhook/callback and provider availability. The legacy switch cannot enable it. |
@@ -622,4 +629,4 @@ Current companion guides: [Settings navigation](admin-settings-navigation.md), [
 Audit and traceability: [audit report](../owner-settings-audit/README.md), [77-key machine-readable register](../owner-settings-audit/setting-register.json), [OSM matrix](../traceability/owner-settings-manual-rtm.md). Earlier PDF/Word user manuals remain historical; this is the current dedicated Owner configuration edition.
 
 
-27 November2026: Lagos is the default for new accounts and existing missing branches. Admin can change a customer branch in Customers → Edit customer → Branch. [Configuration and staff branch workflow](default-user-branch.md). Existing explicit branch assignments, balances, orders and staff approvals are preserved.
+27 November branch-default update (deployed): [Lagos default and Admin branch editing](default-user-branch.md). New accounts and existing missing assignments use Lagos after migration084; explicit existing branches are preserved. Direct positive Admin points and staff/reversal approval policies are unchanged.

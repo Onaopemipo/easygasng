@@ -1,0 +1,113 @@
+(node:42173) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ AORD-ADDRESS-STAY: real Orders parent and confirmation keep one modal, show success, refresh authoritative order and retain Back/Close (20.425709ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ AORD-ADDRESS-RETRY: failed confirmation preserves checked input and modal; double submission is blocked and retry succeeds (10.314417ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ AORD-ADDRESS-LATE: a delayed order refresh cannot reopen the explicitly closed modal (11.016042ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✖ AORD-ASSIGN-STAY: actual Orders and driver assignment keep one dialog, refresh driver/status, show next delivery action and preserve Close (26.787208ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✖ AORD-ASSIGN-RETRY: denied assignment keeps the same form/modal, shows no success and permits a fresh eligible selection (12.133917ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✖ AORD-STATUS-JOURNEY: one real Orders dialog spans acceptance, preparation, assignment, departure and delivered completion with fresh versions and next forms (17.383917ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ AORD-STATUS-EXCEPTIONS: cancellation and delivery failure stay open with refreshed terminal or recovery actions (17.215958ms)
+✖ AORD-STATUS-DENIED: departure and completion guards preserve the open form without false success; valid retries refresh in place (9.513208ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✖ AORD-CANONICAL-JOURNEY: real phone-order creation, payment handlers, Dispatch readiness and measured/photo refill complete through one retained order dialog (1503.7165ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 4
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2148.242125
+
+✖ failing tests:
+
+test at tests/admin-address-modal.test.ts:11:7327
+✖ AORD-ASSIGN-STAY: actual Orders and driver assignment keep one dialog, refresh driver/status, show next delivery action and preserve Close (26.787208ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(button(tree,'Start delivery'))
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/settings-regressions-20261129/source/tests/admin-address-modal.test.ts:136:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/admin-address-modal.test.ts:11:8809
+✖ AORD-ASSIGN-RETRY: denied assignment keeps the same form/modal, shows no success and permits a fresh eligible selection (12.133917ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(button(tree,'Start delivery'))
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/settings-regressions-20261129/source/tests/admin-address-modal.test.ts:155:32)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/admin-address-modal.test.ts:11:10742
+✖ AORD-STATUS-JOURNEY: one real Orders dialog spans acceptance, preparation, assignment, departure and delivered completion with fresh versions and next forms (17.383917ms)
+  AssertionError [ERR_ASSERTION]: Start delivery offered for new status
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/settings-regressions-20261129/source/tests/admin-address-modal.test.ts:181:20)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/admin-address-modal.test.ts:11:13376
+✖ AORD-STATUS-DENIED: departure and completion guards preserve the open form without false success; valid retries refresh in place (9.513208ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(button(tree,'Confirm delivery'))
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/settings-regressions-20261129/source/tests/admin-address-modal.test.ts:213:35)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/admin-address-modal.test.ts:11:14832
+✖ AORD-CANONICAL-JOURNEY: real phone-order creation, payment handlers, Dispatch readiness and measured/photo refill complete through one retained order dialog (1503.7165ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(button(tree,'Start delivery'))
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/settings-regressions-20261129/source/tests/admin-address-modal.test.ts:260:108)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

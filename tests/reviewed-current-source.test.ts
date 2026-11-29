@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';import {reviewedCurrentSourceHash} from '../scripts/lib/reviewed-current-source.mjs';
+const hash=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
+test('SIMPLE29-SOURCE: sealed current source accepts witnessed predecessors, rejects unknown inputs, altered source and forged manifests; historical baselines retained',async()=>{
+ const s=JSON.parse(await readFile('docs/settings-simple-20261129/current-source-seal.json','utf8'));const file='apps/web/components/admin.tsx',expected=s.files[file],old=hash(execFileSync('git',['show','dc49244:'+file]));assert.equal(await reviewedCurrentSourceHash(file,old),expected);await assert.rejects(()=>reviewedCurrentSourceHash(file,'0'.repeat(64)),/unknown historical/);
+ const bytes=await readFile(file);try{await writeFile(file,Buffer.concat([bytes,Buffer.from('\n// Unreviewed synthetic tamper\n')]));await assert.rejects(()=>reviewedCurrentSourceHash(file,old),/unreviewed current/);}finally{await writeFile(file,bytes);}
+ const path='docs/settings-simple-20261129/current-source-seal.json',saved=await readFile(path);try{await writeFile(path,JSON.stringify({...s,files:{...s.files,[file]:'0'.repeat(64)}}));const fresh=await import('../scripts/lib/reviewed-current-source.mjs?tamper-test');await assert.rejects(()=>fresh.reviewedCurrentSourceHash(file,old),/seal cannot be altered/);}finally{await writeFile(path,saved);}
+ assert.equal(await reviewedCurrentSourceHash('unreviewed-unrelated-file','untouched'),'untouched');
+});

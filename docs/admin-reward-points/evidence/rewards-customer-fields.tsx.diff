@@ -1,0 +1,27 @@
+--- published/apps/web/components/rewards-customer-fields.tsx
++++ apps/web/components/rewards-customer-fields.tsx
+@@ -19,6 +19,7 @@
+   onChange,
+   onScopeChange,
+   onSelected,
++  directAddition = false,
+ }: {
+   value: any;
+   scope: string;
+@@ -27,6 +28,7 @@
+   onChange: (value: any) => void;
+   onScopeChange: (scope: string) => Promise<void>;
+   onSelected: (customer: Customer | null) => void;
++  directAddition?: boolean;
+ }) {
+   const [query, setQuery] = useState(""),
+     [customers, setCustomers] = useState<Customer[]>([]),
+@@ -237,7 +239,7 @@
+         <p>
+           {selected.branch_id
+             ? `This customer already belongs to ${selected.branch_name || branchName}.`
+-            : `Assign this customer to ${branchName} when the points adjustment is approved. Nothing changes until approval.`}
++            : `Assign this customer to ${branchName} ${directAddition ? "when you confirm Add points. Nothing changes until you confirm." : "when the points adjustment is approved. Nothing changes until approval."}`}
+         </p>
+       )}
+ 

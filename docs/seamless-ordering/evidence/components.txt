@@ -1,0 +1,38 @@
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ SEAM-NATIVE-PIN: permission denial, manual fallback, explicit confirmation, address invalidation and saved pin reuse use the real native component (10.87ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ SEAM-WEB-PIN: real web map requires explicit confirmation, offers denied-location fallback, invalidates a changed address and reports tile failure (4.313167ms)
+✔ SEAM-DEPART-UI: actual native Start delivery requires explicit load check, preserves the exact current manifest and coalesces repeat presses (2.363875ms)
+✖ SEAM-PRESENTATION: payment-first stages and recipient-specific share drafts never claim an unpaid phone order is confirmed (1.278458ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.534584
+
+✖ failing tests:
+
+test at tests/seamless-components.test.ts:1:7460
+✖ SEAM-PRESENTATION: payment-first stages and recipient-specific share drafts never claim an unpaid phone order is confirmed (1.278458ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^mailto:synthetic@example.test\?/. Input:
+  
+  'mailto:synthetic%40example.test?subject=Your%20EasyGas%20order%20payment%20link&body=Complete%20your%20EasyGas%20order%3A%20confirm%20your%20delivery%20details%20and%20pay%20securely.%20https%3A%2F%2Fexample.test%2Fphone-order%23private%3Asecret'
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/seamless-components.test.ts:56:230)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'mailto:synthetic%40example.test?subject=Your%20EasyGas%20order%20payment%20link&body=Complete%20your%20EasyGas%20order%3A%20confirm%20your%20delivery%20details%20and%20pay%20securely.%20https%3A%2F%2Fexample.test%2Fphone-order%23private%3Asecret',
+    expected: /^mailto:synthetic@example.test\?/,
+    operator: 'match',
+    diff: 'simple'
+  }

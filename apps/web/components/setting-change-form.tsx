@@ -1,4 +1,6 @@
 "use client";
+import SettingUnitInput from "./setting-unit-input";
+import {settingHasUnit,settingUnitLabel,settingUnitValue} from "../../../packages/business-rules/src/settings-units";
 import DeliveryMapBoundsFields from "./delivery-map-bounds-fields";
 import React, {
   useState,
@@ -426,15 +428,11 @@ export default function SettingForm({
               <FieldCaption required={false}>{label}</FieldCaption>
             </label>
           ))}
+          {["spendPerPointKobo","discountPerPointKobo","maximumDiscountBps"].map(field=><SettingUnitInput key={field} field={field} value={value[field]} onChange={n=>changeValue({...value,[field]:n})}/>)}
           {[
-            ["spendPerPointKobo", "Eligible spend per point (kobo)"],
-            ["discountPerPointKobo", "Discount per point (kobo)"],
             ["minimumPoints", "Minimum points per checkout"],
             ["referralPoints", "Points per first qualifying referral"],
-            [
-              "maximumDiscountBps",
-              "Maximum discount (basis points; 2000 = 20%)",
-            ],
+
           ].map(([k, label]) => (
             <label key={k}>
               <FieldCaption required={true}>{label}</FieldCaption>
@@ -471,8 +469,9 @@ export default function SettingForm({
           <p>
             Rates and programme activation remain subject to the current
             business controls. Technical issuance and redemption flags remain
-            off until acceptance. Delivery fees, expiry, tiers, referral bonuses
-            and services are excluded.
+            off until acceptance. Delivery fees do not earn points. Referral
+            bonuses, service rewards and offers follow their own enabled policies;
+            enabling a checkbox does not complete technical or provider acceptance.
           </p>
         </div>
       ) : s.value_type === "document_identity" ? (
@@ -696,9 +695,8 @@ export default function SettingForm({
               Enable approved road planning
             </FieldCaption>
           </label>
+          {["fuelKoboPerLitre","operatingKoboPerKm"].map(field=><SettingUnitInput key={field} field={field} value={value[field]} required={!!value.enabled} nullable onChange={n=>changeValue({...value,[field]:n})}/>)}
           {[
-            ["fuelKoboPerLitre", "Fuel cost per litre (kobo)"],
-            ["operatingKoboPerKm", "Other operating cost per kilometre (kobo)"],
             ["stopMinutes", "Allowance per stop (minutes)"],
             ["maxSnapMetres", "Maximum road snap distance (metres)"],
           ].map(([key, label]) => (
@@ -742,14 +740,11 @@ export default function SettingForm({
               Enable approved win-back messaging
             </FieldCaption>
           </label>
+          {["monthlyBudgetKobo","costCeilingPerMessageKobo"].map(field=><SettingUnitInput key={field} field={field} value={value[field]} onChange={n=>changeValue({...value,[field]:n})}/>)}
           {[
             ["atRiskDays", "At-risk threshold (days)"],
             ["dormantDays", "Dormant threshold (days)"],
-            ["monthlyBudgetKobo", "Monthly message budget (kobo)"],
-            [
-              "costCeilingPerMessageKobo",
-              "Conservative cost ceiling per message (kobo)",
-            ],
+
           ].map(([key, label]) => (
             <label key={key}>
               <FieldCaption required={true}>{label}</FieldCaption>
@@ -1029,6 +1024,7 @@ export default function SettingForm({
       )
     : [];
   const readable = (v: any, path: string) =>
+    settingHasUnit(path) ? settingUnitValue(path,v) :
     (s.value_type === "payment_gateway" || (s.value_type === "service" && ["priceKobo", "calloutKobo"].includes(path)))
       ? paymentReviewValue(path, v)
       : s.value_type === "money" && typeof v === "number"
@@ -1134,7 +1130,7 @@ export default function SettingForm({
               </label>
               <p>
                 The change takes effect at the start of this day in Lagos, after
-                approvals and activation checks pass.
+                the final Admin approval and activation checks.
               </p>
             </details>}
           </div>
@@ -1188,7 +1184,7 @@ export default function SettingForm({
                   {rows.slice(0, 12).map((r, i) => (
                     <div key={i}>
                       <strong>
-                        {s.value_type === "service" && r.path === "priceKobo" ? "Service price" : s.value_type === "service" && r.path === "calloutKobo" ? "Call-out fee" : s.value_type === "payment_gateway"
+                        {settingHasUnit(r.path) ? settingUnitLabel(r.path) : s.value_type === "service" && r.path === "priceKobo" ? "Service price" : s.value_type === "service" && r.path === "calloutKobo" ? "Call-out fee" : s.value_type === "payment_gateway"
                           ? paymentFieldLabel(r.path)
                           : settingLabel(r.path)}
                       </strong>
@@ -1225,7 +1221,9 @@ export default function SettingForm({
                       ? "Immediately when you confirm Add points"
                     : effectiveAt
                       ? "From " + effectiveAt + " (Lagos)"
-                      : "After required approvals and checks"}
+                      : s.owner_auto_approval
+                        ? "After your confirmation and activation checks"
+                        : "After one Admin approval and activation checks"}
                 </dd>
               </div>
             </dl>

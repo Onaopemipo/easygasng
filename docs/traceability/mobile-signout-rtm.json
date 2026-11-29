@@ -1,5 +1,5 @@
 {
-  "phase": "Mobile sign-out \u201428 November2026",
+  "phase": "Mobile sign-out —28 November2026",
   "requirements": [
     {
       "id": "MSO-01",
@@ -27,10 +27,27 @@
         "docs/mobile-signout/evidence/signed-out.png",
         "docs/mobile-signout/evidence/signed-out-reload-ax.txt",
         "docs/mobile-signout/evidence/native-server-readback.json",
-        "docs/mobile-signout/evidence/runtime-verification.json"
+        "docs/mobile-signout/evidence/runtime-verification.json",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
       ],
       "reason": "Normal real-App online driver sign-out and server200, final-source signed-out reload, six cleanup/server tests plus six selected auth regressions and native types verified.",
-      "outstandingWork": "None within user-confirmed Expo Go repair. Fresh post-hardening signed-in native journey, physical offline OS and new signed binary are not claimed."
+      "outstandingWork": "None within user-confirmed Expo Go repair. Fresh post-hardening signed-in native journey, physical offline OS and new signed binary are not claimed.",
+      "scope": "Mobile sign-out —28 November2026",
+      "uiReference": "Mobile sign-out —28 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/admin/settings",
+        "/rewards"
+      ],
+      "dataSource": [
+        "Expo SecureStore easygas.session",
+        "sessions.revoked_at",
+        "Current account/session references"
+      ],
+      "securityControl": "Existing role-specific confirmation and real server revocation retained; test session is disposable.",
+      "testFiles": [
+        "tests/mobile-signout.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; Normal real-App online driver sign-out and server200, final-source signed-out reload, six cleanup/server tests plus six selected auth regressions and native types verified."
     },
     {
       "id": "MSO-02",
@@ -63,7 +80,23 @@
         "docs/mobile-signout/evidence/runtime-verification.json"
       ],
       "reason": "Normal real-App online driver sign-out and server200, final-source signed-out reload, six cleanup/server tests plus six selected auth regressions and native types verified.",
-      "outstandingWork": "None within user-confirmed Expo Go repair. Fresh post-hardening signed-in native journey, physical offline OS and new signed binary are not claimed."
+      "outstandingWork": "None within user-confirmed Expo Go repair. Fresh post-hardening signed-in native journey, physical offline OS and new signed binary are not claimed.",
+      "scope": "Mobile sign-out —28 November2026",
+      "uiReference": "Mobile sign-out —28 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/admin/settings",
+        "/rewards"
+      ],
+      "dataSource": [
+        "Expo SecureStore easygas.session",
+        "sessions.revoked_at",
+        "Current account/session references"
+      ],
+      "securityControl": "Captured ending token only; synchronous session/account refs invalidate stale401 responses; no private queue deletion.",
+      "testFiles": [
+        "tests/mobile-signout.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; Normal real-App online driver sign-out and server200, final-source signed-out reload, six cleanup/server tests plus six selected auth regressions and native types verified."
     },
     {
       "id": "MSO-03",
@@ -92,10 +125,28 @@
         "docs/mobile-signout/evidence/signed-out.png",
         "docs/mobile-signout/evidence/signed-out-reload-ax.txt",
         "docs/mobile-signout/evidence/native-server-readback.json",
-        "docs/mobile-signout/evidence/runtime-verification.json"
+        "docs/mobile-signout/evidence/runtime-verification.json",
+        "docs/settings-simple-20261129/retained-acceptance-index.json",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
       ],
       "reason": "Normal real-App online driver sign-out and server200, final-source signed-out reload, six cleanup/server tests plus six selected auth regressions and native types verified.",
-      "outstandingWork": "None within user-confirmed Expo Go repair. Fresh post-hardening signed-in native journey, physical offline OS and new signed binary are not claimed."
+      "outstandingWork": "None within user-confirmed Expo Go repair. Fresh post-hardening signed-in native journey, physical offline OS and new signed binary are not claimed.",
+      "scope": "Mobile sign-out —28 November2026",
+      "uiReference": "Mobile sign-out —28 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/admin/settings",
+        "/rewards"
+      ],
+      "dataSource": [
+        "Expo SecureStore easygas.session",
+        "sessions.revoked_at",
+        "Current account/session references"
+      ],
+      "securityControl": "No token logged; SecureStore delete with empty-value fallback; explicit storage-failure state.",
+      "testFiles": [
+        "tests/mobile-signout.test.ts"
+      ],
+      "testResult": "PASS — retained historical simulator online logout/reload, canonical server readback and original signed-out screenshot; no fresh signed-in physical/offline acceptance claimed."
     }
   ],
   "coverage": {
@@ -112,7 +163,11 @@
   "productionDecision": "Prior production NO-GO and unrelated holds retained",
   "changeLog": [
     "User confirmed Expo Go/simulator preview; no TestFlight release requested. Old direct DriverWorkspace QA launcher supplied an empty logout callback. Normal App launcher restored.",
-    "Verified normal driver sign-out, canonical revocation, normal index.ts/shared demo origin and guest persistence on final-source reload. Removed unnecessary bootstrap-ref change rather than expand scope; selected native bootstrap regression passes.12 targeted checks pass."
+    "Verified normal driver sign-out, canonical revocation, normal index.ts/shared demo origin and guest persistence on final-source reload. Removed unnecessary bootstrap-ref change rather than expand scope; selected native bootstrap regression passes.12 targeted checks pass.",
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    }
   ],
   "gates": [
     {

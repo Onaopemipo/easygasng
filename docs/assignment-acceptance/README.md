@@ -1,0 +1,19 @@
+# One-tap driver and technician acceptance
+
+The previous assignment popup and job screens required a free-text acknowledgement before enabling the response. Drivers and technicians now choose **Accept order** directly. No text field, decision dropdown or second confirmation is required for acceptance. Decline opens a separate required reason form.
+
+The authenticated server still writes its canonical `acknowledged` decision, actor and timestamp. When no note is supplied, the existing non-null audit field records `Assignment accepted`. Older clients supplying a valid acceptance note remain compatible. No schema migration is needed. This supersedes the mandatory acceptance-note requirement only; physical stock receipts, delivery proof, metering, payment, qualifications, customer confirmation and technician work authorisation are unchanged.
+
+The driver popup re-fetches the current assignment immediately before responding. Shared mobile/web controls lock concurrent taps, retain an operation key across retries, display failures without claiming success, and distinguish committed acceptance from a failed refresh. Opening, reviewing or dismissing an alert does not accept it. Decline still uses the existing canonical rejected/declined decisions and dispatch notifications.
+
+Coverage includes the mobile popup, driver workspace, technician workspace, native order detail, web driver workspace, web technician workspace and web order detail. The existing Expo Go source is updated. A JavaScript-only iOS export verifies bundling; no signed iOS/Android binary or TestFlight upload is created.
+
+Verification and rollout evidence are recorded in the [traceability matrix](../traceability/assignment-acceptance-rtm.md). Local tests use disposable synthetic databases and actual rendered React controls with host/native services adapted. Hosted verification uses own QA sessions and rejection-only writes; no real order or job is accepted, declined, dispatched or completed by the checks. Physical device and signed-binary acceptance remain separate from renderer and bundle evidence.
+
+Existing production NO-GO, real provider activation, actual-import, retain-all and broader physical/native release decisions are preserved.
+
+The broader regression run recorded 1329 cases: 1288 passed, 6 initially failed, 35 skipped. The six failures and their corrections are retained in [regression resolution](evidence/regression-resolution.json); affected suites are rerun successfully, including the 18-case final acceptance set and the technician summary recheck. Skipped environment-dependent cases remain unverified and do not become passes. This does not claim a fresh all-green full-suite run.
+
+Published to the existing demo: READY `dpl_BQ3UeUiZmKtGgF9F4cmaGoL3oXra`. The final remote source listing matches all474 frozen files:5 reviewed changes,2 additions,467 retained. Before/candidate/stable/own-session-cleanup checks pass with no business mutations. Expo Go should reload the existing preview; no mobile binary or TestFlight version was produced. [Final release evidence](evidence/release-verification.json).
+
+Follow-up pickup repair: investigating the admin error “Confirm the complete pickup manifest before dispatch” identified a regression introduced by acceptance-note removal: the driver pickup button still required the shared note value, but its input was absent. The separate **Pickup confirmation note** input is restored and bound to the existing pickup request. Acceptance remains note-free. Gas guidance now distinguishes vehicle-load confirmation from customer-cylinder registration. Two actual-JSX/canonical journey cases and17 source/acceptance checks pass; mobile types and the current iOS JavaScript bundle are refreshed. No backend/web changes, new deployment, schema change or signed mobile binary is required for this follow-up.

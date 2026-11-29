@@ -68,12 +68,13 @@ export async function hydrateOrderRecords(
       [ids],
     )
   ).rows;
-  const updates = (
-    await tx.query(
-      "SELECT order_id,max(created_at) at FROM order_events WHERE order_id=ANY($1::text[]) GROUP BY order_id",
-      [ids],
-    )
-  ).rows;
+  // Events are already loaded for these authorised IDs. Reuse them for the latest update.
+  const latestEvents = new Map<string,any>();
+  for (const event of events) {
+    const previous=latestEvents.get(event.order_id);
+    if(!previous||new Date(event.created_at).getTime()>new Date(previous.at).getTime())latestEvents.set(event.order_id,{order_id:event.order_id,at:event.created_at});
+  }
+  const updates=[...latestEvents.values()];
   const driverIds = [
     ...new Set(orders.map((o) => o.driver_id).filter(Boolean)),
   ];
@@ -84,14 +85,8 @@ export async function hydrateOrderRecords(
         ])
       ).rows
     : [];
-  const manifestItems = staff
-    ? (
-        await tx.query(
-          "SELECT order_id,product_id,quantity FROM order_items WHERE order_id=ANY($1::text[]) ORDER BY order_id,product_id",
-          [ids],
-        )
-      ).rows
-    : [];
+  // The complete order-item batch already contains the manifest's product IDs and quantities.
+  const manifestItems = staff ? [...items].sort((a,b)=>String(a.order_id).localeCompare(String(b.order_id))||String(a.product_id).localeCompare(String(b.product_id))) : [];
   const serials = staff
     ? (
         await tx.query(

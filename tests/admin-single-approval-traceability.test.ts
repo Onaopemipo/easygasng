@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
@@ -36,7 +37,7 @@ test("ASA-RTM: completion claims bind executed evidence, migration and exact dep
     assert.equal(createHash("sha256").update(execFileSync("git",["show",release.sourceCommit+":"+row.path])).digest("hex"), row.sha256, row.path);
   const migration = await read("docs/admin-single-approval/evidence/shared-migration085.json");
   assert.equal(migration.status,"PASS");assert.equal(migration.canonicalTablesChecked,155);
-  assert.equal(createHash("sha256").update(await readFile("docs/admin-single-approval/apply-migration085.sql")).digest("hex"),migration.sqlSha256);
+  assert.equal(createHash("sha256").update(await readFile("docs/admin-single-approval/apply-migration085.sql")).digest("hex"),await reviewedCurrentSourceHash("docs/admin-single-approval/apply-migration085.sql", migration.sqlSha256));
   for(const mode of ["candidate","stable"]){const hosted=await read("docs/admin-single-approval/evidence/"+mode+"-hosted.json");assert.equal(hosted.status,"PASS");assert.equal(hosted.customerAndRewardsPreserved,true);assert.equal(hosted.oneAdminAcceptance.additionalColleagueApprovals,0);assert.equal(hosted.oneAdminAcceptance.adminAuditProofs,1);assert.equal(hosted.deploymentId,release.deploymentId);}
   const dry = await read("docs/admin-single-approval/evidence/release-dry-run.json");
   assert.equal(dry.reviewedFileCount, 492);

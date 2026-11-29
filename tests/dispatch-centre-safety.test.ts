@@ -344,12 +344,9 @@ test("DDI-READ04: literal search and status filters share scope and hide private
     });
     assert.equal(r.total, 1);
     assert.equal(r.counts.queue, 1);
-    assert.equal(r.kpis.ready, 0); // Accepted still requires canonical preparation.
-    assert.equal(r.rows[0].canAssign, false);
-    await assert.rejects(
-      () => f.call("owner", "dispatch.candidates", { orderId: o.id }),
-      /prepar/i,
-    );
+    assert.equal(r.kpis.ready, 1); // SEAM-07 explicitly prepares and assigns in one guarded transaction.
+    assert.equal(r.rows[0].canAssign, true); // SEAM-07: assignment explicitly prepares accepted orders atomically; readiness still blocks unresolved prerequisites.
+    assert.equal((await f.call("owner", "dispatch.candidates", {orderId:o.id})).orderReadiness.ready,true);
     assert.equal(r.rows[0].delivery_code_hash, undefined);
     assert.equal(r.rows[0].request_hash, undefined);
     assert.equal(r.rows[0].address.phone, undefined);

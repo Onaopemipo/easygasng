@@ -7,6 +7,10 @@ Edition 2, 20 November 2026. Current website: <https://easygas-client-demo.verce
 The customised manual covers Customer, the sole Admin/business owner, Service Manager, Inventory including finance, Driver and Technician workflows. It retains 31 task chapters, linked contents and 25 genuine client-demo screenshots. Each task explains its entry point, steps, expected result and blocking conditions.
 
 
+## Start here: practical setup order
+
+The [26 November step-by-step go-live preparation guide](go-live-step-by-step.md) and its [formatted PDF](../../output/pdf/EasyGas-Step-by-Step-Setup-Guide.pdf) separates one-time configuration, people/equipment setup and daily operations. Follow its12 steps for one branch before configuring optional programmes. It explains the Owner/Service Manager distinction and retains the test-only payment/commercial release blockers. No hosted settings or binaries were changed.
+
 ## Comprehensive Owner configuration manual
 
 The current [Owner Settings and end-to-end setup guide](owner-settings-complete.md) and its [dedicated printable PDF](../../output/pdf/EasyGas-Owner-Settings-Configuration-Manual.pdf) cover all nine categories, 77 retained setting keys, safe approvals, staff/stock/fleet prerequisites, orders/services/reconciliation, technical hand-off and acceptance sign-off. The [read-only audit](../owner-settings-audit/README.md) records seven open product findings and the exact local verification scope. This dedicated edition does not replace the historical role manual or authorise configuration changes/commercial release.
@@ -69,5 +73,11 @@ Sensitive actions: [current password verification and recovery](sensitive-action
 The [native display guide](native-edge-to-edge.md) covers the full-window canvas, role navigation and modal behavior. It includes actual current-source iOS development-preview screenshots and explicitly retains physical-device and authenticated-role visual acceptance limits. No new binary or web deployment is implied.
 
 New mobile experience (23 November): [private prototype walkthrough](mobile-experience-redesign.md), including the short refill journey, payment recovery, role workspaces, loading and verification limits. This is a separate design review; installed store build2 has not changed.
+
+Assignment acceptance update: drivers and technicians now use **Accept order** without an acknowledgement note. See [order-to-delivery guide](order-to-delivery.md) and [driver guide](driver-assignment.md). Decline reasons and operational safeguards remain.
+
+Current simplified ordering continuation: [customer, phone order, Dispatch, driver and trip guide](seamless-ordering.md). This explicitly replaces routine pickup/arrival note entry with an actual load check and atomic departure; all payment, custody, proof and independent reconciliation controls remain.
+
+Cash on delivery policy,26 November2026: [Admin on/off control and current disabled state](cash-on-delivery.md). Current demo Lagos value is Disabled;every phone order still requires prepayment. Existing setup PDF describes the optional capability;this addendum records the current business policy.
 
 [Ordering for Lagos while abroad](ordering-from-abroad.md): automatic delivery-address lookup, pin confirmation and manual fallback.

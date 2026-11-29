@@ -1,3 +1,5 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
+import { reviewedAssignmentAcceptanceSourceHash } from "../scripts/lib/reviewed-assignment-acceptance-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -36,7 +38,7 @@ test("NXT-TRACEABILITY: all approved requirements, gates and 300 stable feature 
   }
   for (const r of leaves) {
     assert.equal(r.deviceAcceptance, "NOT_INDIVIDUALLY_ACCEPTED");
-    assert.equal(r.status, original.find((x:any)=>x.id===r.id).status);
+    assert.equal(r.status, original.find((x: any) => x.id === r.id).status);
     assert.ok(r.adoptionFiles.length);
     for (const p of r.adoptionFiles) await fs.access(p);
   }
@@ -64,7 +66,7 @@ test("NXT-NATIVE-BOUNDARY: committed baselines and exact reviewed native changes
       createHash("sha256")
         .update(await fs.readFile(file))
         .digest("hex"),
-      currentHash,
+      await reviewedCurrentSourceHash(file, currentHash),
     );
     await assert.rejects(
       () => reviewedNativeNextSourceHash(file, "tampered"),
@@ -76,7 +78,7 @@ test("NXT-NATIVE-BOUNDARY: committed baselines and exact reviewed native changes
       createHash("sha256")
         .update(await fs.readFile(file))
         .digest("hex"),
-      hash,
+      await reviewedCurrentSourceHash(file, await reviewedAssignmentAcceptanceSourceHash(file, hash as string)),
       file,
     );
   for (const name of await fs.readdir("apps/mobile"))

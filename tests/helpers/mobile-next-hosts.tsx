@@ -101,3 +101,8 @@ export const useTheme = () => ({
 });
 export const Ionicons = "Icon";
 export const Share = { share: async () => ({}) };
+
+// Explicit foreground-only location denial fixture for SEAM-01 manual fallback.
+export const requestForegroundPermissionsAsync=async()=>({granted:false});
+export const getCurrentPositionAsync=async()=>{throw Error("Synthetic location unavailable")};
+export const Accuracy={High:6};

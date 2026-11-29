@@ -1,0 +1,618 @@
+{
+  "order": {
+    "id": "3b5ae097-af51-4a8b-9e83-0c8130505988",
+    "reference": "EG-2026-7B8C07B2",
+    "customer_id": "fed85066-c8e5-41bf-90ea-20ecde05fa70",
+    "branch_id": "lagos",
+    "status": "delivered",
+    "payment_status": "verified",
+    "payment_method": "card",
+    "subtotal_kobo": 1080000,
+    "delivery_kobo": 500000,
+    "total_kobo": 1580000,
+    "address": {
+      "name": "Synthetic journey customer",
+      "zone": "Lekki",
+      "phone": "08012345678",
+      "street": "12 Synthetic Phone Order Street",
+      "locationId": "lekki"
+    },
+    "delivery_date": "2026-11-26",
+    "delivery_window": "14:00–18:00",
+    "instructions": "",
+    "driver_id": "21188c64-3d95-46ad-a6cc-4bd24a5bd1ae",
+    "idempotency_key": "2a5842c0-6569-4300-a332-59dba0288e96",
+    "request_hash": "b3a6cfb9e8b2eae311e952febba2a52578d8da1319144f4d721996f4e5cff355",
+    "created_at": "2026-11-25T04:24:30.267Z",
+    "delivered_at": "2026-11-25T04:25:40.517Z",
+    "location_id": "lekki",
+    "location_snapshot": {
+      "id": "lekki",
+      "city": "Lagos",
+      "name": "Lekki",
+      "state": "Lagos",
+      "version": 1
+    },
+    "pricing_snapshot": {
+      "feeKobo": 500000,
+      "feeVersion": 2,
+      "gasPriceKobo": 180000,
+      "gasPriceVersion": 1
+    },
+    "operational_review": null,
+    "tracking_version": 8,
+    "reward_discount_kobo": 0,
+    "order_source": "PHONE_ASSISTED",
+    "assisted_by": "6b6a953b-e632-4548-a0fe-301c8da4bb20",
+    "assisted_reason": "Synthetic customer phone call for6000g gas",
+    "customer_name": "customer",
+    "customer_provisional": false,
+    "visit_link": null,
+    "extra_orders": [],
+    "gas_lines": [
+      {
+        "id": "0b9e9518-2518-4b7d-b830-5a33398cab5f",
+        "order_id": "3b5ae097-af51-4a8b-9e83-0c8130505988",
+        "capacity_grams": 6000,
+        "grams": 6000,
+        "unit_price_kobo": 180000,
+        "subtotal_kobo": 1080000,
+        "cylinder_id": null,
+        "inspected_by": null,
+        "inspection_note": null,
+        "inspected_at": null,
+        "allowable_grams": null,
+        "pricing_version": 1
+      }
+    ],
+    "attempt": {
+      "id": "48925a11-6cdb-4ca2-8ddc-940c637ed923",
+      "state": "delivered",
+      "driver_id": "21188c64-3d95-46ad-a6cc-4bd24a5bd1ae",
+      "assignment_version": 4,
+      "picked_up_at": "2026-11-25T04:24:41.554Z",
+      "arrived_at": "2026-11-25T04:24:45.403Z",
+      "completed_at": "2026-11-25T04:25:40.517Z"
+    },
+    "driver": {
+      "name": "driver"
+    },
+    "last_update": "2026-11-25T04:25:40.517Z",
+    "gps": {
+      "enabled": false,
+      "status": "unavailable",
+      "eta": null
+    },
+    "manifest": {
+      "items": [],
+      "serials": [],
+      "gas": [
+        {
+          "id": "0b9e9518-2518-4b7d-b830-5a33398cab5f",
+          "grams": 6000,
+          "capacity_grams": 6000
+        }
+      ]
+    },
+    "delivery_evidence": [
+      {
+        "kind": "pickup",
+        "detail": {
+          "reason": "Driver explicitly confirmed the displayed vehicle load before departure",
+          "manifest": {
+            "gas": [
+              {
+                "id": "0b9e9518-2518-4b7d-b830-5a33398cab5f",
+                "grams": 6000,
+                "capacity_grams": 6000
+              }
+            ],
+            "items": [],
+            "serials": []
+          }
+        },
+        "created_at": "2026-11-25T04:24:41.554Z"
+      },
+      {
+        "kind": "arrived",
+        "detail": {
+          "reason": "Driver confirms arrival at the assigned address"
+        },
+        "created_at": "2026-11-25T04:24:45.403Z"
+      },
+      {
+        "kind": "handover",
+        "detail": {
+          "codeVerified": false,
+          "collectedKobo": 0,
+          "allItemsHandedOver": true,
+          "refillPhotoVerified": true
+        },
+        "created_at": "2026-11-25T04:25:40.517Z"
+      }
+    ],
+    "items": [],
+    "events": [
+      {
+        "status": "placed",
+        "note": "Order placed; payment remains unverified.",
+        "created_at": "2026-11-25T04:24:30.267Z",
+        "version": 1,
+        "previous_status": null
+      },
+      {
+        "status": "accepted",
+        "note": "Phone order confirmed after provider-verified payment and customer profile/address confirmation",
+        "created_at": "2026-11-25T04:24:30.322Z",
+        "version": 2,
+        "previous_status": "placed"
+      },
+      {
+        "status": "preparing",
+        "note": "Dispatcher confirmed this order for driver assignment",
+        "created_at": "2026-11-25T04:24:30.335Z",
+        "version": 3,
+        "previous_status": "accepted"
+      },
+      {
+        "status": "assigned",
+        "note": "Synthetic iOS QA assignment",
+        "created_at": "2026-11-25T04:24:30.335Z",
+        "version": 4,
+        "previous_status": "preparing"
+      },
+      {
+        "status": "assigned",
+        "note": "delivery.pickup: Driver explicitly confirmed the displayed vehicle load before departure",
+        "created_at": "2026-11-25T04:24:41.554Z",
+        "version": 5,
+        "previous_status": "assigned"
+      },
+      {
+        "status": "out_for_delivery",
+        "note": "Driver confirmed vehicle load and started delivery",
+        "created_at": "2026-11-25T04:24:41.554Z",
+        "version": 6,
+        "previous_status": "assigned"
+      },
+      {
+        "status": "out_for_delivery",
+        "note": "delivery.arrived: Driver confirms arrival at the assigned address",
+        "created_at": "2026-11-25T04:24:45.403Z",
+        "version": 7,
+        "previous_status": "out_for_delivery"
+      },
+      {
+        "status": "delivered",
+        "note": "Refill quantity and photo verified. Card payment recorded in the verified ledger.",
+        "created_at": "2026-11-25T04:25:40.517Z",
+        "version": 8,
+        "previous_status": "out_for_delivery"
+      }
+    ]
+  },
+  "load": {
+    "id": "a7393a60-ef6c-4e33-9ffc-9791bf9a46a9",
+    "trip_id": "fc46d693-ef6b-4860-83e5-b6062f3e1252",
+    "meter_id": "75963b23-156b-4eda-aae7-a20c6ef77e38",
+    "branch_id": "lagos",
+    "loaded_grams": 10000,
+    "buffer_grams": 4000,
+    "dispensed_grams": 6000,
+    "meter_reading_grams": 106000,
+    "issued_by": "87aa0d96-b62f-4a19-9616-d0ba635f03db",
+    "acknowledged_by": "21188c64-3d95-46ad-a6cc-4bd24a5bd1ae",
+    "received_by": null,
+    "state": "active",
+    "declared_return_grams": null,
+    "version": 3,
+    "created_at": "2026-11-25T04:24:30.360Z"
+  },
+  "requests": [
+    {
+      "action": "driver.restrict",
+      "status": 200,
+      "at": "2026-11-25T04:24:31.367Z",
+      "input": {}
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:24:31.382Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:24:31.387Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:24:31.390Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:24:31.392Z",
+      "input": {}
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:24:35.462Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:24:35.467Z"
+    },
+    {
+      "action": "dispatch.respond",
+      "status": 200,
+      "at": "2026-11-25T04:24:35.479Z",
+      "input": {
+        "orderId": "3b5ae097-af51-4a8b-9e83-0c8130505988",
+        "version": 4,
+        "decision": "acknowledged",
+        "operationKey": "5daddd7f-9373-4822-a5ed-75687c08fa75"
+      }
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:24:35.489Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:24:35.492Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:24:35.496Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:24:35.498Z",
+      "input": {}
+    },
+    {
+      "action": "driver.depart",
+      "status": 200,
+      "at": "2026-11-25T04:24:41.603Z",
+      "input": {
+        "orderId": "3b5ae097-af51-4a8b-9e83-0c8130505988",
+        "version": 4,
+        "manifest": {
+          "items": [],
+          "serials": [],
+          "gas": [
+            {
+              "id": "0b9e9518-2518-4b7d-b830-5a33398cab5f",
+              "grams": 6000,
+              "capacity_grams": 6000
+            }
+          ]
+        },
+        "loadConfirmed": true,
+        "operationKey": "fc159ca1-8e86-4cc9-8161-0d17df2d9a75"
+      }
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:24:41.614Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:24:41.619Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:24:41.623Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:24:41.625Z",
+      "input": {}
+    },
+    {
+      "action": "delivery.arrived",
+      "status": 200,
+      "at": "2026-11-25T04:24:45.418Z",
+      "input": {
+        "orderId": "3b5ae097-af51-4a8b-9e83-0c8130505988",
+        "version": 6,
+        "reason": "Driver confirms arrival at the assigned address",
+        "operationKey": "f7affd79-c3a0-4ada-a31d-5ec6e3d3dce3"
+      }
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:24:45.432Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:24:45.438Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:24:45.441Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:24:45.443Z",
+      "input": {}
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:24:46.403Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:24:46.410Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:24:46.414Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:24:46.418Z",
+      "input": {}
+    },
+    {
+      "action": "bulk.summary",
+      "status": 200,
+      "at": "2026-11-25T04:24:47.849Z"
+    },
+    {
+      "action": "bulk.dispense",
+      "status": 200,
+      "at": "2026-11-25T04:24:57.685Z",
+      "input": {
+        "loadId": "a7393a60-ef6c-4e33-9ffc-9791bf9a46a9",
+        "version": 2,
+        "orderId": "3b5ae097-af51-4a8b-9e83-0c8130505988",
+        "meterReadingGrams": 106000,
+        "reason": "Driver explicitly confirmed full allocated supply and recorded the observed cumulative meter reading",
+        "operationKey": "02b22b61-10d3-4f2d-ad16-f138edde77d7"
+      }
+    },
+    {
+      "action": "bulk.summary",
+      "status": 200,
+      "at": "2026-11-25T04:24:57.703Z"
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:01.414Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:25:01.418Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:25:01.422Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:25:01.426Z",
+      "input": {}
+    },
+    {
+      "action": "driver.complete",
+      "status": 409,
+      "at": "2026-11-25T04:25:04.398Z",
+      "input": {
+        "orderId": "3b5ae097-af51-4a8b-9e83-0c8130505988",
+        "version": 7,
+        "handover": true,
+        "operationKey": "4a01389a-0378-49a5-9e67-fb779235b559"
+      },
+      "error": "{\"error\":\"Upload an authorised proof photo for this delivery attempt before completion.\",\"code\":\"INVALID_REQUEST\"}"
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:16.416Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:25:16.423Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:25:16.428Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:25:16.432Z",
+      "input": {}
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:25:31.420Z"
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:31.428Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:25:31.431Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:25:31.434Z",
+      "input": {}
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:33.437Z"
+    },
+    {
+      "action": "media",
+      "status": 503,
+      "at": "2026-11-25T04:25:33.446Z",
+      "error": "{\"error\":\"Synthetic first upload unavailable\"}"
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:33.461Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:25:33.467Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:25:33.471Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:25:33.474Z",
+      "input": {}
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:37.032Z"
+    },
+    {
+      "action": "media",
+      "status": 200,
+      "at": "2026-11-25T04:25:37.073Z"
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:37.086Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:25:37.090Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:25:37.093Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:25:37.096Z",
+      "input": {}
+    },
+    {
+      "action": "driver.complete",
+      "status": 200,
+      "at": "2026-11-25T04:25:40.559Z",
+      "input": {
+        "orderId": "3b5ae097-af51-4a8b-9e83-0c8130505988",
+        "version": 7,
+        "handover": true,
+        "operationKey": "4a01389a-0378-49a5-9e67-fb779235b559"
+      }
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:40.568Z"
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:40.575Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:25:40.580Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:25:40.583Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:25:40.586Z",
+      "input": {}
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:25:46.429Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:25:46.440Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:25:46.445Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:25:46.450Z",
+      "input": {}
+    },
+    {
+      "action": "orders",
+      "status": 200,
+      "at": "2026-11-25T04:26:01.424Z"
+    },
+    {
+      "action": "driver.snapshot",
+      "status": 200,
+      "at": "2026-11-25T04:26:01.434Z"
+    },
+    {
+      "action": "notifications.list",
+      "status": 200,
+      "at": "2026-11-25T04:26:01.441Z"
+    },
+    {
+      "action": "driver.heartbeat",
+      "status": 200,
+      "at": "2026-11-25T04:26:01.445Z",
+      "input": {}
+    }
+  ]
+}

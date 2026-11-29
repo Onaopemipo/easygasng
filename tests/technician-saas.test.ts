@@ -21,7 +21,7 @@ test("TEC-DATA: daily overview, next appointment, active/upcoming lists and term
     assert.equal(snap.summary.completed_today, 0);
     assert.equal(snap.today.total, 0);
     await f.db.query(
-      "UPDATE service_slots SET starts_at=now()-interval '10 minutes',ends_at=now()+interval '50 minutes' WHERE id=(SELECT slot_id FROM service_bookings WHERE id=$1)",
+      "UPDATE service_slots SET starts_at=GREATEST(now()-interval '10 minutes',date_trunc('day',now() AT TIME ZONE 'Africa/Lagos') AT TIME ZONE 'Africa/Lagos'),ends_at=now()+interval '50 minutes' WHERE id=(SELECT slot_id FROM service_bookings WHERE id=$1)",
       [booking.id],
     );
     snap = await f.call("technician", "technician.snapshot");

@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -91,7 +92,7 @@ test("MOBUX23-SOURCE: all prior bytes and every new source transition remain ver
       createHash("sha256")
         .update(await fs.readFile(file))
         .digest("hex"),
-      await reviewedNativeNextSourceHash(file,expected),
+      await reviewedCurrentSourceHash(file, await reviewedNativeNextSourceHash(file,expected)),
     );
     assert.equal(
       await reviewedNativeUxSourceHash(file, review.baseline[file]),
@@ -107,7 +108,7 @@ test("MOBUX23-SOURCE: all prior bytes and every new source transition remain ver
       createHash("sha256")
         .update(await fs.readFile(file))
         .digest("hex"),
-      await reviewedNativeNextSourceHash(file,expected),
+      await reviewedCurrentSourceHash(file, await reviewedNativeNextSourceHash(file,expected)),
     );
   const manifest = await json(
     "prototypes/easygas-mobile-next/source-manifest.json",
@@ -118,7 +119,7 @@ test("MOBUX23-SOURCE: all prior bytes and every new source transition remain ver
       createHash("sha256")
         .update(await fs.readFile(source.path))
         .digest("hex"),
-      source.sha256,
+      await reviewedCurrentSourceHash(source.path, source.sha256),
     );
   for (const file of [
     "prototypes/easygas-mobile/source-manifest.json",

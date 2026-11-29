@@ -1,0 +1,15 @@
+--- published/apps/web/lib/service.ts
++++ apps/web/lib/service.ts
+@@ -1,3 +1,4 @@
++import { rewardsCustomers } from "./rewards-customers";
+ import { departDelivery } from "./driver-journey";
+ import { phonePaymentStaffAction } from "./phone-order-payments";
+ import { dispatchSetup } from "./dispatch-setup";
+@@ -1236,6 +1237,7 @@
+         });
+         return { ok: true, id: requestId };
+       }
++      if (action === "rewards.customers") return rewardsCustomers(tx, user, input);
+       if (action === "settings") {
+         const d = z.object({ scope: scopeSchema }).strict().parse(input);
+         allow(user, ["owner", "manager", "finance"], d.scope);

@@ -1,0 +1,49 @@
+{
+  "reference": "EG-2026-4FFF3D2E",
+  "dialogsBeforeClose": 1,
+  "deliveredOverview": "EG-2026-4FFF3D2E\nDelivered\n\u20a615,800\nRefresh order\nDelivery completed.\nOverview\nItems\nPayment\nHistory\nCustomer\nSynthetic browser customer\n\n+2348012345678\n\n12 Synthetic Browser Street, Lekki\n\nDelivery\n26 Nov 2026 \u00b7 14:00\u201318:00\n\nLagos time\n\nDriver: driver\n\n6 kg gas\nPayment: verified",
+  "scope": "Disposable loopback in-memory database with synthetic provider and operational evidence; no hosted order writes.",
+  "dialogsAfterClose": 0,
+  "status": "PASS",
+  "observedSteps": [
+    {
+      "step": "Create phone order",
+      "observed": "Authoritative quote reviewed; Payment link ready dialog remained open."
+    },
+    {
+      "step": "Creation handoff",
+      "observed": "Continue with order opened the saved order directly; placed/unpaid offered Send payment link."
+    },
+    {
+      "step": "Verified payment",
+      "observed": "Synthetic canonical private-link/profile/provider verification; Refresh order retained modal and showed accepted/verified with Prepare order."
+    },
+    {
+      "step": "Address",
+      "observed": "Explicit coverage confirmation displayed Address confirmed and retained the dialog."
+    },
+    {
+      "step": "Preparation",
+      "observed": "Preparing status and Assign driver next action."
+    },
+    {
+      "step": "Assignment",
+      "observed": "Ready driver selected; Assigned status/driver and Start delivery next action."
+    },
+    {
+      "step": "Departure",
+      "observed": "After canonical independent load/pickup evidence, Start delivery retained modal and showed Out For Delivery with Confirm delivery next."
+    },
+    {
+      "step": "Completion",
+      "observed": "Canonical simulated arrival,6000g dispense and current-visit photo; real HTML form had required handover and no customer code; prepaid completion retained Delivered overview."
+    },
+    {
+      "step": "Close",
+      "observed": "One dialog at Delivered, zero after explicit Close."
+    }
+  ],
+  "browserAutomationRecovery": "One native AX input batch lost its element during radio interaction; modal was reopened once and semantic radio check/fill/click verified the correct selection and retained the dialog. No product regression reproduced with semantic controls. Uninterrupted dialog journey is separately verified by the canonical component/service test.",
+  "providerScope": "Synthetic provider adapter only; no live payment/message or physical travel/supply. Browser fixture operations use real canonical services on in-memory records.",
+  "finalCleanupNote": "Final component regression additionally verifies clearing the creation/payment-link panel after handoff; browser completion screenshot covers the same order modal and completion changes."
+}

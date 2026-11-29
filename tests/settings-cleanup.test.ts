@@ -15,8 +15,8 @@ test('SETUP-02: existing proposal roles, approval and history actions remain; to
  const s=readFileSync('apps/web/components/admin.tsx','utf8');
  assert.ok(s.includes('d.propose_roles.includes(user.role)'));
  assert.ok(s.includes('setting.rollback'));
- assert.ok(s.includes('Two distinct authorised approvers + identity verification'));
- assert.ok(s.includes('<details className="settings-tools">'));
+ assert.ok(!s.includes('Two distinct authorised approvers + identity verification'));assert.ok(s.includes('Your confirmation is the final Admin approval'));assert.ok(s.includes('d.owner_auto_approval'));
+ assert.ok(s.includes('<details className="settings-tools"')&&s.includes('toolsMounted && <GasDeliveryAdmin')&&s.includes('active={toolsOpen}'));
  assert.ok(s.includes('setActionError(e.message)'));
  assert.ok(s.includes('aria-pressed={c === current && !query}'));
 });

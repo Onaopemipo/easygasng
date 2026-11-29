@@ -179,22 +179,29 @@
       "testIds": [
         "ADM-H25-manifest-discrepancy-own-admin",
         "HAP-MANIFEST",
-        "HAP-MANIFEST-UI"
+        "HAP-MANIFEST-UI",
+        "ADM-H39-unauthenticated-and-cross-branch-denials",
+        "ADM-H38-qualification-record-and-self-elevation-guard"
       ],
       "negativeTests": [
-        "Anonymous and cross-branch staff mutations denied; customer cannot add points or decide credit; own privilege and own technical qualification escalation denied; duplicate payment/credit writes prevented."
+        "ADM-H39-unauthenticated-and-cross-branch-denials",
+        "ADM-H38-qualification-record-and-self-elevation-guard"
       ],
       "evidence": [
         "docs/admin-single-approval/hosted-audit/manifest-protected-qa-final.json",
         "docs/admin-single-approval/hosted-audit/fix-regression-passed.txt",
         "docs/admin-single-approval/hosted-audit/qa-source.json",
-        "docs/admin-single-approval/hosted-audit/qa-deployment-removal.txt"
+        "docs/admin-single-approval/hosted-audit/qa-deployment-removal.txt",
+        "docs/admin-single-approval/hosted-audit/results.json"
       ],
       "acceptanceGate": "HAP-G02",
       "status": "VERIFIED_COMPLETE",
       "reason": "Fixed both Finance-only server allowlist and UI action. Qualified Admin completes the exact discrepancy review and receipt with one authorisation. Stable doorstep flag remains false; positive hosted execution used labelled QA records in a removed temporary deployment.",
       "testResult": "PASS \u2014 bounded hosted approval acceptance and relevant regressions; see retained evidence",
-      "outstandingWork": "None for this bounded Admin business-approval behavior. Production NO-GO, native/provider/import/retention holds and historical broad-suite gaps remain. Hosted checks span the documented release lineage; no claim of whole-app or clean-CI acceptance."
+      "outstandingWork": "None for this bounded Admin business-approval behavior. Production NO-GO, native/provider/import/retention holds and historical broad-suite gaps remain. Hosted checks span the documented release lineage; no claim of whole-app or clean-CI acceptance.",
+      "negativeTestDescriptions": [
+        "Anonymous and cross-branch staff mutations denied; customer cannot add points or decide credit; own privilege and own technical qualification escalation denied; duplicate payment/credit writes prevented."
+      ]
     },
     {
       "id": "HAP-03",
@@ -223,7 +230,8 @@
         "ADM-H38-qualification-record-and-self-elevation-guard"
       ],
       "negativeTests": [
-        "Anonymous and cross-branch staff mutations denied; customer cannot add points or decide credit; own privilege and own technical qualification escalation denied; duplicate payment/credit writes prevented."
+        "ADM-H39-unauthenticated-and-cross-branch-denials",
+        "ADM-H38-qualification-record-and-self-elevation-guard"
       ],
       "evidence": [
         "docs/admin-single-approval/hosted-audit/canonical-authority.json",
@@ -232,13 +240,17 @@
         "docs/admin-single-approval/hosted-audit/before.json",
         "docs/admin-single-approval/hosted-audit/after.json",
         "docs/admin-single-approval/hosted-audit/after-normalized.json",
-        "docs/admin-single-approval/hosted-audit/cleanup.json"
+        "docs/admin-single-approval/hosted-audit/cleanup.json",
+        "docs/admin-single-approval/hosted-audit/results.json"
       ],
       "acceptanceGate": "HAP-G03",
       "status": "VERIFIED_COMPLETE",
       "reason": "43 retained active/scheduled canonical requests each have one Admin authorisation and zero other approvers. Replay, customer/cross-branch denial and own-privilege/technical-qualification guards pass. All original business fingerprints match: 153 tables exactly, with three operational metadata tables reconciled against the original hashes; no original row rewrite is claimed or performed.",
       "testResult": "PASS \u2014 bounded hosted approval acceptance and relevant regressions; see retained evidence",
-      "outstandingWork": "None for this bounded Admin business-approval behavior. Production NO-GO, native/provider/import/retention holds and historical broad-suite gaps remain. Hosted checks span the documented release lineage; no claim of whole-app or clean-CI acceptance."
+      "outstandingWork": "None for this bounded Admin business-approval behavior. Production NO-GO, native/provider/import/retention holds and historical broad-suite gaps remain. Hosted checks span the documented release lineage; no claim of whole-app or clean-CI acceptance.",
+      "negativeTestDescriptions": [
+        "Anonymous and cross-branch staff mutations denied; customer cannot add points or decide credit; own privilege and own technical qualification escalation denied; duplicate payment/credit writes prevented."
+      ]
     },
     {
       "id": "HAP-04",
@@ -307,24 +319,32 @@
         "packages/business-rules/src/operation-notes.ts"
       ],
       "testFiles": [
-        "tests/admin-approval-hosted-fixes.test.ts"
+        "tests/admin-approval-hosted-fixes.test.ts",
+        "scripts/lib/admin-hosted-cases.ts"
       ],
       "testIds": [
         "ADM-H03-draft-edit-submit",
-        "HAP-SUBMIT"
+        "HAP-SUBMIT",
+        "ADM-H39-unauthenticated-and-cross-branch-denials",
+        "ADM-H38-qualification-record-and-self-elevation-guard"
       ],
       "negativeTests": [
-        "Anonymous and cross-branch staff mutations denied; customer cannot add points or decide credit; own privilege and own technical qualification escalation denied; duplicate payment/credit writes prevented."
+        "ADM-H39-unauthenticated-and-cross-branch-denials",
+        "ADM-H38-qualification-record-and-self-elevation-guard"
       ],
       "evidence": [
         "docs/admin-single-approval/hosted-audit/normal-candidate-final.json",
-        "docs/admin-single-approval/hosted-audit/final-core-regression.txt"
+        "docs/admin-single-approval/hosted-audit/final-core-regression.txt",
+        "docs/admin-single-approval/hosted-audit/results.json"
       ],
       "acceptanceGate": "HAP-G05",
       "status": "VERIFIED_COMPLETE",
       "reason": "A saved Admin draft submits and activates without a second routine note; the original business justification remains immutable. Exactly one Admin authorisation is recorded. Hosted recheck passed after the fix and its source is unchanged in the current release.",
       "testResult": "PASS \u2014 bounded hosted approval acceptance and relevant regressions; see retained evidence",
-      "outstandingWork": "None for this bounded Admin business-approval behavior. Production NO-GO, native/provider/import/retention holds and historical broad-suite gaps remain. Hosted checks span the documented release lineage; no claim of whole-app or clean-CI acceptance."
+      "outstandingWork": "None for this bounded Admin business-approval behavior. Production NO-GO, native/provider/import/retention holds and historical broad-suite gaps remain. Hosted checks span the documented release lineage; no claim of whole-app or clean-CI acceptance.",
+      "negativeTestDescriptions": [
+        "Anonymous and cross-branch staff mutations denied; customer cannot add points or decide credit; own privilege and own technical qualification escalation denied; duplicate payment/credit writes prevented."
+      ]
     },
     {
       "id": "HAP-06",
@@ -344,26 +364,34 @@
         "apps/web/components/professional-services.tsx"
       ],
       "testFiles": [
-        "tests/admin-approval-hosted-fixes.test.ts"
+        "tests/admin-approval-hosted-fixes.test.ts",
+        "scripts/lib/admin-hosted-cases.ts"
       ],
       "testIds": [
         "ADM-H20-service-own-cash-verification",
-        "HAP-SERVICE-CASH"
+        "HAP-SERVICE-CASH",
+        "ADM-H39-unauthenticated-and-cross-branch-denials",
+        "ADM-H38-qualification-record-and-self-elevation-guard"
       ],
       "negativeTests": [
-        "Anonymous and cross-branch staff mutations denied; customer cannot add points or decide credit; own privilege and own technical qualification escalation denied; duplicate payment/credit writes prevented."
+        "ADM-H39-unauthenticated-and-cross-branch-denials",
+        "ADM-H38-qualification-record-and-self-elevation-guard"
       ],
       "evidence": [
         "docs/admin-single-approval/hosted-audit/service-cash-candidate-v3.json",
         "docs/admin-single-approval/hosted-audit/service-recovery-final.json",
         "docs/admin-single-approval/hosted-audit/final-fix-guards.txt",
-        "docs/admin-single-approval/hosted-audit/service-cash-fix-regression.txt"
+        "docs/admin-single-approval/hosted-audit/service-cash-fix-regression.txt",
+        "docs/admin-single-approval/hosted-audit/results.json"
       ],
       "acceptanceGate": "HAP-G06",
       "status": "VERIFIED_COMPLETE",
       "reason": "Verified Admin can record and verify a documented service receipt without a technician login. Hosted current-release candidate and local actual-component rendering pass. Over-collection, other-role attempts, technician impersonation and duplicate payment writes remain blocked.",
       "testResult": "PASS \u2014 bounded hosted approval acceptance and relevant regressions; see retained evidence",
-      "outstandingWork": "None for this bounded Admin business-approval behavior. Production NO-GO, native/provider/import/retention holds and historical broad-suite gaps remain. Hosted checks span the documented release lineage; no claim of whole-app or clean-CI acceptance."
+      "outstandingWork": "None for this bounded Admin business-approval behavior. Production NO-GO, native/provider/import/retention holds and historical broad-suite gaps remain. Hosted checks span the documented release lineage; no claim of whole-app or clean-CI acceptance.",
+      "negativeTestDescriptions": [
+        "Anonymous and cross-branch staff mutations denied; customer cannot add points or decide credit; own privilege and own technical qualification escalation denied; duplicate payment/credit writes prevented."
+      ]
     }
   ],
   "gates": [
@@ -438,6 +466,10 @@
     {
       "date": "2026-11-27",
       "change": "Completed117 retained hosted checks with all resolved failures retained. Added Admin service cash recording, optional saved-request routine notes and Admin manifest discrepancy action. No DDL/permission change in this audit; disabled stable capability remains held. Operational metadata reconciliation proves original row hashes rather than treating new QA/rate-limit events as business changes."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
     }
   ],
   "hostedCoverage": {
