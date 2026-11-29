@@ -67,8 +67,11 @@ test("DTRACK29-UI-REPRO: repaired daily controls opt in once and remain mounted 
   };
   try {
     await act(async () => {
-      tree = create(React.createElement(GPS, { userId: "qa-driver", api }));
+      tree = create(React.createElement(GPS, { userId: "qa-driver", api, enabled: false }));
     });
+    assert.equal(calls.length, 0, "Do not read driver location before restricted workspace bootstrap");
+    assert.equal((globalThis as any).gpsAudit.stops, 1);
+    await act(async () => tree.update(React.createElement(GPS, { userId: "qa-driver", api, enabled: true })));
     assert(!tree.root.findAllByType("form").length);
     const enable = tree.root
       .findAllByType("button")
@@ -85,22 +88,23 @@ test("DTRACK29-UI-REPRO: repaired daily controls opt in once and remain mounted 
         React.createElement(GPS, { userId: "qa-driver", api, visible: false }),
       ),
     );
-    assert.equal((globalThis as any).gpsAudit.stops, 0);
+    assert.equal((globalThis as any).gpsAudit.stops, 1);
     assert.equal(tree.toJSON(), null);
     await act(async () =>
       tree.update(
         React.createElement(GPS, { userId: "qa-driver", api, visible: true }),
       ),
     );
-    assert.equal((globalThis as any).gpsAudit.stops, 0);
+    assert.equal((globalThis as any).gpsAudit.stops, 1);
     const source = await fs.readFile("apps/mobile/DriverWorkspace.tsx", "utf8");
+    assert(source.includes("enabled={!!snapshot && !revoked}"));
     assert.equal((source.match(/<DriverTripTracking/g) || []).length, 1);
     assert(
       !/tripTab === "Earlier trip" \? \(\s*<DriverTripTracking/.test(source),
     );
     await act(async () => tree.unmount());
     tree = null;
-    assert.equal((globalThis as any).gpsAudit.stops, 1);
+    assert.equal((globalThis as any).gpsAudit.stops, 2);
   } finally {
     if (tree) await act(async () => tree.unmount());
     (globalThis as any).gpsAudit = old;

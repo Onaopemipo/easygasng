@@ -1,0 +1,63 @@
+(node:26998) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ DTRACK29-DAY-REPRO: ordinary daily startup has no consent; GPS sync and a second consented trip remain safely rejected (1382.733708ms)
+(node:26999) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+▲ [WARNING] Import "watchPositionAsync" will always be undefined because there is no matching export in "../../../../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-gps-callback-xAdIMj/native.ts" [import-is-undefined]
+
+    apps/mobile/driver-location.ts:193:35:
+      193 │       const watch = await Location.watchPositionAsync(
+          ╵                                    ~~~~~~~~~~~~~~~~~~
+
+▲ [WARNING] Import "getCurrentPositionAsync" will always be undefined because there is no matching export in "../../../../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-gps-callback-xAdIMj/native.ts" [import-is-undefined]
+
+    apps/mobile/driver-location.ts:216:18:
+      216 │     void Location.getCurrentPositionAsync({
+          ╵                   ~~~~~~~~~~~~~~~~~~~~~~~
+
+✖ DTRACK29-CALLBACK: actual background callback preserves observation time, has no API token, rejects expired/revoked capture and denied permissions (3.031959ms)
+(node:27000) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✖ DTRACK29-UI-REPRO: current non-consented daily trip exposes GPS off with no enable or consent action; unmount stops recording (10.2705ms)
+(node:27001) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ GPS-OFF01: offline capture authority expires and rejects off-trip, future and invalid observations (1.358875ms)
+✔ GPS-OFF02: delayed driver GPS sync preserves observed time/history, replays once and cannot grant fuel/finance access (1329.803584ms)
+✔ GPS-OFF03: acknowledged GPS sequence cannot be reused after queue empties or a capture crashes (0.240875ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2210.05975
+
+✖ failing tests:
+
+test at tests/driver-location-callback-audit-20261129.test.ts:1:2180
+✖ DTRACK29-CALLBACK: actual background callback preserves observation time, has no API token, rejects expired/revoked capture and denied permissions (3.031959ms)
+  TypeError: (void 0) is not a function
+      at Object.startDriverLocation (/private/var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-gps-callback-xAdIMj/callback.cjs:277:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/daily-gps-fix-20261129/source/tests/driver-location-callback-audit-20261129.test.ts:59:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/driver-location-ui-audit-20261129.test.ts:1:1787
+✖ DTRACK29-UI-REPRO: current non-consented daily trip exposes GPS off with no enable or consent action; unmount stops recording (10.2705ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(JSON.stringify(tree.toJSON()).includes("GPS is off for this trip."))
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/daily-gps-fix-20261129/source/tests/driver-location-ui-audit-20261129.test.ts:68:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
