@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ThemeToggle } from "./theme-provider";
 import Link from "./workspace-link";
@@ -171,8 +172,7 @@ export default function CustomerWorkspace({
   useEffect(() => {
     if (!mobile) return;
     const previous = document.activeElement as HTMLElement,
-      old = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+      releaseScroll = lockDialogScroll();
     drawer.current
       ?.querySelector<HTMLButtonElement>(".customer-mobile-close")
       ?.focus();
@@ -200,7 +200,7 @@ export default function CustomerWorkspace({
     };
     document.addEventListener("keydown", key);
     return () => {
-      document.body.style.overflow = old;
+      releaseScroll();
       document.removeEventListener("keydown", key);
       (toggle.current ?? previous)?.focus();
     };

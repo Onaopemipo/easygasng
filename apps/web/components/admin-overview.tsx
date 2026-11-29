@@ -21,7 +21,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { api, money, Notice, Loading } from "./ui";
-import { ActionLoadingIndicator } from "./easygas-loader";
+import { readOverviewSnapshot, type OverviewSnapshot } from "./admin-overview-snapshot";
 const labels = (s: string) =>
   s.replaceAll("_", " ").replace(/^./, (v) => v.toUpperCase());
 function period(range: string) {
@@ -118,64 +118,47 @@ export default function AdminOverview({ user }: { user: any }) {
   const [branchId, setBranchId] = useState("");
   const [range, setRange] = useState("month"),
     [page, setPage] = useState(1),
-    [data, setData] = useState<any>(null),
+    [snapshot, setSnapshot] = useState<(OverviewSnapshot & { identity: string; query: string }) | null>(null),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(true),
     [last, setLast] = useState("");
-  const [financeResult, setFinanceResult] = useState<{ query: string; snapshot: any }>();
-  const [ownerPending, setOwnerPending] = useState<number | null>(null);
+  const identity = JSON.stringify([user.id, user.role, user.branchId ?? null]);
+  const data = snapshot?.identity === identity ? snapshot.data : null;
   const dates = period(range);
   const ownerQuery = new URLSearchParams({ ...dates, ...(branchId ? { branchId } : {}) }).toString();
-  const scopeMatches = data && (user.role !== "owner" || (data.scope.branchId ?? "") === branchId) &&
+  const scopeMatches = data && snapshot?.query === ownerQuery &&
+    (user.role !== "owner" || (data.scope.branchId ?? "") === branchId) &&
     data.scope.from === dates.from && data.scope.to === dates.to;
-  const ownerFinance = financeResult?.query === ownerQuery ? financeResult.snapshot : null;
-  const financeLoading = scopeMatches && (data.allowed.includes("finance") ||
-    data.allowed.includes("inventory")) && financeResult?.query !== ownerQuery;
-  useEffect(() => {
-    setOwnerPending(null);
-    if (user.role !== "owner" || !scopeMatches) return;
-    const controller = new AbortController();
-    const options = { signal: controller.signal };
-    if (data.allowed.includes("finance") || data.allowed.includes("inventory")) {
-      api("business.snapshot?" + ownerQuery, undefined, options).then(value => {
-        if (!controller.signal.aborted) setFinanceResult({ query: ownerQuery, snapshot: value });
-      }).catch((failure) => {
-        if (!controller.signal.aborted)
-          setFinanceResult(previous => previous?.query === ownerQuery && ![401, 403].includes(failure.status)
-            ? previous : { query: ownerQuery, snapshot: null });
-      });
-    }
-    if (data.allowed.includes("approvals")) {
-      const query = new URLSearchParams({ view: "paged", filter: "pending", ...(branchId ? { branchId } : {}) });
-      api("approvals?" + query, undefined, options).then(value => {
-        if (!controller.signal.aborted) setOwnerPending(value.total);
-      }).catch(() => {});
-    }
-    return () => controller.abort();
-  }, [user.role, data, ownerQuery]);
+  const ownerFinance = scopeMatches ? snapshot?.finance : null;
+  const ownerPending = scopeMatches ? snapshot?.pendingApprovals : null;
+  const snapshotRef = useRef(snapshot);
+  snapshotRef.current = snapshot;
   const refresh = useCallback(
     async (signal?: AbortSignal) => {
       const version = ++requestVersion.current;
       automaticReadBlocked.current = false;
       setLoading(true);
       try {
-        const result = await api(
-          "admin.dashboard?" + new URLSearchParams({
-            ...period(range),
-            ...(branchId ? { branchId } : {}),
-            page: String(page),
-          }),
-          undefined,
-          { signal },
+        const previous = snapshotRef.current;
+        const result = await readOverviewSnapshot(
+          action => api(action, undefined, { signal }),
+          {
+            role: user.role,
+            query: ownerQuery,
+            dashboardQuery: new URLSearchParams({ ...period(range), ...(branchId ? { branchId } : {}), page: String(page) }).toString(),
+            previous: previous?.identity === identity && previous.query === ownerQuery ? previous : undefined,
+          },
         );
         if (signal?.aborted || version !== requestVersion.current) return;
-        setData(result);
-        setLast(result.generatedAt);
+        // Commit all authorised metrics together; later refreshes keep this snapshot visible.
+        setSnapshot({ ...result, identity, query: ownerQuery });
+        setLast(result.data.generatedAt);
+        automaticReadBlocked.current = result.relatedErrors.length > 0;
         setError("");
       } catch (e: any) {
         if (e.name !== "AbortError" && version === requestVersion.current) {
           automaticReadBlocked.current = true;
-          if ([401, 403].includes(e.status)) setData(null);
+          if ([401, 403].includes(e.status)) setSnapshot(null);
           setError(e.message ?? "Dashboard unavailable.");
         }
       } finally {
@@ -183,7 +166,7 @@ export default function AdminOverview({ user }: { user: any }) {
           setLoading(false);
       }
     },
-    [range, page, branchId],
+    [range, page, branchId, identity, ownerQuery, user.role],
   );
   useEffect(() => {
     const controller = new AbortController();
@@ -330,7 +313,6 @@ export default function AdminOverview({ user }: { user: any }) {
             onChange={(e) => {
               setRange(e.target.value);
               setPage(1);
-              setData(null);
             }}
           >
             <option value="month">This Month</option>
@@ -369,7 +351,7 @@ export default function AdminOverview({ user }: { user: any }) {
             Refresh
           </button>
           {loading ? (
-            <ActionLoadingIndicator label="Refreshing dashboard records" />
+            <span role="status">{scopeMatches ? "Refreshing…" : "Loading…"}</span>
           ) : (
             <span role="status">
               {error
@@ -386,16 +368,19 @@ export default function AdminOverview({ user }: { user: any }) {
       {error && <Notice type="error" message={error} />}{" "}
       {!scopeMatches ? (
         error && !loading ? <p>No dashboard snapshot available. Retry refresh.</p> :
-          <Loading page label="Loading dashboard records" />
+          <Loading page label="Loading dashboard and financial figures" />
       ) : (
         <>
+          {!!snapshot?.relatedErrors.length && <Notice type="error" message={snapshot.staleFinance
+            ? "Financial figures could not refresh. Last verified figures for this scope are shown. Select Refresh to try again."
+            : "Some financial or approval figures could not load. Select Refresh to try again. Unavailable figures are not zero."} />}
           {user.role === "owner" && allowed("finance") && (
             <section className="ac-financial-kpis" aria-label="Business financial indicators">
               {[
                 { label: "Verified net receipts", value: data.revenue, featured: true },
-                { label: "Verified completed revenue", value: ownerFinance?.finance.verifiedCompletedRevenueKobo },
-                { label: "Recorded expenses", value: ownerFinance?.finance.recordedExpensesKobo },
-                { label: "Net profit", value: ownerFinance?.finance.netProfitKobo },
+                { label: "Verified completed revenue", value: ownerFinance?.finance?.verifiedCompletedRevenueKobo },
+                { label: "Recorded expenses", value: ownerFinance?.finance?.recordedExpensesKobo },
+                { label: "Net profit", value: ownerFinance?.finance?.netProfitKobo },
               ].map(({ label, value, featured }) => (
                 <Link
                   href={"/admin/finance?" + ownerQuery}
@@ -404,11 +389,9 @@ export default function AdminOverview({ user }: { user: any }) {
                 >
                   <span className="ac-metric-label">{label}</span>
                   <strong className="ac-metric-value">
-                    {!featured && financeLoading
-                      ? <ActionLoadingIndicator label={`Loading ${label}`} />
-                      : value == null ? "Unavailable" : money(value)}
+                    {value == null ? "Unavailable" : money(value)}
                   </strong>
-                  <small className="ac-metric-note">{label === "Net profit" && !financeLoading && value == null ? "Cost evidence incomplete · not zero profit" : "Selected period"}</small>
+                  <small className="ac-metric-note">{label === "Net profit" && ownerFinance && value == null ? "Cost evidence incomplete · not zero profit" : "Selected period"}</small>
                 </Link>
               ))}
             </section>
@@ -417,7 +400,7 @@ export default function AdminOverview({ user }: { user: any }) {
             <h2>Priorities</h2>
             <div className="owner-priority-links">
               {allowed("approvals") && <Link href={branchId ? "/admin/approvals?" + new URLSearchParams({ branchId }) : "/admin/approvals"}>{ownerPending == null ? "Review approvals" : ownerPending + " requests awaiting review"}</Link>}
-              {allowed("inventory") && <Link href="/admin/inventory">Active stock holds · {financeLoading ? <ActionLoadingIndicator label="Loading stock holds" /> : ownerFinance?.holds?.length ?? "Unavailable"}</Link>}
+              {allowed("inventory") && <Link href="/admin/inventory">Active stock holds · {ownerFinance?.holds?.length ?? "Unavailable"}</Link>}
               {allowed("incidents") && <Link href="/admin/incidents">Open incidents · {data.incidents ?? "Unavailable"}</Link>}
               {allowed("deliveries") && <a href="#owner-operations-summary">Operations Summary ↓</a>}
             </div>
@@ -583,9 +566,7 @@ export default function AdminOverview({ user }: { user: any }) {
                         <Link href={"/admin/" + route}>{label}</Link>
                       </dt>
                       <dd>
-                        {route === "inventory" && financeLoading
-                          ? <ActionLoadingIndicator label={`Loading ${label}`} />
-                          : value ?? "Couldn’t load"}
+                        {value ?? "Couldn’t load"}
                       </dd>
                     </div>
                   ))}

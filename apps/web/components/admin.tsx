@@ -2194,7 +2194,8 @@ function Records({
                         <td>
                           {r.id && (
                             <button
-                              className="text-link"
+                              className="button secondary row-action"
+                              aria-label={`View ${r.reference ?? "record"} details`}
                               onClick={() => setSelected(r)}
                             >
                               Details <ArrowRight size={14} />

@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import React, { useEffect, useRef, useState, type FormEvent } from "react";
 import { CalendarDays, Check, ChevronLeft, ArrowRight } from "lucide-react";
 import { Modal, api, Notice } from "./ui";
@@ -85,10 +86,9 @@ export function ServiceRequestDialog({
       .toISOString()
       .slice(0, 10);
   useEffect(() => {
-    const before = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScroll = lockDialogScroll();
     return () => {
-      document.body.style.overflow = before;
+      releaseScroll();
     };
   }, []);
   useEffect(() => {

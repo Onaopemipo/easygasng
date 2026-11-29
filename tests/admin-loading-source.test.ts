@@ -1,3 +1,4 @@
+import {reviewedSaasPolishSourceHash} from "../scripts/lib/reviewed-saas-polish-source.mjs";
 import {assertReviewedAuthenticationNativeScope} from "../scripts/lib/reviewed-authentication-source.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ test('AL-SOURCE: exact reviewed read-only repairs retain committed baselines; na
  const r=JSON.parse(await readFile('docs/admin-loading-20261124/reviewed-source-changes.json','utf8'));
  assert.deepEqual(Object.keys(r.files).sort(),['apps/web/components/admin-overview.tsx','apps/web/lib/admin-dashboard.ts','apps/web/lib/navigation.ts']);
  for(const f of Object.keys(r.files)){
-  assert.equal(sha(execFileSync('git',['show',r.baseCommit+':'+f])),r.baseline[f]);assert.equal(sha(await readFile(f)),r.files[f]);assert.equal(await reviewedAdminLoadingSourceHash(f,r.baseline[f]),r.files[f]);await assert.rejects(()=>reviewedAdminLoadingSourceHash(f,'tampered'),/admin loading historical baseline/);
+  assert.equal(sha(execFileSync('git',['show',r.baseCommit+':'+f])),r.baseline[f]);const current=await reviewedSaasPolishSourceHash(f,r.files[f]);assert.equal(sha(await readFile(f)),current);assert.equal(await reviewedAdminLoadingSourceHash(f,r.baseline[f]),current);await assert.rejects(()=>reviewedAdminLoadingSourceHash(f,'tampered'),/admin loading historical baseline/);
  }
  assert.deepEqual(Object.keys(r.additions),['apps/web/lib/admin-dashboard-batch.ts']);
  assert.equal(sha(await readFile('apps/web/lib/admin-dashboard-batch.ts')),r.additions['apps/web/lib/admin-dashboard-batch.ts']);

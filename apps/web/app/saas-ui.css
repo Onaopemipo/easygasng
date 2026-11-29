@@ -1,0 +1,132 @@
+/* Shared product controls and viewport-level dialogs. Business state stays in components. */
+:root { --control-radius: 10px; --dialog-gutter: 24px; --dialog-notice-space: 0px; }
+body:has(.client-demo-notice) { --dialog-notice-space: 48px; }
+button { font: inherit; }
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+:where(.admin-content, .customer-workspace, .driver-workspace, .technician-workspace, .modal, .app-alert)
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 600;
+  cursor: pointer;
+}
+:where(.admin-content, .customer-workspace, .modal, .app-alert) :is(.button, .icon-button, button.secondary),
+.admin-order-dialog :is(.button, button),
+.admin-compact :is(.button, button.secondary) { min-height: 44px; }
+.button {
+  border-radius: var(--control-radius);
+  gap: 8px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+:where(.admin-content, .customer-workspace, .modal, .app-alert)
+.button:not(.secondary):not(.danger):not(.white):not(.orange):not(.app-alert-destructive) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid transparent;
+  box-shadow: 0 1px 2px #001b1214;
+}
+.button.secondary { background: var(--surface); color: var(--foreground); border: 1px solid var(--border); box-shadow: 0 1px 2px #001b1208; }
+.button:hover:not(:disabled) { transform: none; box-shadow: 0 2px 6px #001b121a; }
+.button.secondary:hover:not(:disabled) { background: var(--raised); border-color: var(--muted); }
+button.text-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 8px 10px; border: 1px solid transparent;
+  border-radius: var(--control-radius); background: transparent; color: var(--green);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+button.text-link:hover:not(:disabled) { background: var(--raised); }
+.compact-tabs button, .service-tabs button, .workflow-tabs button, .inventory-workspace .iw-row-menu :is(button, a) { min-height: 44px; }
+.row-action { white-space: nowrap; font-size: 13px; padding: 9px 14px; }
+.icon-button { min-width: 44px; min-height: 44px; flex-shrink: 0; border-radius: var(--control-radius); }
+:where(button, .button):disabled { cursor: not-allowed; opacity: .55; box-shadow: none; transform: none; }
+:where(button, .button) svg { flex-shrink: 0; }
+
+/* Symmetric viewport clearance keeps short dialogs centred and tall dialogs above the demo notice. */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 999;
+  display: flex; flex-direction: row; align-items: center; justify-content: center;
+  padding: var(--dialog-gutter);
+  background: var(--overlay); backdrop-filter: blur(3px);
+  isolation: isolate; overscroll-behavior: contain;
+}
+.modal-backdrop .modal {
+  max-width: 100%; min-width: 0; min-height: 0;
+  max-height: calc(100dvh - 2 * var(--dialog-gutter) - 2 * var(--dialog-notice-space));
+  border: 1px solid var(--border); border-radius: 18px;
+  background: var(--surface); color: var(--foreground);
+  box-shadow: 0 24px 80px #001b1233, 0 4px 16px #001b1214;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  overflow-wrap: anywhere;
+}
+.modal { --dialog-padding: 24px; padding: var(--dialog-padding); }
+.modal > .section-heading {
+  position: sticky; top: calc(-1 * var(--dialog-padding)); z-index: 2;
+  background: var(--surface); gap: 16px;
+  margin: calc(-1 * var(--dialog-padding)) calc(-1 * var(--dialog-padding)) 20px;
+  padding: 16px var(--dialog-padding); border-bottom: 1px solid var(--border);
+}
+.modal > .section-heading h2 { margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: -.025em; }
+.modal > .section-heading .icon-button { padding: 10px; }
+.modal :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { max-width: 100%; }
+.modal fieldset { min-width: 0; }
+.modal .notice { overflow-wrap: anywhere; }
+.admin-order-dialog .modal, .settings-change-dialog .modal { padding: 0; }
+.admin-order-dialog .modal > .section-heading, .settings-change-dialog .modal > .section-heading { position: relative; top: auto; margin: 0; padding: 18px 24px; border-bottom: 0; }
+.admin-order-dialog :is(.aord-tab-content, .aord-action-view) { scrollbar-gutter: stable; overscroll-behavior: contain; }
+.admin-order-dialog .aord-footer { background: var(--surface); }
+.admin-order-dialog .aord-footer .button { white-space: normal; }
+.dispatch-assignment-modal .modal { width: 720px; }
+.dc-assignment-content > p { color: var(--muted); line-height: 1.6; }
+.dc-assignment-content > label { display: grid; gap: 8px; margin-block: 20px; }
+.dc-assignment-content > .button { margin-top: 16px; }
+.app-alert-backdrop { z-index: 3000; padding: var(--dialog-gutter); }
+.app-alert { border-radius: 18px; max-height: calc(100dvh - 2 * var(--dialog-gutter) - 2 * var(--dialog-notice-space)); }
+
+/* Keep financial numbers stable and make their hierarchy easier to scan. */
+.admin-command .ac-financial-kpi { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 1px 3px #001b1208; }
+.admin-command .ac-owner-receipts, html[data-theme] .admin-command a.ac-owner-receipts { background: var(--accent); color: var(--foreground); border-color: var(--border); }
+.admin-command .ac-metric-value { font-variant-numeric: tabular-nums; }
+.admin-command .ac-kpi { background: var(--surface); color: var(--foreground); border: 1px solid var(--border); box-shadow: 0 1px 3px #001b1208; }
+.admin-command .ac-kpi .ac-kpi-icon { background: var(--accent); color: var(--green); }
+.admin-command .ac-kpi .ac-metric-note { color: var(--muted); }
+.admin-command .ac-toolbar-refresh { min-width: 170px; }
+.admin-command .ac-toolbar-refresh [role="status"] { min-width: 90px; font-size: 12px; color: var(--muted); }
+
+@media (max-width: 700px) {
+  :root { --dialog-gutter: 12px; }
+  body:has(.client-demo-notice) { --dialog-notice-space: 72px; }
+  .modal { --dialog-padding: 20px; }
+  .modal > .section-heading h2 { font-size: 18px; }
+  .admin-order-dialog .modal > .section-heading { padding: 16px; }
+  .modal :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea), .app-alert input { font-size: 16px; }
+  .admin-order-dialog .aord-status { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .admin-order-dialog .aord-total { white-space: nowrap; font-size: 19px; }
+  .admin-order-dialog .aord-status > button { grid-column: 1 / -1; width: 100%; }
+  .admin-order-dialog .modal > .compact-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+  .admin-order-dialog .modal > .compact-tabs button { min-width: 0; padding: 10px 4px; font-size: 12px; }
+  .admin-order-dialog .aord-footer { gap: 8px; }
+  .admin-order-dialog .aord-footer > * { min-width: 0; flex-basis: 100%; }
+  .admin-command .ac-toolbar-refresh { min-width: 0; }
+}
+@media (max-height: 520px) {
+  :root { --dialog-gutter: 8px; }
+  body:has(.client-demo-notice) { --dialog-notice-space: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .modal, .app-alert { transition: none; animation: none; }
+}

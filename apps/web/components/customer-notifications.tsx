@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import React, { useEffect, useId, useRef, useState } from "react";
 import {
   Bell,
@@ -79,9 +80,8 @@ function NotificationDetail({
   useEffect(() => {
     const element = dialog.current,
       opener = document.activeElement as HTMLElement | null,
-      overflow = document.body.style.overflow;
+      releaseScroll = lockDialogScroll();
     element?.showModal();
-    document.body.style.overflow = "hidden";
     const keepFocus = (event: KeyboardEvent) => {
       if (event.key !== "Tab" || !element?.open) return;
       const targets = Array.from(
@@ -105,7 +105,7 @@ function NotificationDetail({
     return () => {
       document.removeEventListener("keydown", keepFocus, true);
       element?.close();
-      document.body.style.overflow = overflow;
+      releaseScroll();
       if (opener?.isConnected) opener.focus();
       else
         document

@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "./workspace-link";
 import { usePathname } from "next/navigation";
@@ -108,8 +109,7 @@ export default function PublicHeader({
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement,
-      old = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+      releaseScroll = lockDialogScroll();
     drawer.current?.querySelector<HTMLButtonElement>("button")?.focus();
     const keys = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -134,7 +134,7 @@ export default function PublicHeader({
     };
     document.addEventListener("keydown", keys);
     return () => {
-      document.body.style.overflow = old;
+      releaseScroll();
       document.removeEventListener("keydown", keys);
       (trigger.current ?? previous)?.focus();
     };

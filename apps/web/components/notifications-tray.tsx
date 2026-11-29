@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import { EasyGasLoader } from "./easygas-loader";
 
 import Link from "next/link";
@@ -53,11 +54,10 @@ export function NotificationsTray({
     const element = dialog.current;
     const opener = document.activeElement as HTMLElement | null;
     element?.showModal();
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScroll = lockDialogScroll();
     return () => {
       element?.close();
-      document.body.style.overflow = overflow;
+      releaseScroll();
       opener?.focus();
     };
   }, []);

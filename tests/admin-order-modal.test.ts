@@ -1,4 +1,5 @@
 import test from "node:test";
+import { renderClientOrder } from "./helpers/client-order-renderer";
 import assert from "node:assert/strict";
 import React from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
@@ -39,8 +40,8 @@ const order: any = {
   events: [],
 };
 const owner = { id: "owner", role: "owner" };
-test("AORD-SUMMARY: completed order opens one summary dialog with four tabs, no forms, hidden IDs, prep actions or mounted history/invoice", () => {
-  const html = render(
+test("AORD-SUMMARY: completed order opens one summary dialog with four tabs, no forms, hidden IDs, prep actions or mounted history/invoice", async () => {
+  const html = await renderClientOrder(
     React.createElement(AdminOrderDetails, {
       order,
       user: owner,
@@ -60,7 +61,7 @@ test("AORD-SUMMARY: completed order opens one summary dialog with four tabs, no 
   );
   assert.deepEqual(orderDetailActions(order, owner), []);
   const review = "Coverage evidence is still required";
-  const active = render(
+  const active = await renderClientOrder(
     React.createElement(AdminOrderDetails, {
       order: { ...order, status: "placed", operational_review: review },
       user: owner,
@@ -192,21 +193,21 @@ test("AORD-SCOPE: canonical staff provisional flag is scoped, absent from custom
   }
 });
 
-test('DAY-MODAL: daily office actions wait for driver start, scale supply and current photo without offering unusable pickup actions',()=>{
- const view=(status:string,supplied:number,photo:boolean)=>render(React.createElement(AdminOrderDetails,{order:{...order,status,driver_id:'driver',daily_run:{grams:6000,supplied_grams:supplied,photo_ready:photo}},user:owner,onClose(){},onChanged(){}}));
- assert.match(view('assigned',0,false),/disabled=""[^>]*>Awaiting driver start/);assert.match(view('out_for_delivery',0,false),/disabled=""[^>]*>Awaiting driver refill/);assert.match(view('out_for_delivery',6000,false),/disabled=""[^>]*>Awaiting refill photo/);assert.match(view('out_for_delivery',6000,true),/>Confirm delivery<\/button>/);assert.doesNotMatch(view('assigned',0,false),/Renew meter calibration|Issue LPG load/);
+test('DAY-MODAL: daily office actions wait for driver start, scale supply and current photo without offering unusable pickup actions',async()=>{
+ const view=(status:string,supplied:number,photo:boolean)=>renderClientOrder(React.createElement(AdminOrderDetails,{order:{...order,status,driver_id:'driver',daily_run:{grams:6000,supplied_grams:supplied,photo_ready:photo}},user:owner,onClose(){},onChanged(){}}));
+ assert.match(await view('assigned',0,false),/disabled=""[^>]*>Awaiting driver start/);assert.match(await view('out_for_delivery',0,false),/disabled=""[^>]*>Awaiting driver refill/);assert.match(await view('out_for_delivery',6000,false),/disabled=""[^>]*>Awaiting refill photo/);assert.match(await view('out_for_delivery',6000,true),/>Confirm delivery<\/button>/);assert.doesNotMatch(await view('assigned',0,false),/Renew meter calibration|Issue LPG load/);
 });
 
-test('DAY-MODAL-SETUP: unlinked assigned orders and old load deep links show only daily setup; actual legacy custody is read-only guidance',()=>{
+test('DAY-MODAL-SETUP: unlinked assigned orders and old load deep links show only daily setup; actual legacy custody is read-only guidance',async()=>{
  const assigned={...order,status:'assigned',driver_id:'D'};
  const actions=orderDetailActions(assigned,owner);
  assert(actions.some(a=>a.id==='daily-setup'));
  assert(!actions.some(a=>['meter-calibration','lpg-load'].includes(a.id)));
  for(const initialAction of ['', 'lpg-load','meter-calibration']){
-  const html=render(React.createElement(AdminOrderDetails,{order:assigned,user:owner,initialAction,onClose(){},onChanged(){}}));
+  const html=await renderClientOrder(React.createElement(AdminOrderDetails,{order:assigned,user:owner,initialAction,onClose(){},onChanged(){}}));
   assert.doesNotMatch(html,/Issue vehicle LPG load|Calibrated mass meter|Renew meter calibration|Current cumulative mass meter|Earlier metered workflow/);
   assert.match(html,/Today’s deliveries|Set up daily delivery/);
  }
- const legacy=render(React.createElement(AdminOrderDetails,{order:{...assigned,legacy_lpg:true},user:owner,onClose(){},onChanged(){}}));
+ const legacy=await renderClientOrder(React.createElement(AdminOrderDetails,{order:{...assigned,legacy_lpg:true},user:owner,onClose(){},onChanged(){}}));
  assert.match(legacy,/earlier recorded LPG handover/);assert.doesNotMatch(legacy,/Issue vehicle LPG load|Start delivery day/);
 });

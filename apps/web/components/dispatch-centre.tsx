@@ -16,12 +16,11 @@ import {
   Fuel,
   ClipboardList,
   ArrowLeftRight,
-  X,
   Search,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { api, Notice, Loading, money } from "./ui";
+import { api, Notice, Loading, money, Modal } from "./ui";
 import { ActionLoadingIndicator } from "./easygas-loader";
 import DispatchTracking from "./order-tracking";
 import AdminOrderDetails from "./admin-order-details";
@@ -204,47 +203,10 @@ export default function DispatchCentre({ user }: { user: any }) {
       window.removeEventListener("offline", offline);
     };
   }, [query, user.id, user.role, user.branchId]);
-  const dialogRef = useRef<HTMLElement | null>(null);
-  const openerRef = useRef<HTMLElement | null>(null);
   const pendingAssignment = useRef<{ fingerprint: string; key: string } | null>(
     null,
   );
-  useEffect(() => {
-    if (!candidate) return;
-    const prior = openerRef.current;
-    const handler = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        if (dialogRef.current?.getAttribute("aria-busy") !== "true")
-          setCandidate(null);
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const nodes = Array.from(
-        dialogRef.current?.querySelectorAll<HTMLElement>(
-          "button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]",
-        ) ?? [],
-      );
-      const visibleNodes = nodes.filter(
-        (node) => node.getClientRects().length > 0,
-      );
-      const first = visibleNodes[0],
-        last = visibleNodes[visibleNodes.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    };
-    document.addEventListener("keydown", handler);
-    return () => {
-      document.removeEventListener("keydown", handler);
-      prior?.focus();
-    };
-  }, [candidate?.orderId]);
   async function choose(order: any) {
-    openerRef.current = document.activeElement as HTMLElement | null;
     setError("");
     setReason("");
     setSelected("");
@@ -1258,32 +1220,11 @@ export default function DispatchCentre({ user }: { user: any }) {
         </>
       )}
       {candidate && (
-        <div className="dc-modal-backdrop">
-          <section
-            className="dc-drawer driver-assignment-dialog"
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-busy={working}
-            aria-labelledby="assign-title"
-          >
-            <button
-              autoFocus
-              className="dc-close"
-              aria-label="Close assignment"
-              disabled={working}
-              onClick={() => setCandidate(null)}
-            >
-              <X />
-            </button>
-            <h2 id="assign-title">
-              {candidate.action === "dispatch.reassign"
-                ? "Reassign a driver"
-                : "Assign a driver"}
-            </h2>
+        <Modal className="dispatch-assignment-modal" title={candidate.action === "dispatch.reassign" ? "Reassign a driver" : "Assign a driver"} onClose={() => setCandidate(null)} busy={working}>
+          <section className="dc-assignment-content">
             <p>
-              Manual selection only. All safety, payment and custody checks run
-              again when you submit.
+              Choose a driver. Payment and delivery readiness are checked when
+              you confirm.
             </p>
             <DriverAssignmentChoices
               onResolveOrder={async (action) => {
@@ -1326,7 +1267,7 @@ export default function DispatchCentre({ user }: { user: any }) {
               </label>
             )}
             <button
-              className="primary"
+              className="button"
               disabled={
                 working ||
                 candidateLoading ||
@@ -1343,7 +1284,7 @@ export default function DispatchCentre({ user }: { user: any }) {
               {working ? "Assigning…" : "Assign driver"}
             </button>
           </section>
-        </div>
+        </Modal>
       )}
     </div>
   );

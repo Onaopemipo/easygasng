@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import React, {
   useEffect,
   useRef,
@@ -77,8 +78,7 @@ function OrdersDialog({
   onClose: () => void;
 }) {
   useEffect(() => {
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScroll = lockDialogScroll();
     // A successful mutation can remove its focused submit button.
     const recoverFocus = (event: KeyboardEvent) => {
       if (event.key !== "Tab" || appDialogActive()) return;
@@ -99,7 +99,7 @@ function OrdersDialog({
     document.addEventListener("keydown", recoverFocus, true);
     return () => {
       document.removeEventListener("keydown", recoverFocus, true);
-      document.body.style.overflow = overflow;
+      releaseScroll();
     };
   }, []);
   return (

@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import { DialogDraft, RecordPages, WorkspaceDialog, WorkspaceTabs } from "./compact-workspace";
 import { TestimonialRecords, testimonialStatuses } from "./engagement-records";
 import { FieldCaption } from "./field-caption";
@@ -120,10 +121,9 @@ export function CustomerTestimonials({
     [page, setPage] = useState(0);
   useEffect(() => {
     if (!showEditor && !photo) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScroll = lockDialogScroll();
     return () => {
-      document.body.style.overflow = previous;
+      releaseScroll();
     };
   }, [showEditor, photo]);
   const [data, setData] = useState<any>(null),

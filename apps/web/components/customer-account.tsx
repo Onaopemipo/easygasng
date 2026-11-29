@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import React, {
   useEffect,
   useRef,
@@ -133,10 +134,9 @@ function AccountDialog({
   onClose: () => void;
 }) {
   useEffect(() => {
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScroll = lockDialogScroll();
     return () => {
-      document.body.style.overflow = previous;
+      releaseScroll();
     };
   }, []);
   return (
