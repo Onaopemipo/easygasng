@@ -165,7 +165,7 @@ export async function followUpDailyFulfilment(
     if (!incident) continue;
     const recipients = (
       await tx.query(
-        "SELECT id FROM users WHERE active AND (role='owner' OR (role='manager' AND branch_id=$1))",
+        "SELECT u.id FROM users u WHERE u.active AND (u.role='owner' OR (u.role='manager' AND u.branch_id=$1)) AND NOT EXISTS(SELECT 1 FROM staff_privilege_overrides p WHERE p.user_id=u.id AND p.privilege='dispatch.manage' AND p.effect='deny')",
         [view.branch],
       )
     ).rows;

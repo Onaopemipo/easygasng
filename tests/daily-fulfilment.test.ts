@@ -195,3 +195,52 @@ test("DF29-GUIDE: authoritative state exposes one next step and never skips meas
   o.status = "delivered";
   assert.equal(dailyDriverStep(o).key, "done");
 });
+
+test("DF29-RECIPIENTS: dispatch access revoked means no new private office follow-up notice", async () => {
+  const f = await setup();
+  try {
+    await f.start();
+    const o = await f.make(),
+      run = await f.summary();
+    await f.run("owner", "dispatch.assignToday", {
+      orderId: o.id,
+      runId: run.id,
+      version: (await f.snapshot(o.id)).tracking_version,
+    });
+    await f.db.query(
+      "UPDATE delivery_attempts SET created_at=now()-interval '11 minutes' WHERE order_id=$1",
+      [o.id],
+    );
+    await f.call("owner", "staff.privileges.save", {
+      userId: f.actors.dispatcher.id,
+      version: 0,
+      reason: "Synthetic QA revoke private dispatch access",
+      changes: [{ privilege: "dispatch.manage", effect: "deny" }],
+    });
+    await f.run("owner", "daily.followup", { branch: "lagos" });
+    assert.equal(
+      Number(
+        (
+          await f.db.query(
+            "SELECT count(*) n FROM notifications WHERE user_id=$1 AND title='Delivery follow-up'",
+            [f.actors.dispatcher.id],
+          )
+        ).rows[0].n,
+      ),
+      0,
+    );
+    assert.equal(
+      Number(
+        (
+          await f.db.query(
+            "SELECT count(*) n FROM notifications WHERE user_id=$1 AND title='Delivery follow-up'",
+            [f.actors.owner.id],
+          )
+        ).rows[0].n,
+      ),
+      1,
+    );
+  } finally {
+    await f.db.close?.();
+  }
+});
