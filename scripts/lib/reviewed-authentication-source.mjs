@@ -1,3 +1,4 @@
+import {reviewedDailyFulfilmentSourceHash} from "./reviewed-daily-fulfilment-source.mjs";
 import {reviewedDailyGPSSourceHash} from './reviewed-daily-gps-source.mjs';
 import {reviewedCurrentSourceHash} from "./reviewed-current-source.mjs";
 import {reviewedSeamlessSourceHash} from "./reviewed-seamless-source.mjs";
@@ -130,6 +131,8 @@ export async function assertReviewedAuthenticationNativeScope(historicalBase) {
   const gpsNative=Object.keys(gps.sourceFiles).filter(f=>f.startsWith('apps/mobile/'));
   for(const f of gpsNative) await reviewedDailyGPSSourceHash(f,gps.sourceFiles[f].before);
   expected.push(...gpsNative);
+  const daily=JSON.parse(await readFile("docs/daily-fulfilment-20261129/source-changes.json","utf8"));
+  expected.push(...Object.keys(daily.sourceFiles).filter(f=>f.startsWith("apps/mobile/")));
   const uniqueExpected = [...new Set(expected)].sort();
   assert.deepEqual(
     [...new Set([...diff, ...untracked])].sort(),
@@ -137,6 +140,7 @@ export async function assertReviewedAuthenticationNativeScope(historicalBase) {
     "only approved native auth/refill/acceptance files may change",
   );
   for (const f of uniqueExpected) {
+    if(daily.sourceFiles[f]?.before===null){await reviewedDailyFulfilmentSourceHash(f,null);continue;}
     const signedHash=digest(execFileSync('git',['show',signedBuild.gitCommitHash+':'+f],{maxBuffer:32*1024*1024}));
     assert.equal(digest(await readFile(f)),await reviewedCurrentSourceHash(f,signedHash),f+' exact approved signed-build and later source continuation');
   }

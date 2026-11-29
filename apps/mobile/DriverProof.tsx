@@ -13,12 +13,14 @@ export default function DriverProof({
   galleryApproved,
   proofVerified = false,
   onQueued,
+  autoUpload = false,
 }: {
   userId: string;
   order: any;
   galleryApproved: boolean;
   proofVerified?: boolean;
-  onQueued: () => void;
+  onQueued: () => void | Promise<void>;
+  autoUpload?: boolean;
 }) {
   const { colors } = useTheme();
   const capturing = useRef(false);
@@ -80,9 +82,11 @@ export default function DriverProof({
             image.base64,
         );
         setMessage(
-          "Pending Sync: proof encrypted on this device. Synchronise before confirming delivery.",
+          autoUpload ? "Pending Sync: photo saved securely; upload will be retried if needed." : "Pending Sync: proof encrypted on this device. Synchronise before confirming delivery.",
         );
-        onQueued();
+        if(autoUpload)setMessage("Uploading encrypted refill photo…");
+        await onQueued();
+        if(autoUpload)setMessage("Pending Sync: photo saved securely. If not confirmed yet, reconnect to retry upload.");
       } finally {
         if (
           FileSystem.cacheDirectory &&

@@ -1,3 +1,4 @@
+import { followUpDailyFulfilment } from "../apps/web/lib/daily-fulfilment";
 import { escalateSupportSla } from "../apps/web/lib/support-desk";
 import { paystackRuntime } from "../apps/web/lib/payments/runtime";
 import { processPaystackInbox } from "../apps/web/lib/payments/webhooks";
@@ -57,6 +58,7 @@ try {
       console.log(
         JSON.stringify({ job: result.id, status: "completed", ...result }),
       );
+      for (const branch of (await db.query("SELECT id FROM branches WHERE active")).rows) await db.transaction(tx => followUpDailyFulfilment(tx, { ...operator, session_id: "operator-maintenance", verified_at: null } as Actor, { branch: branch.id }));
       await db.transaction((tx) => escalateSupportSla(tx, { ...operator, session_id: "operator-maintenance", verified_at: null } as Actor));
       await db.transaction((tx) =>
         escalateUnacknowledgedDispatch(tx, {

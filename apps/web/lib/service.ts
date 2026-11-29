@@ -1,3 +1,4 @@
+import { dailyFulfilment, followUpDailyFulfilment } from "./daily-fulfilment";
 import {settingsSetup} from "./settings-setup";
 import { dailyDelivery } from "./daily-delivery";
 import { DEFAULT_USER_BRANCH_ID } from "../../../packages/business-rules/src/user-branch";
@@ -478,6 +479,8 @@ export async function dispatch(
       technicianSessionPermission(user, action, input);
       if (["staff.privileges", "staff.privileges.save"].includes(action))
         return staffPrivilegeAction(tx, user, action, input);
+      if(action === "daily.fulfilment") return dailyFulfilment(tx,user!,input);
+      if(action === "daily.followup") return requiredBusinessOperation(tx,user!,action,input,clean=>followUpDailyFulfilment(tx,user!,clean));
       if(action.startsWith("daily.")) return action === "daily.summary" ? dailyDelivery(tx,user,action,input) : requiredBusinessOperation(tx,user,action,input,clean=>dailyDelivery(tx,user!,action,clean));
       if (action.startsWith("bulk.")) {
         if (

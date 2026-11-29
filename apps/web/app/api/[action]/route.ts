@@ -34,6 +34,7 @@ const reads = new Set([
   "manifest.summary",
   "bulk.summary",
   "daily.summary",
+  "daily.fulfilment",
   "crm.summary",
   "crm.followups",
   "channels.status",

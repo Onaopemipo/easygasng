@@ -1,0 +1,96 @@
+(node:34892) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+EasyGas incident diagnostic {
+  reference: '0360fa13-c898-4bcd-96b8-79ab5b4dd523',
+  action: 'daily.fulfilment',
+  sqlState: '42703'
+}
+✖ DF29-QUEUE: only eligible due paid gas orders are ready; assignment remains explicit and atomically reserves once (1200.020666ms)
+EasyGas incident diagnostic {
+  reference: '979a53bf-dafb-4a3e-ba76-a439ee7dc018',
+  action: 'daily.fulfilment',
+  sqlState: '42703'
+}
+✖ DF29-ALERTS: deduplicated unaccepted, pending evidence and low-gas alerts never assign, invent measurements or complete delivery (896.807708ms)
+✔ DF29-SECURITY: customer/driver/foreign branch, forged scope and incomplete evidence fail closed (987.93875ms)
+✔ DF29-GUIDE: authoritative state exposes one next step and never skips measured refill or verified photo (0.231083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3950.387709
+
+✖ failing tests:
+
+test at tests/daily-fulfilment.test.ts:1:306
+✖ DF29-QUEUE: only eligible due paid gas orders are ready; assignment remains explicit and atomically reserves once (1200.020666ms)
+  error: column f.created_at does not exist
+      at ye.Ve (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:17616)
+      at ye.nt (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:15003)
+      at ye.parse (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:13755)
+      at <anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:191801)
+      at wasm://wasm/021cbcb2:wasm-function[3707]:0x27cef1
+      at wasm://wasm/021cbcb2:wasm-function[3717]:0x27d268
+      at wasm://wasm/021cbcb2:wasm-function[9494]:0x509d72
+      at wasm://wasm/021cbcb2:wasm-function[175]:0x598a3
+      at invoke_v (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:176458)
+      at wasm://wasm/021cbcb2:wasm-function[178]:0x5a0e8 {
+    length: 199,
+    severity: 'ERROR',
+    code: '42703',
+    detail: undefined,
+    hint: 'Perhaps you meant to reference the column "a.created_at" or the column "o.created_at".',
+    position: '237',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_relation.c',
+    line: '3749',
+    routine: 'errorMissingColumn',
+    query: "SELECT a.id,o.id order_id,o.reference FROM daily_delivery_allocations a JOIN orders o ON o.id=a.order_id JOIN daily_delivery_refills f ON f.allocation_id=a.id WHERE a.run_id=$1 AND a.state='supplied' AND o.status='out_for_delivery' AND f.created_at<=now()-interval '10 minutes'",
+    params: [ 'b78a24ef-68ef-4c85-b9d2-7a4cd4e71f44' ],
+    queryOptions: undefined
+  }
+
+test at tests/daily-fulfilment.test.ts:1:1520
+✖ DF29-ALERTS: deduplicated unaccepted, pending evidence and low-gas alerts never assign, invent measurements or complete delivery (896.807708ms)
+  error: column f.created_at does not exist
+      at ye.Ve (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:17616)
+      at ye.nt (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:15003)
+      at ye.parse (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:13755)
+      at <anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:191801)
+      at wasm://wasm/021cbcb2:wasm-function[3707]:0x27cef1
+      at wasm://wasm/021cbcb2:wasm-function[3717]:0x27d268
+      at wasm://wasm/021cbcb2:wasm-function[9494]:0x509d72
+      at wasm://wasm/021cbcb2:wasm-function[175]:0x598a3
+      at invoke_v (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:176458)
+      at wasm://wasm/021cbcb2:wasm-function[178]:0x5a0e8 {
+    length: 199,
+    severity: 'ERROR',
+    code: '42703',
+    detail: undefined,
+    hint: 'Perhaps you meant to reference the column "a.created_at" or the column "o.created_at".',
+    position: '237',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_relation.c',
+    line: '3749',
+    routine: 'errorMissingColumn',
+    query: "SELECT a.id,o.id order_id,o.reference FROM daily_delivery_allocations a JOIN orders o ON o.id=a.order_id JOIN daily_delivery_refills f ON f.allocation_id=a.id WHERE a.run_id=$1 AND a.state='supplied' AND o.status='out_for_delivery' AND f.created_at<=now()-interval '10 minutes'",
+    params: [ 'b0f3c7e8-7ff8-4862-95ed-bf17c259f34a' ],
+    queryOptions: undefined
+  }

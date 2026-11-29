@@ -54,6 +54,7 @@ import { ActionForm } from "./workflows";
 import { api, Loading, Notice, Modal } from "./ui";
 import DriverTripControls from "./driver-trip-controls";
 import DriverDeliveryControls from "./driver-delivery-controls";
+import {dailyDriverStep} from "../../../packages/business-rules/src/daily-driver-guide";
 import DriverLPGControls, { lpgReadiness } from "./driver-lpg-controls";
 import styles from "./driver-experience.module.css";
 
@@ -729,12 +730,13 @@ export default function DriverExperience({ userId }: { userId: string }) {
                         Ask dispatch to renew this assignment before responding.
                       </p>
                     )}
-                  <DriverLPGControls
+                  {current.daily_run && <p role="status"><strong>Step {dailyDriverStep(current,response(current.id)).number} of 6 · {dailyDriverStep(current,response(current.id)).label}</strong></p>}
+                  {(!current.daily_run || dailyDriverStep(current,response(current.id)).key === "weigh") && <DriverLPGControls
                     bulk={data.bulk}
                     order={current}
                     disabled={busy || stale}
                     write={write}
-                  />
+                  />}
                   <DriverDeliveryControls
                     lpg={lpgReadiness(current, data.bulk)}
                     key={`${current.id}:${current.attempt?.id}`}

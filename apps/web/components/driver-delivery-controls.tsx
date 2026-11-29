@@ -218,7 +218,7 @@ export default function DriverDeliveryControls({
       {order.status === "out_for_delivery" &&
         order.attempt?.state === "arrived" && (
           <>
-            <form className={styles.panel} onSubmit={upload}>
+            {(!order.daily_run || (lpg?.handoverReady && !proofReady)) && <form className={styles.panel} onSubmit={upload}>
               <h3>Proof of delivery</h3>
               <p>
                 Photograph the delivered items with customer consent. Avoid
@@ -250,11 +250,11 @@ export default function DriverDeliveryControls({
               </fieldset>
               {photoError && <Notice type="error" message={photoError} />}
               {photoMessage && <Notice message={photoMessage} />}
-            </form>
+            </form>}
             {order.payment_status !== "verified" && !collectCOD && (
               <Notice message="Payment requires authorised operations review before handover can be completed. Drivers cannot verify or collect payment here." />
             )}
-            <form
+            {(!order.daily_run || proofReady) && <form
               className={styles.panel}
               onSubmit={(event) => {
                 event.preventDefault();
@@ -342,7 +342,7 @@ export default function DriverDeliveryControls({
                   {refill ? "Complete refill" : "Complete delivery"}
                 </button>
               </fieldset>
-            </form>
+            </form>}
           </>
         )}
       {["assigned", "out_for_delivery"].includes(order.status) && (

@@ -1,3 +1,4 @@
+import DailyDriverGuide from "./DailyDriverGuide";
 import DriverDeparture from "./DriverDeparture";
 import DriverLoadReadiness from "./DriverLoadReadiness";
 import {driverLoadScope} from "../../packages/business-rules/src/driver-load-readiness";
@@ -443,7 +444,10 @@ export default function DriverWorkspace({
       setBusy(false);
     }
   }
+  const photoSyncBusy = useRef(false);
   async function sync() {
+    if(photoSyncBusy.current)return;
+    photoSyncBusy.current=true;
     setBusy(true);
     setError("");
     setSyncNotice("");
@@ -463,9 +467,15 @@ export default function DriverWorkspace({
     } catch (e: any) {
       setError(e.message);
     } finally {
+      photoSyncBusy.current=false;
       setBusy(false);
     }
   }
+  useEffect(()=>{
+    if(!connected || revoked || !queue)return;
+    const timer=setInterval(()=>{if(!actionBusy.current)void sync();},30000);
+    return ()=>clearInterval(timer);
+  },[connected,revoked,queue,user.id]);
   const heading = historyRow
     ? "Delivery record"
     : selected
@@ -917,6 +927,8 @@ export default function DriverWorkspace({
                       origin={origin}
                       token={token}
                     />
+                  ) : order.daily_run && ["assigned","out_for_delivery"].includes(order.status) ? (
+                    <DailyDriverGuide key={order.id+":"+order.attempt?.id} order={order} userId={user.id} api={api} decision={response} disabled={busy || !connected || revoked} galleryApproved={snapshot.galleryApproved} refresh={refresh} write={run} upload={sync} navigate={()=>navigate(order.destination)} callCustomer={()=>{const phone=order.address?.phone;if(/^\+?[0-9]{10,15}$/.test(phone??""))void Linking.openURL("tel:"+phone).catch(()=>setError("Calling is unavailable on this device."));else setError("Contact the office for the customer’s phone number.");}}/>
                   ) : phase === "detail" ? (
                     <>
                       {order.status === "assigned" && <DriverLoadReadiness

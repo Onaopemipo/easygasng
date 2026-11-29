@@ -1,4 +1,5 @@
 "use client";
+import DailyReadyQueue from "./daily-ready-queue";
 import DailyDelivery from "./daily-delivery";
 import { FieldCaption } from "./field-caption";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -51,6 +52,7 @@ export default function DispatchCentre({ user }: { user: any }) {
     [reason, setReason] = useState(""),
     [selected, setSelected] = useState(""),
     [working, setWorking] = useState(false);
+  const [advancedOpen,setAdvancedOpen] = useState(false);
   const [operationsView, setOperationsView] = useState("fleet");
   const [vehicleOpen, setVehicleOpen] = useState(false),
     [setupRevision, setSetupRevision] = useState(0),
@@ -295,6 +297,7 @@ export default function DispatchCentre({ user }: { user: any }) {
     }
   }
   function openOrderActions(orderId: string) {
+    setAdvancedOpen(true);
     setFocusedOrderId(orderId);
     setView("history");
   }
@@ -426,6 +429,7 @@ export default function DispatchCentre({ user }: { user: any }) {
         )}
       </header>
       {["owner","manager"].includes(user.role)&&<DailyDelivery user={user} branch={branch} refreshToken={data?.observedAt} onChange={()=>{setSetupRevision(n=>n+1);refresh();}}/>}
+      <DailyReadyQueue refreshToken={setupRevision} key={viewerScope} user={user} branch={branch} onChange={()=>{void refresh();}} onReview={openOrderActions}/>
       <details className="panel"><summary>Branch setup & earlier vehicle trips</summary>
       <div className="dispatch-vehicle-launch">
         <button
@@ -508,6 +512,7 @@ export default function DispatchCentre({ user }: { user: any }) {
           }}
         />
       )}
+      <details open={advancedOpen} onToggle={e=>setAdvancedOpen(e.currentTarget.open)} className="panel"><summary>Tracking, fleet and additional tools</summary>
       {error && <Notice type="error" message={error} />}
       {!data ? (
         (!error || busy) && <Loading page label="Loading dispatch records" />
@@ -1219,6 +1224,7 @@ export default function DispatchCentre({ user }: { user: any }) {
           )}
         </>
       )}
+      </details>
       {candidate && (
         <Modal className="dispatch-assignment-modal" title={candidate.action === "dispatch.reassign" ? "Reassign a driver" : "Assign a driver"} onClose={() => setCandidate(null)} busy={working}>
           <section className="dc-assignment-content">

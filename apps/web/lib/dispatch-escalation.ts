@@ -17,7 +17,7 @@ export async function escalateUnacknowledgedDispatch(
     throw new Error("Invalid dispatch acknowledgement timeout");
   const attempts = (
     await tx.query(
-      "SELECT a.id,a.order_id,a.driver_id,o.branch_id,o.reference FROM delivery_attempts a JOIN orders o ON o.id=a.order_id WHERE a.state='assigned' AND a.requires_ack=true AND o.status='assigned' AND o.driver_id=a.driver_id AND a.created_at<=now()-($1::int*interval '1 minute') AND NOT EXISTS(SELECT 1 FROM dispatch_responses r WHERE r.attempt_id=a.id) ORDER BY a.created_at LIMIT 100 FOR UPDATE OF a SKIP LOCKED",
+      "SELECT a.id,a.order_id,a.driver_id,o.branch_id,o.reference FROM delivery_attempts a JOIN orders o ON o.id=a.order_id WHERE a.state='assigned' AND a.requires_ack=true AND o.status='assigned' AND o.driver_id=a.driver_id AND NOT EXISTS(SELECT 1 FROM daily_delivery_allocations da JOIN daily_delivery_runs dr ON dr.id=da.run_id WHERE da.order_id=o.id AND da.state='allocated' AND dr.state='active') AND a.created_at<=now()-($1::int*interval '1 minute') AND NOT EXISTS(SELECT 1 FROM dispatch_responses r WHERE r.attempt_id=a.id) ORDER BY a.created_at LIMIT 100 FOR UPDATE OF a SKIP LOCKED",
       [timeoutMinutes],
     )
   ).rows;

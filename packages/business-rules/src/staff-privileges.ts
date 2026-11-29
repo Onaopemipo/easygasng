@@ -75,6 +75,8 @@ export const staffPrivileges: readonly Privilege[] = [
     roles: ["owner", "manager"],
     actions: [
       "dispatch.centre",
+      "daily.fulfilment",
+      "daily.followup",
       "daily.start",
       "daily.order.attach",
       "daily.add",
