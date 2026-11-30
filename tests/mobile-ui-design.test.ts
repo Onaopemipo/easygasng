@@ -55,10 +55,11 @@ test("MUI-01: all 99 screens map the original customer and administration naviga
       d.screens.some((s: any) => s.webRoute === r.href),
       r.href,
     );
-  const laterWebRoutes = new Map([["/admin/drivers", "DRIVER-NAV-01"]]);
+  const laterWebRoutes = new Map([["/admin/drivers", "DRIVER-NAV-01"], ["/admin/vehicles", "VEH30-01"]]);
   const followUp = JSON.parse(await readFile("docs/traceability/staff-invite-drivers-rtm.json", "utf8"));
+  const vehicles = JSON.parse(await readFile("docs/traceability/vehicle-crud-20261130-rtm.json", "utf8"));
   for (const [route, requirement] of laterWebRoutes)
-    assert.ok(followUp.requirements.some((r: any) => r.route === route && r.id === requirement));
+    assert.ok([...followUp.requirements,...vehicles.requirements].some((r: any) => (Array.isArray(r.route) ? r.route.includes(route) : r.route === route) && r.id === requirement));
   for (const r of adminNavigation.flatMap((g) => g.items).filter(item => !laterWebRoutes.has(item.href)))
     assert.ok(
       d.screens.some(

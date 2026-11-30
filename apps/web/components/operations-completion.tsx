@@ -192,9 +192,9 @@ export function OperationForm({
     </form>
   );
 }
-export function FleetPanel({ user }: { user: any }) {
+export function FleetPanel({ user, initialTab }: { user: any; initialTab?: "trips" | "vehicles" }) {
   return (
-    <FleetWorkspace user={user} Form={OperationForm} TripActions={TripInputs} />
+    <FleetWorkspace user={user} initialTab={initialTab} Form={OperationForm} TripActions={TripInputs} />
   );
 }
 function TripInputs({ trip, onDone }: { trip: any; onDone: () => void }) {

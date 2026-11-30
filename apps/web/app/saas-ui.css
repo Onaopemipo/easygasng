@@ -269,3 +269,14 @@ button.text-link:hover:not(:disabled) { background: var(--raised); }
 .dispatch-queue-pagination button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; }
 
 .dispatch-today-view[hidden] { display: none; }
+
+/* Focused, readable vehicle records and management dialogs. */
+.vehicle-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:18px 24px;}
+.vehicle-details div {padding:.85rem;border:1px solid var(--border,#dce5de);border-radius:12px;}
+.vehicle-details dt {font-size:.85rem;color:var(--muted,#627269);margin-bottom:.35rem;}
+.vehicle-details dd {margin:0;font-weight:600;}
+@media(max-width:600px){.vehicle-details{grid-template-columns:1fr;}}
+
+.vehicle-management-dialog .modal > .fleet-actions {margin:22px 24px;width:auto;gap:12px;}
+.fleet-table-scroll .fleet-actions {gap:12px;flex-wrap:nowrap;}
+.fleet-table-scroll .fleet-actions .fleet-text-button {padding:8px 10px;border:1px solid var(--border);border-radius:8px;text-decoration:none;background:var(--surface);}

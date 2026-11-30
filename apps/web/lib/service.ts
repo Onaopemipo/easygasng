@@ -582,6 +582,8 @@ export async function dispatch(
           "dispatch.assignToday",
           "dispatch.respond",
           "fleet.vehicle.create",
+          "fleet.vehicle.update",
+          "fleet.vehicle.delete",
           "doorstep.propose",
           "doorstep.gas.propose",
           "doorstep.consent",

@@ -1,3 +1,4 @@
+import { canManageVehicles, vehicleEditToken, vehicleManagement } from "./vehicle-management";
 import { attachDailyOrder, dailyAllocation } from "./daily-delivery";
 import { operationNoteSchema } from "./operation-notes";
 import { assignmentResponseReason } from "./assignment-response";
@@ -66,47 +67,12 @@ export async function driverOperations(
     });
   }
   if (action === "fleet.vehicle.create") {
-    allow(user, ["owner"]);
+    if (!canManageVehicles(user)) throw new AppError(403, "Vehicle management requires administrator access or the Manage vehicles privilege.", "FORBIDDEN");
     recentVerification(user);
-    const d = z
-      .object({
-        branchId: z.string(),
-        label: z.string().trim().min(3).max(100),
-        capacityGrams: z.number().int().positive().max(10000000),
-        lpgSuitable: z.boolean(),
-        estimatedLitresPer100km: z.number().positive().max(100).optional(),
-        physicalCapacityGrams: z
-          .number()
-          .int()
-          .positive()
-          .max(10000000)
-          .optional(),
-      })
-      .strict()
-      .parse(input);
-    allow(user, ["owner"], d.branchId);
-    if (
-      !(await one(tx, "SELECT id FROM branches WHERE id=$1 AND active=true", [
-        d.branchId,
-      ]))
-    )
-      throw new AppError(400, "Choose an active branch.");
-    const vid = id();
-    await tx.query(
-      "INSERT INTO driver_vehicles(id,branch_id,label,capacity_grams,lpg_suitable,estimated_litres_per_100km,physical_capacity_grams) VALUES($1,$2,$3,$4,$5,$6,$7)",
-      [
-        vid,
-        d.branchId,
-        d.label,
-        d.capacityGrams,
-        d.lpgSuitable,
-        d.estimatedLitresPer100km ?? null,
-        d.physicalCapacityGrams ?? null,
-      ],
-    );
-    await audit(tx, user, action, vid);
-    return { id: vid };
+    return vehicleManagement(tx,user,action,input);
   }
+  if (["fleet.vehicle.update", "fleet.vehicle.delete"].includes(action))
+    return vehicleManagement(tx,user,action,input);
   if (action === "trip.start") {
     allow(user, ["driver"]);
     const d = z
@@ -164,10 +130,15 @@ export async function driverOperations(
     allow(user, ["owner", "manager", "finance", "driver"]);
     const vehicles = (
       await tx.query(
-        "SELECT * FROM driver_vehicles WHERE ($1::boolean OR branch_id=$2)",
+        "SELECT v.*,(SELECT a.id FROM audit_events a WHERE a.target=v.id AND a.action IN ('fleet.vehicle.create','fleet.vehicle.update','fleet.vehicle.delete') ORDER BY a.created_at DESC,a.id DESC LIMIT 1) AS management_revision FROM driver_vehicles v WHERE ($1::boolean OR v.branch_id=$2)",
         [user.role === "owner", user.branch_id],
       )
     ).rows;
+    for (const v of vehicles) {
+      const revision = v.management_revision;
+      delete v.management_revision;
+      v.editToken = await vehicleEditToken(tx,v,revision ?? null);
+    }
     const trips = (
       await tx.query(
         "SELECT t.*,v.label,v.estimated_litres_per_100km FROM driver_trips t JOIN driver_vehicles v ON v.id=t.vehicle_id WHERE ($1::boolean OR t.branch_id=$2) AND ($3::boolean OR t.driver_id=$4) ORDER BY t.started_at DESC LIMIT 100",
@@ -232,6 +203,7 @@ export async function driverOperations(
     }
     return {
       vehicles,
+      canManageVehicles: canManageVehicles(user),
       trips,
       branches: (
         await tx.query(

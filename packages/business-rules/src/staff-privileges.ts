@@ -12,6 +12,15 @@ export type Privilege = {
 const operational = ["owner", "manager", "finance"];
 export const staffPrivileges: readonly Privilege[] = [
   {
+    id: "vehicles.manage",
+    label: "Manage vehicles",
+    group: "Delivery & services",
+    description: "Register, edit and remove idle vehicles in the assigned branch. Active trips and custody history remain protected.",
+    roles: ["owner"],
+    grantRole: "manager",
+    actions: ["fleet.vehicle.create", "fleet.vehicle.update", "fleet.vehicle.delete"],
+  },
+  {
     id: "orders.view",
     label: "View orders",
     group: "Sales & customers",

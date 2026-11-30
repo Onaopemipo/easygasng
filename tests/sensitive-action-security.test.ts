@@ -140,14 +140,14 @@ test("SVERIFY-AUDIT: retained guard inventory covers server sites and all browse
   const inventory = JSON.parse(
     await readFile("docs/sensitive-action-verification/inventory.json", "utf8"),
   );
-  assert.equal(inventory.guardSites.length, 82);
-  assert.equal(new Set(inventory.guardSites.map((r: any) => r.file)).size, 38);
+  assert.equal(inventory.guardSites.length, 83);
+  assert.equal(new Set(inventory.guardSites.map((r: any) => r.file)).size, 39);
   const previous = JSON.parse(execFileSync("git", ["show", "7d1928f88281bf96bf8091758c8ae068b2ec07d6:docs/sensitive-action-verification/inventory.json"], { encoding: "utf8" }));
   assert.equal(previous.guardSites.length, 78);
   const identity = ({id,file,function:fn,conditions}:any) => ({id,file,function:fn,conditions});
   const originalIds=new Set(previous.guardSites.map((r:any)=>r.id));
   const retained = inventory.guardSites.filter((r:any) => originalIds.has(r.id));
-  assert.deepEqual(inventory.guardSites.filter((r:any)=>!originalIds.has(r.id)).map((r:any)=>r.id).sort(),["SVERIFY-SITE-079","SVERIFY-SITE-080","SVERIFY-SITE-081","SVERIFY-SITE-082"]);
+  assert.deepEqual(inventory.guardSites.filter((r:any)=>!originalIds.has(r.id)).map((r:any)=>r.id).sort(),["SVERIFY-SITE-079","SVERIFY-SITE-080","SVERIFY-SITE-081","SVERIFY-SITE-082","SVERIFY-SITE-083"]);
   assert.deepEqual(retained.map(identity).sort((a:any,b:any)=>a.id.localeCompare(b.id)), previous.guardSites.map(identity).sort((a:any,b:any)=>a.id.localeCompare(b.id)));
   const added = inventory.guardSites.find((r:any) => r.file === "apps/web/lib/dispatch-trip.ts");
   assert.equal(added.id, "SVERIFY-SITE-079");

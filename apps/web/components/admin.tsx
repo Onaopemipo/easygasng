@@ -24,7 +24,7 @@ import AuditHistory from "./audit-history";
 import OwnerGovernanceLinks from "./owner-governance-links";
 import AdminSearch from "./admin-search";
 
-import { OperationsExtensions } from "./operations-completion";
+import { FleetPanel, OperationsExtensions } from "./operations-completion";
 import AssistedOrder from "./assisted-order";
 import AdminOrderDetails from "./admin-order-details";
 import DispatchTracking from "./order-tracking";
@@ -327,6 +327,8 @@ export default function Admin({
             <p role="status">{access?.allowed?.length ? "Opening your workspace…" : "No workspace menus are assigned. Contact your administrator to arrange access."}</p>
           ) : section === "deliveries" && user.role === "driver" ? (
             <DriverExperience userId={user.id} />
+          ) : section === "vehicles" ? (
+            <FleetPanel user={user} initialTab="vehicles" />
           ) : section === "drivers" ? (
             <DriversWorkspace refresh={refresh} />
           ) : section === "testimonials" ? (

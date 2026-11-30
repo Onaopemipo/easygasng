@@ -308,8 +308,14 @@ test("LOAD-CUSTODY: fleet and manifest batches retain published data, serials, c
             {},
             fresh.db,
           );
+          if(action === "fleet.summary") {
+            assert.equal(actual.canManageVehicles, ["owner", "dispatcher"].includes(role));
+            for(const vehicle of actual.vehicles)assert.match(vehicle.editToken,/^[a-f0-9]{64}$/);
+          }
+          const compared = action === "fleet.summary" ? {...actual, vehicles:actual.vehicles.map(({editToken,...v}:any)=>v)} : actual;
+          if(action === "fleet.summary")delete compared.canManageVehicles;
           assert.deepEqual(
-            json(legacyContract(actual)),
+            json(legacyContract(compared)),
             json(expected),
             role + " " + action + " complete contract",
           );

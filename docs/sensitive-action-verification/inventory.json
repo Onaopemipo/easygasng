@@ -730,7 +730,7 @@
     {
       "id": "SVERIFY-SITE-029",
       "file": "apps/web/lib/driver-operations.ts",
-      "line": 37,
+      "line": 38,
       "function": "driverOperations",
       "conditions": [
         "action === \"fleet.vehicle.payload.request\""
@@ -739,12 +739,15 @@
         "dispatch.destination.confirm",
         "fleet.vehicle.payload.request",
         "fleet.vehicle.create",
+        "fleet.vehicle.update",
+        "fleet.vehicle.delete",
         "trip.start",
         "fleet.summary",
         "dispatch.board",
         "dispatch.reassign",
         "dispatch.assign",
         "dispatch.respond",
+        "trip.location.enable",
         "trip.location.revoke",
         "trip.end",
         "trip.sync"
@@ -754,7 +757,7 @@
     {
       "id": "SVERIFY-SITE-030",
       "file": "apps/web/lib/driver-operations.ts",
-      "line": 70,
+      "line": 71,
       "function": "driverOperations",
       "conditions": [
         "action === \"fleet.vehicle.create\""
@@ -763,12 +766,15 @@
         "dispatch.destination.confirm",
         "fleet.vehicle.payload.request",
         "fleet.vehicle.create",
+        "fleet.vehicle.update",
+        "fleet.vehicle.delete",
         "trip.start",
         "fleet.summary",
         "dispatch.board",
         "dispatch.reassign",
         "dispatch.assign",
         "dispatch.respond",
+        "trip.location.enable",
         "trip.location.revoke",
         "trip.end",
         "trip.sync"
@@ -1821,6 +1827,19 @@
       "recovery": "shared api -> explicit password dialog -> same-session, exact-body, one retry; existing inline fields retained"
     },
     {
+      "id": "SVERIFY-SITE-083",
+      "file": "apps/web/lib/vehicle-management.ts",
+      "line": 59,
+      "function": "vehicleManagement",
+      "conditions": [],
+      "actionCandidates": [
+        "fleet.vehicle.create",
+        "fleet.vehicle.update",
+        "fleet.vehicle.delete"
+      ],
+      "recovery": "shared api -> explicit password dialog -> same-session, exact-body, one retry; existing inline fields retained"
+    },
+    {
       "id": "SVERIFY-SITE-072",
       "file": "apps/web/lib/vehicle-products.ts",
       "line": 119,
@@ -2036,126 +2055,126 @@
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 151,
+      "line": 153,
       "transport": "api",
       "target": "\"navigation\"",
       "literal": "navigation"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 204,
+      "line": 206,
       "transport": "api",
       "target": "\"logout\"",
       "literal": "logout"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 446,
+      "line": 450,
       "transport": "api",
       "target": "\"reauth\"",
       "literal": "reauth"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 919,
+      "line": 924,
       "transport": "api",
       "target": "`setting.history?key=${encodeURIComponent(d.key)}&scope=${d.scope}`",
       "literal": null
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1022,
+      "line": 1027,
       "transport": "api",
       "target": "\"setting.rollback\"",
       "literal": "setting.rollback"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1091,
+      "line": 1096,
       "transport": "api",
       "target": "\"approval.decide\"",
       "literal": "approval.decide"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1509,
+      "line": 1514,
       "transport": "api",
       "target": "\"approval.owner_apply\"",
       "literal": "approval.owner_apply"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1581,
+      "line": 1586,
       "transport": "form action",
       "target": "approval.submit",
       "literal": "approval.submit"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1611,
+      "line": 1616,
       "transport": "form action",
       "target": "approval.cancel",
       "literal": "approval.cancel"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1631,
+      "line": 1636,
       "transport": "form action",
       "target": "approval.retry",
       "literal": "approval.retry"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1699,
+      "line": 1704,
       "transport": "api",
       "target": "\"approval.activate\"",
       "literal": "approval.activate"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1748,
+      "line": 1753,
       "transport": "api",
       "target": "\"inventory.receive\"",
       "literal": "inventory.receive"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1905,
+      "line": 1913,
       "transport": "api",
       "target": "\"orders?id=\" + encodeURIComponent(targetOrder)",
       "literal": null
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 1951,
+      "line": 1959,
       "transport": "api",
       "target": "\"finance.export\"",
       "literal": "finance.export"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 2028,
+      "line": 2036,
       "transport": "api",
       "target": "\"orders?id=\" + encodeURIComponent(id)",
       "literal": null
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 2236,
+      "line": 2244,
       "transport": "api",
       "target": "\"orders?id=\" + encodeURIComponent(orderId)",
       "literal": null
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 2260,
+      "line": 2268,
       "transport": "api",
       "target": "\"cylinder.create\"",
       "literal": "cylinder.create"
     },
     {
       "file": "apps/web/components/admin.tsx",
-      "line": 2365,
+      "line": 2373,
       "transport": "api",
       "target": "\"cash.reconcile\"",
       "literal": "cash.reconcile"
@@ -2617,21 +2636,28 @@
     },
     {
       "file": "apps/web/components/customer-management.tsx",
-      "line": 60,
+      "line": 61,
       "transport": "api",
       "target": "\"customers.manage\"",
       "literal": "customers.manage"
     },
     {
       "file": "apps/web/components/customer-management.tsx",
-      "line": 159,
+      "line": 72,
+      "transport": "api",
+      "target": "\"customers.detail?id=\"+encodeURIComponent(customerId)",
+      "literal": null
+    },
+    {
+      "file": "apps/web/components/customer-management.tsx",
+      "line": 164,
       "transport": "api",
       "target": "\"customers.detail?id=\" + encodeURIComponent(id)",
       "literal": null
     },
     {
       "file": "apps/web/components/customer-management.tsx",
-      "line": 172,
+      "line": 177,
       "transport": "api",
       "target": "modal.id ? \"customers.update\" : \"customers.create\"",
       "literal": null
@@ -2680,38 +2706,59 @@
     },
     {
       "file": "apps/web/components/daily-delivery.tsx",
-      "line": 44,
+      "line": 65,
       "transport": "api",
       "target": "\"daily.summary?branch=\" + encodeURIComponent(selectedBranch)",
       "literal": null
     },
     {
       "file": "apps/web/components/daily-delivery.tsx",
-      "line": 60,
+      "line": 81,
       "transport": "api",
       "target": "\"dispatch.vehicle.options?branch=\" + encodeURIComponent(selectedBranch)",
       "literal": null
     },
     {
       "file": "apps/web/components/daily-delivery.tsx",
-      "line": 118,
+      "line": 139,
       "transport": "api",
       "target": "\"dispatch.assignToday\"",
       "literal": "dispatch.assignToday"
     },
     {
       "file": "apps/web/components/daily-delivery.tsx",
-      "line": 181,
+      "line": 202,
       "transport": "api",
       "target": "\"reauth\"",
       "literal": "reauth"
     },
     {
       "file": "apps/web/components/daily-delivery.tsx",
-      "line": 182,
+      "line": 203,
       "transport": "api",
       "target": "action",
       "literal": null
+    },
+    {
+      "file": "apps/web/components/daily-ready-queue.tsx",
+      "line": 68,
+      "transport": "api",
+      "target": "\"daily.fulfilment?\" + new URLSearchParams(input as any)",
+      "literal": null
+    },
+    {
+      "file": "apps/web/components/daily-ready-queue.tsx",
+      "line": 83,
+      "transport": "api",
+      "target": "\"daily.followup\"",
+      "literal": "daily.followup"
+    },
+    {
+      "file": "apps/web/components/daily-ready-queue.tsx",
+      "line": 147,
+      "transport": "api",
+      "target": "\"dispatch.assignToday\"",
+      "literal": "dispatch.assignToday"
     },
     {
       "file": "apps/web/components/delivery-pin-picker.tsx",
@@ -2722,56 +2769,63 @@
     },
     {
       "file": "apps/web/components/dispatch-centre.tsx",
-      "line": 159,
+      "line": 162,
       "transport": "api",
       "target": "\"dispatch.centre?\" + query",
       "literal": null
     },
     {
       "file": "apps/web/components/dispatch-centre.tsx",
-      "line": 216,
+      "line": 222,
       "transport": "api",
       "target": "\"dispatch.candidates?orderId=\" + encodeURIComponent(order.id)",
       "literal": null
     },
     {
       "file": "apps/web/components/dispatch-centre.tsx",
-      "line": 229,
+      "line": 235,
       "transport": "api",
       "target": "\"dispatch.candidates?orderId=\" + encodeURIComponent(orderId)",
       "literal": null
     },
     {
       "file": "apps/web/components/dispatch-centre.tsx",
-      "line": 275,
+      "line": 281,
       "transport": "api",
       "target": "candidate.action",
       "literal": null
     },
     {
       "file": "apps/web/components/dispatch-centre.tsx",
-      "line": 556,
+      "line": 305,
+      "transport": "api",
+      "target": "\"orders?id=\" + encodeURIComponent(orderId)",
+      "literal": null
+    },
+    {
+      "file": "apps/web/components/dispatch-centre.tsx",
+      "line": 882,
+      "transport": "api",
+      "target": "\"orders?id=\" +\n                                                encodeURIComponent(o.id)",
+      "literal": null
+    },
+    {
+      "file": "apps/web/components/dispatch-centre.tsx",
+      "line": 909,
+      "transport": "api",
+      "target": "\"orders?id=\" +\n                                                encodeURIComponent(o.id)",
+      "literal": null
+    },
+    {
+      "file": "apps/web/components/dispatch-centre.tsx",
+      "line": 1330,
       "transport": "api",
       "target": "\"orders?id=\" + encodeURIComponent(preparationOrder.order.id)",
       "literal": null
     },
     {
       "file": "apps/web/components/dispatch-centre.tsx",
-      "line": 825,
-      "transport": "api",
-      "target": "\"orders?id=\" +\n                                            encodeURIComponent(o.id)",
-      "literal": null
-    },
-    {
-      "file": "apps/web/components/dispatch-centre.tsx",
-      "line": 852,
-      "transport": "api",
-      "target": "\"orders?id=\" +\n                                            encodeURIComponent(o.id)",
-      "literal": null
-    },
-    {
-      "file": "apps/web/components/dispatch-centre.tsx",
-      "line": 1232,
+      "line": 1363,
       "transport": "api",
       "target": "\"orders?id=\" + encodeURIComponent(candidate.orderId)",
       "literal": null
@@ -2918,77 +2972,77 @@
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 114,
+      "line": 115,
       "transport": "api",
       "target": "\"driver.restrict\"",
       "literal": "driver.restrict"
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 116,
+      "line": 117,
       "transport": "api",
       "target": "\"driver.snapshot\"",
       "literal": "driver.snapshot"
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 117,
+      "line": 118,
       "transport": "api",
       "target": "\"orders?active=1\"",
       "literal": "orders?active=1"
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 118,
+      "line": 119,
       "transport": "api",
       "target": "\"bulk.summary\"",
       "literal": "bulk.summary"
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 192,
+      "line": 193,
       "transport": "api",
       "target": "driverHistoryAction(filters)",
       "literal": null
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 232,
+      "line": 233,
       "transport": "api",
       "target": "\"delivery.photos?\" + params",
       "literal": null
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 270,
+      "line": 271,
       "transport": "api",
       "target": "action",
       "literal": null
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 717,
+      "line": 718,
       "transport": "api",
       "target": "\"dispatch.respond\"",
       "literal": "dispatch.respond"
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 1014,
+      "line": 1016,
       "transport": "form action",
       "target": "account.update",
       "literal": "account.update"
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 1058,
+      "line": 1060,
       "transport": "form action",
       "target": "account.password",
       "literal": "account.password"
     },
     {
       "file": "apps/web/components/driver-experience.tsx",
-      "line": 1109,
+      "line": 1111,
       "transport": "form action",
       "target": "support.create",
       "literal": "support.create"
@@ -3107,21 +3161,35 @@
     },
     {
       "file": "apps/web/components/fleet-workspace.tsx",
-      "line": 94,
+      "line": 96,
       "transport": "api",
       "target": "\"fleet.summary\"",
       "literal": "fleet.summary"
     },
     {
       "file": "apps/web/components/fleet-workspace.tsx",
-      "line": 513,
+      "line": 614,
+      "transport": "form action",
+      "target": "fleet.vehicle.delete",
+      "literal": "fleet.vehicle.delete"
+    },
+    {
+      "file": "apps/web/components/fleet-workspace.tsx",
+      "line": 641,
+      "transport": "form action",
+      "target": "fleet.vehicle.update",
+      "literal": "fleet.vehicle.update"
+    },
+    {
+      "file": "apps/web/components/fleet-workspace.tsx",
+      "line": 723,
       "transport": "form action",
       "target": "fleet.vehicle.create",
       "literal": "fleet.vehicle.create"
     },
     {
       "file": "apps/web/components/fleet-workspace.tsx",
-      "line": 565,
+      "line": 775,
       "transport": "form action",
       "target": "trip.start",
       "literal": "trip.start"
@@ -3737,175 +3805,175 @@
     },
     {
       "file": "apps/web/components/product-catalogue.tsx",
-      "line": 70,
+      "line": 75,
       "transport": "api",
       "target": "\"products.manage?\" + new URLSearchParams({ branchId: branch })",
       "literal": null
     },
     {
       "file": "apps/web/components/product-catalogue.tsx",
-      "line": 71,
+      "line": 76,
       "transport": "api",
       "target": "\"gas.catalogue?\" + new URLSearchParams({ branchId: branch })",
       "literal": null
     },
     {
       "file": "apps/web/components/product-catalogue.tsx",
-      "line": 146,
+      "line": 161,
       "transport": "api",
       "target": "\"product.import\"",
       "literal": "product.import"
     },
     {
       "file": "apps/web/components/product-catalogue.tsx",
-      "line": 461,
+      "line": 476,
       "transport": "api",
       "target": "\"reauth\"",
       "literal": "reauth"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 328,
+      "line": 329,
       "transport": "api",
       "target": "catalogueBranch\n              ? \"services.catalogue?branch=\" +\n                  encodeURIComponent(catalogueBranch)\n              : \"services.catalogue\"",
       "literal": null
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 335,
+      "line": 336,
       "transport": "api",
       "target": "\"bookings\"",
       "literal": "bookings"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 336,
+      "line": 337,
       "transport": "api",
       "target": "\"services.manage\"",
       "literal": "services.manage"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1053,
+      "line": 1060,
       "transport": "api",
       "target": "\"account.profile\"",
       "literal": "account.profile"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1077,
+      "line": 1084,
       "transport": "api",
       "target": "serviceSlotsQuery(service, zone)",
       "literal": null
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1118,
+      "line": 1125,
       "transport": "api",
       "target": "serviceSlotsQuery(service, v.zone)",
       "literal": null
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1400,
+      "line": 1407,
       "transport": "api",
       "target": "\"bundles\"",
       "literal": "bundles"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1417,
+      "line": 1424,
       "transport": "api",
       "target": "\"me\"",
       "literal": "me"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1583,
+      "line": 1590,
       "transport": "api",
       "target": "\"services.propose\"",
       "literal": "services.propose"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1643,
+      "line": 1650,
       "transport": "api",
       "target": "\"services.checklist.propose\"",
       "literal": "services.checklist.propose"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1783,
+      "line": 1790,
       "transport": "api",
       "target": "\"technician.qualify\"",
       "literal": "technician.qualify"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1819,
+      "line": 1826,
       "transport": "api",
       "target": "\"services.slot.create\"",
       "literal": "services.slot.create"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 1839,
+      "line": 1846,
       "transport": "api",
       "target": "\"services.slot.block\"",
       "literal": "services.slot.block"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 2289,
+      "line": 2296,
       "transport": "api",
       "target": "\"reauth\"",
       "literal": "reauth"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 2417,
+      "line": 2424,
       "transport": "form action",
       "target": "booking.settlement.consent",
       "literal": "booking.settlement.consent"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 2496,
+      "line": 2503,
       "transport": "form action",
       "target": "booking.acknowledge",
       "literal": "booking.acknowledge"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 2638,
+      "line": 2645,
       "transport": "api",
       "target": "\"service.followup.create\"",
       "literal": "service.followup.create"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 2659,
+      "line": 2666,
       "transport": "api",
       "target": "\"services.slots?\" +\n        new URLSearchParams({ serviceId: b.service_id, branchId: b.branch_id })",
       "literal": null
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 2670,
+      "line": 2677,
       "transport": "form action",
       "target": "booking.reschedule",
       "literal": "booking.reschedule"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 2693,
+      "line": 2700,
       "transport": "form action",
       "target": "booking.reschedule",
       "literal": "booking.reschedule"
     },
     {
       "file": "apps/web/components/professional-services.tsx",
-      "line": 2724,
+      "line": 2731,
       "transport": "api",
       "target": "\"products.manage\"",
       "literal": "products.manage"
@@ -4185,16 +4253,16 @@
     },
     {
       "file": "apps/web/components/setting-change-form.tsx",
-      "line": 1386,
+      "line": 1388,
       "transport": "api",
       "target": "\"staff.lookup?email=\" + encodeURIComponent(email.trim())",
       "literal": null
     },
     {
       "file": "apps/web/components/simple-settings-setup.tsx",
-      "line": 5,
+      "line": 24,
       "transport": "api",
-      "target": "'settings.setup?scope='+encodeURIComponent(scope)",
+      "target": "\"settings.setup?scope=\" + encodeURIComponent(scope)",
       "literal": null
     },
     {
@@ -4290,49 +4358,49 @@
     },
     {
       "file": "apps/web/components/staff-management.tsx",
-      "line": 52,
+      "line": 56,
       "transport": "api",
       "target": "\"staff.manage\"",
       "literal": "staff.manage"
     },
     {
       "file": "apps/web/components/staff-management.tsx",
-      "line": 92,
+      "line": 104,
       "transport": "api",
       "target": "actionName",
       "literal": null
     },
     {
       "file": "apps/web/components/staff-management.tsx",
-      "line": 599,
+      "line": 612,
       "transport": "api",
       "target": "\"reauth\"",
       "literal": "reauth"
     },
     {
       "file": "apps/web/components/staff-management.tsx",
-      "line": 621,
+      "line": 634,
       "transport": "api",
       "target": "\"staff.lookup?\" + new URLSearchParams(v)",
       "literal": null
     },
     {
       "file": "apps/web/components/staff-management.tsx",
-      "line": 640,
+      "line": 653,
       "transport": "api",
       "target": "\"staff.edit\"",
       "literal": "staff.edit"
     },
     {
       "file": "apps/web/components/staff-management.tsx",
-      "line": 677,
+      "line": 690,
       "transport": "api",
       "target": "\"staff.access.request\"",
       "literal": "staff.access.request"
     },
     {
       "file": "apps/web/components/staff-management.tsx",
-      "line": 701,
+      "line": 714,
       "transport": "api",
       "target": "\"staff.\" + modal",
       "literal": null
@@ -4775,9 +4843,9 @@
   "directFetch": [
     {
       "file": "apps/web/components/admin-search.tsx",
-      "line": 30,
+      "line": 75,
       "transport": "fetch",
-      "target": "\"/api/admin.search?\" +\n            new URLSearchParams({ q: q.trim(), page: String(page) })",
+      "target": "\"/api/admin.search?\" +\n            new URLSearchParams({ q: term, page: String(page) })",
       "literal": null
     },
     {
@@ -4859,9 +4927,9 @@
     }
   ],
   "summary": {
-    "guardSites": 82,
-    "guardFiles": 38,
-    "browserCalls": 396,
+    "guardSites": 83,
+    "guardFiles": 39,
+    "browserCalls": 403,
     "directFetch": 12
   },
   "notes": [

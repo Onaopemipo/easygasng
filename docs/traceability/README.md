@@ -534,3 +534,5 @@ Dispatch queue and daily button repair published — 30 November 2026: [DQR30 ma
 Dispatch Centre redesign registered — 30 November 2026: [DSP30 matrix](dispatch-design-20261130-rtm.md). Four requirements/gates retained for compact daily workspace, focused modals, paginated queue and preserved security. Existing production/native/provider/import/retain-all holds remain.
 
 Dispatch Centre redesign published — 30 November2026: [DSP30 matrix](dispatch-design-20261130-rtm.md) retains4/4bounded requirements/gates,0excluded. Compact five-row daily queue, separate views, retained live state and centered modal forms pass13local and5published browser cases,2canonical record checks,1489regressions and3tamper negatives; candidate/stable6each pass;534remote hashes match f3947fc. Existing DF29/DQR30 IDs, production/native/provider/hosting/import/retain-all holds remain.
+
+Vehicle CRUD registered — 30 November 2026: [VEH30 matrix](vehicle-crud-20261130-rtm.md). Admin/explicit management grant, safe edit/delete/restore and preserved history; four requirements retained. Prior production holds remain.
