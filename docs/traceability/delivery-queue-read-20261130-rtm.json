@@ -22,24 +22,36 @@
       "testFiles": [
         "tests/daily-ready-queue-components.test.ts",
         "tests/delivery-queue-read.test.ts",
-        "tests/delivery-queue-source.test.ts"
+        "tests/delivery-queue-source.test.ts",
+        "tests/delivery-queue-tamper.test.ts",
+        "tests/daily-fulfilment.test.ts"
       ],
       "testIds": [
         "DQR30-READ",
         "DQR30-SCOPE",
-        "DQR30-CANONICAL"
+        "DQR30-CANONICAL",
+        "DQR30-BROWSER-LOAD",
+        "DQR30-HOST-QUEUE"
       ],
       "negativeTests": [
-        "DQR30-SCOPE"
+        "DQR30-SCOPE",
+        "DF29-SECURITY",
+        "DQR30-TAMPER"
       ],
       "evidence": [
-        "docs/delivery-queue-read-20261130/focused-tests.txt"
+        "docs/delivery-queue-read-20261130/focused-tests.txt",
+        "docs/delivery-queue-read-20261130/regression-tests.txt",
+        "docs/delivery-queue-read-20261130/isolated-source-tests.txt",
+        "docs/delivery-queue-read-20261130/browser-acceptance.json",
+        "docs/delivery-queue-read-20261130/candidate-hosted.json",
+        "docs/delivery-queue-read-20261130/stable-hosted.json",
+        "docs/delivery-queue-read-20261130/release.json"
       ],
       "acceptanceGate": "DQR30-01-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implementation prepared; regression, actual browser and hosted rollout pending.",
-      "testResult": "Pending",
-      "outstandingWork": "Execute checks, desktop/narrow browser acceptance and exact-source demo deployment."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified on the deployed demo with actual queue open/reload and desktop/390px responsive action layout. Existing canonical eligibility, office assignment and branch protections retained.",
+      "testResult": "PASS \u2014 1484 regression cases, 2 isolated tamper cases, 6 candidate and 6 stable hosted cases, 3 actual browser cases; types and build passed.",
+      "outstandingWork": "None for this bounded web repair. Existing production, hosting, provider, physical/signed/offline native and historical import/retain-all holds remain unchanged."
     },
     {
       "id": "DQR30-02",
@@ -59,33 +71,62 @@
       "testFiles": [
         "tests/daily-ready-queue-components.test.ts",
         "tests/delivery-queue-read.test.ts",
-        "tests/delivery-queue-source.test.ts"
+        "tests/delivery-queue-source.test.ts",
+        "tests/delivery-queue-tamper.test.ts",
+        "tests/daily-fulfilment.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "DQR30-BROWSER-DESKTOP",
+        "DQR30-BROWSER-NARROW"
+      ],
       "negativeTests": [],
       "evidence": [
-        "docs/delivery-queue-read-20261130/focused-tests.txt"
+        "docs/delivery-queue-read-20261130/focused-tests.txt",
+        "docs/delivery-queue-read-20261130/regression-tests.txt",
+        "docs/delivery-queue-read-20261130/isolated-source-tests.txt",
+        "docs/delivery-queue-read-20261130/browser-acceptance.json",
+        "docs/delivery-queue-read-20261130/candidate-hosted.json",
+        "docs/delivery-queue-read-20261130/stable-hosted.json",
+        "docs/delivery-queue-read-20261130/release.json"
       ],
       "acceptanceGate": "DQR30-02-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implementation prepared; regression, actual browser and hosted rollout pending.",
-      "testResult": "Pending",
-      "outstandingWork": "Execute checks, desktop/narrow browser acceptance and exact-source demo deployment."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified on the deployed demo with actual queue open/reload and desktop/390px responsive action layout. Existing canonical eligibility, office assignment and branch protections retained.",
+      "testResult": "PASS \u2014 1484 regression cases, 2 isolated tamper cases, 6 candidate and 6 stable hosted cases, 3 actual browser cases; types and build passed.",
+      "outstandingWork": "None for this bounded web repair. Existing production, hosting, provider, physical/signed/offline native and historical import/retain-all holds remain unchanged."
     }
   ],
   "gates": [
     {
       "id": "DQR30-01-G",
-      "status": "OPEN",
+      "status": "PASS",
       "requirementIds": [
         "DQR30-01"
+      ],
+      "evidence": [
+        "docs/delivery-queue-read-20261130/focused-tests.txt",
+        "docs/delivery-queue-read-20261130/regression-tests.txt",
+        "docs/delivery-queue-read-20261130/isolated-source-tests.txt",
+        "docs/delivery-queue-read-20261130/browser-acceptance.json",
+        "docs/delivery-queue-read-20261130/candidate-hosted.json",
+        "docs/delivery-queue-read-20261130/stable-hosted.json",
+        "docs/delivery-queue-read-20261130/release.json"
       ]
     },
     {
       "id": "DQR30-02-G",
-      "status": "OPEN",
+      "status": "PASS",
       "requirementIds": [
         "DQR30-02"
+      ],
+      "evidence": [
+        "docs/delivery-queue-read-20261130/focused-tests.txt",
+        "docs/delivery-queue-read-20261130/regression-tests.txt",
+        "docs/delivery-queue-read-20261130/isolated-source-tests.txt",
+        "docs/delivery-queue-read-20261130/browser-acceptance.json",
+        "docs/delivery-queue-read-20261130/candidate-hosted.json",
+        "docs/delivery-queue-read-20261130/stable-hosted.json",
+        "docs/delivery-queue-read-20261130/release.json"
       ]
     }
   ],
@@ -94,5 +135,17 @@
       "date": "2026-11-30",
       "change": "DQR30-01 follows up DF29-01 queue defect; DQR30-02 fixes daily action layout. Existing DF29 requirements/gates remain retained."
     }
-  ]
+  ],
+  "coverage": {
+    "requirements": 2,
+    "implemented": 2,
+    "verified": 2,
+    "criticalRequirements": 1,
+    "criticalVerified": 1,
+    "routes": 1,
+    "routesVerified": 1,
+    "gates": 2,
+    "gatesPassed": 2,
+    "excluded": 0
+  }
 }

@@ -30,12 +30,16 @@
         "tests/daily-fulfilment-source.test.ts",
         "tests/daily-fulfilment-postgres.test.ts",
         "tests/daily-proof-autoupload.test.ts",
-        "tests/daily-ready-queue-components.test.ts"
+        "tests/daily-ready-queue-components.test.ts",
+        "tests/delivery-queue-read.test.ts"
       ],
       "testIds": [
         "DF29-QUEUE",
         "DF29-QUEUE-UI",
-        "DF29-WEB-QUEUE"
+        "DF29-WEB-QUEUE",
+        "DQR30-READ",
+        "DQR30-SCOPE",
+        "DQR30-CANONICAL"
       ],
       "negativeTests": [
         "DF29-SECURITY"
@@ -45,7 +49,8 @@
         "docs/daily-fulfilment-20261129/queue-ui-tests.txt",
         "docs/daily-fulfilment-20261129/postgres-tests.txt",
         "docs/daily-fulfilment-20261129/web-ios-acceptance.json",
-        "docs/daily-fulfilment-20261129/compatibility-tests.txt"
+        "docs/daily-fulfilment-20261129/compatibility-tests.txt",
+        "docs/delivery-queue-read-20261130/focused-tests.txt"
       ],
       "acceptanceGate": "DF29-01-G",
       "status": "VERIFIED_COMPLETE",
@@ -383,6 +388,10 @@
     {
       "date": "2026-11-30",
       "change": "All6 bounded requirements/gates verified. Actual web/iOS synthetic deliveries and office notices passed; frozen1480-case suite zero failures/skips plus isolated tamper control;534 remote hashes; candidate/stable6each; root10integration checks/types and preservation passed. Existing broader holds and TestFlight7 preserved."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "DF29-01 queue load defect repaired by DQR30-01: longer shared budget, one safe retry, lifecycle isolation, focused canonical driver checks and separate notice probing. Original six requirements and production holds retained. See delivery-queue-read-20261130-rtm.json for current rollout gates."
     }
   ]
 }
