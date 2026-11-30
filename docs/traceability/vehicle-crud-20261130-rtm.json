@@ -33,17 +33,28 @@
         "tests/vehicle-crud-source.test.ts",
         "tests/vehicle-crud-tamper.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "VEH30-CRUD",
+        "VEH30-CONTROLS",
+        "VEH30-LIVE-VEHICLES",
+        "VEH30-LIVE-MODAL"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/vehicle-crud-20261130/focused-tests.txt",
-        "docs/vehicle-crud-20261130/local-browser.json"
+        "docs/vehicle-crud-20261130/regression-tests.txt",
+        "docs/vehicle-crud-20261130/isolated-source-tests.txt",
+        "docs/vehicle-crud-20261130/local-browser.json",
+        "docs/vehicle-crud-20261130/live-browser.json",
+        "docs/vehicle-crud-20261130/candidate-hosted.json",
+        "docs/vehicle-crud-20261130/stable-hosted.json",
+        "docs/vehicle-crud-20261130/deployed-source.json"
       ],
       "acceptanceGate": "VEH30-01-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implemented; 34 focused checks and actual local create/edit/delete/restore/browser acceptance pass. Final regression and deployed acceptance remain in progress.",
-      "testResult": "Local PASS; full release acceptance pending",
-      "outstandingWork": "Final regression, isolated source negatives, candidate/stable acceptance and workspace integration."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "testResult": "PASS \u20141497/1497 regression,0fail/0skip;34focused checks;4isolated tamper negatives;5local browser and5live browser cases;candidate/stable7each;535/535 exact remote source hashes;types/build pass.",
+      "outstandingWork": "None in this bounded vehicle requirement; historical production/native/provider/hosting/import/retain-all holds unchanged."
     },
     {
       "id": "VEH30-02",
@@ -75,19 +86,29 @@
         "tests/vehicle-crud-source.test.ts",
         "tests/vehicle-crud-tamper.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "VEH30-AUTH",
+        "VEH30-NEGATIVE",
+        "VEH30-BROWSER-PRIVILEGE"
+      ],
       "negativeTests": [
         "VEH30-AUTH"
       ],
       "evidence": [
         "docs/vehicle-crud-20261130/focused-tests.txt",
-        "docs/vehicle-crud-20261130/local-browser.json"
+        "docs/vehicle-crud-20261130/regression-tests.txt",
+        "docs/vehicle-crud-20261130/isolated-source-tests.txt",
+        "docs/vehicle-crud-20261130/local-browser.json",
+        "docs/vehicle-crud-20261130/live-browser.json",
+        "docs/vehicle-crud-20261130/candidate-hosted.json",
+        "docs/vehicle-crud-20261130/stable-hosted.json",
+        "docs/vehicle-crud-20261130/deployed-source.json"
       ],
       "acceptanceGate": "VEH30-02-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implemented; 34 focused checks and actual local create/edit/delete/restore/browser acceptance pass. Final regression and deployed acceptance remain in progress.",
-      "testResult": "Local PASS; full release acceptance pending",
-      "outstandingWork": "Final regression, isolated source negatives, candidate/stable acceptance and workspace integration."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "testResult": "PASS \u20141497/1497 regression,0fail/0skip;34focused checks;4isolated tamper negatives;5local browser and5live browser cases;candidate/stable7each;535/535 exact remote source hashes;types/build pass.",
+      "outstandingWork": "None in this bounded vehicle requirement; historical production/native/provider/hosting/import/retain-all holds unchanged."
     },
     {
       "id": "VEH30-03",
@@ -119,20 +140,31 @@
         "tests/vehicle-crud-source.test.ts",
         "tests/vehicle-crud-tamper.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "VEH30-INUSE",
+        "VEH30-CUSTODY",
+        "VEH30-PG",
+        "VEH30-HOST-RESTORE"
+      ],
       "negativeTests": [
         "VEH30-INUSE",
         "VEH30-NEGATIVE"
       ],
       "evidence": [
         "docs/vehicle-crud-20261130/focused-tests.txt",
-        "docs/vehicle-crud-20261130/local-browser.json"
+        "docs/vehicle-crud-20261130/regression-tests.txt",
+        "docs/vehicle-crud-20261130/isolated-source-tests.txt",
+        "docs/vehicle-crud-20261130/local-browser.json",
+        "docs/vehicle-crud-20261130/live-browser.json",
+        "docs/vehicle-crud-20261130/candidate-hosted.json",
+        "docs/vehicle-crud-20261130/stable-hosted.json",
+        "docs/vehicle-crud-20261130/deployed-source.json"
       ],
       "acceptanceGate": "VEH30-03-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implemented; 34 focused checks and actual local create/edit/delete/restore/browser acceptance pass. Final regression and deployed acceptance remain in progress.",
-      "testResult": "Local PASS; full release acceptance pending",
-      "outstandingWork": "Final regression, isolated source negatives, candidate/stable acceptance and workspace integration."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "testResult": "PASS \u20141497/1497 regression,0fail/0skip;34focused checks;4isolated tamper negatives;5local browser and5live browser cases;candidate/stable7each;535/535 exact remote source hashes;types/build pass.",
+      "outstandingWork": "None in this bounded vehicle requirement; historical production/native/provider/hosting/import/retain-all holds unchanged."
     },
     {
       "id": "VEH30-04",
@@ -164,51 +196,69 @@
         "tests/vehicle-crud-source.test.ts",
         "tests/vehicle-crud-tamper.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "VEH30-SOURCE",
+        "VEH30-TAMPER",
+        "VEH30-HOST-PRESERVE",
+        "VEH30-LIVE-FLEET",
+        "VEH30-WORKSPACE"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/vehicle-crud-20261130/focused-tests.txt",
-        "docs/vehicle-crud-20261130/local-browser.json"
+        "docs/vehicle-crud-20261130/regression-tests.txt",
+        "docs/vehicle-crud-20261130/isolated-source-tests.txt",
+        "docs/vehicle-crud-20261130/local-browser.json",
+        "docs/vehicle-crud-20261130/live-browser.json",
+        "docs/vehicle-crud-20261130/candidate-hosted.json",
+        "docs/vehicle-crud-20261130/stable-hosted.json",
+        "docs/vehicle-crud-20261130/deployed-source.json",
+        "docs/vehicle-crud-20261130/workspace-preservation.json",
+        "docs/vehicle-crud-20261130/workspace-tests.txt"
       ],
       "acceptanceGate": "VEH30-04-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implemented; 34 focused checks and actual local create/edit/delete/restore/browser acceptance pass. Final regression and deployed acceptance remain in progress.",
-      "testResult": "Local PASS; full release acceptance pending",
-      "outstandingWork": "Final regression, isolated source negatives, candidate/stable acceptance and workspace integration."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Final exact-source existing-demo acceptance, 19 merged-workspace checks/types and guarded workspace preservation all pass.",
+      "testResult": "PASS \u20141497/1497 regression,0fail/0skip;34focused checks;4isolated tamper negatives;5local browser and5live browser cases;candidate/stable7each;535/535 exact remote source hashes;types/build pass.",
+      "outstandingWork": "None within this bounded vehicle CRUD phase. Historical production/native/provider/hosting/import/retain-all holds remain unchanged."
     }
   ],
   "gates": [
     {
       "id": "VEH30-01-G",
-      "status": "PENDING",
+      "status": "PASSED",
       "requirementIds": [
         "VEH30-01"
       ],
-      "reason": "Acceptance in progress"
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "evidence": "Mapped executed evidence in the requirement."
     },
     {
       "id": "VEH30-02-G",
-      "status": "PENDING",
+      "status": "PASSED",
       "requirementIds": [
         "VEH30-02"
       ],
-      "reason": "Acceptance in progress"
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "evidence": "Mapped executed evidence in the requirement."
     },
     {
       "id": "VEH30-03-G",
-      "status": "PENDING",
+      "status": "PASSED",
       "requirementIds": [
         "VEH30-03"
       ],
-      "reason": "Acceptance in progress"
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "evidence": "Mapped executed evidence in the requirement."
     },
     {
       "id": "VEH30-04-G",
-      "status": "PENDING",
+      "status": "PASSED",
       "requirementIds": [
         "VEH30-04"
       ],
-      "reason": "Acceptance in progress"
+      "reason": "Final exact-source existing-demo acceptance, 19 merged-workspace checks/types and guarded workspace preservation all pass.",
+      "evidence": "Mapped executed evidence in the requirement."
     }
   ],
   "changeLog": [
@@ -219,7 +269,26 @@
     {
       "date": "2026-11-30",
       "change": "Added /admin/vehicles as a read-scoped sidebar entry for owner, manager and finance; management remains owner or explicit vehicles.manage grant. Updated existing route/prototype denominators and preserved all historical sensitive guard IDs, adding SVERIFY-SITE-083. Batched edit revisions preserve the six-query fleet budget."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "Published reviewed7ac31ae to existing demo dpl_Gf7jne3RDGMDCDqm127WaAgMacEq.535remote files match; candidate/stable7each pass. Created only two marked synthetic vehicles, both left inactive; all pre-existing vehicles unchanged. Empty temporary project from failed archive preparation was removed and absence verified. Runtime flags, schema and native binary unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "Final root integration:19/19 checks and web types pass;8206original inputs accounted for,8183unchanged outsidephase,branch/index unchanged;no root staging."
     }
   ],
-  "coverage": {}
+  "coverage": {
+    "requirements": 4,
+    "implemented": 4,
+    "verified": 4,
+    "criticalRequirements": 2,
+    "criticalVerified": 2,
+    "routes": 2,
+    "routesVerified": 2,
+    "gates": 4,
+    "gatesPassed": 4,
+    "excluded": 0
+  }
 }

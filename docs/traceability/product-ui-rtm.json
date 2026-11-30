@@ -3025,10 +3025,10 @@
       "route": "/admin/vehicles",
       "dataSource": "Canonical driver_vehicles and append-only audit history",
       "securityControl": "Read permission, explicit management grant, branch scope, recent verification, locked active-trip/custody and stale-edit guards",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Registered the new route in the full audit denominator; see VEH30 matrix for current bounded acceptance",
-      "testResult": "See vehicle CRUD matrix",
-      "outstandingWork": "Phase publication and final acceptance in VEH30 matrix",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded new route accepted on the published demo at desktop and390px; wider historical product-state gates remain unchanged.",
+      "testResult": "PASS \u2014actual live Vehicles/details/edit modal and Fleet/history access;19merged-workspace checks and complete1497-case regression.",
+      "outstandingWork": "None for the bounded vehicle route. Original whole-product visual/native gates remain.",
       "implementationFiles": [
         "apps/web/components/fleet-workspace.tsx",
         "apps/web/lib/vehicle-management.ts"
@@ -3043,7 +3043,8 @@
         "VEH30-AUTH"
       ],
       "evidence": [
-        "docs/traceability/vehicle-crud-20261130-rtm.md"
+        "docs/vehicle-crud-20261130/workspace-tests.txt",
+        "docs/vehicle-crud-20261130/live-browser.json"
       ],
       "acceptanceGate": "PRODUCT-UI-G02"
     }
