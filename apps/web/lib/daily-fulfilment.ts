@@ -2,11 +2,20 @@ import { z } from "zod";
 import { allow, AppError, id, type Actor } from "./auth";
 import { one, type SQL } from "./db";
 import { audit, notify } from "./governance";
-import { dispatchCentre } from "./dispatch-centre";
+import { dailyAssignmentReadiness } from "./dispatch-centre";
 import { lagosDate } from "../../../packages/business-rules/src/dispatch-centre";
 
 /** Canonical read model. A poll never assigns an order or creates a measurement. */
 export async function dailyFulfilment(tx: SQL, user: Actor, input: unknown) {
+  return dailyFulfilmentView(tx, user, input, true);
+}
+
+async function dailyFulfilmentView(
+  tx: SQL,
+  user: Actor,
+  input: unknown,
+  checkReadiness: boolean,
+) {
   allow(user, ["owner", "manager"]);
   const d = z
     .object({ branch: z.string().min(1).max(100).optional() })
@@ -54,26 +63,10 @@ export async function dailyFulfilment(tx: SQL, user: Actor, input: unknown) {
     if (!run) reasons.push("Start the delivery day first");
     if (run && Number(o.gas_grams) > availableGrams)
       reasons.push("Not enough available gas on today’s vehicle");
-    if (!reasons.length) {
-      const candidates: any = await dispatchCentre(
-        tx,
-        user,
-        "dispatch.candidates",
-        { orderId: o.id },
+    if (checkReadiness && !reasons.length)
+      reasons.push(
+        ...(await dailyAssignmentReadiness(tx, user, o, run!.driver_id)),
       );
-      if (!candidates.writesEnabled)
-        reasons.push("Dispatch changes are unavailable");
-      reasons.push(...candidates.orderReadiness.reasons);
-      const driver = candidates.candidates.find(
-        (c: any) => c.id === run!.driver_id,
-      );
-      if (!driver || driver.readiness.ready !== true)
-        reasons.push(
-          ...(driver?.readiness.reasons?.length
-            ? driver.readiness.reasons
-            : ["Today’s driver or vehicle needs review"]),
-        );
-    }
     queue.push({
       id: o.id,
       reference: o.reference,
@@ -154,7 +147,8 @@ export async function followUpDailyFulfilment(
   user: Actor,
   input: unknown,
 ) {
-  const view = await dailyFulfilment(tx, user, input);
+  // Follow-up only needs alert sources, not repeated order/driver eligibility probes.
+  const view = await dailyFulfilmentView(tx, user, input, false);
   let created = 0;
   for (const a of view.alerts) {
     const incident = await one(

@@ -130,3 +130,10 @@ button.text-link:hover:not(:disabled) { background: var(--raised); }
 @media (prefers-reduced-motion: reduce) {
   .button, .modal, .app-alert { transition: none; animation: none; }
 }
+
+/* Daily controls also appear outside the order modal. Keep a real gap at every width. */
+.daily-delivery-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0 24px; }
+.daily-delivery-actions > .button { min-height: 44px; max-width: 100%; white-space: normal; }
+@media (max-width: 480px) {
+  .daily-delivery-actions > .button { flex: 1 1 100%; }
+}

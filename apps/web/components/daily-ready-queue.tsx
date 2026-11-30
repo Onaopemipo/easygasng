@@ -1,6 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { api, Notice } from "./ui";
+function temporaryReadFailure(error: any) {
+  return (
+    error?.code === "READ_TIMEOUT" ||
+    error?.name === "AbortError" ||
+    error?.name === "TimeoutError" ||
+    error instanceof TypeError
+  );
+}
 export default function DailyReadyQueue({
   user,
   branch,
@@ -25,45 +33,79 @@ export default function DailyReadyQueue({
     [error, setError] = useState(""),
     [working, setWorking] = useState(""),
     [message, setMessage] = useState("");
-  const active = useRef(false),
+  const active = useRef<AbortController | null>(null),
+    lifecycle = useRef<AbortController | null>(null),
     scopeRef = useRef(scope),
     pending = useRef(new Map<string, string>());
   scopeRef.current = scope;
   const data = snapshot?.scope === scope ? snapshot.data : null;
   async function refresh() {
-    if (active.current) return;
-    active.current = true;
+    const controller = lifecycle.current;
+    if (
+      !controller ||
+      controller.signal.aborted ||
+      active.current === controller
+    )
+      return;
+    active.current = controller;
     const requested = scope;
+    const current = () =>
+      !controller.signal.aborted &&
+      lifecycle.current === controller &&
+      scopeRef.current === requested;
     try {
       const input = { branch: scope.split(":").at(-1) };
-      const next = await api(
-        "daily.fulfilment?" + new URLSearchParams(input as any),
-        undefined,
-        { signal: AbortSignal.timeout(10000) },
-      );
-      if (scopeRef.current !== requested) return;
+      // Use the shared 20-second read budget, including the response body. A slow
+      // first connection gets one read-only retry; lifecycle cancellation never retries.
+      let next;
+      for (let attempt = 0; ; attempt++) {
+        try {
+          next = await api(
+            "daily.fulfilment?" + new URLSearchParams(input as any),
+            undefined,
+            { signal: controller.signal },
+          );
+          break;
+        } catch (e: any) {
+          if (!current()) return;
+          if (attempt || !temporaryReadFailure(e)) throw e;
+        }
+      }
+      if (!current()) return;
       setSnapshot({ scope: requested, data: next });
       setError("");
       try {
         await api(
           "daily.followup",
           { ...input, operationKey: crypto.randomUUID() },
-          { signal: AbortSignal.timeout(10000) },
+          {
+            signal: AbortSignal.any([
+              controller.signal,
+              AbortSignal.timeout(10000),
+            ]),
+          },
         );
-        if (scopeRef.current === requested) setFollowupError("");
+        if (current()) setFollowupError("");
       } catch {
-        if (scopeRef.current === requested)
+        if (current())
           setFollowupError(
             "Automatic follow-up notices are temporarily unavailable. The delivery queue is current; retry refresh to send notices.",
           );
       }
     } catch (e: any) {
-      if (scopeRef.current === requested) setError(e.message);
+      if (current())
+        setError(
+          temporaryReadFailure(e)
+            ? "The delivery queue could not be refreshed. Check your connection and try again. Any orders shown are from the last successful refresh."
+            : e.message,
+        );
     } finally {
-      active.current = false;
+      if (active.current === controller) active.current = null;
     }
   }
   useEffect(() => {
+    const controller = new AbortController();
+    lifecycle.current = controller;
     setSnapshot(null);
     setError("");
     setMessage("");
@@ -74,6 +116,8 @@ export default function DailyReadyQueue({
     const reconnect = () => void refresh();
     window.addEventListener("online", reconnect);
     return () => {
+      controller.abort();
+      if (active.current === controller) active.current = null;
       clearInterval(timer);
       window.removeEventListener("online", reconnect);
     };

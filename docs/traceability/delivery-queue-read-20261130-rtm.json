@@ -1,0 +1,98 @@
+{
+  "phase": "Delivery queue read and action spacing repair",
+  "date": "2026-11-30",
+  "productionDecision": "Existing production NO-GO/import/retain-all/provider/hosting/physical/signed/offline holds preserved",
+  "requirements": [
+    {
+      "id": "DQR30-01",
+      "requirement": "Load the scoped delivery queue reliably without exposing normal cancellation; recover transient reads and retain secure canonical eligibility",
+      "priority": "P0",
+      "scope": "Bounded repair of the one-vehicle Dispatch Centre; office-controlled assignment retained",
+      "uiReference": "User screenshot: cancelled read and touching Add gas/Close delivery day buttons",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical orders, verified payments, active daily run, driver/trip/vehicle and existing fulfilment readiness",
+      "securityControl": "Role/branch/privilege guards, scoped read cancellation; server revalidates assignment/payment/vehicle; read probes roll back; no automatic assignment",
+      "implementationFiles": [
+        "apps/web/components/daily-ready-queue.tsx",
+        "apps/web/lib/daily-fulfilment.ts",
+        "apps/web/lib/dispatch-centre.ts"
+      ],
+      "testFiles": [
+        "tests/daily-ready-queue-components.test.ts",
+        "tests/delivery-queue-read.test.ts",
+        "tests/delivery-queue-source.test.ts"
+      ],
+      "testIds": [
+        "DQR30-READ",
+        "DQR30-SCOPE",
+        "DQR30-CANONICAL"
+      ],
+      "negativeTests": [
+        "DQR30-SCOPE"
+      ],
+      "evidence": [
+        "docs/delivery-queue-read-20261130/focused-tests.txt"
+      ],
+      "acceptanceGate": "DQR30-01-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implementation prepared; regression, actual browser and hosted rollout pending.",
+      "testResult": "Pending",
+      "outstandingWork": "Execute checks, desktop/narrow browser acceptance and exact-source demo deployment."
+    },
+    {
+      "id": "DQR30-02",
+      "requirement": "Separate Add gas and Close delivery day with a visible responsive gap on Dispatch Centre and order modal",
+      "priority": "P1",
+      "scope": "Bounded repair of the one-vehicle Dispatch Centre; office-controlled assignment retained",
+      "uiReference": "User screenshot: cancelled read and touching Add gas/Close delivery day buttons",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical orders, verified payments, active daily run, driver/trip/vehicle and existing fulfilment readiness",
+      "securityControl": "Role/branch/privilege guards, scoped read cancellation; server revalidates assignment/payment/vehicle; read probes roll back; no automatic assignment",
+      "implementationFiles": [
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/app/saas-ui.css"
+      ],
+      "testFiles": [
+        "tests/daily-ready-queue-components.test.ts",
+        "tests/delivery-queue-read.test.ts",
+        "tests/delivery-queue-source.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/delivery-queue-read-20261130/focused-tests.txt"
+      ],
+      "acceptanceGate": "DQR30-02-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implementation prepared; regression, actual browser and hosted rollout pending.",
+      "testResult": "Pending",
+      "outstandingWork": "Execute checks, desktop/narrow browser acceptance and exact-source demo deployment."
+    }
+  ],
+  "gates": [
+    {
+      "id": "DQR30-01-G",
+      "status": "OPEN",
+      "requirementIds": [
+        "DQR30-01"
+      ]
+    },
+    {
+      "id": "DQR30-02-G",
+      "status": "OPEN",
+      "requirementIds": [
+        "DQR30-02"
+      ]
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-11-30",
+      "change": "DQR30-01 follows up DF29-01 queue defect; DQR30-02 fixes daily action layout. Existing DF29 requirements/gates remain retained."
+    }
+  ]
+}

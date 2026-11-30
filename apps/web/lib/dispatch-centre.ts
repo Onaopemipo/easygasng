@@ -45,6 +45,55 @@ async function probe(tx: SQL, work: () => Promise<void>) {
     await tx.query("RELEASE SAVEPOINT dispatch_probe");
   }
 }
+/** Same canonical probes as candidate selection, scoped to the active daily driver.
+ * The queue does not need every driver's workload or the full selection metadata. */
+export async function dailyAssignmentReadiness(
+  tx: SQL,
+  user: Actor,
+  order: any,
+  driverId: string,
+) {
+  allow(user, ["owner", "manager"], order.branch_id);
+  const reasons: string[] = [];
+  if (!dispatchWritesEnabled())
+    reasons.push("Dispatch changes are unavailable");
+  const orderReadiness = await probe(tx, () =>
+    fulfilmentReady(tx, { ...order, driver_id: null }),
+  );
+  reasons.push(...orderReadiness.reasons);
+  const driver = await one(
+    tx,
+    "SELECT id,active,driver_available FROM users WHERE id=$1 AND role='driver' AND branch_id=$2",
+    [driverId, order.branch_id],
+  );
+  if (!driver) return [...reasons, "Today’s driver or vehicle needs review"];
+  const readiness = await probe(tx, async () => {
+    const issues: AssignmentIssue[] = [];
+    if (driver.id === order.driver_id)
+      issues.push(assignmentIssue("DRIVER_ALREADY_ASSIGNED"));
+    if (!driver.active) issues.push(assignmentIssue("DRIVER_INACTIVE"));
+    if (!driver.driver_available)
+      issues.push(assignmentIssue("DRIVER_UNAVAILABLE"));
+    try {
+      await vehicleReady(tx, driver.id, order.id, order.branch_id);
+    } catch (e) {
+      if (!(e instanceof AssignmentRequirementError)) throw e;
+      issues.push(...e.issues);
+    }
+    if (issues.length) throw new AssignmentRequirementError(issues);
+    await verifyVisitDriver(tx, { ...order, driver_id: driver.id });
+  });
+  return [...reasons, ...readiness.reasons];
+}
+function dispatchWritesEnabled() {
+  return (
+    process.env.EASYGAS_TRACKING_MUTATIONS_ENABLED !== "false" &&
+    (process.env.NODE_ENV !== "production" ||
+      process.env.EASYGAS_TRACKING_MUTATIONS_ENABLED === "true") &&
+    (process.env.NODE_ENV !== "production" ||
+      process.env.EASYGAS_FIELD_OPERATIONS_ENABLED === "true")
+  );
+}
 export async function dispatchCentre(
   tx: SQL,
   user: Actor,
@@ -125,13 +174,26 @@ export async function dispatchCentre(
       "SELECT driver_id,parent_order_id FROM order_visit_links WHERE order_id=$1",
       [order.id],
     );
-    const dailyDriver = gasLines.length && !(await one(tx, "SELECT order_id FROM order_items WHERE order_id=$1 LIMIT 1", [order.id]))
-      ? await one(tx, "SELECT driver_id FROM daily_delivery_runs WHERE branch_id=$1 AND state='active'", [order.branch_id])
-      : null;
+    const dailyDriver =
+      gasLines.length &&
+      !(await one(
+        tx,
+        "SELECT order_id FROM order_items WHERE order_id=$1 LIMIT 1",
+        [order.id],
+      ))
+        ? await one(
+            tx,
+            "SELECT driver_id FROM daily_delivery_runs WHERE branch_id=$1 AND state='active'",
+            [order.branch_id],
+          )
+        : null;
     for (const driver of drivers) {
       const readiness = await probe(tx, async () => {
         if (dailyDriver && driver.id !== dailyDriver.driver_id)
-          throw new AppError(409, "Choose today’s delivery driver to reserve gas on the active vehicle.");
+          throw new AppError(
+            409,
+            "Choose today’s delivery driver to reserve gas on the active vehicle.",
+          );
         const issues: AssignmentIssue[] = [];
         if (driver.id === order.driver_id)
           issues.push(assignmentIssue("DRIVER_ALREADY_ASSIGNED"));
@@ -188,12 +250,7 @@ export async function dispatchCentre(
         { id: "invoice", label: "Review payment & invoice" },
       ],
       automaticAssignmentEnabled: false,
-      writesEnabled:
-        process.env.EASYGAS_TRACKING_MUTATIONS_ENABLED !== "false" &&
-        (process.env.NODE_ENV !== "production" ||
-          process.env.EASYGAS_TRACKING_MUTATIONS_ENABLED === "true") &&
-        (process.env.NODE_ENV !== "production" ||
-          process.env.EASYGAS_FIELD_OPERATIONS_ENABLED === "true"),
+      writesEnabled: dispatchWritesEnabled(),
     };
   }
   const d = z
@@ -373,7 +430,10 @@ export async function dispatchCentre(
       [o.id],
     );
     const balance = invoice ? await invoiceBalance(tx, invoice) : null;
-    const paid = balance ? !balance.voided && balance.amountDueKobo === 0 : o.payment_status === "verified" && Number(o.verified_kobo) >= Number(o.total_kobo);
+    const paid = balance
+      ? !balance.voided && balance.amountDueKobo === 0
+      : o.payment_status === "verified" &&
+        Number(o.verified_kobo) >= Number(o.total_kobo);
     const cod = await one(
       tx,
       "SELECT value FROM settings WHERE key='payment.cod' AND scope=$1",
@@ -489,13 +549,17 @@ export async function dispatchCentre(
     `SELECT COALESCE(sum((e.detail->>'observedGrams')::bigint) FILTER(WHERE e.kind IN ('return.received','return.recovered')),0) grams,count(*) FILTER(WHERE e.kind='return.discrepancy') discrepancies FROM bulk_lpg_events e JOIN bulk_lpg_loads l ON l.id=e.load_id WHERE e.kind IN ('return.received','return.recovered','return.discrepancy') AND (e.created_at AT TIME ZONE 'Africa/Lagos')::date=$4::date AND ($1::boolean OR l.branch_id=$2) AND ($3='' OR l.branch_id=$3)`,
     [user.role === "owner", user.branch_id, d.branch, d.date],
   );
-  const dailyMass=await one(tx,`SELECT
+  const dailyMass = await one(
+    tx,
+    `SELECT
  COALESCE((SELECT sum(w.grams) FROM daily_delivery_weights w JOIN daily_delivery_runs r ON r.id=w.run_id WHERE w.kind IN ('opening','addition') AND (w.recorded_at AT TIME ZONE 'Africa/Lagos')::date=$4::date AND ($1::boolean OR r.branch_id=$2) AND ($3='' OR r.branch_id=$3)),0) loaded,
  COALESCE((SELECT sum(f.supplied_grams) FROM daily_delivery_refills f JOIN daily_delivery_runs r ON r.id=f.run_id WHERE (f.recorded_at AT TIME ZONE 'Africa/Lagos')::date=$4::date AND ($1::boolean OR r.branch_id=$2) AND ($3='' OR r.branch_id=$3)),0) supplied,
  COALESCE(sum(opening_grams+added_grams-supplied_grams) FILTER(WHERE state='active'),0) remaining,
  COALESCE(sum(closing_grams) FILTER(WHERE (closed_at AT TIME ZONE 'Africa/Lagos')::date=$4::date),0) returned,
  count(*) FILTER(WHERE variance_grams<>0 AND (closed_at AT TIME ZONE 'Africa/Lagos')::date=$4::date) discrepancies
- FROM daily_delivery_runs WHERE ($1::boolean OR branch_id=$2) AND ($3='' OR branch_id=$3)`,[user.role==='owner',user.branch_id,d.branch,d.date]);
+ FROM daily_delivery_runs WHERE ($1::boolean OR branch_id=$2) AND ($3='' OR branch_id=$3)`,
+    [user.role === "owner", user.branch_id, d.branch, d.date],
+  );
   return {
     observedAt: new Date().toISOString(),
     date: d.date,
@@ -565,13 +629,18 @@ export async function dispatchCentre(
     contactNote:
       "Online means foreground contact within90 seconds. Unknown/stale contact is separate from availability and GPS.",
     operations: {
-      loadedGrams: Number(mass?.loaded ?? 0)+Number(dailyMass?.loaded??0),
-      deliveredGrams: Number(delivered?.grams ?? 0)+Number(dailyMass?.supplied??0),
-      dailySuppliedGrams:Number(dailyMass?.supplied??0),
-      estimatedRemainingGrams: Number(mass?.remaining ?? 0)+Number(dailyMass?.remaining??0),
+      loadedGrams: Number(mass?.loaded ?? 0) + Number(dailyMass?.loaded ?? 0),
+      deliveredGrams:
+        Number(delivered?.grams ?? 0) + Number(dailyMass?.supplied ?? 0),
+      dailySuppliedGrams: Number(dailyMass?.supplied ?? 0),
+      estimatedRemainingGrams:
+        Number(mass?.remaining ?? 0) + Number(dailyMass?.remaining ?? 0),
       heldLoads: Number(mass?.held ?? 0),
-      verifiedReturnsGrams: Number(returns?.grams ?? 0)+Number(dailyMass?.returned??0),
-      discrepancyEvents: Number(returns?.discrepancies ?? 0)+Number(dailyMass?.discrepancies??0),
+      verifiedReturnsGrams:
+        Number(returns?.grams ?? 0) + Number(dailyMass?.returned ?? 0),
+      discrepancyEvents:
+        Number(returns?.discrepancies ?? 0) +
+        Number(dailyMass?.discrepancies ?? 0),
     },
     automaticAssignmentEnabled: false,
   };

@@ -248,7 +248,11 @@ export default function DailyDelivery({
               </div>
             ))}
           </dl>
-          <div className="aord-footer">
+          <div
+            className="daily-delivery-actions"
+            role="group"
+            aria-label="Delivery day actions"
+          >
             <button
               className="button secondary"
               disabled={busy || cannotWrite}
