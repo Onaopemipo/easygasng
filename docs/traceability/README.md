@@ -538,3 +538,5 @@ Dispatch Centre redesign published — 30 November2026: [DSP30 matrix](dispatch-
 Vehicle CRUD registered — 30 November 2026: [VEH30 matrix](vehicle-crud-20261130-rtm.md). Admin/explicit management grant, safe edit/delete/restore and preserved history; four requirements retained. Prior production holds remain.
 
 Vehicle CRUD published —30November2026: [VEH30 matrix](vehicle-crud-20261130-rtm.md) retains4/4bounded verified requirements/gates,0excluded. Admin and explicitly privileged branch staff can register/read/edit/recoverably delete/restore through focused modals. Open days/trips/custody, stale edits and unauthorized access are blocked.1497regressions,4tamper negatives,34focused checks,5local/5livebrowser cases,candidate/stable7each and535remote source hashes pass.19root checks/types preserve8206inputs,8183outside phase unchanged and originalbranch/index. Existing production/native/provider/hosting/import/retain-all holds remain.
+
+Account page and loader centring registered —1December2026: [AC01 matrix](account-centre-20261201-rtm.md). Three presentation requirements, six account-entry routes retained; existing auth, production and native holds unchanged.

@@ -1,0 +1,168 @@
+{
+  "phase": "Account page and loader centring",
+  "date": "2026-12-01",
+  "productionDecision": "Existing production NO-GO/provider/hosting/physical/signed/offline/import/retain-all holds remain unchanged",
+  "requirements": [
+    {
+      "id": "AC01-01",
+      "requirement": "Centre sign-in, registration and related account-entry cards in the usable viewport",
+      "priority": "P1",
+      "scope": "Web account entry layout only; inline/button loaders and native screens retain context",
+      "uiReference": "User sign-in and registration screenshots,1December2026",
+      "route": [
+        "/login",
+        "/register",
+        "/forgot-password",
+        "/reset-password",
+        "/verify-email",
+        "/accept-invitation"
+      ],
+      "dataSource": "Existing authPath/session state and account forms; CSS viewport geometry, no new data",
+      "securityControl": "No changes to server authentication, roles, grants, tokens, return-target validation, persistence or mutation handlers",
+      "implementationFiles": [
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth.css"
+      ],
+      "testFiles": [
+        "tests/account-centre-source.test.ts",
+        "tests/account-centre-tamper.test.ts",
+        "tests/auth-redesign.test.ts",
+        "tests/easygas-loader.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/account-centre-20261201/regression-tests.txt",
+        "docs/account-centre-20261201/tamper-tests.txt",
+        "docs/account-centre-20261201/local-browser.json"
+      ],
+      "acceptanceGate": "AC01-01-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "73focused checks,5isolated source controls,web types/build and actual local desktop/mobile/short-window geometry pass; hosted release and root integration remain.",
+      "testResult": "Local PASS; hosted acceptance pending.",
+      "outstandingWork": "Local/hosted browser geometry, auth regressions, types/build, source proof and guarded workspace integration"
+    },
+    {
+      "id": "AC01-02",
+      "requirement": "Centre page-level session loaders and retry/redirect states in the same account layout",
+      "priority": "P1",
+      "scope": "Web account entry layout only; inline/button loaders and native screens retain context",
+      "uiReference": "User sign-in and registration screenshots,1December2026",
+      "route": [
+        "/login",
+        "/register",
+        "/forgot-password",
+        "/reset-password",
+        "/verify-email",
+        "/accept-invitation"
+      ],
+      "dataSource": "Existing authPath/session state and account forms; CSS viewport geometry, no new data",
+      "securityControl": "No changes to server authentication, roles, grants, tokens, return-target validation, persistence or mutation handlers",
+      "implementationFiles": [
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth.css"
+      ],
+      "testFiles": [
+        "tests/account-centre-source.test.ts",
+        "tests/account-centre-tamper.test.ts",
+        "tests/auth-redesign.test.ts",
+        "tests/easygas-loader.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/account-centre-20261201/regression-tests.txt",
+        "docs/account-centre-20261201/tamper-tests.txt",
+        "docs/account-centre-20261201/local-browser.json"
+      ],
+      "acceptanceGate": "AC01-02-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "73focused checks,5isolated source controls,web types/build and actual local desktop/mobile/short-window geometry pass; hosted release and root integration remain.",
+      "testResult": "Local PASS; hosted acceptance pending.",
+      "outstandingWork": "Local/hosted browser geometry, auth regressions, types/build, source proof and guarded workspace integration"
+    },
+    {
+      "id": "AC01-03",
+      "requirement": "Preserve scrolling, small-screen access, keyboard behaviour, authentication and safe return navigation",
+      "priority": "P1",
+      "scope": "Web account entry layout only; inline/button loaders and native screens retain context",
+      "uiReference": "User sign-in and registration screenshots,1December2026",
+      "route": [
+        "/login",
+        "/register",
+        "/forgot-password",
+        "/reset-password",
+        "/verify-email",
+        "/accept-invitation"
+      ],
+      "dataSource": "Existing authPath/session state and account forms; CSS viewport geometry, no new data",
+      "securityControl": "No changes to server authentication, roles, grants, tokens, return-target validation, persistence or mutation handlers",
+      "implementationFiles": [
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth.css"
+      ],
+      "testFiles": [
+        "tests/account-centre-source.test.ts",
+        "tests/account-centre-tamper.test.ts",
+        "tests/auth-redesign.test.ts",
+        "tests/easygas-loader.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/account-centre-20261201/regression-tests.txt",
+        "docs/account-centre-20261201/tamper-tests.txt",
+        "docs/account-centre-20261201/local-browser.json"
+      ],
+      "acceptanceGate": "AC01-03-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "73focused checks,5isolated source controls,web types/build and actual local desktop/mobile/short-window geometry pass; hosted release and root integration remain.",
+      "testResult": "Local PASS; hosted acceptance pending.",
+      "outstandingWork": "Local/hosted browser geometry, auth regressions, types/build, source proof and guarded workspace integration"
+    }
+  ],
+  "gates": [
+    {
+      "id": "AC01-01-G",
+      "status": "PENDING",
+      "requirementIds": [
+        "AC01-01"
+      ],
+      "reason": "Acceptance pending"
+    },
+    {
+      "id": "AC01-02-G",
+      "status": "PENDING",
+      "requirementIds": [
+        "AC01-02"
+      ],
+      "reason": "Acceptance pending"
+    },
+    {
+      "id": "AC01-03-G",
+      "status": "PENDING",
+      "requirementIds": [
+        "AC01-03"
+      ],
+      "reason": "Acceptance pending"
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-12-01",
+      "change": "Approved presentation-only centring for account entry pages and their page-level session loading/retry states. Existing auth flows, business controls and history retained."
+    }
+  ],
+  "coverage": {
+    "requirements": 3,
+    "implemented": 3,
+    "verified": 0,
+    "criticalRequirements": 0,
+    "criticalVerified": 0,
+    "routes": 6,
+    "routesVerified": 0,
+    "gates": 3,
+    "gatesPassed": 0,
+    "excluded": 0
+  }
+}

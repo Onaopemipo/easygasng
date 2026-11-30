@@ -300,7 +300,7 @@ export default function Site({
       <CustomerFrame workspace={workspace} user={user} onLogout={signOut} cartCount={cart.reduce((n, i) => n + i.quantity, 0)}>
         <main
           id="main"
-          className={!workspace && publicWidthPaths.has(pathname) ? "public-width" : undefined}
+          className={authPath ? "account-access-page" : !workspace && publicWidthPaths.has(pathname) ? "public-width" : undefined}
         >
           {pathname === "/about" ? (
             <AboutPage />

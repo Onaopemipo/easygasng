@@ -470,3 +470,36 @@ button.eg-auth-back {border:0;}
 }
 
 .eg-auth .password-visibility-toggle {width:48px;min-width:48px;min-height:48px;}
+
+/* A shared viewport stage for account forms, session loading and retry states.
+   min-height (rather than a fixed height) lets tall forms grow and scroll. */
+#main.account-access-page {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 24px calc(24px + var(--account-notice-space, 0px));
+}
+body:has(> .client-demo-notice) { --account-notice-space: 56px; }
+.account-access-page > .eg-auth {
+  flex-shrink: 0;
+  width: 100%;
+  margin: 0 auto;
+}
+.account-access-page > .loading,
+.account-access-page > .container.page {
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+}
+.account-access-page > .container.page { padding: 24px; }
+@media (max-width: 560px) {
+  #main.account-access-page {
+    padding: 16px 0 calc(16px + var(--account-notice-space, 0px));
+  }
+  body:has(> .client-demo-notice) { --account-notice-space: 80px; }
+}
+
