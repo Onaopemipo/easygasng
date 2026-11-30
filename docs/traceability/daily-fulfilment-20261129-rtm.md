@@ -18,3 +18,5 @@ Office assignment remains explicit; readings, customer consent and physical hand
 Actual iOS acceptance used normal App entry on iOS 26.5/Expo Go, approved synthetic gallery proof and isolated local canonical API. Physical camera, signed-installed/offline acceptance and TestFlight 7 remain separate; no new binary or external messaging provider was activated. Closed-office checks require the existing maintenance worker to run. Original production NO-GO/import/retain-all/hosting/provider holds and all earlier requirements remain in coverage.
 
 30 November queue-load continuation: DF29-01 retains its ID and maps the cancellation recovery, current-day-only canonical driver checks and DQR30 executed regression evidence. See [repair matrix](delivery-queue-read-20261130-rtm.md). All six original requirements and production/native/provider holds remain.
+
+30 November presentation continuation: [DSP30 matrix](dispatch-design-20261130-rtm.md) maps the compact daily workspace and modal actions. Existing IDs, controls and denominators remain.

@@ -24,7 +24,8 @@
         "tests/delivery-queue-read.test.ts",
         "tests/delivery-queue-source.test.ts",
         "tests/delivery-queue-tamper.test.ts",
-        "tests/daily-fulfilment.test.ts"
+        "tests/daily-fulfilment.test.ts",
+        "tests/dispatch-design-components.test.ts"
       ],
       "testIds": [
         "DQR30-READ",
@@ -47,11 +48,13 @@
         "docs/delivery-queue-read-20261130/stable-hosted.json",
         "docs/delivery-queue-read-20261130/release.json",
         "docs/delivery-queue-read-20261130/workspace-tests.txt",
-        "docs/delivery-queue-read-20261130/workspace-integration.json"
+        "docs/delivery-queue-read-20261130/workspace-integration.json",
+        "docs/dispatch-design-20261130/component-tests.txt",
+        "docs/dispatch-design-20261130/live-browser.json"
       ],
       "acceptanceGate": "DQR30-01-G",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Verified on the deployed demo with actual queue open/reload and desktop/390px responsive action layout. Existing canonical eligibility, office assignment and branch protections retained.",
+      "reason": "Verified on the deployed demo with actual queue open/reload and desktop/390px responsive action layout. Existing canonical eligibility, office assignment and branch protections retained. Current office presentation is refined by DSP30 without removing this requirement: compact retained queue, explicit modal actions and separate views.",
       "testResult": "PASS \u2014 1484 regression cases, 2 isolated tamper cases, 6 candidate and 6 stable hosted cases, 3 actual browser cases; types and build passed.",
       "outstandingWork": "None for this bounded web repair. Existing production, hosting, provider, physical/signed/offline native and historical import/retain-all holds remain unchanged."
     },
@@ -75,7 +78,8 @@
         "tests/delivery-queue-read.test.ts",
         "tests/delivery-queue-source.test.ts",
         "tests/delivery-queue-tamper.test.ts",
-        "tests/daily-fulfilment.test.ts"
+        "tests/daily-fulfilment.test.ts",
+        "tests/dispatch-design-components.test.ts"
       ],
       "testIds": [
         "DQR30-BROWSER-DESKTOP",
@@ -91,11 +95,13 @@
         "docs/delivery-queue-read-20261130/stable-hosted.json",
         "docs/delivery-queue-read-20261130/release.json",
         "docs/delivery-queue-read-20261130/workspace-tests.txt",
-        "docs/delivery-queue-read-20261130/workspace-integration.json"
+        "docs/delivery-queue-read-20261130/workspace-integration.json",
+        "docs/dispatch-design-20261130/component-tests.txt",
+        "docs/dispatch-design-20261130/live-browser.json"
       ],
       "acceptanceGate": "DQR30-02-G",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Verified on the deployed demo with actual queue open/reload and desktop/390px responsive action layout. Existing canonical eligibility, office assignment and branch protections retained.",
+      "reason": "Verified on the deployed demo with actual queue open/reload and desktop/390px responsive action layout. Existing canonical eligibility, office assignment and branch protections retained. Current office presentation is refined by DSP30 without removing this requirement: compact retained queue, explicit modal actions and separate views.",
       "testResult": "PASS \u2014 1484 regression cases, 2 isolated tamper cases, 6 candidate and 6 stable hosted cases, 3 actual browser cases; types and build passed.",
       "outstandingWork": "None for this bounded web repair. Existing production, hosting, provider, physical/signed/offline native and historical import/retain-all holds remain unchanged."
     }
@@ -138,6 +144,10 @@
     {
       "date": "2026-11-30",
       "change": "DQR30-01 follows up DF29-01 queue defect; DQR30-02 fixes daily action layout. Existing DF29 requirements/gates remain retained."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "DSP30 presentation continuation; stable IDs, backend authority, coverage denominators and prior holds retained."
     }
   ],
   "coverage": {

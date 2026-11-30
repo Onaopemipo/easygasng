@@ -31,7 +31,8 @@
         "tests/daily-fulfilment-postgres.test.ts",
         "tests/daily-proof-autoupload.test.ts",
         "tests/daily-ready-queue-components.test.ts",
-        "tests/delivery-queue-read.test.ts"
+        "tests/delivery-queue-read.test.ts",
+        "tests/dispatch-design-components.test.ts"
       ],
       "testIds": [
         "DF29-QUEUE",
@@ -50,11 +51,13 @@
         "docs/daily-fulfilment-20261129/postgres-tests.txt",
         "docs/daily-fulfilment-20261129/web-ios-acceptance.json",
         "docs/daily-fulfilment-20261129/compatibility-tests.txt",
-        "docs/delivery-queue-read-20261130/focused-tests.txt"
+        "docs/delivery-queue-read-20261130/focused-tests.txt",
+        "docs/dispatch-design-20261130/component-tests.txt",
+        "docs/dispatch-design-20261130/live-browser.json"
       ],
       "acceptanceGate": "DF29-01-G",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Implemented over canonical daily records. Actual office-controlled assignment and web/iOS paid refill flows passed; deduplicated notices and revoked-recipient exclusion verified.",
+      "reason": "Implemented over canonical daily records. Actual office-controlled assignment and web/iOS paid refill flows passed; deduplicated notices and revoked-recipient exclusion verified. Current office presentation is refined by DSP30 without removing this requirement: compact retained queue, explicit modal actions and separate views.",
       "testResult": "PASS \u2014 focused security/queue/proof/real PostgreSQL worker cases and actual synthetic web/iOS/office UI acceptance.",
       "outstandingWork": "None within bounded one-vehicle prepaid workflow and local web/iOS simulator acceptance. Closed-office alerts require the existing maintenance worker to run. Physical camera/signed-installed/offline acceptance and original production holds remain separate."
     },
@@ -392,6 +395,10 @@
     {
       "date": "2026-11-30",
       "change": "DF29-01 queue load defect repaired by DQR30-01: longer shared budget, one safe retry, lifecycle isolation, focused canonical driver checks and separate notice probing. Original six requirements and production holds retained. See delivery-queue-read-20261130-rtm.json for current rollout gates."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "DSP30 presentation continuation; stable IDs, backend authority, coverage denominators and prior holds retained."
     }
   ]
 }
