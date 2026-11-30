@@ -157,11 +157,12 @@ const host = path.join(dir, "host.tsx"),
   empty = path.join(dir, "empty.mjs");
 await fs.writeFile(
   host,
-  `import React from 'react';export const api=(...a)=>globalThis.orderLPGApi(...a);export const money=n=>'NGN '+n/100;export const Notice=({message})=><p role="status">{message}</p>;export const Modal=({title,onClose,busy,children})=><section role="dialog" data-busy={busy}><h2>{title}</h2><button disabled={busy} onClick={onClose}>Close</button>{children}</section>;export const FormInput=p=><input {...p}/>;export const FieldCaption=({children,required})=><span>{children}{required?' (required)':' (optional)'}</span>;export const confirmAction=async()=>globalThis.orderLPGDiscard??true;export const WorkspaceTabs=({tabs,onChange})=><nav>{tabs.map(([id,label])=><button key={id} onClick={()=>onChange(id)}>{label}</button>)}</nav>;export const RecordPages=({children,rows})=>children(rows);export const useAssignmentCandidates=()=>({data:null,loading:false,error:'',refresh:async()=>{}});export const DriverAssignmentChoices=()=>null;`,
+  `import React from 'react';export const api=(...a)=>globalThis.orderLPGApi(...a);export const money=n=>'NGN '+n/100;export const Notice=({message})=><p role="status">{message}</p>;const Close=React.createContext(null);export const useModalClose=()=>React.useContext(Close);export const Modal=({title,onClose,busy,children})=><Close.Provider value={async()=>onClose()}><section role="dialog" data-busy={busy}><h2>{title}</h2><button disabled={busy} onClick={onClose}>Close</button>{children}</section></Close.Provider>;export const FormInput=p=><input {...p}/>;export const FieldCaption=({children,required})=><span>{children}{required?' (required)':' (optional)'}</span>;export const confirmAction=async()=>globalThis.orderLPGDiscard??true;export const WorkspaceTabs=({tabs,onChange})=><nav>{tabs.map(([id,label])=><button key={id} onClick={()=>onChange(id)}>{label}</button>)}</nav>;export const RecordPages=({children,rows})=>children(rows);export const useAssignmentCandidates=()=>({data:null,loading:false,error:'',refresh:async()=>{}});export const DriverAssignmentChoices=()=>null;`,
 );
 const names = new Set<string>();
 for (const file of [
   "admin-order-details",
+  "daily-delivery",
   "order-lpg-setup",
   "operations-completion",
   "lpg-load-issue",

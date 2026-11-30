@@ -15,7 +15,7 @@ const tmp = await fs.mkdtemp(
 after(() => fs.rm(tmp, { recursive: true, force: true }));
 await fs.writeFile(
   path.join(tmp, "ui.tsx"),
-  `import React from 'react';export const api=(...a)=>globalThis.dailyAPI(...a);export const Notice=({message})=><p>{message}</p>;`,
+  `import React from 'react';export const api=(...a)=>globalThis.dailyAPI(...a);export const Notice=({message})=><p>{message}</p>;const Close=React.createContext(null);export const Modal=p=><Close.Provider value={async()=>p.onClose()}><section role='dialog' aria-label={p.title}>{p.children}</section></Close.Provider>;export const useModalClose=()=>React.useContext(Close);`,
 );
 await fs.writeFile(
   path.join(tmp, "native.tsx"),
@@ -100,6 +100,8 @@ test("DAY-UI office defaults, loading, stale branch/actor reads and denied recov
         ],
       });
     });
+    assert.equal(t.root.findAllByType("form").length,0);
+    await act(async()=>t.root.findAllByType("button").find((b:any)=>b.children.join("")==="Start day").props.onClick());
     const selects = t.root.findAllByType("select");
     assert.deepEqual(
       selects.map((x: any) => x.props.value ?? x.props.defaultValue),
@@ -278,7 +280,7 @@ test("DAY-UI live day refresh keeps the same closing form, updates supply totals
       t.root
         .findAllByType("button")
         .find((b: any) => b.children.join("") === "Close delivery day")
-        .props.onClick(),
+        .props.onClick({currentTarget:{closest:()=>null}}),
     );
     const form = t.root.findByType("form");
     await act(async () =>
@@ -357,6 +359,7 @@ test("DAY-UI-SETUP capacity is visible and invalid opening weights never reauthe
     await act(async () => {
       t = create(React.createElement(Day, props));
     });
+    await act(async()=>t.root.findAllByType("button").find((b:any)=>b.children.join("")==="Start day").props.onClick());
     assert.match(text(t), /30.*kg/);
     assert.equal(
       t.root.findAllByType("input").find((n: any) => n.props.name === "kg")

@@ -1,0 +1,171 @@
+{
+  "phase": "Dispatch Centre workspace redesign",
+  "date": "2026-11-30",
+  "productionDecision": "Existing production NO-GO/import/retain-all/provider/hosting/physical/signed/offline holds preserved",
+  "requirements": [
+    {
+      "id": "DSP30-01",
+      "requirement": "Compact Today workspace with daily gas summary and separate Tracking, Fleet/history and Setup views",
+      "priority": "P1",
+      "scope": "One-vehicle daily office workflow; existing legacy records retained",
+      "uiReference": "Three supplied Dispatch Centre screenshots; clean workspace and modal use",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing daily runs, weights, allocations, canonical queue, orders, payment ledger, dispatch, drivers and fleet",
+      "securityControl": "Existing role/branch/mutation/reauth/version/idempotency rules retained; shared focus-trapping dialog and unsaved/pending guards",
+      "implementationFiles": [
+        "apps/web/components/dispatch-centre.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/app/saas-ui.css"
+      ],
+      "testFiles": [
+        "tests/dispatch-design-components.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-ready-queue-components.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/dispatch-design-20261130/component-tests.txt"
+      ],
+      "acceptanceGate": "DSP30-01-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Redesign underway; acceptance and regression pending.",
+      "testResult": "Pending",
+      "outstandingWork": "Execute rendered component, browser, desktop/narrow and deployed acceptance."
+    },
+    {
+      "id": "DSP30-02",
+      "requirement": "Focused accessible modal forms for start, added gas, closing, gas breakdown and follow-up; local errors and safe cancellation",
+      "priority": "P1",
+      "scope": "One-vehicle daily office workflow; existing legacy records retained",
+      "uiReference": "Three supplied Dispatch Centre screenshots; clean workspace and modal use",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing daily runs, weights, allocations, canonical queue, orders, payment ledger, dispatch, drivers and fleet",
+      "securityControl": "Existing role/branch/mutation/reauth/version/idempotency rules retained; shared focus-trapping dialog and unsaved/pending guards",
+      "implementationFiles": [
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/daily-ready-queue.tsx"
+      ],
+      "testFiles": [
+        "tests/dispatch-design-components.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-ready-queue-components.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/dispatch-design-20261130/component-tests.txt"
+      ],
+      "acceptanceGate": "DSP30-02-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Redesign underway; acceptance and regression pending.",
+      "testResult": "Pending",
+      "outstandingWork": "Execute rendered component, browser, desktop/narrow and deployed acceptance."
+    },
+    {
+      "id": "DSP30-03",
+      "requirement": "Compact searchable and paginated queue with office-controlled assignment, automatic reservation and record-specific order modal",
+      "priority": "P1",
+      "scope": "One-vehicle daily office workflow; existing legacy records retained",
+      "uiReference": "Three supplied Dispatch Centre screenshots; clean workspace and modal use",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing daily runs, weights, allocations, canonical queue, orders, payment ledger, dispatch, drivers and fleet",
+      "securityControl": "Existing role/branch/mutation/reauth/version/idempotency rules retained; shared focus-trapping dialog and unsaved/pending guards",
+      "implementationFiles": [
+        "apps/web/components/daily-ready-queue.tsx",
+        "apps/web/components/dispatch-centre.tsx"
+      ],
+      "testFiles": [
+        "tests/dispatch-design-components.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-ready-queue-components.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/dispatch-design-20261130/component-tests.txt"
+      ],
+      "acceptanceGate": "DSP30-03-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Redesign underway; acceptance and regression pending.",
+      "testResult": "Pending",
+      "outstandingWork": "Execute rendered component, browser, desktop/narrow and deployed acceptance."
+    },
+    {
+      "id": "DSP30-04",
+      "requirement": "Preserve authorisation, stale-scope isolation, idempotency, stock/measurement controls and existing routes; verify deployed desktop/narrow workflow",
+      "priority": "P0",
+      "scope": "One-vehicle daily office workflow; existing legacy records retained",
+      "uiReference": "Three supplied Dispatch Centre screenshots; clean workspace and modal use",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing daily runs, weights, allocations, canonical queue, orders, payment ledger, dispatch, drivers and fleet",
+      "securityControl": "Existing role/branch/mutation/reauth/version/idempotency rules retained; shared focus-trapping dialog and unsaved/pending guards",
+      "implementationFiles": [
+        "apps/web/components/dispatch-centre.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/daily-ready-queue.tsx"
+      ],
+      "testFiles": [
+        "tests/dispatch-design-components.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-ready-queue-components.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [
+        "DSP30-SCOPE"
+      ],
+      "evidence": [
+        "docs/dispatch-design-20261130/component-tests.txt"
+      ],
+      "acceptanceGate": "DSP30-04-G",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Redesign underway; acceptance and regression pending.",
+      "testResult": "Pending",
+      "outstandingWork": "Execute rendered component, browser, desktop/narrow and deployed acceptance."
+    }
+  ],
+  "gates": [
+    {
+      "id": "DSP30-01-G",
+      "status": "OPEN",
+      "requirementIds": [
+        "DSP30-01"
+      ]
+    },
+    {
+      "id": "DSP30-02-G",
+      "status": "OPEN",
+      "requirementIds": [
+        "DSP30-02"
+      ]
+    },
+    {
+      "id": "DSP30-03-G",
+      "status": "OPEN",
+      "requirementIds": [
+        "DSP30-03"
+      ]
+    },
+    {
+      "id": "DSP30-04-G",
+      "status": "OPEN",
+      "requirementIds": [
+        "DSP30-04"
+      ]
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-11-30",
+      "change": "DSP30-01–04 refine layout and presentation while retaining DF29 and DQR30 IDs, canonical endpoints and controls. Default Start Day form is now explicitly opened; prior UI tests updated to follow this approved interaction."
+    }
+  ]
+}

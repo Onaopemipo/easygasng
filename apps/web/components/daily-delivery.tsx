@@ -1,6 +1,20 @@
 "use client";
+import { RefreshCw, MoreHorizontal } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
-import { api, Notice } from "./ui";
+import { api, Notice, Modal, useModalClose } from "./ui";
+function CancelDayForm({ disabled }: { disabled: boolean }) {
+  const close = useModalClose();
+  return (
+    <button
+      type="button"
+      className="button secondary"
+      disabled={disabled}
+      onClick={() => void close?.()}
+    >
+      Cancel
+    </button>
+  );
+}
 export default function DailyDelivery({
   user,
   branch,
@@ -23,7 +37,13 @@ export default function DailyDelivery({
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false),
     [revision, setRevision] = useState(0),
-    [mode, setMode] = useState("");
+    [mode, setMode] = useState(""),
+    [dirty, setDirty] = useState(false);
+  function openMode(next: string) {
+    setError("");
+    setDirty(false);
+    setMode(next);
+  }
   const pending = useRef(false),
     operation = useRef({ signature: "", key: "" });
   const selectedBranch = branch || user.branch_id || user.branchId || "lagos";
@@ -33,6 +53,7 @@ export default function DailyDelivery({
     setError("");
     setMessage("");
     setMode("");
+    setDirty(false);
     setReadError("");
     setOptionsError("");
     setVehicleId("");
@@ -184,6 +205,7 @@ export default function DailyDelivery({
         operationKey: operation.current.key,
       });
       setMessage(result.message);
+      setDirty(false);
       setMode("");
       setRevision((x) => x + 1);
       onChange();
@@ -198,26 +220,98 @@ export default function DailyDelivery({
   }
   return (
     <section
-      className="stack panel"
+      className="dispatch-day-card"
       aria-label="Today’s delivery day"
       data-submit-pending={busy ? "true" : undefined}
     >
-      <h2>Today’s deliveries</h2>
-      <button
-        className="button secondary"
-        disabled={busy}
-        onClick={() => setRevision((x) => x + 1)}
-      >
-        Refresh day records
-      </button>
-      {message && <Notice message={message} />}{" "}
-      {error && <Notice type="error" message={error} />}
+      <header className="day-overview-heading">
+        <div>
+          <span className="dispatch-eyebrow">TODAY’S VEHICLE</span>
+          <h2>{run ? run.label : "Delivery day"}</h2>
+          <p>
+            {run
+              ? run.driver_name
+              : "Set the driver and opening gas weight before assigning orders."}
+          </p>
+        </div>
+        <div className="day-heading-actions">
+          <span className={"day-state " + (run ? "open" : "")}>
+            {run ? "Day open" : "Not started"}
+          </span>
+          <button
+            className="day-icon-button"
+            type="button"
+            aria-label="Refresh day records"
+            title="Refresh day records"
+            disabled={busy}
+            onClick={() => setRevision((x) => x + 1)}
+          >
+            <RefreshCw size={16} aria-hidden="true" />
+          </button>
+          {run ? (
+            <>
+              <button
+                className="button secondary"
+                disabled={busy || cannotWrite}
+                onClick={() => openMode("add")}
+              >
+                Add gas
+              </button>
+              <details className="day-action-menu">
+                <summary
+                  aria-label="Manage delivery day"
+                  title="Manage delivery day"
+                >
+                  <MoreHorizontal size={18} aria-hidden="true" />
+                </summary>
+                <div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.currentTarget
+                        .closest("details")
+                        ?.removeAttribute("open");
+                      openMode("summary");
+                    }}
+                  >
+                    Gas breakdown
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy || cannotWrite}
+                    onClick={(e) => {
+                      e.currentTarget
+                        .closest("details")
+                        ?.removeAttribute("open");
+                      openMode("close");
+                    }}
+                  >
+                    Close delivery day
+                  </button>
+                </div>
+              </details>
+            </>
+          ) : (
+            data && (
+              <button
+                className="button"
+                disabled={busy || cannotWrite || !options || !data.enabled}
+                onClick={() => openMode("start")}
+              >
+                Start day
+              </button>
+            )
+          )}
+        </div>
+      </header>
+      {message && <Notice message={message} />}
+      {!mode && error && <Notice type="error" message={error} />}
       {readError && <Notice type="error" message={readError} />}
       {optionsError && <Notice type="error" message={optionsError} />}
       {!data && !readError && !optionsError && (
         <p role="status">Loading today’s vehicle and gas…</p>
       )}
-      {(error || readError || optionsError) && (
+      {(readError || optionsError) && (
         <button
           className="button secondary"
           onClick={() => setRevision((x) => x + 1)}
@@ -226,55 +320,58 @@ export default function DailyDelivery({
         </button>
       )}
       {run && (
-        <>
-          <p>
-            <strong>{run.label}</strong> · {run.driver_name}
-          </p>
-          <dl className="dc-kpis">
+        <dl className="day-gas-summary">
+          {[
+            [
+              "Available to assign",
+              expected - Number(run.committed_grams) / 1000,
+            ],
+            ["Reserved for orders", Number(run.committed_grams) / 1000],
+            ["Supplied today", Number(run.supplied_grams) / 1000],
+          ].map(([label, kg]) => (
+            <div key={String(label)}>
+              <dt>{label}</dt>
+              <dd>
+                {kg}
+                <span> kg</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {!run && last?.state === "closed" && (
+        <p className="day-last-closed">
+          Last day reconciled · {Number(last.closing_grams) / 1000} kg remaining
+          · Difference {Number(last.variance_grams) / 1000} kg
+        </p>
+      )}
+      {mode === "summary" && run && (
+        <Modal
+          title="Gas breakdown"
+          className="daily-day-dialog"
+          onClose={() => setMode("")}
+        >
+          <p>Gas-only weights for {run.label}.</p>
+          <dl className="day-weight-breakdown">
             {[
               ["Opening gas", Number(run.opening_grams) / 1000],
               ["Added gas", Number(run.added_grams) / 1000],
               ["Gas supplied", Number(run.supplied_grams) / 1000],
-              ["Gas on vehicle (expected)", expected],
-              ["Committed to orders", Number(run.committed_grams) / 1000],
+              ["Expected on vehicle", expected],
+              ["Reserved for orders", Number(run.committed_grams) / 1000],
               [
-                "Available for new orders",
+                "Available to assign",
                 expected - Number(run.committed_grams) / 1000,
               ],
-            ].map(([k, v]) => (
-              <div key={String(k)}>
-                <dt>{k}</dt>
-                <dd>{v} kg</dd>
+            ].map(([label, kg]) => (
+              <div key={String(label)}>
+                <dt>{label}</dt>
+                <dd>{kg} kg</dd>
               </div>
             ))}
           </dl>
-          <div
-            className="daily-delivery-actions"
-            role="group"
-            aria-label="Delivery day actions"
-          >
-            <button
-              className="button secondary"
-              disabled={busy || cannotWrite}
-              onClick={() => setMode("add")}
-            >
-              Add gas
-            </button>
-            <button
-              className="button"
-              disabled={busy || cannotWrite}
-              onClick={() => setMode("close")}
-            >
-              Close delivery day
-            </button>
-          </div>
-        </>
-      )}
-      {!run && last?.state === "closed" && (
-        <p>
-          Last day reconciled: {Number(last.closing_grams) / 1000} kg remaining
-          · Difference {Number(last.variance_grams) / 1000} kg.
-        </p>
+          <CancelDayForm disabled={false} />
+        </Modal>
       )}
       {run && order && !order.daily_run && order.status === "assigned" && (
         <Notice
@@ -322,169 +419,194 @@ export default function DailyDelivery({
           )}
         </section>
       )}
-      {data && options && (!run || mode) && (
-        <form
-          key={`${run?.id ?? "start"}:${mode}`}
-          onSubmit={submit}
-          className="stack"
-        >
-          {!run && (
-            <p>
-              Use the actual gas-only weight loaded. Starting the day also marks
-              the selected driver on duty. Location tracking stays off.
-            </p>
-          )}
-          <h3>
-            {!run
+      {data && options && mode && mode !== "summary" && (
+        <Modal
+          title={
+            !run
               ? "Start delivery day"
               : mode === "add"
-                ? "Additional gas loaded"
-                : "Closing reconciliation"}
-          </h3>
-          <fieldset
-            disabled={busy || cannotWrite || !data.enabled}
-            className="stack"
+                ? "Add gas to vehicle"
+                : "Close delivery day"
+          }
+          className="daily-day-dialog"
+          busy={busy}
+          onClose={() => {
+            setMode("");
+            setError("");
+            setDirty(false);
+          }}
+        >
+          <form
+            key={`${run?.id ?? "start"}:${mode}`}
+            onSubmit={submit}
+            className="stack day-operation-form"
+            data-unsaved={dirty ? "true" : undefined}
+            onChangeCapture={() => setDirty(true)}
           >
+            {error && <Notice type="error" message={error} />}
+            {readError && <Notice type="error" message={readError} />}
+            {optionsError && <Notice type="error" message={optionsError} />}
             {!run && (
-              <>
-                <label>
-                  Driver
-                  <select
-                    name="driver"
-                    required
-                    defaultValue={drivers.length === 1 ? drivers[0].id : ""}
-                  >
-                    <option value="">Choose driver</option>
-                    {drivers.map((d: any) => (
-                      <option key={d.id} value={d.id}>
-                        {d.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Vehicle
-                  <select
-                    name="vehicle"
-                    required
-                    value={selectedVehicle?.id ?? ""}
-                    onChange={(e) => setVehicleId(e.target.value)}
-                  >
-                    <option value="">Choose vehicle</option>
-                    {vehicles.map((v: any) => (
-                      <option key={v.id} value={v.id}>
-                        {v.label} · {Number(v.capacity_grams) / 1000} kg gas
-                        capacity
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                {selectedVehicle && (
-                  <p>
-                    Saved gas capacity:{" "}
-                    <strong>
-                      {Number(selectedVehicle.capacity_grams) / 1000} kg
-                    </strong>
-                    . Enter gas only, excluding the vehicle and tank weight.
-                    Choose a vehicle with sufficient approved capacity.
-                  </p>
-                )}
-                {!vehicles.length && (
-                  <Notice message="No LPG-suitable vehicle is registered in this branch. An Admin must register the actual vehicle and its approved gas capacity in Fleet & trips." />
-                )}
-              </>
+              <p>
+                Use the actual gas-only weight loaded. Starting the day also
+                marks the selected driver on duty. Location tracking stays off.
+              </p>
             )}
-            {
-              <label>
-                {!run
-                  ? "Opening gas-only weight (kg)"
-                  : mode === "add"
-                    ? "Additional gas loaded (kg)"
-                    : "Measured remaining gas-only weight (kg)"}
-                <input
-                  name="kg"
-                  type="number"
-                  min={!run || mode === "add" ? "0.001" : "0"}
-                  step="0.001"
-                  max={
-                    !run && selectedVehicle
-                      ? Number(selectedVehicle.capacity_grams) / 1000
-                      : undefined
-                  }
-                  required
-                />
-              </label>
-            }
-            {run && mode === "close" && (
-              <>
-                <p>
-                  Expected remaining: <strong>{expected} kg</strong>. The
-                  measured difference is retained. An Admin can confirm a
-                  difference once with an explanation.
+            <fieldset
+              disabled={busy || cannotWrite || !data.enabled}
+              className="stack"
+            >
+              {!run && (
+                <>
+                  <label>
+                    Driver
+                    <select
+                      name="driver"
+                      required
+                      defaultValue={drivers.length === 1 ? drivers[0].id : ""}
+                    >
+                      <option value="">Choose driver</option>
+                      {drivers.map((d: any) => (
+                        <option key={d.id} value={d.id}>
+                          {d.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Vehicle
+                    <select
+                      name="vehicle"
+                      required
+                      value={selectedVehicle?.id ?? ""}
+                      onChange={(e) => setVehicleId(e.target.value)}
+                    >
+                      <option value="">Choose vehicle</option>
+                      {vehicles.map((v: any) => (
+                        <option key={v.id} value={v.id}>
+                          {v.label} · {Number(v.capacity_grams) / 1000} kg gas
+                          capacity
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {selectedVehicle && (
+                    <p>
+                      Saved gas capacity:{" "}
+                      <strong>
+                        {Number(selectedVehicle.capacity_grams) / 1000} kg
+                      </strong>
+                      . Enter gas only, excluding the vehicle and tank weight.
+                      Choose a vehicle with sufficient approved capacity.
+                    </p>
+                  )}
+                  {!vehicles.length && (
+                    <Notice message="No LPG-suitable vehicle is registered in this branch. An Admin must register the actual vehicle and its approved gas capacity in Fleet & trips." />
+                  )}
+                </>
+              )}
+              {
+                <label>
+                  {!run
+                    ? "Opening gas-only weight (kg)"
+                    : mode === "add"
+                      ? "Additional gas loaded (kg)"
+                      : "Measured remaining gas-only weight (kg)"}
+                  <input
+                    name="kg"
+                    type="number"
+                    min={!run || mode === "add" ? "0.001" : "0"}
+                    step="0.001"
+                    max={
+                      !run && selectedVehicle
+                        ? Number(selectedVehicle.capacity_grams) / 1000
+                        : run?.capacity_grams
+                          ? mode === "add"
+                            ? Math.max(
+                                0,
+                                Number(run.capacity_grams) / 1000 - expected,
+                              )
+                            : Number(run.capacity_grams) / 1000
+                          : undefined
+                    }
+                    required
+                  />
+                </label>
+              }
+              {run && mode === "add" && run.capacity_grams && (
+                <p className="day-field-help">
+                  Up to{" "}
+                  {Math.max(0, Number(run.capacity_grams) / 1000 - expected)} kg
+                  can be added within this vehicle’s{" "}
+                  {Number(run.capacity_grams) / 1000} kg capacity. Record the
+                  actual gas loaded, in kilograms.
                 </p>
-                <label data-field-type="checkbox">
-                  <input name="carryForward" type="checkbox" />
-                  Carry forward orders that have not been filled
-                </label>
+              )}
+              {run && mode === "close" && (
+                <>
+                  <p>
+                    Expected remaining: <strong>{expected} kg</strong>. The
+                    measured difference is retained. An Admin can confirm a
+                    difference once with an explanation.
+                  </p>
+                  <label data-field-type="checkbox">
+                    <input name="carryForward" type="checkbox" />
+                    Carry forward orders that have not been filled
+                  </label>
+                  <label>
+                    Explanation if weights differ
+                    <textarea name="reason" maxLength={1000} />
+                  </label>
+                </>
+              )}
+              {(!run || mode === "close") && (
                 <label>
-                  Explanation if weights differ
-                  <textarea name="reason" maxLength={1000} />
+                  {run ? "Ending" : "Starting"} odometer (km)
+                  <input
+                    name="odometer"
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    required
+                  />
                 </label>
-              </>
-            )}
-            {(!run || mode === "close") && (
+              )}
+              {!run && (
+                <details>
+                  <summary>Scale reference (optional)</summary>
+                  <label>
+                    Scale reference
+                    <input name="scale" maxLength={100} />
+                  </label>
+                </details>
+              )}
               <label>
-                {run ? "Ending" : "Starting"} odometer (km)
+                Your password
                 <input
-                  name="odometer"
-                  type="number"
-                  min="0"
-                  step="0.1"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
                   required
                 />
               </label>
+              <div className="day-form-actions">
+                <CancelDayForm disabled={busy} />
+                <button className="button">
+                  {busy
+                    ? "Saving…"
+                    : !run
+                      ? "Start day"
+                      : mode === "add"
+                        ? "Record additional gas"
+                        : "Confirm and close day"}
+                </button>
+              </div>
+            </fieldset>
+            {!data.enabled && (
+              <Notice message="Field operations are awaiting release approval." />
             )}
-            {!run && (
-              <details>
-                <summary>Scale reference (optional)</summary>
-                <label>
-                  Scale reference
-                  <input name="scale" maxLength={100} />
-                </label>
-              </details>
-            )}
-            <label>
-              Your password
-              <input
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-              />
-            </label>
-            <button className="button">
-              {busy
-                ? "Saving…"
-                : !run
-                  ? "Start day"
-                  : mode === "add"
-                    ? "Record additional gas"
-                    : "Confirm and close day"}
-            </button>
-            {run && (
-              <button
-                type="button"
-                className="button secondary"
-                onClick={() => setMode("")}
-              >
-                Keep day open
-              </button>
-            )}
-          </fieldset>
-          {!data.enabled && (
-            <Notice message="Field operations are awaiting release approval." />
-          )}
-        </form>
+          </form>
+        </Modal>
       )}
     </section>
   );

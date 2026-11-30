@@ -1,6 +1,7 @@
 "use client";
+import { RefreshCw, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { api, Notice } from "./ui";
+import { api, Notice, Modal } from "./ui";
 function temporaryReadFailure(error: any) {
   return (
     error?.code === "READ_TIMEOUT" ||
@@ -22,6 +23,10 @@ export default function DailyReadyQueue({
   onReview: (id: string) => void;
   refreshToken?: number;
 }) {
+  const [queueTab, setQueueTab] = useState("ready"),
+    [search, setSearch] = useState(""),
+    [page, setPage] = useState(1),
+    [alertsOpen, setAlertsOpen] = useState(false);
   const scope = [
     user.id,
     user.role,
@@ -107,6 +112,10 @@ export default function DailyReadyQueue({
     const controller = new AbortController();
     lifecycle.current = controller;
     setSnapshot(null);
+    setAlertsOpen(false);
+    setSearch("");
+    setPage(1);
+    setQueueTab("ready");
     setError("");
     setMessage("");
     void refresh();
@@ -163,109 +172,228 @@ export default function DailyReadyQueue({
       setWorking("");
     }
   }
+  const readyCount = data?.queue.filter((o: any) => o.ready).length ?? 0;
+  const reviewCount = (data?.queue.length ?? 0) - readyCount;
+  const filtered = (data?.queue ?? []).filter(
+    (o: any) =>
+      (queueTab === "ready" ? o.ready : !o.ready) &&
+      [o.reference, o.customerName, o.area]
+        .join(" ")
+        .toLowerCase()
+        .includes(search.trim().toLowerCase()),
+  );
+  const pages = Math.max(1, Math.ceil(filtered.length / 5)),
+    currentPage = Math.min(page, pages);
+  const visible = filtered.slice((currentPage - 1) * 5, currentPage * 5);
   return (
-    <section className="panel stack" aria-label="Ready for delivery">
-      <header>
-        <h2>Ready for delivery</h2>
-        <p>Office assigns each order. Gas is reserved automatically.</p>
-      </header>
-      {data &&
-        (data.run ? (
+    <section className="dispatch-ready-panel" aria-label="Ready for delivery">
+      <header className="dispatch-queue-heading">
+        <div>
+          <h2>Delivery queue</h2>
           <p>
-            <strong>{data.run.driverName}</strong> · {data.run.vehicle} ·{" "}
-            {data.run.availableKg} kg available
+            Assign paid orders to today’s driver. Gas is reserved automatically.
           </p>
-        ) : (
-          <p>Start the delivery day above to assign paid gas orders.</p>
-        ))}
-      {error && <Notice type="error" message={error} />}{" "}
-      {actionError && <Notice type="error" message={actionError} />}{" "}
+        </div>
+        <div className="dispatch-queue-actions">
+          {!!data?.alerts.length && (
+            <button
+              className="day-attention-button"
+              onClick={() => setAlertsOpen(true)}
+            >
+              Needs attention <span>{data.alerts.length}</span>
+            </button>
+          )}
+          <button
+            className="day-icon-button"
+            aria-label="Refresh delivery queue"
+            title="Refresh delivery queue"
+            disabled={!!working}
+            onClick={() => void refresh()}
+          >
+            <RefreshCw size={16} aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+      {error && <Notice type="error" message={error} />}
+      {actionError && <Notice type="error" message={actionError} />}
       {message && <Notice message={message} />}
       {followupError && <Notice type="error" message={followupError} />}
-      <button
-        className="button secondary"
-        disabled={!!working}
-        onClick={() => void refresh()}
-      >
-        Refresh delivery queue
-      </button>
+      {data && !data.run && (
+        <p className="dispatch-queue-guidance">
+          Start the delivery day above to assign paid gas orders.
+        </p>
+      )}
+      <div className="dispatch-queue-toolbar">
+        <div className="dispatch-segments" aria-label="Queue status">
+          <button
+            aria-pressed={queueTab === "ready"}
+            onClick={() => {
+              setQueueTab("ready");
+              setPage(1);
+            }}
+          >
+            Ready to assign <span>{readyCount}</span>
+          </button>
+          <button
+            aria-pressed={queueTab === "review"}
+            onClick={() => {
+              setQueueTab("review");
+              setPage(1);
+            }}
+          >
+            Needs review <span>{reviewCount}</span>
+          </button>
+        </div>
+        <label className="dispatch-queue-search">
+          <span className="sr-only">Search delivery queue</span>
+          <input
+            type="search"
+            placeholder="Search order, customer or area…"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+          />
+        </label>
+      </div>
       {!data && !error ? (
-        <p role="status">Checking paid orders…</p>
+        <p className="dispatch-queue-empty" role="status">
+          Checking paid orders…
+        </p>
       ) : (
         data && (
           <>
-            {data.alerts.length > 0 && (
-              <aside aria-label="Needs attention">
-                <h3>Needs attention</h3>
-                {data.alerts.map((a: any) => (
-                  <p key={a.kind + a.target}>
-                    {a.message}
-                    {a.orderId && (
-                      <button
-                        className="button secondary"
-                        onClick={() => onReview(a.orderId)}
-                      >
-                        Review order
-                      </button>
-                    )}
-                  </p>
-                ))}
-              </aside>
+            <div className="dispatch-ready-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order / customer</th>
+                    <th>Delivery area</th>
+                    <th>Gas</th>
+                    <th>
+                      {queueTab === "ready" ? "Assignment" : "Review needed"}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visible.map((o: any) => (
+                    <tr key={o.id}>
+                      <td>
+                        <button
+                          className="dispatch-order-link"
+                          onClick={() => onReview(o.id)}
+                          aria-label={`View order ${o.reference}`}
+                        >
+                          <strong>{o.reference}</strong>
+                          <span>{o.customerName}</span>
+                        </button>
+                      </td>
+                      <td>{o.area || "Address on order"}</td>
+                      <td className="dispatch-gas-cell">{o.kg} kg</td>
+                      <td>
+                        {o.ready ? (
+                          <button
+                            className="button secondary dispatch-row-action"
+                            aria-label={`Assign ${o.reference} to today’s driver`}
+                            disabled={!!working || !!error}
+                            onClick={() => void assign(o)}
+                          >
+                            {working === o.id ? "Assigning…" : "Assign"}
+                            <ArrowRight size={14} aria-hidden="true" />
+                          </button>
+                        ) : (
+                          <>
+                            <span className="dispatch-review-reason">
+                              {o.reasons.join(". ")}
+                            </span>
+                            <button
+                              className="dispatch-order-link"
+                              onClick={() => onReview(o.id)}
+                            >
+                              Review order
+                            </button>
+                          </>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {!visible.length && (
+              <div className="dispatch-queue-empty">
+                {search
+                  ? "No orders match your search."
+                  : queueTab === "ready"
+                    ? "No paid orders ready for assignment."
+                    : "No orders need review."}
+              </div>
             )}
-            {data.queue
-              .filter((o: any) => o.ready)
-              .map((o: any) => (
-                <article className="panel" key={o.id}>
-                  <strong>
-                    {o.reference} · {o.customerName}
-                  </strong>
-                  <p>
-                    {o.kg} kg · {o.area}
-                  </p>
-                  <button
-                    className="button"
-                    disabled={!!working || !!error}
-                    onClick={() => void assign(o)}
-                  >
-                    {working === o.id
-                      ? "Assigning…"
-                      : "Assign to today’s driver"}
-                  </button>
-                </article>
-              ))}
-            {!data.queue.some((o: any) => o.ready) && (
-              <p>No paid orders ready for assignment.</p>
-            )}
-            <details>
-              <summary>
-                Orders needing review (
-                {data.queue.filter((o: any) => !o.ready).length})
-              </summary>
-              {data.queue
-                .filter((o: any) => !o.ready)
-                .map((o: any) => (
-                  <article key={o.id}>
-                    <strong>
-                      {o.reference} · {o.customerName}
-                    </strong>
-                    <p>{o.reasons.join(". ")}</p>
-                    <button
-                      className="button secondary"
-                      onClick={() => onReview(o.id)}
-                    >
-                      Review order
-                    </button>
-                  </article>
-                ))}
-            </details>
+            <footer className="dispatch-queue-pagination">
+              <span>
+                {filtered.length
+                  ? `${(currentPage - 1) * 5 + 1}–${Math.min(currentPage * 5, filtered.length)} of ${filtered.length} orders`
+                  : "0 orders"}
+              </span>
+              <div>
+                <button
+                  aria-label="Previous delivery queue page"
+                  disabled={currentPage <= 1}
+                  onClick={() => setPage(currentPage - 1)}
+                >
+                  <ChevronLeft size={16} aria-hidden="true" />
+                </button>
+                <span>
+                  {currentPage} / {pages}
+                </span>
+                <button
+                  aria-label="Next delivery queue page"
+                  disabled={currentPage >= pages}
+                  onClick={() => setPage(currentPage + 1)}
+                >
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </footer>
             {data.truncated && (
-              <p>
-                Showing the first 50 due orders. Use order tracking for the
-                remaining orders.
+              <p className="dispatch-queue-guidance">
+                Showing the first 50 due orders. Use Tracking for the remaining
+                orders.
               </p>
             )}
           </>
         )
+      )}
+      {alertsOpen && data && (
+        <Modal
+          title="Delivery follow-up"
+          className="daily-day-dialog"
+          onClose={() => setAlertsOpen(false)}
+        >
+          <p>
+            Items for the office to review. Orders are never reassigned
+            automatically.
+          </p>
+          <div className="dispatch-followup-list">
+            {data.alerts.map((a: any) => (
+              <article key={a.kind + a.target}>
+                <p>{a.message}</p>
+                {a.orderId && (
+                  <button
+                    className="button secondary"
+                    onClick={() => {
+                      setAlertsOpen(false);
+                      onReview(a.orderId);
+                    }}
+                  >
+                    Review order
+                  </button>
+                )}
+              </article>
+            ))}
+          </div>
+        </Modal>
       )}
     </section>
   );

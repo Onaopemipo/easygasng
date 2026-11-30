@@ -530,3 +530,5 @@ Simple daily fulfilment registered — started29 November 2026, release 30 Novem
 Delivery queue read and action spacing repair registered — 30 November2026: [DQR30 matrix](delivery-queue-read-20261130-rtm.md). Both requirements/gates retained; existing DF29 and production holds preserved.
 
 Dispatch queue and daily button repair published — 30 November 2026: [DQR30 matrix](delivery-queue-read-20261130-rtm.md) retains2/2 bounded requirements/gates,0excluded. Actual demo open/reload, desktop and390px gap verified;1484regression cases,2isolated source controls and candidate/stable6each pass;534remote source hashes match d875005. DF29-01 and all six prior daily requirements retained. Existing production/native/provider/hosting/import/retain-all holds unchanged.
+
+Dispatch Centre redesign registered — 30 November 2026: [DSP30 matrix](dispatch-design-20261130-rtm.md). Four requirements/gates retained for compact daily workspace, focused modals, paginated queue and preserved security. Existing production/native/provider/import/retain-all holds remain.
