@@ -471,31 +471,29 @@ export default function DispatchCentre({ user }: { user: any }) {
           </button>
         ))}
       </nav>
-      {workspace === "today" && (
-        <div className="dispatch-today-view">
-          {["owner", "manager"].includes(user.role) && (
-            <DailyDelivery
-              user={user}
-              branch={branch}
-              refreshToken={data?.observedAt}
-              onChange={() => {
-                setSetupRevision((n) => n + 1);
-                void refresh();
-              }}
-            />
-          )}
-          <DailyReadyQueue
-            refreshToken={setupRevision}
-            key={viewerScope}
+      <div className="dispatch-today-view" hidden={workspace !== "today"}>
+        {["owner", "manager"].includes(user.role) && (
+          <DailyDelivery
             user={user}
             branch={branch}
+            refreshToken={data?.observedAt}
             onChange={() => {
+              setSetupRevision((n) => n + 1);
               void refresh();
             }}
-            onReview={openOrderActions}
           />
-        </div>
-      )}
+        )}
+        <DailyReadyQueue
+          refreshToken={setupRevision}
+          key={viewerScope}
+          user={user}
+          branch={branch}
+          onChange={() => {
+            void refresh();
+          }}
+          onReview={openOrderActions}
+        />
+      </div>
       {workspace === "setup" && (
         <section className="dispatch-setup-view" aria-label="Branch setup">
           <header>

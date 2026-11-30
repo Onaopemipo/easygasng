@@ -234,7 +234,7 @@ const { Order, Setup } = req(path.join(dir, "modal.cjs"));
 const button = (tree: any, label: string) =>
   tree.root
     .findAllByType("button")
-    .find((n: any) => n.children.join("") === label);
+    .find((n: any) => n.props["aria-label"] === label || n.children.join("") === label);
 const text = (tree: any) => JSON.stringify(tree.toJSON());
 const OriginalFormData = globalThis.FormData;
 class Fields {
@@ -266,7 +266,7 @@ async function submit(tree: any, extra: any) {
 }
 test("OMLPG-JOURNEY: retired meter/load links open current daily delivery in one modal without issuing custody writes",async()=>{
  const {setup}=await import('./helpers/daily-delivery-fixture');const f=await setup();let tree:any;const calls:any[]=[];try{await f.start();const o=await f.make();await f.assign(o);const order=await f.snapshot(o.id);(globalThis as any).orderLPGApi=async(a:string,d?:any)=>{calls.push({a,d});const [name,qs]=a.split('?');return f.call('owner',name,d??Object.fromEntries(new URLSearchParams(qs)));};
- for(const initialAction of ['meter-calibration','lpg-load']){await act(async()=>{tree=create(React.createElement(Order,{order,user:{id:f.actors.owner.id,role:'owner'},initialAction,onChanged(){},onClose(){}}));});assert.equal(tree.root.findAllByProps({role:'dialog'}).length,1);assert.match(text(tree),/Today’s deliveries/);assert(!button(tree,'Renew meter calibration'));assert(!button(tree,'Issue LPG load'));assert.equal(calls.filter(c=>c.d).length,0);assert(calls.every(c=>!c.a.startsWith('bulk.')));await act(async()=>tree.unmount());tree=null;}
+ for(const initialAction of ['meter-calibration','lpg-load']){await act(async()=>{tree=create(React.createElement(Order,{order,user:{id:f.actors.owner.id,role:'owner'},initialAction,onChanged(){},onClose(){}}));});assert.equal(tree.root.findAllByProps({role:'dialog'}).length,1);assert.match(text(tree),/Today’s delivery day/);assert(!button(tree,'Renew meter calibration'));assert(!button(tree,'Issue LPG load'));assert.equal(calls.filter(c=>c.d).length,0);assert(calls.every(c=>!c.a.startsWith('bulk.')));await act(async()=>tree.unmount());tree=null;}
  assert.equal(Number((await one(f.db,'SELECT count(*) n FROM bulk_lpg_loads'))!.n),0);assert.equal(Number((await f.summary()).committed_grams),6000);
  }finally{if(tree)await act(async()=>tree.unmount());await f.db.close?.();}
 });
