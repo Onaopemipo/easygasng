@@ -27,20 +27,30 @@
         "tests/account-centre-source.test.ts",
         "tests/account-centre-tamper.test.ts",
         "tests/auth-redesign.test.ts",
-        "tests/easygas-loader.test.ts"
+        "tests/easygas-loader.test.ts",
+        "tests/home-continuity-ui.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "AC01-LOCAL-LOGIN",
+        "AC01-LOCAL-REGISTER",
+        "AC01-LIVE-LOGIN",
+        "AC01-LIVE-REGISTER"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/account-centre-20261201/regression-tests.txt",
         "docs/account-centre-20261201/tamper-tests.txt",
-        "docs/account-centre-20261201/local-browser.json"
+        "docs/account-centre-20261201/local-browser.json",
+        "docs/account-centre-20261201/live-browser.json",
+        "docs/account-centre-20261201/candidate-hosted.json",
+        "docs/account-centre-20261201/stable-hosted.json",
+        "docs/account-centre-20261201/deployed-source.json"
       ],
       "acceptanceGate": "AC01-01-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "73focused checks,5isolated source controls,web types/build and actual local desktop/mobile/short-window geometry pass; hosted release and root integration remain.",
-      "testResult": "Local PASS; hosted acceptance pending.",
-      "outstandingWork": "Local/hosted browser geometry, auth regressions, types/build, source proof and guarded workspace integration"
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Passed actual usable-viewport geometry and short-window/mobile scrolling,16local/8live browser cases,73focused regressions,5isolated tamper controls,types/build and candidate/stable9anonymous checks each.",
+      "testResult": "PASS \u201473/73regressions,5/5isolated source controls;16local/8live browser cases;candidate/stable9each;535remote files match and533unchanged.",
+      "outstandingWork": "None for this bounded layout requirement; earlier production/native/provider/hosting/import/retain-all holds remain."
     },
     {
       "id": "AC01-02",
@@ -66,20 +76,30 @@
         "tests/account-centre-source.test.ts",
         "tests/account-centre-tamper.test.ts",
         "tests/auth-redesign.test.ts",
-        "tests/easygas-loader.test.ts"
+        "tests/easygas-loader.test.ts",
+        "tests/home-continuity-ui.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "AC01-LOCAL-LOADER",
+        "AC01-LOCAL-MOBILE-LOADER",
+        "AC01-LOCAL-RETRY",
+        "AUTH-SESSION"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/account-centre-20261201/regression-tests.txt",
         "docs/account-centre-20261201/tamper-tests.txt",
-        "docs/account-centre-20261201/local-browser.json"
+        "docs/account-centre-20261201/local-browser.json",
+        "docs/account-centre-20261201/live-browser.json",
+        "docs/account-centre-20261201/candidate-hosted.json",
+        "docs/account-centre-20261201/stable-hosted.json",
+        "docs/account-centre-20261201/deployed-source.json"
       ],
       "acceptanceGate": "AC01-02-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "73focused checks,5isolated source controls,web types/build and actual local desktop/mobile/short-window geometry pass; hosted release and root integration remain.",
-      "testResult": "Local PASS; hosted acceptance pending.",
-      "outstandingWork": "Local/hosted browser geometry, auth regressions, types/build, source proof and guarded workspace integration"
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Passed actual usable-viewport geometry and short-window/mobile scrolling,16local/8live browser cases,73focused regressions,5isolated tamper controls,types/build and candidate/stable9anonymous checks each.",
+      "testResult": "PASS \u201473/73regressions,5/5isolated source controls;16local/8live browser cases;candidate/stable9each;535remote files match and533unchanged.",
+      "outstandingWork": "None for this bounded layout requirement; earlier production/native/provider/hosting/import/retain-all holds remain."
     },
     {
       "id": "AC01-03",
@@ -105,64 +125,92 @@
         "tests/account-centre-source.test.ts",
         "tests/account-centre-tamper.test.ts",
         "tests/auth-redesign.test.ts",
-        "tests/easygas-loader.test.ts"
+        "tests/easygas-loader.test.ts",
+        "tests/home-continuity-ui.test.ts"
       ],
-      "testIds": [],
-      "negativeTests": [],
+      "testIds": [
+        "AC01-SOURCE",
+        "AC01-AUTH-PRESERVED",
+        "AC01-TAMPER",
+        "AC01-LOCAL-SHORT-REGISTER",
+        "AC01-LOCAL-KEYBOARD",
+        "AC01-WORKSPACE"
+      ],
+      "negativeTests": [
+        "AC01-SOURCE",
+        "AC01-TAMPER"
+      ],
       "evidence": [
         "docs/account-centre-20261201/regression-tests.txt",
         "docs/account-centre-20261201/tamper-tests.txt",
-        "docs/account-centre-20261201/local-browser.json"
+        "docs/account-centre-20261201/local-browser.json",
+        "docs/account-centre-20261201/live-browser.json",
+        "docs/account-centre-20261201/candidate-hosted.json",
+        "docs/account-centre-20261201/stable-hosted.json",
+        "docs/account-centre-20261201/deployed-source.json",
+        "docs/account-centre-20261201/workspace-preservation.json",
+        "docs/account-centre-20261201/workspace-tests.txt"
       ],
       "acceptanceGate": "AC01-03-G",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "73focused checks,5isolated source controls,web types/build and actual local desktop/mobile/short-window geometry pass; hosted release and root integration remain.",
-      "testResult": "Local PASS; hosted acceptance pending.",
-      "outstandingWork": "Local/hosted browser geometry, auth regressions, types/build, source proof and guarded workspace integration"
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Exact two-file class/CSS continuation, authentication regression, desktop/mobile/short-window browser acceptance, anonymous hosted guards and guarded root integration all pass.",
+      "testResult": "PASS \u201473/73regressions,5/5isolated source controls;16local/8live browser cases;candidate/stable9each;535remote files match and533unchanged.",
+      "outstandingWork": "None in this bounded web layout phase. Existing production/native/provider/hosting/import/retain-all holds remain unchanged."
     }
   ],
   "gates": [
     {
       "id": "AC01-01-G",
-      "status": "PENDING",
+      "status": "PASSED",
       "requirementIds": [
         "AC01-01"
       ],
-      "reason": "Acceptance pending"
+      "reason": "Passed actual usable-viewport geometry and short-window/mobile scrolling,16local/8live browser cases,73focused regressions,5isolated tamper controls,types/build and candidate/stable9anonymous checks each.",
+      "evidence": "Executed evidence mapped in requirement."
     },
     {
       "id": "AC01-02-G",
-      "status": "PENDING",
+      "status": "PASSED",
       "requirementIds": [
         "AC01-02"
       ],
-      "reason": "Acceptance pending"
+      "reason": "Passed actual usable-viewport geometry and short-window/mobile scrolling,16local/8live browser cases,73focused regressions,5isolated tamper controls,types/build and candidate/stable9anonymous checks each.",
+      "evidence": "Executed evidence mapped in requirement."
     },
     {
       "id": "AC01-03-G",
-      "status": "PENDING",
+      "status": "PASSED",
       "requirementIds": [
         "AC01-03"
       ],
-      "reason": "Acceptance pending"
+      "reason": "Exact two-file class/CSS continuation, authentication regression, desktop/mobile/short-window browser acceptance, anonymous hosted guards and guarded root integration all pass.",
+      "evidence": "Executed evidence mapped in requirement."
     }
   ],
   "changeLog": [
     {
       "date": "2026-12-01",
       "change": "Approved presentation-only centring for account entry pages and their page-level session loading/retry states. Existing auth flows, business controls and history retained."
+    },
+    {
+      "date": "2026-12-01",
+      "change": "Published exact two-file presentation runtime72d16f8 to existing demo. All535files match,533unchanged; no auth/account/business/schema/environment/native mutation. Hosted pending session loader geometry is tested using a disposable held local response; all six live forms plus mobile states were measured after publication."
+    },
+    {
+      "date": "2026-12-01",
+      "change": "Published runtime72d16f8 to existing demo;535remote files match,533unchanged.16local/8live browser cases,73focused regressions,5isolated tamper controls,candidate/stable9each,14root checks and types/build pass.8244original inputs accounted for,8240outside phase unchanged;rootbranch/index unchanged;no root staging. No account/business/schema/environment/native changes."
     }
   ],
   "coverage": {
     "requirements": 3,
     "implemented": 3,
-    "verified": 0,
+    "verified": 3,
     "criticalRequirements": 0,
     "criticalVerified": 0,
     "routes": 6,
-    "routesVerified": 0,
+    "routesVerified": 6,
     "gates": 3,
-    "gatesPassed": 0,
+    "gatesPassed": 3,
     "excluded": 0
   }
 }
