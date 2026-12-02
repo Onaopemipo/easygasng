@@ -1,0 +1,68 @@
+✖ LOCAL02-REFUND: approval reserves original provider principal, timeout recovery posts once without wallet credit or receipt rewrite (1143.763875ms)
+✔ LOCAL02-REFUND-NEGATIVE: pending failure mismatches and denied staff never fabricate a refund or wallet credit (938.721625ms)
+✖ LOCAL02-SETTLEMENT: discrepancies stay visible, exact statement matches allocate once, replay and branch guards preserve all financial ledgers (837.812625ms)
+✔ LOCAL02-COLLECTIONS: stable scoped pagination reaches equal-time records and rejects foreign cursors (875.13725ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4259.030375
+
+✖ failing tests:
+
+test at tests/payment-recovery.test.ts:1:2742
+✖ LOCAL02-REFUND: approval reserves original provider principal, timeout recovery posts once without wallet credit or receipt rewrite (1143.763875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /immutable/. Input:
+  
+  'error: Append-only record'
+  
+      at async TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/payment-recovery.test.ts:42:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: error: Append-only record
+        at ye.Ve (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:17616)
+        at ye.nt (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:15003)
+        at ye.parse (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:13755)
+        at <anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:191801)
+        at wasm://wasm/021cbcb2:wasm-function[3707]:0x27cef1
+        at wasm://wasm/021cbcb2:wasm-function[3717]:0x27d268
+        at wasm://wasm/021cbcb2:wasm-function[9494]:0x509d72
+        at wasm://wasm/021cbcb2:wasm-function[175]:0x598a3
+        at invoke_v (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:176458)
+        at wasm://wasm/021cbcb2:wasm-function[178]:0x5a0e8,
+    expected: /immutable/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/payment-recovery.test.ts:1:6567
+✖ LOCAL02-SETTLEMENT: discrepancies stay visible, exact statement matches allocate once, replay and branch guards preserve all financial ledgers (837.812625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /immutable/. Input:
+  
+  'error: Append-only record'
+  
+      at async TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/payment-recovery.test.ts:78:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: error: Append-only record
+        at ye.Ve (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:17616)
+        at ye.nt (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:15003)
+        at ye.parse (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:13755)
+        at <anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:191801)
+        at wasm://wasm/021cbcb2:wasm-function[3707]:0x27cef1
+        at wasm://wasm/021cbcb2:wasm-function[3717]:0x27d268
+        at wasm://wasm/021cbcb2:wasm-function[9494]:0x509d72
+        at wasm://wasm/021cbcb2:wasm-function[175]:0x598a3
+        at invoke_v (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:176458)
+        at wasm://wasm/021cbcb2:wasm-function[178]:0x5a0e8,
+    expected: /immutable/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

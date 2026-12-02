@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-03",
+  "status": "PASS",
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "scope": "Actual local CUA browser UI on disposable canonical Next.js fixture; no hosted/native acceptance claimed",
+  "cases": [
+    {
+      "id": "BS03-BROWSER-DESKTOP",
+      "status": "PASS",
+      "observation": "Manager Branch setup has one panel, four rows and one assignment button. At1280×720, panel951px wide and631px high; document width1265px, no page overflow."
+    },
+    {
+      "id": "BS03-BROWSER-PHONE",
+      "status": "PASS",
+      "observation": "390×844 viewport: document width390px, panel358px wide, four rows and one assignment button; no horizontal page overflow. Refresh44×44 and action heights44–64px. Navigation drawer closes and layout stacks."
+    },
+    {
+      "id": "BS03-BROWSER-DARK",
+      "status": "PASS",
+      "observation": "Dark palette preserves readable content; primary action is rgb6,43,22 on rgb124,235,160. Fixed footer surface is rgb12,41,33 with text rgb180,200,189. Dark screenshot saved; returned to light."
+    },
+    {
+      "id": "BS03-BROWSER-ASSIGN",
+      "status": "PASS",
+      "observation": "Single assignment action opens the existing Assign vehicle to driver dialog; occupied driver is excluded and no free driver is offered. Closed without mutation."
+    },
+    {
+      "id": "BS03-BROWSER-TRIPS",
+      "status": "PASS",
+      "observation": "Operational row opens existing Manage driver trip dialog. Canonical LPG custody blockers keep End trip/Change vehicle disabled. Closed without mutation."
+    }
+  ],
+  "canonicalEvidence": "docs/branch-setup-design-20261203/evidence/canonical-state.json",
+  "screenshots": [
+    "docs/branch-setup-design-20261203/evidence/desktop.jpg",
+    "docs/branch-setup-design-20261203/evidence/dark.jpg",
+    "docs/branch-setup-design-20261203/evidence/mobile.jpg"
+  ],
+  "cleanup": "Temporary viewport reset, theme restored to light."
+}

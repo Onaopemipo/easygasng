@@ -14,3 +14,14 @@ User requests complete implementation of the six retained non-payment feature ar
 REM-01/02/03/05 engineering does not depend on purchasing hosting. REM-03 external routing is disabled until a trusted provider is explicitly configured; no actual customer/GPS coordinates are sent during fixture tests. REM-04 cannot be represented as installed-device acceptance by typechecks. Retain-all record instruction continues.
 
 Approved continuation dependencies and actual acceptance limits are tracked in [AC-01–05](approved-completion-execution.md). Final broad434/434 and targeted13/13 pass; all prior gates remain.
+
+## 2 December 2026 continuation
+
+[LOCAL02 matrix](../traceability/completion-local-20261202-rtm.md) and [implementation/evidence](../completion-local-20261202/README.md) add original-provider failed-service refund recovery, normal daily one-vehicle source coverage, signed channel receipt/opt-out recovery and a repeatable disposable PostgreSQL worker/restore drill. REM/AC IDs and original acceptance gates remain. Existing source/component journeys are not business/safety, native physical-device or production-host acceptance. SMS inbound opt-out contract, full native offline snapshot/review UX and retained all-role/scale acceptance remain genuine outstanding work; they are not all hosting dependencies. User explicitly defers new iOS/Android builds.
+
+
+## Subsequent offline continuation — 2 December 2026
+
+[OFF02 implementation and execution](../offline-local-20261202/README.md) and [matrix](../traceability/offline-local-20261202-rtm.md) supersede the preceding offline-engineering outstanding item. Encrypted session-bound assignment notes, a read-only cold-start entry, paged draft review, whole-job review holds and receipt-first reconnection are implemented and tested locally. LOCAL02-05/E2E-04 remain partial for actual installed-device storage, background, process-death, camera and lifecycle acceptance. No new native binary was built or installed.
+
+Additional local acceptance exercises505 synthetic in-app recipients across worker batches, consent changes, quiet hours, branch changes, cancellation and deduplication; collections acceptance creates206 actual synthetic payment postings across report pages. Fixtures do not replace official channel/provider, independent business/safety, assistive, representative operational or production-scale acceptance. SMS inbound opt-out still needs an agreed provider contract. Original IDs, denominators, actual-import and retain-all holds, and production NO-GO are preserved. Historical execution records above remain unchanged; current execution evidence is recorded in OFF02.

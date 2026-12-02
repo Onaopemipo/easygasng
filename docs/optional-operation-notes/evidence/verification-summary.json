@@ -1,0 +1,61 @@
+{
+  "fullRun": {
+    "tests": 1386,
+    "passed": 1348,
+    "failed": 3,
+    "skipped": 35,
+    "evidence": "full-regression.txt"
+  },
+  "resolvedFailures": [
+    {
+      "id": "CUI-SCOPE",
+      "reason": "Exact old Android-plugin normalized hash needed the already-approved full IOSDRV configuration continuation.",
+      "recheck": "source-preservation.txt",
+      "status": "PASS"
+    },
+    {
+      "id": "FVERIFY-SOURCE",
+      "reason": "Historical fleet comparison needed the explicit current optional-note hash continuation.",
+      "recheck": "source-preservation.txt",
+      "status": "PASS"
+    },
+    {
+      "id": "SVERIFY-AUDIT",
+      "reason": "11 line references shifted;79 guard identities/functions/conditions retained.",
+      "recheck": "source-preservation.txt",
+      "status": "PASS"
+    }
+  ],
+  "currentFollowup": {
+    "sourcePreservationAndSecurity": {
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "targeted": {
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "releaseEvidence": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "matrix": {
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "knownUnresolvedFailures": 0,
+  "outstandingAcceptance": "35 disposable local PostgreSQL concurrency/integration cases were not enabled in the full run; retained as untested, not excluded. Current product code has93 passing focused regressions plus full-run and follow-up evidence. Physical/signed-device and prior production gates remain open.",
+  "broaderScopeTotal": 1390,
+  "uniquePassedAcrossRuns": 1355,
+  "uniqueUntested": 35,
+  "countExplanation": "1386 initial cases;3 metadata failures repaired and rechecked. One additional canonical customer-consent case and3 new saved-release/source checks passed afterwards. Overlapping93-regression and13-case follow-up totals are not added again."
+}

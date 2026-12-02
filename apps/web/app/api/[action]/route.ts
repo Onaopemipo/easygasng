@@ -8,6 +8,8 @@ import { actor, AppError } from "../../../lib/auth";
 import { ZodError } from "zod";
 export const runtime = "nodejs";
 const reads = new Set([
+  "finance.settlements",
+  "finance.paystack",
   "documents.list",
   "wallet.funding",
   "inventory.workspace",
@@ -33,6 +35,8 @@ const reads = new Set([
   "fleet.summary",
   "manifest.summary",
   "bulk.summary",
+  "daily.summary",
+  "daily.fulfilment",
   "crm.summary",
   "crm.followups",
   "channels.status",
@@ -88,6 +92,8 @@ const reads = new Set([
   "schedule.authorisations",
   "credits",
   "refund.lines",
+  "rewards.add.operation",
+  "rewards.customers",
   "rewards.program",
   "rewards.summary",
   "rewards.offers",
@@ -112,6 +118,7 @@ const reads = new Set([
   "checkout.payment-options",
   "schedules",
   "settings",
+  "settings.setup",
   "setting.history",
   "approvals",
   "inventory",

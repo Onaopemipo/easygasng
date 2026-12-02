@@ -1,0 +1,24 @@
+--- published/apps/web/lib/service.ts
++++ apps/web/lib/service.ts
+@@ -1,3 +1,4 @@
++import { addRewardPoints, rewardAdditionOutcome } from "./rewards-direct";
+ import { rewardsCustomers } from "./rewards-customers";
+ import { departDelivery } from "./driver-journey";
+ import { phonePaymentStaffAction } from "./phone-order-payments";
+@@ -846,6 +847,8 @@
+       if (offerResult !== undefined) return offerResult;
+       const referralResult = await referralAction(tx, action, user, input);
+       if (referralResult !== undefined) return referralResult;
++      if (action === "rewards.add") return addRewardPoints(tx, user, input);
++      if (action === "rewards.add.operation") return rewardAdditionOutcome(tx, user, input);
+       const rewardsResult = await rewardsAction(tx, action, user, input);
+       if (rewardsResult !== undefined) return rewardsResult;
+       if (action === "documents.list")
+@@ -1254,6 +1257,7 @@
+           )
+           .map((d) => ({
+             ...d,
++            admin_reward_add: user!.role === "owner" && d.key === "loyalty.adjustment",
+             owner_auto_approval:
+               user!.role === "owner" && canAutoApproveDefinition(d),
+           }));

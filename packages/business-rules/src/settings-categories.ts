@@ -166,12 +166,13 @@ export function settingsApprovalBadge(
   d: {
     propose_roles: string[];
     owner_auto_approval?: boolean;
+    admin_reward_add?: boolean;
     risk: number;
     value_type?: string;
   },
   role: string,
 ) {
-  if (!d.propose_roles.includes(role))
+  if (!d.propose_roles.length || (role !== "owner" && !d.propose_roles.includes(role)))
     return {
       label: d.propose_roles.length ? "View only" : "Read only",
       detail:

@@ -131,6 +131,7 @@ export const adminNavigation: NavigationGroup[] = [
         "deliveries",
         "assignment",
       ),
+      item("vehicles", "Vehicles", "Truck", ["owner", "manager", "finance"], "fleet.summary"),
       item(
         "bookings",
         "Service Bookings",

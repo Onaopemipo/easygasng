@@ -1,3 +1,5 @@
+import { availableTanker } from "./tanker-orders";
+import { AppError } from "./auth";
 import { one, type SQL } from "./db";
 import { AssignmentRequirementError } from "./assignment-requirement-error";
 import {
@@ -28,6 +30,8 @@ export async function vehicleReady(
   if (t.vehicle_branch_id !== branchId)
     issues.push(assignmentIssue("VEHICLE_BRANCH_MISMATCH"));
   if (issues.length) throw new AssignmentRequirementError(issues);
+  const day=await one(tx,"SELECT * FROM daily_delivery_runs WHERE trip_id=$1 AND state='active'",[t.id]);
+  if(day){const a=await one(tx,"SELECT * FROM daily_delivery_allocations WHERE order_id=$1 AND state<>'released'",[orderId]);const requested=Number((await one(tx,"SELECT coalesce(sum(grams),0) n FROM order_gas_lines WHERE order_id=$1",[orderId]))?.n);if(a&&a.run_id!==day.id)throw new AppError(409,"This order is reserved on another daily run.");if(!a&&requested>Number(day.opening_grams)+Number(day.added_grams)-Number(day.supplied_grams)-Number(day.committed_grams))throw new AppError(409,"Today’s vehicle does not have enough gas for this order. Record an actual additional load or assign later.");return t;}
   const grams = Number(
     (
       await one(
@@ -37,7 +41,7 @@ export async function vehicleReady(
       )
     )?.n ?? 0,
   );
-  const extraCustody = Number(
+  let extraCustody = Number(
     (
       await one(
         tx,
@@ -46,6 +50,35 @@ export async function vehicleReady(
       )
     )?.n ?? 0,
   );
+  const allocation = await one(
+    tx,
+    "SELECT a.*,l.trip_id FROM bulk_lpg_allocations a JOIN bulk_lpg_loads l ON l.id=a.load_id WHERE a.order_id=$1 AND a.state IN ('allocated','dispensed')",
+    [orderId],
+  );
+  if (allocation && allocation.trip_id !== t.id)
+    throw new AssignmentRequirementError([
+      {
+        code: "TANKER_CUSTODY_MISMATCH",
+        title: "This order’s gas is reserved on another tanker",
+        resolution:
+          "Choose the driver on the tanker carrying this order’s gas, or reconcile the existing tank allocation before changing vehicles.",
+        responsible: "Dispatch",
+        help: "fleet",
+      },
+    ]);
+  const requested = Number(
+    (await one(
+      tx,
+      "SELECT COALESCE(sum(grams),0) n FROM order_gas_lines WHERE order_id=$1",
+      [orderId],
+    ))!.n,
+  );
+  if (
+    !allocation &&
+    requested &&
+    (await availableTanker(tx, branchId, requested, driverId))
+  )
+    extraCustody -= requested;
   if (grams + extraCustody > Number(t.capacity_grams))
     throw new AssignmentRequirementError([
       {

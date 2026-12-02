@@ -1,0 +1,331 @@
+{
+  "phase": "Vehicle capacity and Admin management continuation",
+  "date": "2026-12-03",
+  "productionDecision": "NO-GO retained; no new native build, real stock changes or financial/provider activation",
+  "requirements": [
+    {
+      "id": "VC03-01",
+      "requirement": "Clear no-capacity state and safe gas-add validation",
+      "priority": "P0",
+      "scope": "Local web implementation and executed acceptance; prior VEH30, DF29, DSP30 and production gates retained",
+      "uiReference": "Daily delivery card, Add gas modal and Vehicles workspace",
+      "route": [
+        "/admin/deliveries",
+        "/admin/orders",
+        "/admin/vehicles"
+      ],
+      "implementationFiles": [
+        "apps/web/components/daily-delivery.tsx"
+      ],
+      "dataSource": "Canonical driver_vehicles, daily_delivery_runs, gas stock, trip/custody and audit records",
+      "securityControl": "Existing recent verification, Admin or explicit management grant, branch scope, optimistic revision, operation idempotency and in-use/custody guards; no bypass or fabricated stock",
+      "testFiles": [
+        "tests/vehicle-capacity-20261203.test.ts",
+        "tests/vehicle-capacity-source.test.ts",
+        "tests/vehicle-crud.test.ts",
+        "tests/vehicle-crud-postgres.test.ts"
+      ],
+      "testIds": [
+        "VC03-FULL",
+        "VC03-REFRESH",
+        "VC03-GRAM"
+      ],
+      "negativeTests": [
+        "VC03-FULL",
+        "VC03-REFRESH"
+      ],
+      "evidence": [
+        "docs/vehicle-capacity-20261203/evidence/targeted-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/browser-results.json",
+        "docs/vehicle-capacity-20261203/evidence/canonical-browser-state.json",
+        "docs/vehicle-capacity-20261203/evidence/web-build.txt",
+        "docs/vehicle-capacity-20261203/evidence/source-trace-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/final-acceptance.json"
+      ],
+      "testResult": "PASS:46/46 targeted local checks,0skipped; five actual CUA browser cases. Counts overlap.",
+      "acceptanceGate": "VC03-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Gas headroom uses canonical whole grams, including gas reserved for orders. Full, over-capacity and unknown records disable Add gas with guidance. A stale open form loses its impossible max and cannot submit. Genuine1g space remains usable.",
+      "outstandingWork": "No remaining bounded local work. Existing-demo rollout is VC03-05; full original production/provider/physical/business gates remain separate."
+    },
+    {
+      "id": "VC03-02",
+      "requirement": "Discoverable Admin vehicle create/read/edit/delete/restore",
+      "priority": "P0",
+      "scope": "Local web implementation and executed acceptance; prior VEH30, DF29, DSP30 and production gates retained",
+      "uiReference": "Daily delivery card, Add gas modal and Vehicles workspace",
+      "route": [
+        "/admin/deliveries",
+        "/admin/orders",
+        "/admin/vehicles"
+      ],
+      "implementationFiles": [
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/lib/vehicle-management.ts",
+        "apps/web/lib/driver-operations.ts"
+      ],
+      "dataSource": "Canonical driver_vehicles, daily_delivery_runs, gas stock, trip/custody and audit records",
+      "securityControl": "Existing recent verification, Admin or explicit management grant, branch scope, optimistic revision, operation idempotency and in-use/custody guards; no bypass or fabricated stock",
+      "testFiles": [
+        "tests/vehicle-capacity-20261203.test.ts",
+        "tests/vehicle-capacity-source.test.ts",
+        "tests/vehicle-crud.test.ts",
+        "tests/vehicle-crud-postgres.test.ts"
+      ],
+      "testIds": [
+        "VC03-CONTROLS",
+        "VEH30-CRUD",
+        "VEH30-AUTH",
+        "VC03-BROWSER-CREATE",
+        "VC03-BROWSER-UPDATE",
+        "VC03-BROWSER-DELETE",
+        "VC03-BROWSER-RESTORE"
+      ],
+      "negativeTests": [
+        "VC03-CONTROLS",
+        "VEH30-AUTH"
+      ],
+      "evidence": [
+        "docs/vehicle-capacity-20261203/evidence/targeted-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/browser-results.json",
+        "docs/vehicle-capacity-20261203/evidence/canonical-browser-state.json",
+        "docs/vehicle-capacity-20261203/evidence/web-build.txt",
+        "docs/vehicle-capacity-20261203/evidence/source-trace-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/final-acceptance.json"
+      ],
+      "testResult": "PASS:46/46 targeted local checks,0skipped; five actual CUA browser cases. Counts overlap.",
+      "acceptanceGate": "VC03-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual browser create/read/edit/soft-delete/restore passed with password verification. Controls are beside the vehicle name and Admin can open Vehicles from the daily card. Existing explicitly granted management and current branch restrictions remain.",
+      "outstandingWork": "No remaining bounded local work. Existing-demo rollout is VC03-05; full original production/provider/physical/business gates remain separate."
+    },
+    {
+      "id": "VC03-03",
+      "requirement": "Approved capacity changes between delivery days preserve custody and stock",
+      "priority": "P0",
+      "scope": "Local web implementation and executed acceptance; prior VEH30, DF29, DSP30 and production gates retained",
+      "uiReference": "Daily delivery card, Add gas modal and Vehicles workspace",
+      "route": [
+        "/admin/deliveries",
+        "/admin/orders",
+        "/admin/vehicles"
+      ],
+      "implementationFiles": [
+        "apps/web/lib/vehicle-management.ts",
+        "apps/web/lib/daily-delivery.ts",
+        "apps/web/components/fleet-workspace.tsx"
+      ],
+      "dataSource": "Canonical driver_vehicles, daily_delivery_runs, gas stock, trip/custody and audit records",
+      "securityControl": "Existing recent verification, Admin or explicit management grant, branch scope, optimistic revision, operation idempotency and in-use/custody guards; no bypass or fabricated stock",
+      "testFiles": [
+        "tests/vehicle-capacity-20261203.test.ts",
+        "tests/vehicle-capacity-source.test.ts",
+        "tests/vehicle-crud.test.ts",
+        "tests/vehicle-crud-postgres.test.ts"
+      ],
+      "testIds": [
+        "VC03-LIFECYCLE",
+        "VEH30-INUSE",
+        "VEH30-CUSTODY",
+        "VEH30-PG"
+      ],
+      "negativeTests": [
+        "VEH30-INUSE",
+        "VEH30-CUSTODY",
+        "VC03-LIFECYCLE"
+      ],
+      "evidence": [
+        "docs/vehicle-capacity-20261203/evidence/targeted-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/browser-results.json",
+        "docs/vehicle-capacity-20261203/evidence/canonical-browser-state.json",
+        "docs/vehicle-capacity-20261203/evidence/web-build.txt",
+        "docs/vehicle-capacity-20261203/evidence/source-trace-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/final-acceptance.json"
+      ],
+      "testResult": "PASS:46/46 targeted local checks,0skipped; five actual CUA browser cases. Counts overlap.",
+      "acceptanceGate": "VC03-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Admin can increase approved capacity on an idle vehicle; subsequent daily setup uses that capacity. Another acquired vehicle can be registered/selected. Open trip/day/custody, stale revisions, concurrent writes and overfill remain protected. Neither changing capacity nor CRUD manufactures gas or rewrites measurements.",
+      "outstandingWork": "No remaining bounded local work. Existing-demo rollout is VC03-05; full original production/provider/physical/business gates remain separate."
+    },
+    {
+      "id": "VC03-04",
+      "requirement": "Exact source preservation and traceability",
+      "priority": "P1",
+      "scope": "Local web implementation and executed acceptance; prior VEH30, DF29, DSP30 and production gates retained",
+      "uiReference": "Daily delivery card, Add gas modal and Vehicles workspace",
+      "route": [
+        "/admin/deliveries",
+        "/admin/orders",
+        "/admin/vehicles"
+      ],
+      "implementationFiles": [
+        "scripts/lib/reviewed-vehicle-capacity-source.mjs",
+        "scripts/lib/reviewed-offline-local-source.mjs",
+        "docs/vehicle-capacity-20261203/source-changes.json"
+      ],
+      "dataSource": "Canonical driver_vehicles, daily_delivery_runs, gas stock, trip/custody and audit records",
+      "securityControl": "Existing recent verification, Admin or explicit management grant, branch scope, optimistic revision, operation idempotency and in-use/custody guards; no bypass or fabricated stock",
+      "testFiles": [
+        "tests/vehicle-capacity-20261203.test.ts",
+        "tests/vehicle-capacity-source.test.ts",
+        "tests/vehicle-crud.test.ts",
+        "tests/vehicle-crud-postgres.test.ts"
+      ],
+      "testIds": [
+        "VC03-SOURCE",
+        "VC03-TAMPER"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/vehicle-capacity-20261203/evidence/targeted-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/browser-results.json",
+        "docs/vehicle-capacity-20261203/evidence/canonical-browser-state.json",
+        "docs/vehicle-capacity-20261203/evidence/web-build.txt",
+        "docs/vehicle-capacity-20261203/evidence/source-trace-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/final-acceptance.json"
+      ],
+      "testResult": "PASS:42/42 exact-source and traceability checks including VC03-SOURCE/VC03-TAMPER;46/46 focused regression,0skips; five actual browser cases. Narrower earlier reruns overlap.",
+      "acceptanceGate": "VC03-G04",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Exact two-file UI manifest validates committed predecessor hashes, rejects unknown claims, altered UI bytes and forged manifests; all prior source/traceability checks pass.",
+      "outstandingWork": "No remaining bounded local work. Existing-demo rollout is VC03-05; full original production/provider/physical/business gates remain separate."
+    },
+    {
+      "id": "VC03-05",
+      "requirement": "Existing-demo rollout acceptance",
+      "priority": "P1",
+      "scope": "Local web implementation and executed acceptance; prior VEH30, DF29, DSP30 and production gates retained",
+      "uiReference": "Daily delivery card, Add gas modal and Vehicles workspace",
+      "route": [
+        "/admin/deliveries",
+        "/admin/orders",
+        "/admin/vehicles"
+      ],
+      "implementationFiles": [],
+      "dataSource": "Canonical driver_vehicles, daily_delivery_runs, gas stock, trip/custody and audit records",
+      "securityControl": "Existing recent verification, Admin or explicit management grant, branch scope, optimistic revision, operation idempotency and in-use/custody guards; no bypass or fabricated stock",
+      "testFiles": [],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [],
+      "testResult": "NOT_RUN: registered before implementation",
+      "acceptanceGate": "VC03-G05",
+      "status": "BLOCKED",
+      "reason": "Hosted deployment is outside this local continuation; existing demo unchanged until an explicit reviewed rollout.",
+      "outstandingWork": "Reviewed existing-demo rollout and hosted acceptance. No new native binary."
+    }
+  ],
+  "gates": [
+    {
+      "id": "VC03-G01",
+      "requirementIds": [
+        "VC03-01"
+      ],
+      "status": "PASSED",
+      "reason": "Gas headroom uses canonical whole grams, including gas reserved for orders. Full, over-capacity and unknown records disable Add gas with guidance. A stale open form loses its impossible max and cannot submit. Genuine1g space remains usable.",
+      "evidence": [
+        "docs/vehicle-capacity-20261203/evidence/targeted-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/browser-results.json",
+        "docs/vehicle-capacity-20261203/evidence/canonical-browser-state.json",
+        "docs/vehicle-capacity-20261203/evidence/web-build.txt",
+        "docs/vehicle-capacity-20261203/evidence/source-trace-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "VC03-G02",
+      "requirementIds": [
+        "VC03-02"
+      ],
+      "status": "PASSED",
+      "reason": "Actual browser create/read/edit/soft-delete/restore passed with password verification. Controls are beside the vehicle name and Admin can open Vehicles from the daily card. Existing explicitly granted management and current branch restrictions remain.",
+      "evidence": [
+        "docs/vehicle-capacity-20261203/evidence/targeted-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/browser-results.json",
+        "docs/vehicle-capacity-20261203/evidence/canonical-browser-state.json",
+        "docs/vehicle-capacity-20261203/evidence/web-build.txt",
+        "docs/vehicle-capacity-20261203/evidence/source-trace-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "VC03-G03",
+      "requirementIds": [
+        "VC03-03"
+      ],
+      "status": "PASSED",
+      "reason": "Admin can increase approved capacity on an idle vehicle; subsequent daily setup uses that capacity. Another acquired vehicle can be registered/selected. Open trip/day/custody, stale revisions, concurrent writes and overfill remain protected. Neither changing capacity nor CRUD manufactures gas or rewrites measurements.",
+      "evidence": [
+        "docs/vehicle-capacity-20261203/evidence/targeted-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/browser-results.json",
+        "docs/vehicle-capacity-20261203/evidence/canonical-browser-state.json",
+        "docs/vehicle-capacity-20261203/evidence/web-build.txt",
+        "docs/vehicle-capacity-20261203/evidence/source-trace-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "VC03-G04",
+      "requirementIds": [
+        "VC03-04"
+      ],
+      "status": "PASSED",
+      "reason": "Exact two-file UI manifest validates committed predecessor hashes, rejects unknown claims, altered UI bytes and forged manifests; all prior source/traceability checks pass.",
+      "evidence": [
+        "docs/vehicle-capacity-20261203/evidence/targeted-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/browser-results.json",
+        "docs/vehicle-capacity-20261203/evidence/canonical-browser-state.json",
+        "docs/vehicle-capacity-20261203/evidence/web-build.txt",
+        "docs/vehicle-capacity-20261203/evidence/source-trace-regression.txt",
+        "docs/vehicle-capacity-20261203/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "VC03-G05",
+      "requirementIds": [
+        "VC03-05"
+      ],
+      "status": "BLOCKED",
+      "reason": "Hosted deployment is outside this local continuation; existing demo unchanged until an explicit reviewed rollout.",
+      "evidence": []
+    }
+  ],
+  "coverage": {
+    "requirementsDenominator": 5,
+    "excluded": 0,
+    "originalScope": "All prior VEH30/DF29/DSP30/E2E/PR/native and provider gates retained",
+    "localImplemented": 4,
+    "localVerified": 4,
+    "blocked": 1,
+    "criticalDenominator": 3,
+    "criticalLocallyVerified": 3,
+    "gateDenominator": 5,
+    "localGatesPassed": 4,
+    "routeCoverage": "Two actual browser routes: /admin/deliveries and /admin/vehicles. Shared order-overlay component exercised through retained daily component/dispatch tests; no new hosted/full-route acceptance inferred.",
+    "blockedGates": 1,
+    "implementationCoverage": "4/5 local continuation capabilities implemented; hosted acceptance retained as blocked",
+    "verificationCoverage": "4/5 locally verified;1/5 hosted acceptance blocked. No exclusions and no whole-project percentage."
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-03",
+      "change": "User requests no-capacity validation fix and Admin vehicle CRUD including capacity increases. Existing CRUD will be preserved and made discoverable; no automatic operational or safety approval."
+    }
+  ],
+  "executionSummary": {
+    "targetedTests": 46,
+    "targetedPassed": 46,
+    "sourceTraceabilityTests": 42,
+    "sourceTraceabilityPassed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "actualBrowserCases": 5,
+    "webBuild": "PASS",
+    "webTypes": "PASS",
+    "evidence": "docs/vehicle-capacity-20261203/evidence/final-acceptance.json",
+    "hostedRollout": "NOT_RUN",
+    "nativeBuilds": "NOT_RUN; unchanged native inputs"
+  }
+}

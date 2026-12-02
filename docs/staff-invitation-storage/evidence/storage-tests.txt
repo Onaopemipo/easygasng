@@ -1,0 +1,22 @@
+✔ ONBOARD-01: staff email acceptance, replacement before access and replay rejection (1613.280917ms)
+✔ ONBOARD-02: admin-created customer must accept and replace the emailed password (1129.610083ms)
+✔ ONBOARD-03: recovery covers staff and customers with bounded sends and single-use links (1144.735625ms)
+✔ staff invitations are manageable without granting privileges, renew invalidates old links and accepted accounts appear in staff management (1340.651625ms)
+✔ staff edits, suspension, reinstatement and invitation revocation enforce authority, branch and session safeguards (1010.513125ms)
+✔ staff management invitation actions run with restricted runtime grants and business-wide administrators retain access to previous branch invitations (1018.112208ms)
+✔ STAFF-INV-01/02: selected privileges are reviewed, never applied before independent approval, and enforced after activation (1034.954208ms)
+✔ STAFF-INV-02: inviting owners cannot attach protected grants to driver roles or provide arbitrary privileges (955.25375ms)
+✔ DRIVER-AVAIL-01: invited drivers default to available only on approved activation and keep later choices (1023.6255ms)
+✔ SMSTORE-FAIL-CLOSED: missing/malformed storage key rolls back the complete invitation without a plaintext fallback (1287.403958ms)
+✔ SMSTORE-ENCRYPTED: configured invitation stores encrypted credentials and only queues mail without granting staff access (952.418791ms)
+✔ SMSTORE-RESEND: missing key cannot invalidate an existing invitation or cancel its queued email (1053.704459ms)
+✔ PR-05: SMTP outbox sends once, never retries unknown outcomes, rejects unauthorised retry and preserves private message content (1049.667167ms)
+✔ PR-06: expired recovery messages cancel, explicit SMTP rejection backs off, and insecure SMTP configuration is refused (777.969625ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17282.830834

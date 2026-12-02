@@ -1,3 +1,4 @@
+import {refundMethodNotice,refundMethodConsent} from "../../packages/business-rules/src/refund-method";
 import React from "react";
 import { canRequestOrderRefund } from "../../packages/business-rules/src/native-order-authority";
 import { NativePartialRefund } from "./EasyRewards";
@@ -28,14 +29,14 @@ export default function CustomerOrderRefunds({
       <NativeForm
         api={api}
         action="refund.request"
-        title="Request refund as purchase credit"
+        title="Request reviewed refund"
         fields={[
           { name: "orderId", label: "", type: "hidden", value: order.id },
           { name: "reason", label: "Reason (at least 10 characters)" },
           {
             name: "acceptWalletCredit",
             required: true,
-            label: "I agree to receive an approved refund as purchase credit",
+            label: refundMethodConsent,
             type: "checkbox",
           },
         ]}

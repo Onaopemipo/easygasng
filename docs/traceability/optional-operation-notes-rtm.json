@@ -1,0 +1,352 @@
+{
+  "phase": "Optional operational notes \u201425 November2026",
+  "requirements": [
+    {
+      "priority": "P0",
+      "scope": "Routine operational commentary in web/mobile source and shared API; substantive exception/decision/physical evidence retained",
+      "uiReference": "User request: Make operation note optional throughout the project,25 November2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries",
+        "/admin/bookings",
+        "/admin/pos",
+        "iOS/Android NativeForm"
+      ],
+      "dataSource": "Existing canonical orders/order_events, dispatch assignments/delivery attempts, service bookings/events/consents and pos_shifts; no new database source",
+      "securityControl": "Exact action/status allowlist, strict bounded text types, preserved roles/branches/versions/idempotency and independent physical/payment/safety/variance review. Unknown fields/actions retain original required rules.",
+      "testFiles": [
+        "tests/optional-operation-notes.test.ts",
+        "tests/optional-operation-notes-ui.test.ts"
+      ],
+      "evidence": [
+        "docs/optional-operation-notes/README.md",
+        "docs/optional-operation-notes/field-audit.md",
+        "docs/optional-operation-notes/evidence/targeted-tests.txt",
+        "docs/optional-operation-notes/evidence/regression.txt",
+        "docs/optional-operation-notes/evidence/source-preservation.txt",
+        "docs/optional-operation-notes/evidence/web-types.txt",
+        "docs/optional-operation-notes/evidence/native-types.txt",
+        "docs/optional-operation-notes/evidence/web-build.txt",
+        "docs/optional-operation-notes/evidence/evidence-validation.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Real shared web/mobile components and canonical APIs pass positive/negative checks. Published demo source and read-only hosted/browser acceptance are verified without operational mutations.",
+      "testResult": "PASS \u20147 targeted cases,93 overlapping regression cases,13 preservation/security checks and3 saved-release/source checks; web/native types and production web build pass.",
+      "outstandingWork": "No remaining bounded source/component/backend work; hosted release tracked in ONOTE-04 and signed-native/physical acceptance retained in existing IOSDRV-06.",
+      "id": "ONOTE-01",
+      "requirement": "Accept omitted, blank, whitespace and short routine operational commentary in canonical order/dispatch/tracking/service/POS actions",
+      "implementationFiles": [
+        "packages/business-rules/src/operation-notes.ts",
+        "apps/web/lib/operation-notes.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/lib/operations.ts",
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/order-tracking.ts",
+        "apps/web/lib/professional-services.ts",
+        "apps/web/lib/service-settlements.ts",
+        "apps/web/lib/commerce.ts"
+      ],
+      "testIds": [
+        "ONOTE-POLICY",
+        "ONOTE-ORDER",
+        "ONOTE-SERVICE",
+        "ONOTE-CASH"
+      ],
+      "negativeTests": [
+        "exception and unknown actions",
+        "measured custody",
+        "discrepancy"
+      ],
+      "acceptanceGate": "ONOTE-G-01"
+    },
+    {
+      "priority": "P0",
+      "scope": "Routine operational commentary in web/mobile source and shared API; substantive exception/decision/physical evidence retained",
+      "uiReference": "User request: Make operation note optional throughout the project,25 November2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries",
+        "/admin/bookings",
+        "/admin/pos",
+        "iOS/Android NativeForm"
+      ],
+      "dataSource": "Existing canonical orders/order_events, dispatch assignments/delivery attempts, service bookings/events/consents and pos_shifts; no new database source",
+      "securityControl": "Exact action/status allowlist, strict bounded text types, preserved roles/branches/versions/idempotency and independent physical/payment/safety/variance review. Unknown fields/actions retain original required rules.",
+      "testFiles": [
+        "tests/optional-operation-notes.test.ts",
+        "tests/optional-operation-notes-ui.test.ts"
+      ],
+      "evidence": [
+        "docs/optional-operation-notes/README.md",
+        "docs/optional-operation-notes/field-audit.md",
+        "docs/optional-operation-notes/evidence/targeted-tests.txt",
+        "docs/optional-operation-notes/evidence/regression.txt",
+        "docs/optional-operation-notes/evidence/source-preservation.txt",
+        "docs/optional-operation-notes/evidence/web-types.txt",
+        "docs/optional-operation-notes/evidence/native-types.txt",
+        "docs/optional-operation-notes/evidence/web-build.txt",
+        "docs/optional-operation-notes/evidence/evidence-validation.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Real shared web/mobile components and canonical APIs pass positive/negative checks. Published demo source and read-only hosted/browser acceptance are verified without operational mutations.",
+      "testResult": "PASS \u20147 targeted cases,93 overlapping regression cases,13 preservation/security checks and3 saved-release/source checks; web/native types and production web build pass.",
+      "outstandingWork": "No remaining bounded source/component/backend work; hosted release tracked in ONOTE-04 and signed-native/physical acceptance retained in existing IOSDRV-06.",
+      "id": "ONOTE-02",
+      "requirement": "Show optional routine fields consistently across actual web and native forms, preserving required non-note inputs and conditional exception details",
+      "implementationFiles": [
+        "apps/web/components/admin-order-details.tsx",
+        "apps/web/components/order-tracking.tsx",
+        "apps/web/components/workflows.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/components/professional-services.tsx",
+        "apps/mobile/Workflows.tsx"
+      ],
+      "testIds": [
+        "ONOTE-WEB",
+        "ONOTE-NATIVE"
+      ],
+      "negativeTests": [
+        "other required fields",
+        "rejected service concerns"
+      ],
+      "acceptanceGate": "ONOTE-G-02"
+    },
+    {
+      "priority": "P0",
+      "scope": "Routine operational commentary in web/mobile source and shared API; substantive exception/decision/physical evidence retained",
+      "uiReference": "User request: Make operation note optional throughout the project,25 November2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries",
+        "/admin/bookings",
+        "/admin/pos",
+        "iOS/Android NativeForm"
+      ],
+      "dataSource": "Existing canonical orders/order_events, dispatch assignments/delivery attempts, service bookings/events/consents and pos_shifts; no new database source",
+      "securityControl": "Exact action/status allowlist, strict bounded text types, preserved roles/branches/versions/idempotency and independent physical/payment/safety/variance review. Unknown fields/actions retain original required rules.",
+      "testFiles": [
+        "tests/optional-operation-notes.test.ts",
+        "tests/optional-operation-notes-ui.test.ts",
+        "tests/optional-operation-notes-evidence.test.ts",
+        "tests/sensitive-action-security.test.ts"
+      ],
+      "evidence": [
+        "docs/optional-operation-notes/README.md",
+        "docs/optional-operation-notes/field-audit.md",
+        "docs/optional-operation-notes/evidence/targeted-tests.txt",
+        "docs/optional-operation-notes/evidence/regression.txt",
+        "docs/optional-operation-notes/evidence/source-preservation.txt",
+        "docs/optional-operation-notes/evidence/web-types.txt",
+        "docs/optional-operation-notes/evidence/native-types.txt",
+        "docs/optional-operation-notes/evidence/web-build.txt",
+        "docs/optional-operation-notes/evidence/evidence-validation.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Real shared web/mobile components and canonical APIs pass positive/negative checks. Published demo source and read-only hosted/browser acceptance are verified without operational mutations.",
+      "testResult": "PASS \u20147 targeted cases,93 overlapping regression cases,13 preservation/security checks and3 saved-release/source checks; web/native types and production web build pass.",
+      "outstandingWork": "No remaining bounded source/component/backend work; hosted release tracked in ONOTE-04 and signed-native/physical acceptance retained in existing IOSDRV-06.",
+      "id": "ONOTE-03",
+      "requirement": "Retain meaningful audit history, genuine measurements/evidence, independent decisions and previous requirements; update manuals",
+      "implementationFiles": [
+        "apps/web/lib/operation-notes.ts",
+        "packages/business-rules/src/operation-notes.ts",
+        "docs/optional-operation-notes/field-audit.md",
+        "docs/user-manual/driver-assignment.md",
+        "docs/user-manual/dispatch-setup.md",
+        "docs/user-manual/order-to-delivery.md",
+        "docs/user-manual/seamless-ordering.md",
+        "scripts/lib/reviewed-operation-notes-source.mjs",
+        "scripts/lib/reviewed-authentication-source.mjs",
+        "scripts/lib/reviewed-driver-load-readiness-source.mjs",
+        "scripts/lib/reviewed-seamless-source.mjs"
+      ],
+      "testIds": [
+        "ONOTE-POLICY",
+        "ONOTE-ORDER",
+        "ONOTE-CASH",
+        "ONOTE-SOURCE",
+        "ONOTE-CONFIG-SCOPE",
+        "SVERIFY-AUDIT"
+      ],
+      "negativeTests": [
+        "role and version guards",
+        "discrepancy",
+        "rejects tampering"
+      ],
+      "acceptanceGate": "ONOTE-G-03"
+    },
+    {
+      "priority": "P1",
+      "scope": "Routine operational commentary in web/mobile source and shared API; substantive exception/decision/physical evidence retained",
+      "uiReference": "User request: Make operation note optional throughout the project,25 November2026",
+      "route": [
+        "/admin/orders",
+        "/admin/deliveries",
+        "/admin/bookings",
+        "/admin/pos",
+        "iOS/Android NativeForm"
+      ],
+      "dataSource": "Existing canonical orders/order_events, dispatch assignments/delivery attempts, service bookings/events/consents and pos_shifts; no new database source",
+      "securityControl": "Exact action/status allowlist, strict bounded text types, preserved roles/branches/versions/idempotency and independent physical/payment/safety/variance review. Unknown fields/actions retain original required rules.",
+      "testFiles": [
+        "tests/optional-operation-notes-evidence.test.ts"
+      ],
+      "evidence": [
+        "docs/optional-operation-notes/README.md",
+        "docs/optional-operation-notes/field-audit.md",
+        "docs/optional-operation-notes/evidence/targeted-tests.txt",
+        "docs/optional-operation-notes/evidence/regression.txt",
+        "docs/optional-operation-notes/evidence/source-preservation.txt",
+        "docs/optional-operation-notes/evidence/web-types.txt",
+        "docs/optional-operation-notes/evidence/native-types.txt",
+        "docs/optional-operation-notes/evidence/web-build.txt",
+        "docs/optional-operation-notes/evidence/evidence-validation.txt",
+        "docs/optional-operation-notes/evidence/release-source.json",
+        "docs/optional-operation-notes/evidence/candidate-hosted.json",
+        "docs/optional-operation-notes/evidence/candidate-hosted.txt",
+        "docs/optional-operation-notes/evidence/stable-hosted.json",
+        "docs/optional-operation-notes/evidence/stable-hosted.txt",
+        "docs/optional-operation-notes/evidence/browser-result.json",
+        "docs/optional-operation-notes/evidence/live-optional-note.txt",
+        "docs/optional-operation-notes/evidence/live-optional-note.jpg"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Real shared web/mobile components and canonical APIs pass positive/negative checks. Published demo source and read-only hosted/browser acceptance are verified without operational mutations.",
+      "testResult": "PASS \u20147 targeted cases,93 overlapping regression cases,13 preservation/security checks and3 saved-release/source checks; web/native types and production web build pass.",
+      "outstandingWork": "No remaining bounded demo-release work. TestFlight0.1.0(5) unchanged; a future signed build is needed for changed native field presentation. Original IOSDRV-06/production/physical/provider/import/retain-all gates remain.",
+      "id": "ONOTE-04",
+      "requirement": "Publish only the reviewed optional-note web/API changes to the existing Vercel demo and verify current source/guards/state preservation",
+      "implementationFiles": [
+        "scripts/verify-optional-operation-notes-hosted.mjs",
+        "docs/optional-operation-notes/README.md"
+      ],
+      "testIds": [
+        "ONOTE-RELEASE"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "ONOTE-G-04"
+    }
+  ],
+  "gates": [
+    {
+      "id": "ONOTE-G-01",
+      "status": "PASS",
+      "reason": "Real shared web/mobile components and canonical APIs pass positive/negative checks. Published demo source and read-only hosted/browser acceptance are verified without operational mutations."
+    },
+    {
+      "id": "ONOTE-G-02",
+      "status": "PASS",
+      "reason": "Real shared web/mobile components and canonical APIs pass positive/negative checks. Published demo source and read-only hosted/browser acceptance are verified without operational mutations."
+    },
+    {
+      "id": "ONOTE-G-03",
+      "status": "PASS",
+      "reason": "Real shared web/mobile components and canonical APIs pass positive/negative checks. Published demo source and read-only hosted/browser acceptance are verified without operational mutations."
+    },
+    {
+      "id": "ONOTE-G-04",
+      "status": "PASS",
+      "reason": "Real shared web/mobile components and canonical APIs pass positive/negative checks. Published demo source and read-only hosted/browser acceptance are verified without operational mutations."
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "implemented": 4,
+    "verified": 4,
+    "unverified": 0,
+    "excluded": 0,
+    "criticalTotal": 3,
+    "criticalVerified": 3,
+    "totalGates": 4,
+    "verifiedGates": 4,
+    "routesTotal": 5,
+    "routesMapped": 5,
+    "runtimeRoutesVerified": 1,
+    "routeReason": "Published admin order form observed. Other web/native forms have actual component and canonical API coverage; full hosted/device screen sweep is not claimed."
+  },
+  "productionDecision": "NO-GO unchanged; actual-import hold, retain-all and existing provider/physical/signed-native gates retained.",
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "Make routine operational commentary optional project-wide via shared exact-action policy; retain substantive exception/evidence requirements, all earlier IDs/denominators and actual-data choice. Historical native scope verifiers now include the already-approved IOSDRV/DLREADY continuations and exact CUI config normalization, without changing past runtime hashes."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Published scoped482-file candidate after excluding pre-existing unpublished auth work, then verified stable/API/state and optional admin note.79 sensitive verification guard IDs/functions/conditions retained;11 line references moved with imports/schema edits. CUI/FVERIFY/SVERIFY full-suite metadata discoveries corrected and rechecked with13 passing preservation/security cases."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "OMLPG-01\u201304 add scoped calibration renewal and measured LPG load directly inside the existing order modal. Prior IDs, verified historical evidence, production NO-GO and actual hosted physical-data gaps remain unchanged. See order-modal-lpg-rtm.json."
+    }
+  ],
+  "release": {
+    "stableDeployment": "dpl_ByyHAgSKU3j3JfmWzre9nx5bQaK9",
+    "sourceFilesVerified": 482,
+    "changedOrAddedPaths": 14,
+    "hostedBusinessWrites": 0,
+    "newNativeBinary": false,
+    "rollbackDeployment": "dpl_JA8aQDSH6UWRYGCookYBLZRbj8wQ"
+  },
+  "broaderValidation": {
+    "fullRun": {
+      "tests": 1386,
+      "passed": 1348,
+      "failed": 3,
+      "skipped": 35,
+      "evidence": "full-regression.txt"
+    },
+    "resolvedFailures": [
+      {
+        "id": "CUI-SCOPE",
+        "reason": "Exact old Android-plugin normalized hash needed the already-approved full IOSDRV configuration continuation.",
+        "recheck": "source-preservation.txt",
+        "status": "PASS"
+      },
+      {
+        "id": "FVERIFY-SOURCE",
+        "reason": "Historical fleet comparison needed the explicit current optional-note hash continuation.",
+        "recheck": "source-preservation.txt",
+        "status": "PASS"
+      },
+      {
+        "id": "SVERIFY-AUDIT",
+        "reason": "11 line references shifted;79 guard identities/functions/conditions retained.",
+        "recheck": "source-preservation.txt",
+        "status": "PASS"
+      }
+    ],
+    "currentFollowup": {
+      "sourcePreservationAndSecurity": {
+        "tests": 13,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      },
+      "targeted": {
+        "tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "releaseEvidence": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "matrix": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "knownUnresolvedFailures": 0,
+    "outstandingAcceptance": "35 disposable local PostgreSQL concurrency/integration cases were not enabled in the full run; retained as untested, not excluded. Current product code has93 passing focused regressions plus full-run and follow-up evidence. Physical/signed-device and prior production gates remain open.",
+    "broaderScopeTotal": 1390,
+    "uniquePassedAcrossRuns": 1355,
+    "uniqueUntested": 35,
+    "countExplanation": "1386 initial cases;3 metadata failures repaired and rechecked. One additional canonical customer-consent case and3 new saved-release/source checks passed afterwards. Overlapping93-regression and13-case follow-up totals are not added again.",
+    "evidence": "docs/optional-operation-notes/evidence/verification-summary.json"
+  }
+}

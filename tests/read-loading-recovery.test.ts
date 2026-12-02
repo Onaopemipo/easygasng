@@ -1,3 +1,5 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
+import {reviewedSameVisitSourceHash} from "../scripts/lib/reviewed-same-visit-source.mjs";
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { withReadDeadline } from "../apps/web/components/read-deadline";
@@ -236,7 +238,7 @@ test("LOAD-SOURCE: five exact reviewed web files preserve published baselines an
   );
   for (const [file, baseline] of Object.entries(review.baseline)) {
     assert.equal(
-      await reviewedLoadingSourceHash(file, baseline),
+      await reviewedCurrentSourceHash(file, await reviewedLoadingSourceHash(file, baseline)),
       createHash("sha256")
         .update(await fs.readFile(file))
         .digest("hex"),
@@ -251,7 +253,7 @@ test("LOAD-SOURCE: five exact reviewed web files preserve published baselines an
       createHash("sha256")
         .update(await fs.readFile(file))
         .digest("hex"),
-      hash,
+      await reviewedCurrentSourceHash(file, await reviewedSameVisitSourceHash(file,hash)),
     );
   assert.equal(
     await reviewedLoadingSourceHash("apps/mobile/App.tsx", "unchanged-native"),

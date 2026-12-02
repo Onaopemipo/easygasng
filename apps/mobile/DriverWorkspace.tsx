@@ -1,3 +1,9 @@
+import DailyDriverGuide from "./DailyDriverGuide";
+import DriverDeparture from "./DriverDeparture";
+import DriverLoadReadiness from "./DriverLoadReadiness";
+import {driverLoadScope} from "../../packages/business-rules/src/driver-load-readiness";
+import AssignmentResponseActions from "./AssignmentResponseActions";
+import DriverPickupSummary from "./DriverPickupSummary";
 import { NextHeader, NextTabs, NextText, NextIntro } from "./MobileNextUI";
 import {
   FieldNextHome,
@@ -20,6 +26,7 @@ import {
   driverContactLabel,
   driverInitials,
   driverNextAction,
+  driverOrderLabel,
   driverNextAssignment,
 } from "../../packages/business-rules/src/driver-presentation";
 import CustomerNotifications from "./CustomerNotifications";
@@ -55,6 +62,7 @@ import {
 } from "./CustomerUI";
 import { NativeForm } from "./Workflows";
 import BulkLPG from "./BulkLPG";
+import { isDoorstepRefillOrder } from "../../packages/business-rules/src/refill-workflow";
 import DriverProof from "./DriverProof";
 import DriverPhotoHistory from "./DriverPhotoHistory";
 import { photoUploader } from "./DriverPhoto";
@@ -89,15 +97,18 @@ export default function DriverWorkspace({
   origin,
   token,
   logout,
+  offlineTools,
 }: {
   api: CustomerAPI;
   user: any;
   origin: string;
   token: string | null;
   logout: () => Promise<void>;
+  offlineTools?: React.ReactNode;
 }) {
   const { colors, dark, preference, setPreference } = useTheme();
-  const [tripTab, setTripTab] = useState("Trip");
+  const [tripTab, setTripTab] = useState("Daily gas");
+  const [loadReadiness, setLoadReadiness] = useState<{key: string; ready: boolean} | null>(null);
   const insets = useSafeAreaInsets();
   const headerGreen = "#004c30";
   const [backgroundPermission, setBackgroundPermission] =
@@ -125,19 +136,20 @@ export default function DriverWorkspace({
     "all",
   );
   const [lastSync, setLastSync] = useState<string | null>(null);
+  const [syncNotice, setSyncNotice] = useState("");
   const [revoked, setRevoked] = useState(false);
   const [page, setPage] = useState("home"),
     [selected, setSelected] = useState<string | null>(null),
     [phase, setPhase] = useState("detail"),
     [orders, setOrders] = useState<any[]>([]),
     [snapshot, setSnapshot] = useState<any>(null),
-    [notes, setNotes] = useState(""),
     [failureNotes, setFailureNotes] = useState(""),
     [reason, setReason] = useState<(typeof deliveryFailureReasons)[number]>(
       deliveryFailureReasons[0],
     ),
     [code, setCode] = useState(""),
     [handover, setHandover] = useState(false),
+    [cashCollected, setCashCollected] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [queue, setQueue] = useState<number | null>(null),
@@ -157,6 +169,11 @@ export default function DriverWorkspace({
   const order =
     orders.find((o) => o.id === selected) ??
     (phase === "completed" ? completed : null);
+  const refill = isDoorstepRefillOrder(order);
+  const collectCOD =
+    refill &&
+    order?.payment_method === "cash_on_delivery" &&
+    order?.payment_status !== "verified";
   const response = snapshot?.responses?.find(
     (r: any) => r.order_id === selected,
   )?.decision;
@@ -355,17 +372,25 @@ export default function DriverWorkspace({
     return () => handler.remove();
   }, [page, selected, phase, historyRow, showFilters]);
 
-  function open(o: any) {
+  function open(o: any, continueWork = false) {
+    setSyncNotice("");
+    setPage("orders");
+    setHistoryRow(null);
     setSelected(o.id);
-    setPhase("detail");
-    setNotes("");
+    setPhase(
+      continueWork && o.status === "out_for_delivery"
+        ? o.attempt?.state === "arrived" ? "proof" : "status"
+        : "detail",
+    );
     setFailureNotes("");
     setCode("");
     setHandover(false);
+    setCashCollected(false);
     setError("");
   }
   async function run(action: string, input: any) {
     if (!order || actionBusy.current) return;
+    setSyncNotice("");
     actionBusy.current = true;
     setBusy(true);
     setError("");
@@ -390,7 +415,11 @@ export default function DriverWorkspace({
         );
       }
     } catch (e: any) {
-      if (e instanceof TypeError) {
+      if (e instanceof TypeError && action === "driver.depart") {
+        setError(
+          "Starting delivery was not confirmed. Reconnect and refresh before retrying. No offline departure has been queued.",
+        );
+      } else if (e instanceof TypeError) {
         try {
           await captureFieldEvent(
             user.id,
@@ -417,9 +446,13 @@ export default function DriverWorkspace({
       setBusy(false);
     }
   }
+  const photoSyncBusy = useRef(false);
   async function sync() {
+    if(photoSyncBusy.current)return;
+    photoSyncBusy.current=true;
     setBusy(true);
     setError("");
+    setSyncNotice("");
     try {
       const result = await syncDriverFieldQueue(
         user.id,
@@ -428,16 +461,23 @@ export default function DriverWorkspace({
       );
       await refresh();
       if (!result.conflicts.length) setLastSync(new Date().toISOString());
-      setError(
-        result.conflicts[0] ??
-          `${result.sent} pending records verified by the server. Refresh the order before continuing.`,
-      );
+      setError(result.conflicts[0] ?? "");
+      if (!result.conflicts.length)
+        setSyncNotice(
+          result.sent ? "Delivery records verified by the server. You can continue." : "Delivery records are up to date.",
+        );
     } catch (e: any) {
       setError(e.message);
     } finally {
+      photoSyncBusy.current=false;
       setBusy(false);
     }
   }
+  useEffect(()=>{
+    if(!connected || revoked || !queue)return;
+    const timer=setInterval(()=>{if(!actionBusy.current)void sync();},30000);
+    return ()=>clearInterval(timer);
+  },[connected,revoked,queue,user.id]);
   const heading = historyRow
     ? "Delivery record"
     : selected
@@ -458,7 +498,7 @@ export default function DriverWorkspace({
             security: "Security",
             personal: "Personal information",
             support: "Help & support",
-            trip: "Trip & custody",
+            trip: "Today’s vehicle",
           } as Record<string, string>
         )[page];
 
@@ -548,9 +588,8 @@ export default function DriverWorkspace({
             >
               <DriverLabel icon="cube-outline" label={o.reference} />
               <DriverBadge
-                label={assignmentLabel(
-                  o.status,
-                  o.attempt?.state,
+                label={driverOrderLabel(
+                  o,
                   snapshot.responses.find((r: any) => r.order_id === o.id)
                     ?.decision,
                 )}
@@ -601,7 +640,7 @@ export default function DriverWorkspace({
                   snapshot.responses.find((r: any) => r.order_id === o.id)
                     ?.decision,
                 )}
-                onPress={() => open(o)}
+                onPress={() => open(o, true)}
               />
             </View>
           </DriverPanel>
@@ -669,6 +708,7 @@ export default function DriverWorkspace({
     );
   }
   const go = (destination: string) => {
+    setSyncNotice("");
     setSelected(null);
     setHistoryRow(null);
     setCompleted(null);
@@ -713,11 +753,18 @@ export default function DriverWorkspace({
             alignSelf: "stretch",
           }}
         >
+          {offlineTools}
+          <DriverTripTracking
+            api={api}
+            userId={user.id}
+            enabled={!!snapshot && !revoked}
+            visible={!!snapshot && !revoked && !selected && !historyRow && (page === "home" || (page === "trip" && tripTab === "Daily gas"))}
+          />
           {!!snapshot && page === "trip" && !selected && (
             <>
               <NextIntro
-                title="Trip & custody"
-                detail="Vehicle readiness, stock and independently confirmed returns."
+                title="Today’s vehicle"
+                detail="The office records opening and closing gas weights. Use Deliveries for scale refills and photos."
               />
               <View
                 style={{
@@ -728,7 +775,7 @@ export default function DriverWorkspace({
                   borderRadius: 15,
                 }}
               >
-                {["Trip", "LPG", "Products"].map((label) => (
+                {["Daily gas", "Earlier trip", "Products"].map((label) => (
                   <Pressable
                     key={label}
                     accessibilityRole="tab"
@@ -749,13 +796,9 @@ export default function DriverWorkspace({
                   </Pressable>
                 ))}
               </View>
-              {tripTab === "Trip" ? (
-                <DriverTripTracking
-                  api={api}
-                  userId={user.id}
-                  visible={!revoked}
-                />
-              ) : tripTab === "LPG" ? (
+              {tripTab === "Earlier trip" ? (
+                <Card><Copy>Location controls are on Today and Daily gas. Recording stays active while you use other driver screens. Earlier-trip custody remains separate.</Copy></Card>
+              ) : tripTab === "Daily gas" ? (
                 <BulkLPG api={api} />
               ) : (
                 <VehicleManifest api={api} />
@@ -774,6 +817,7 @@ export default function DriverWorkspace({
               }}
             />
           )}
+          {connected && !revoked && !!syncNotice && <Copy>{syncNotice}</Copy>}
           {revoked ? (
             <Card>
               <Title>Driver access unavailable</Title>
@@ -866,10 +910,7 @@ export default function DriverWorkspace({
                     </Copy>
                     <Copy>
                       {(order.gas_lines ?? [])
-                        .map(
-                          (g: any) =>
-                            `${Number(g.grams) / 1000} kg (${Number(g.capacity_grams) / 1000} kg capacity)`,
-                        )
+                        .map((g: any) => `${Number(g.grams) / 1000} kg gas`)
                         .join(" · ")}
                     </Copy>
                     <Copy>
@@ -889,8 +930,17 @@ export default function DriverWorkspace({
                       origin={origin}
                       token={token}
                     />
+                  ) : order.daily_run && !collectCOD && ["assigned","out_for_delivery"].includes(order.status) ? (
+                    <DailyDriverGuide key={order.id+":"+order.attempt?.id} order={order} userId={user.id} api={api} decision={response} disabled={busy || !connected || revoked} galleryApproved={snapshot.galleryApproved} refresh={refresh} write={run} upload={sync} navigate={()=>navigate(order.destination)} callCustomer={()=>{const phone=order.address?.phone;if(/^\+?[0-9]{10,15}$/.test(phone??""))void Linking.openURL("tel:"+phone).catch(()=>setError("Calling is unavailable on this device."));else setError("Contact the office for the customer’s phone number.");}}/>
                   ) : phase === "detail" ? (
                     <>
+                      {order.status === "assigned" && <DriverLoadReadiness
+                        api={api} order={order} tripId={snapshot?.trip?.id ?? null}
+                        onChange={setLoadReadiness}
+                        onReviewLoad={() => {
+                          setError(""); setSelected(null); setTripTab("Daily gas"); setPage("trip");
+                        }}
+                      />}
                       {order.events?.map((e: any, i: number) => (
                         <View
                           key={i}
@@ -943,21 +993,6 @@ export default function DriverWorkspace({
                       )}
                       {order.status === "assigned" && (
                         <>
-                          <FieldCaption required={true}>
-                            Acknowledgement or decline reason
-                          </FieldCaption>
-                          <TextInput
-                            accessibilityLabel="Acknowledgement or decline reason, required"
-                            placeholder="Acknowledgement / decline reason"
-                            value={notes}
-                            onChangeText={setNotes}
-                            style={{
-                              padding: 13,
-                              color: colors.text,
-                              backgroundColor: colors.input,
-                              borderRadius: 12,
-                            }}
-                          />
                           {!response &&
                             !order.assignment_response_open &&
                             order.attempt?.state === "assigned" && (
@@ -967,78 +1002,38 @@ export default function DriverWorkspace({
                               </Copy>
                             )}
                           {!response && order.assignment_response_open && (
-                            <>
-                              <Button
-                                label="Acknowledge Assignment"
-                                disabled={busy || notes.trim().length < 5}
-                                onPress={() =>
-                                  run("dispatch.respond", {
-                                    orderId: order.id,
-                                    version: order.tracking_version,
-                                    decision: "acknowledged",
-                                    reason: notes.trim(),
-                                  })
-                                }
-                              />
-                              <Button
-                                label="Decline and Notify Dispatch"
-                                secondary
-                                disabled={busy || notes.trim().length < 5}
-                                onPress={() =>
-                                  run("dispatch.respond", {
-                                    orderId: order.id,
-                                    version: order.tracking_version,
-                                    decision: "rejected",
-                                    reason: notes.trim(),
-                                  })
-                                }
-                              />
-                            </>
-                          )}
-                          <Copy>
-                            Direct assignment workflow. This is acknowledgement,
-                            not a fabricated offer.
-                          </Copy>
-                          <Copy>
-                            Verify physical items/serials against the canonical
-                            manifest: {JSON.stringify(order.manifest)}
-                          </Copy>
-                          <Button
-                            label="Confirm Inspected Pickup"
-                            disabled={
-                              busy ||
-                              notes.trim().length < 5 ||
-                              response !== "acknowledged" ||
-                              order.attempt?.state === "picked_up"
-                            }
-                            onPress={() =>
-                              run("delivery.pickup", {
+                            <AssignmentResponseActions
+                              key={"accept:" + order.id + ":" + order.tracking_version}
+                              api={api}
+                              onDone={refresh}
+                              action="dispatch.respond"
+                              input={{
                                 orderId: order.id,
                                 version: order.tracking_version,
-                                manifest: order.manifest,
-                                reason: notes.trim(),
-                              })
-                            }
-                          />
-                          {order.attempt?.state === "picked_up" && (
-                            <Button
-                              label="On the Way"
-                              disabled={busy}
-                              onPress={() =>
-                                run("order.transition", {
-                                  id: order.id,
-                                  version: order.tracking_version,
-                                  status: "out_for_delivery",
-                                  note: "Driver confirms verified pickup and departure",
-                                })
-                              }
+                              }}
+                              disabled={busy || !connected || revoked}
                             />
                           )}
+                          {!order.daily_run && (!order.gas_lines?.length || order.legacy_lpg === true) && <DriverPickupSummary order={order} refill={refill} />}
+                          <DriverDeparture
+                            key={"depart:" + order.id + ":" + order.tracking_version}
+                            order={order}
+                            disabled={
+                              busy ||
+                              !connected ||
+                              revoked ||
+                              (!!order.gas_lines?.length &&
+                                (loadReadiness?.key !== driverLoadScope(order, snapshot?.trip?.id ?? null) || !loadReadiness?.ready)) ||
+                              (response !== "acknowledged" &&
+                                order.attempt?.state !== "picked_up")
+                            }
+                            onStart={(input) => run("driver.depart", input)}
+                          />
                         </>
                       )}
                       {order.status === "out_for_delivery" && (
                         <Button
-                          label="Update Delivery Status"
+                          label="Continue delivery"
                           onPress={() => setPhase("status")}
                         />
                       )}
@@ -1058,7 +1053,7 @@ export default function DriverWorkspace({
                     <>
                       {order.attempt?.state === "picked_up" && (
                         <Button
-                          label="At Location"
+                          label="I’ve arrived"
                           disabled={busy}
                           onPress={() =>
                             run("delivery.arrived", {
@@ -1072,7 +1067,7 @@ export default function DriverWorkspace({
                       )}
                       {order.attempt?.state === "arrived" && (
                         <Button
-                          label="Continue to Proof of Delivery"
+                          label="Record supply and photo"
                           onPress={() => setPhase("proof")}
                         />
                       )}
@@ -1120,41 +1115,80 @@ export default function DriverWorkspace({
                     </>
                   ) : phase === "proof" ? (
                     <>
-                      <DriverProof
+                      {refill && (
+                        <>
+                          <Title>Complete doorstep refill</Title>
+                          <Copy>
+                            Record the gas supplied from your vehicle tank, then
+                            upload a photo of the completed refill. No customer
+                            cylinder registration or handover code is required.
+                          </Copy>
+                          <BulkLPG api={api} orderId={order.id} order={order} onSaved={refresh} />
+                        </>
+                      )}
+                      {!refill && order.daily_run && <BulkLPG api={api} orderId={order.id} order={order} onSaved={refresh}/>}
+                      {(!order.daily_run || Number(order.daily_run.supplied_grams)>0)&&<DriverProof
                         userId={user.id}
                         order={order}
                         galleryApproved={snapshot.galleryApproved}
+                        proofVerified={order.daily_run?.photo_ready === true && queue === 0}
                         onQueued={() =>
                           setQueue((n) => (n === null ? null : n + 1))
                         }
                       />
+                      }
                       <Button
                         label="Synchronise Encrypted Proof"
                         disabled={busy}
                         secondary
                         onPress={sync}
                       />
-                      <Copy>
-                        Completion requires a verified payment. Contact dispatch
-                        for payment review.
-                      </Copy>
-                      <FieldCaption required={true}>
-                        Customer six-digit handover code
-                      </FieldCaption>
-                      <TextInput
-                        accessibilityLabel="Customer six-digit handover code, required"
-                        placeholder="Customer handover code"
-                        keyboardType="number-pad"
-                        value={code}
-                        maxLength={6}
-                        onChangeText={setCode}
-                        style={{
-                          padding: 14,
-                          color: colors.text,
-                          backgroundColor: colors.input,
-                          borderRadius: 12,
-                        }}
-                      />
+                      {!refill && (
+                        <>
+                          <Copy>
+                            Completion requires a verified payment. Contact
+                            dispatch for payment review.
+                          </Copy>
+                          <FieldCaption required={true}>
+                            Customer six-digit handover code
+                          </FieldCaption>
+                          <TextInput
+                            accessibilityLabel="Customer six-digit handover code, required"
+                            placeholder="Customer handover code"
+                            keyboardType="number-pad"
+                            value={code}
+                            maxLength={6}
+                            onChangeText={setCode}
+                            style={{
+                              padding: 14,
+                              color: colors.text,
+                              backgroundColor: colors.input,
+                              borderRadius: 12,
+                            }}
+                          />
+                        </>
+                      )}
+                      {collectCOD && (
+                        <View
+                          style={{
+                            flexDirection: "row",
+                            gap: 12,
+                            alignItems: "center",
+                          }}
+                        >
+                          <Switch
+                            accessibilityLabel="Cash collected for this refill"
+                            value={cashCollected}
+                            onValueChange={setCashCollected}
+                          />
+                          <Copy>
+                            I actually collected ₦
+                            {(Number(order.total_kobo) / 100).toLocaleString()}{" "}
+                            in cash for this order. Finance reconciliation is
+                            pending.
+                          </Copy>
+                        </View>
+                      )}
                       <View
                         style={{
                           flexDirection: "row",
@@ -1173,21 +1207,25 @@ export default function DriverWorkspace({
                         </FieldCaption>
                       </View>
                       <Button
-                        label="Complete Delivery"
+                        label={refill ? "Complete Refill" : "Complete Delivery"}
                         disabled={
                           busy ||
                           !handover ||
-                          !/^\d{6}$/.test(code) ||
+                          (!refill && !/^\d{6}$/.test(code)) ||
+                          (collectCOD && !cashCollected) ||
                           !["wallet", "card", "cash_on_delivery"].includes(
                             order.payment_method,
                           ) ||
-                          order.payment_status !== "verified"
+                          (!collectCOD && order.payment_status !== "verified")
                         }
                         onPress={() =>
                           run("driver.complete", {
                             orderId: order.id,
                             version: order.tracking_version,
-                            code,
+                            ...(refill ? {} : { code }),
+                            ...(collectCOD
+                              ? { collectedKobo: Number(order.total_kobo) }
+                              : {}),
                             handover: true,
                           })
                         }
@@ -1483,6 +1521,7 @@ export default function DriverWorkspace({
             showSettings={page === "profile" && !selected && !historyRow}
             onReview={open}
             onRefresh={refresh}
+            selectedOrderId={selected}
           />
           {!revoked && ((queue ?? 0) > 0 || (legacy ?? 0) > 0) && (
             <Card>

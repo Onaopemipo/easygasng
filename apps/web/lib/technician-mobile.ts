@@ -57,7 +57,7 @@ export async function technicianSummary(tx: SQL, user: Actor) {
       (
         await tx.query(
           source +
-            " SELECT id,reference,snapshot->>'name' AS service,status,assignment_response,work_phase,address,starts_at,ends_at FROM owned WHERE status NOT IN ('completed','failed','cancelled') AND assignment_response<>'declined' ORDER BY CASE WHEN status IN ('en_route','in_progress','awaiting_customer_approval','awaiting_acknowledgement') THEN 0 ELSE 1 END,starts_at,id LIMIT 1",
+            " SELECT id,technician_id,branch_id,reference,snapshot->>'name' AS service,status,assignment_response,work_phase,address,starts_at,ends_at FROM owned WHERE status NOT IN ('completed','failed','cancelled') AND assignment_response<>'declined' ORDER BY CASE WHEN status IN ('en_route','in_progress','awaiting_customer_approval','awaiting_acknowledgement') THEN 0 ELSE 1 END,starts_at,id LIMIT 1",
           [user.id, user.branch_id],
         )
       ).rows[0] ?? null,
@@ -71,7 +71,7 @@ export async function technicianSummary(tx: SQL, user: Actor) {
       rows: (
         await tx.query(
           source +
-            " SELECT id,reference,snapshot->>'name' AS service,status,assignment_response,work_phase,address,starts_at,ends_at FROM owned WHERE (starts_at AT TIME ZONE 'Africa/Lagos')::date=(now() AT TIME ZONE 'Africa/Lagos')::date AND status NOT IN ('cancelled','failed') ORDER BY starts_at,id LIMIT 5",
+            " SELECT id,technician_id,branch_id,reference,snapshot->>'name' AS service,status,assignment_response,work_phase,address,starts_at,ends_at FROM owned WHERE (starts_at AT TIME ZONE 'Africa/Lagos')::date=(now() AT TIME ZONE 'Africa/Lagos')::date AND status NOT IN ('cancelled','failed') ORDER BY starts_at,id LIMIT 5",
           [user.id, user.branch_id],
         )
       ).rows,
@@ -145,7 +145,7 @@ export async function technicianJobs(tx: SQL, user: Actor, input: unknown) {
   const rows = (
     await tx.query(
       source +
-        " SELECT id,reference,snapshot->>'name' AS service,status,assignment_response,work_phase,address,starts_at,ends_at,history_at FROM owned" +
+        " SELECT id,technician_id,branch_id,reference,snapshot->>'name' AS service,status,assignment_response,work_phase,address,starts_at,ends_at,history_at FROM owned" +
         match +
         " ORDER BY CASE WHEN $4 IN ('active','upcoming','assigned','in_progress') THEN starts_at END ASC NULLS LAST, CASE WHEN $4 IN ('past','completed') THEN history_at ELSE starts_at END DESC NULLS LAST,id LIMIT 20 OFFSET $9",
       [...p, (d.page - 1) * 20],

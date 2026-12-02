@@ -171,7 +171,7 @@ export async function phoneActivation(
       userId: a.customer_id,
       channel,
       purpose: "otp",
-      body: `Your EasyGas verification code is ${code}. Valid for 5 minutes. Do not share it with staff.`,
+      body: channel === "whatsapp" ? code : `Your EasyGas verification code is ${code}. Valid for 5 minutes. Do not share it with staff.`,
       dedupe: `otp:${a.id}:${id()}`,
       template: process.env.META_OTP_TEMPLATE,
       expiresAt: expiry,

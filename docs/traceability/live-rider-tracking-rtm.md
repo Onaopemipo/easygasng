@@ -1,5 +1,9 @@
 # Live rider tracking traceability
 
+Later29November2026 repair: daily defects noted below are fixed in source and simulator foreground acceptance; original physical/server-lease holds remain. See the [repair report](../daily-driver-location-fix-20261129/README.md).
+
+29November2026 audit: LRT-002/G02 is now **DEFECTIVE** in the simplified daily flow. All original scenarios, gates and production holds remain. See the [current audit](../driver-location-test-20261129/README.md).
+
 Production NO-GO. Scope covers Steps 3–6. See the [audit](../live-rider-tracking/00-audit-and-gap-map.md), [test results](../live-rider-tracking/06-test-results.md) and [machine-readable matrix](live-rider-tracking-rtm.json).
 
 ## Requirements
@@ -7,7 +11,7 @@ Production NO-GO. Scope covers Steps 3–6. See the [audit](../live-rider-tracki
 | ID | Requirement | Gate | Status | Outstanding |
 | --- | --- | --- | --- | --- |
 | LRT-001 | Audit repository, baseline, providers and scope | LRT-G01 | PARTIAL | Verify installed native SDK and cloud-side configuration. |
-| LRT-002 | Consented capture lifecycle and withdrawal | LRT-G02 | PARTIAL | Physical permission/lifecycle, and independent server capture lease. |
+| LRT-002 | Consented capture lifecycle and withdrawal | LRT-G02 | PARTIAL | Daily defects repaired and actual simulator foreground/office journey passes; physical/signed background and independent server capture lease remain. |
 | LRT-003 | GPS input integrity, timestamp and replay | LRT-G03 | PARTIAL | Establish server-issued capture lease and field acceptance. |
 | LRT-004 | Encrypted offline recovery | LRT-G04 | PARTIAL | Signed real-device loss, storage failure, replay and permission tests. |
 | LRT-005 | Scoped fleet read and per-user denial | LRT-G05 | VERIFIED_COMPLETE | No outstanding scope for this read contract. |
@@ -57,7 +61,7 @@ Production NO-GO. Scope covers Steps 3–6. See the [audit](../live-rider-tracki
 | ID | Gate | Status | Evidence or gap |
 | --- | --- | --- | --- |
 | LRT-G01 | Baseline audit | PARTIAL | Repository, configuration and prior regression inspected; external provider restrictions are unverified. |
-| LRT-G02 | Consent and lifecycle | PARTIAL | Server withdrawal is tested; device lifecycle acceptance remains open. |
+| LRT-G02 | Consent and lifecycle | PARTIAL | Current daily consent/lifecycle repair passes simulator acceptance; physical/server-lease scope remains. |
 | LRT-G03 | GPS integrity | PARTIAL | Validated input, replay, implausible jumps and publication tested; independent server lease remains open. |
 | LRT-G04 | Offline queue | PARTIAL | Automated encrypted replay evidence; physical reconnect acceptance pending. |
 | LRT-G05 | Backend branch and role scope | VERIFIED_COMPLETE | LRT-T007 passes. |

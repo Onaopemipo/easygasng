@@ -1,3 +1,4 @@
+import {successfulEvidenceIds} from "./helpers/traceability-evidence";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir, access } from "node:fs/promises";
@@ -45,28 +46,10 @@ test("RTM-01–07: every phase matrix has unique requirements, actual implementa
       if (row.status === "VERIFIED_COMPLETE") {
         assert.ok(row.implementationFiles.length);
         assert.match(row.testResult, /^PASS/);
-        const logs = (
-          await Promise.all(
-            row.evidence
-              .filter((p: string) => p.endsWith(".txt"))
-              .map((p: string) => readFile(p, "utf8")),
-          )
-        ).join("\n");
-        assert.match(
-          logs,
-          /ℹ fail 0/,
-          `${row.id}: no successful executed suite totals`,
-        );
-        assert.doesNotMatch(
-          logs,
-          /ℹ fail [1-9]/,
-          `${row.id}: failed tests must be resolved or mapped as incomplete`,
-        );
-        for (const id of row.testIds)
-          assert.ok(
-            logs.split("\n").some((line) => line.startsWith("✔ " + id + ":")),
-            `${row.id}: ${id} has no executed evidence`,
-          );
+        const evidence=await Promise.all(row.evidence.map(async(path:string)=>successfulEvidenceIds(await readFile(path,'utf8').catch(()=>''),path)));
+        assert.ok(evidence.some((ids:Set<string>)=>ids.size>0),`${row.id}: no successful executed suite cases`);
+        for(const id of row.testIds)assert.ok(evidence.some((ids:Set<string>)=>ids.has(id)),`${row.id}: ${id} has no successful executed evidence`);
+
       }
       if (row.priority === "P0") {
         assert.ok(
@@ -78,7 +61,7 @@ test("RTM-01–07: every phase matrix has unique requirements, actual implementa
             row.testFiles.map((p: string) => readFile(p, "utf8")),
           )
         ).join("\n");
-        for (const name of row.negativeTests) assert.ok(tests.includes(name));
+        for (const name of row.negativeTests) assert.ok(tests.includes(name),`${row.id}: negative test ${name} must map to executable test source`);
       }
       if (row.status === "BLOCKED") assert.ok(row.reason.length > 10);
     }

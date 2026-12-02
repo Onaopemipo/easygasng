@@ -1,3 +1,4 @@
+import {refundMethodNotice,refundMethodConsent} from "../../packages/business-rules/src/refund-method";
 import { useRemote } from "./CustomerUI";
 import {
   NextIntro,
@@ -1614,7 +1615,7 @@ export function Appointment({
                 name: "acceptWalletCredit",
                 required: true,
                 label:
-                  "I accept restricted purchase credit for an approved refund",
+                  refundMethodConsent,
                 type: "checkbox",
               },
               { name: "reason", label: "Refund reason" },

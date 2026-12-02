@@ -1,3 +1,6 @@
+import { processProviderRefunds } from "../apps/web/lib/payments/refunds";
+import { paystackRefundRuntime } from "../apps/web/lib/payments/refund-provider";
+import { followUpDailyFulfilment } from "../apps/web/lib/daily-fulfilment";
 import { escalateSupportSla } from "../apps/web/lib/support-desk";
 import { paystackRuntime } from "../apps/web/lib/payments/runtime";
 import { processPaystackInbox } from "../apps/web/lib/payments/webhooks";
@@ -40,6 +43,7 @@ for (const signal of ["SIGTERM", "SIGINT"] as const)
 try {
   do {
     try {
+      if (process.env.EASYGAS_PAYSTACK_REFUNDS_ENABLED === "true") await processProviderRefunds(db,paystackRefundRuntime());
       if (process.env.EASYGAS_PAYSTACK_ENABLED === "true")
         await processPaystackInbox(db, paystackRuntime());
       const operator = await one(
@@ -57,6 +61,7 @@ try {
       console.log(
         JSON.stringify({ job: result.id, status: "completed", ...result }),
       );
+      for (const branch of (await db.query("SELECT id FROM branches WHERE active")).rows) await db.transaction(tx => followUpDailyFulfilment(tx, { ...operator, session_id: "operator-maintenance", verified_at: null } as Actor, { branch: branch.id }));
       await db.transaction((tx) => escalateSupportSla(tx, { ...operator, session_id: "operator-maintenance", verified_at: null } as Actor));
       await db.transaction((tx) =>
         escalateUnacknowledgedDispatch(tx, {

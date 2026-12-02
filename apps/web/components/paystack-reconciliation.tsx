@@ -1,8 +1,10 @@
 "use client";
+import {gasMoney as money} from "../../../packages/business-rules/src/gas-pricing";
+import PaymentSettlementReview from "./payment-settlement-review";
 import { RecordPages, WorkspaceDialog } from "./compact-workspace";
 import { FieldCaption } from "./field-caption";
 import { useEffect, useRef, useState } from "react";
-import { api, Loading, money, Notice } from "./ui";
+import { api, Loading, Notice } from "./ui";
 export default function PaystackReconciliation() {
   const [from, setFrom] = useState(() =>
       new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10),
@@ -13,21 +15,23 @@ export default function PaystackReconciliation() {
     [purpose, setPurpose] = useState(""),
     [report, setReport] = useState<any>(null),
     [error, setError] = useState(""),
-    [busy, setBusy] = useState(true);
+    [busy, setBusy] = useState(true),
+    [pageCursors,setPageCursors]=useState<(string|undefined)[]>([undefined]);
   const generation = useRef(0);
-  function invalidate() { generation.current++; setReport(null); setError(""); setBusy(false); }
-  async function load() {
+  function invalidate() { generation.current++; setReport(null); setError(""); setBusy(false); setPageCursors([undefined]); }
+  async function load(after?:string) {
     const current = ++generation.current;
     setBusy(true);
     setReport(null);
     setError("");
     try {
-      const result = await api("finance.paystack", {
+      const result = await api("finance.paystack?"+new URLSearchParams({
           from: from + "T00:00:00Z",
           to: to + "T00:00:00Z",
           ...(purpose ? { purpose } : {}),
-          limit: 200,
-        });
+          limit: "200",
+          ...(after?{after}:{}),
+        }));
       if (current === generation.current) setReport(result);
     } catch (e: any) {
       if (current === generation.current) setError(e.message);
@@ -43,7 +47,7 @@ export default function PaystackReconciliation() {
     const cell = (v: unknown) =>
       '"' +
       String(v ?? "")
-        .replace(/^[=+@-]/, "'$&")
+        .replace(/^([\s]*[=+@-])/, "'$&")
         .replaceAll('"', '""') +
       '"';
     const fields = [
@@ -80,7 +84,7 @@ export default function PaystackReconciliation() {
         className="business-filters"
         onSubmit={(e) => {
           e.preventDefault();
-          load();
+          setPageCursors([undefined]);load();
         }}
       >
         <label>
@@ -105,6 +109,7 @@ export default function PaystackReconciliation() {
           <FieldCaption required={false}>Purpose</FieldCaption>
           <select value={purpose} onChange={(e) => { setPurpose(e.target.value); invalidate(); }}>
             <option value="">All purposes</option>
+            <option value="order">Order</option>
             <option value="invoice">Invoice</option>
             <option value="service">Service</option>
             <option value="wallet">Wallet funding</option>
@@ -147,8 +152,8 @@ export default function PaystackReconciliation() {
           </p>
           <p>
             {report.count} collection(s) in scope. Showing {report.rows.length}
-            {report.truncated
-              ? "; narrow the date window to review remaining records."
+            {report.hasMore
+              ? "; more collections are available on the next page."
               : "."}
           </p>
           <button
@@ -159,6 +164,11 @@ export default function PaystackReconciliation() {
           >
             Export loaded collections CSV (kobo)
           </button>
+          <div className="compact-actions">
+          <button type="button" className="button secondary" disabled={busy||pageCursors.length===1} onClick={()=>{const next=pageCursors.slice(0,-1);setPageCursors(next);load(next.at(-1));}}>Newer collections</button>
+          <button type="button" className="button secondary" disabled={busy||!report.hasMore} onClick={()=>{setPageCursors(prev=>[...prev,report.nextCursor]);load(report.nextCursor);}}>Earlier collections</button>
+          <WorkspaceDialog title="Compare a payout" trigger="Compare a payout"><PaymentSettlementReview rows={report.rows} branches={report.branches??[]}/></WorkspaceDialog>
+          </div>
           <RecordPages key={`${from}:${to}:${purpose}:${report.rows[0]?.id}`} rows={report.rows}>{visible => <div className="table-scroll">
             <table>
               <thead>

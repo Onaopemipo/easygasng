@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -12,7 +13,7 @@ test("TC-SOURCE: six reviewed continuations retain historical hashes, with nativ
   );
   for (const [file, hash] of Object.entries(r.baseline)) {
     assert.equal(
-      await reviewedDispatchTripSourceHash(file, hash),
+      await reviewedCurrentSourceHash(file, await reviewedDispatchTripSourceHash(file, hash)),
       createHash("sha256")
         .update(await fs.readFile(file))
         .digest("hex"),

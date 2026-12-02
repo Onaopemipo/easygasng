@@ -1,3 +1,4 @@
+import {reviewedSaasPolishSourceHash} from "./reviewed-saas-polish-source.mjs";
 import {reviewedAuthenticationSourceHash} from "./reviewed-authentication-source.mjs";
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -9,5 +10,5 @@ export async function reviewedAdminLoadingSourceHash(file, incoming) {
   if (!review.files[file]) return /^[a-f0-9]{64}$/.test(incoming) ? reviewedAuthenticationSourceHash(file, incoming) : incoming;
   assert.equal(incoming, review.baseline[file], file + ' admin loading historical baseline');
   assert.equal(createHash('sha256').update(execFileSync('git', ['show', review.baseCommit + ':' + file], { maxBuffer: 32 * 1024 * 1024 })).digest('hex'), incoming, file + ' retained committed admin loading baseline');
-  return reviewedAuthenticationSourceHash(file, review.files[file]);
+  return reviewedSaasPolishSourceHash(file, await reviewedAuthenticationSourceHash(file, review.files[file]));
 }

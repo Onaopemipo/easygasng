@@ -1,4 +1,8 @@
 "use client";
+import {refundMethodNotice,refundMethodConsent} from "../../../packages/business-rules/src/refund-method";
+import {clearSearchSelection} from "./search-selection";
+import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
+
 import { DialogDraft, RecordPages, WorkspaceDialog } from "./compact-workspace";
 import {
   ServiceRequestLauncher,
@@ -68,6 +72,7 @@ type Field = {
 };
 export function ServiceForm({
   title,
+  action = "",
   fields,
   send,
   done,
@@ -80,6 +85,7 @@ export function ServiceForm({
   bookingAreas,
 }: {
   title: string;
+  action?: string;
   fields: Field[];
   send: (v: any) => Promise<any>;
   done?: () => void;
@@ -94,6 +100,8 @@ export function ServiceForm({
   const [reviewValues, setReviewValues] = useState<Record<string, any> | null>(
     null,
   );
+  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : "")])));
+  const fieldRequired = (f: Field) => operationNoteRequired(action, f.name, fieldValues, f.required !== false);
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -156,7 +164,7 @@ export function ServiceForm({
     <form
       className="surface workflow-form service-form product-form"
       data-unsaved={dirty ? "true" : undefined}
-      onChange={() => setDirty(true)}
+      onChange={(e) => { const target = e.target as HTMLInputElement; setFieldValues(v => ({...v, [target.name]: target.type === "checkbox" ? target.checked : target.value})); setDirty(true); }}
       onSubmit={save}
     >
       <h3>{title}</h3>
@@ -204,7 +212,7 @@ export function ServiceForm({
                   required={
                     f.type === "checkbox"
                       ? f.needsConsent === true
-                      : f.required !== false
+                      : fieldRequired(f)
                   }
                 >
                   {f.label}
@@ -214,7 +222,7 @@ export function ServiceForm({
                 <select
                   name={f.name}
                   defaultValue={f.value ?? ""}
-                  required={f.required !== false}
+                  required={fieldRequired(f)}
                 >
                   <option value="">Choose…</option>
                   {f.options.map((o) => (
@@ -227,7 +235,7 @@ export function ServiceForm({
                 <textarea
                   name={f.name}
                   defaultValue={f.value ?? ""}
-                  required={f.required !== false}
+                  required={fieldRequired(f)}
                   maxLength={2000}
                 />
               ) : (
@@ -244,7 +252,7 @@ export function ServiceForm({
                   defaultChecked={
                     f.type === "checkbox" ? Boolean(f.value) : undefined
                   }
-                  required={f.type !== "checkbox" && f.required !== false}
+                  required={f.type !== "checkbox" && fieldRequired(f)}
                   min={f.type === "number" ? 0 : undefined}
                   maxLength={2000}
                 />
@@ -426,7 +434,7 @@ export default function ProfessionalServices({
     );
   }
   if (staff && !technician && !publicPage && ["catalogue", "bookings", "quotations"].includes(mode))
-    return <StaffServiceWorkspace mode={mode} user={user} catalogue={workspace?.services ?? catalogue} bookings={bookings} manager={Boolean(manager)} reload={reload} revision={version} />;
+    return <StaffServiceWorkspace mode={mode} user={user} catalogue={workspace?.services ?? catalogue} bookings={bookings} manager={Boolean(manager)} reload={reload} revision={version} searchTarget={search.get("serviceId") ?? ""} searchBranch={search.get("branchId") ?? ""} />;
   return (
     <div className="service-workspace product-workspace">
       <div className="page-heading">
@@ -559,7 +567,7 @@ export default function ProfessionalServices({
           {manager && workspace && (
             <>
               <h2>Business-managed service catalogue</h2>
-              <Notice message="Draft services are not bookable. Configuration requires independent owner approval; safety checklists require an owner and a currently qualified safety reviewer." />
+              <Notice message="Draft services are not bookable. One Admin approval is final for service settings and checklists. Actual work still needs valid qualifications, evidence and customer consent." />
               {workspace.services.map((s: any) => (
                 <ServiceEditor
                   key={s.id + ":" + version}
@@ -631,6 +639,8 @@ export function StaffServiceWorkspace({
   manager,
   reload,
   revision,
+  searchTarget,
+  searchBranch,
 }: {
   mode: string;
   user: any;
@@ -639,10 +649,14 @@ export function StaffServiceWorkspace({
   manager: boolean;
   reload: () => void;
   revision: number;
+  searchTarget?: string;
+  searchBranch?: string;
 }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const targetService=searchTarget ?? null;
+  useEffect(()=>{setSelectedId(targetService);},[targetService]);
   const isCatalogue = mode === "catalogue";
   const source = isCatalogue
     ? catalogue
@@ -667,7 +681,7 @@ export function StaffServiceWorkspace({
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
-  const selected = source.find((r) => r.id === selectedId);
+  const selected = source.find((r) => r.id === selectedId && (!searchTarget || !searchBranch || r.branch_id === searchBranch));
   const states = isCatalogue
     ? ["active", "draft"]
     : [...new Set(source.map((r) => r.status))];
@@ -851,13 +865,13 @@ export function StaffServiceWorkspace({
         <Modal
           className="compact-dialog"
           title={isCatalogue ? selected.name : selected.reference}
-          onClose={() => setSelectedId(null)}
+          onClose={() => {setSelectedId(null);clearSearchSelection("serviceId");}}
         >
-          <DialogDraft key={`${selected.id}:${revision}`}>
+          <DialogDraft key={`${selected.id}:${selected.branch_id}:${revision}`}>
           {isCatalogue ? (
             manager ? (
               <ServiceEditor
-                key={`${selected.id}:${revision}`}
+                key={`${selected.id}:${selected.branch_id}:${revision}`}
                 service={selected}
                 done={reload}
                 expanded
@@ -2180,19 +2194,15 @@ export function BookingCard({
             <details>
               <summary>Recover stopped-work material custody</summary>
               <p>
-                Record actual counts only. Owner and finance approval is
-                required. Recovery never authorises further work or changes
+                Record actual counts only. One Admin approval is final. Recovery never authorises further work or changes
                 customer charges.
               </p>
-              {(user.role === "finance"
-                ? ["request", "execute"]
-                : ["execute"]
-              ).map((step) => (
+              {["request", "execute"].map((step) => (
                 <ServiceForm
                   key={step}
                   title={
                     step === "request"
-                      ? "Request independent material recovery review"
+                      ? "Request material recovery review"
                       : "Execute approved material recovery"
                   }
                   fields={[
@@ -2272,7 +2282,7 @@ export function BookingCard({
             <p>
               Arrival permits assessment only. Current work phase:{" "}
               {b.work_phase}. Successful work requires consented evidence,
-              independent quotation approval, customer acceptance and verified
+              quotation approval, customer acceptance and verified
               payment.
             </p>
             <ServiceForm
@@ -2288,7 +2298,7 @@ export function BookingCard({
             />
             {q && (
               <ServiceForm
-                title="Submit latest quote for independent business approval"
+                title="Submit latest quote for business approval"
                 fields={[{ name: "reason", label: "Scope and review reason" }]}
                 done={done}
                 send={(v) =>
@@ -2367,7 +2377,7 @@ export function BookingCard({
             separately approved, customer-agreed settlement can establish
             reviewed charges.
           </p>
-          {user.role === "manager" && (
+          {["owner", "manager"].includes(user.role) && (
             <ServiceForm
               title="Propose an exception settlement"
               fields={[
@@ -2412,6 +2422,7 @@ export function BookingCard({
               {customer && i === 0 && s.accepted === null && (
                 <ServiceForm
                   title="Review this exact settlement"
+        action="booking.settlement.consent"
                   fields={[
                     {
                       name: "accepted",
@@ -2490,6 +2501,7 @@ export function BookingCard({
           {customer && b.status === "awaiting_acknowledgement" && (
             <ServiceForm
               title="Acknowledge your service report"
+              action="booking.acknowledge"
               fields={[
                 {
                   name: "accepted",
@@ -2532,7 +2544,7 @@ export function BookingCard({
             }
           />
         )}
-      {tech && !user.technician_service_only && b.billing.dueKobo > 0 && (
+      {(user.role === "owner" || (tech && !user.technician_service_only)) && b.billing.dueKobo > 0 && (
         <ServiceForm
           title="Record cash actually collected"
           fields={[
@@ -2590,7 +2602,7 @@ export function BookingCard({
                 name: "acceptWalletCredit",
                 needsConsent: true,
                 label:
-                  "I accept restricted EasyGas purchase credit for an approved refund",
+                  refundMethodConsent,
                 type: "checkbox",
               },
               { name: "reason", label: "Refund reason" },
@@ -2663,6 +2675,7 @@ function Reschedule({ b, done }: { b: any; done: () => void }) {
     return (
       <ServiceForm
         title="Change preferred visit time"
+        action="booking.reschedule"
         fields={[
           {
             name: "preferredStart",
@@ -2685,6 +2698,7 @@ function Reschedule({ b, done }: { b: any; done: () => void }) {
   return slots.length ? (
     <ServiceForm
       title="Reschedule with an available technician"
+        action="booking.reschedule"
       fields={[
         {
           name: "slotId",

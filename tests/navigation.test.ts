@@ -17,15 +17,15 @@ import { id, hashPassword, issueSession } from "../apps/web/lib/auth";
 import { dispatch } from "../apps/web/lib/service";
 import { one } from "../apps/web/lib/db";
 const password = "Services-fixture-only-123!";
-test("RM-01–05,12,13: all 30 routes, exact groups/order, unique IDs and safe nested active matching", async () => {
+test("RM-01–05,12,13: all 31 routes, exact groups/order, unique IDs and safe nested active matching", async () => {
   assert.equal(adminNavigation.length, 7);
   assert.deepEqual(
     adminNavigation.map((g) => g.items.length),
-    [1, 4, 4, 6, 4, 3, 8],
+    [1, 4, 4, 7, 4, 3, 8],
   );
-  assert.equal(navigationItems.length, 30);
-  assert.equal(new Set(navigationItems.map((i) => i.id)).size, 30);
-  assert.equal(new Set(navigationItems.map((i) => i.href)).size, 30);
+  assert.equal(navigationItems.length, 31);
+  assert.equal(new Set(navigationItems.map((i) => i.id)).size, 31);
+  assert.equal(new Set(navigationItems.map((i) => i.href)).size, 31);
   assert.deepEqual(
     adminNavigation.map((g) => g.label),
     [
@@ -49,6 +49,7 @@ test("RM-01–05,12,13: all 30 routes, exact groups/order, unique IDs and safe n
     "cylinders",
     "bundles",
     "deliveries",
+    "vehicles",
     "bookings",
     "services",
     "technicians",
@@ -114,7 +115,7 @@ test("RM-06,08,09: mode-independent role visibility preserves dedicated assignme
   }
   assert.equal(
     roleNavigation("owner", "lagos").flatMap((g) => g.items).length,
-    30,
+    31,
   );
   assert.deepEqual(
     roleNavigation("driver", "lagos")
@@ -176,7 +177,7 @@ test("RM-07,10,11: fresh authentication, branch scope, counter aggregates and ro
       /authenticated workspace/,
     );
     const owner = await f.call("owner", "navigation");
-    assert.equal(owner.allowed.length, 30);
+    assert.equal(owner.allowed.length, 31);
     assert.ok(owner.generatedAt);
     assert.equal(owner.user.id, f.actors.owner.id);
     const tech = await f.call("technician", "navigation");
@@ -273,16 +274,12 @@ test("RM-07,10,11: fresh authentication, branch scope, counter aggregates and ro
     await f.db.close?.();
   }
 });
-test("approval badge agrees with independent eligibility, excludes requester, recipient, expired and already-decided requests", async () => {
+test("approval badge includes Admin own pending requests; staff requester/recipient, expiry and duplicate exclusions remain", async () => {
   const f = await fixture();
   try {
-    const request = await f.call("owner", "staff.access.request", {
-      userId: f.actors.technician.id,
-      role: "finance",
-      branchId: "lagos",
-      reason: "Synthetic access request for badge verification",
-    });
-    assert.equal((await f.call("owner", "navigation")).counters.approvals, 0);
+    const request=await f.call("owner","setting.propose",{key:"security.permissions",scope:"lagos",version:1,value:{userId:f.actors.technician.id,role:"finance",branchId:"lagos"},reason:"Synthetic legacy pending badge request",draft:true});
+    await f.db.query("UPDATE change_requests SET status='pending_approval' WHERE id=$1",[request.id]);
+    assert.equal((await f.call("owner", "navigation")).counters.approvals, 1);
     assert.equal((await f.call("finance", "navigation")).counters.approvals, 1);
     const visible = await f.call("finance", "approvals");
     assert.equal(visible.filter((r: any) => r.can_approve).length, 1);
@@ -393,7 +390,9 @@ test("bounded delegation is included in approval counters only while independent
       version: setting!.version,
       value: true,
       reason: "Synthetic delegated navigation decision",
+      draft:true,
     });
+    await f.db.query("UPDATE change_requests SET status='pending_approval' WHERE id=$1",[request.id]);
     const grant = id();
     await f.db.query(
       "INSERT INTO approval_delegations(id,grantor_id,delegate_id,setting_key,scope,status,reason,starts_at,expires_at,reviewed_by) VALUES($1,$2,$3,'publish.hose','lagos','approved','Synthetic independently reviewed grant',now()-interval '1 minute',now()+interval '1 day',$4)",

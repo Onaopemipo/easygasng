@@ -1,0 +1,35 @@
+{
+  "mode": "candidate",
+  "base": "https://easygas-client-demo-3o2waorg8-onaopemipos-projects.vercel.app",
+  "checks": [
+    {
+      "id": "COD-H-STATE",
+      "status": "PASS",
+      "detail": "Canonical Admin setting and public catalogue keep COD off(v3);checkout omits cash and Admin retains proposal authority."
+    },
+    {
+      "id": "COD-H-GUARDS",
+      "status": "PASS",
+      "detail": "Unauthenticated checkout reads and unauthorised manager policy writes remain denied;COD is never enabled during hosted checks."
+    },
+    {
+      "id": "COD-H-PRESERVE",
+      "status": "PASS",
+      "detail": "All branch setting values/versions unchanged across read and denied-write checks;no order,stock,payment or custody action submitted."
+    }
+  ],
+  "businessWrites": 0,
+  "status": "PASS",
+  "policy": {
+    "scope": "lagos",
+    "value": false,
+    "version": 3,
+    "adminCanPropose": true,
+    "checkoutMethods": [
+      "card",
+      "wallet"
+    ]
+  },
+  "ownSessionsRevoked": true,
+  "finishedAt": "2026-11-26T03:38:31.192Z"
+}

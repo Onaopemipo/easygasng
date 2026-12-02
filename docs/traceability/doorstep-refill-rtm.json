@@ -1,0 +1,468 @@
+{
+  "phase": "Correct doorstep bulk refill business workflow",
+  "date": "2026-11-25",
+  "requirements": [
+    {
+      "id": "DRF-01",
+      "requirement": "Use customer call/order, driver/tanker assignment, doorstep dispensing, photo and completion as the canonical bulk refill workflow",
+      "priority": "P1",
+      "scope": "User correction25 November2026: customer-owned cylinders are filled at doorstep from vehicle tank; business does not register or inspect them. Separate cylinder product/inventory histories remain.",
+      "uiReference": "User clarification: phone order\u2192driver with vehicle gas tank\u2192fill requested amount\u2192photo evidence\u2192complete",
+      "route": "/admin/orders, /admin/deliveries, /driver and native Driver workspace",
+      "implementationFiles": [
+        "apps/web/lib/operations.ts",
+        "apps/web/lib/driver-workspace.ts",
+        "apps/web/components/driver-delivery-controls.tsx",
+        "apps/mobile/DriverWorkspace.tsx"
+      ],
+      "dataSource": "Canonical orders/order_gas_lines, driver trips, bulk LPG allocations/load/meter/events, delivery attempts/private photos and payment/cash ledgers",
+      "securityControl": "Assigned driver/branch and active trip, genuine acknowledged mass/metrology, current private photo, strict/idempotent writes; independent finance after actual COD; no fabricated cylinder records",
+      "testFiles": [
+        "tests/doorstep-refill.test.ts"
+      ],
+      "testIds": [
+        "DRF-JOURNEY",
+        "DRF-EXTRA"
+      ],
+      "negativeTests": [
+        "DRF-NEG: wrong roles, partial or excess mass, missing/stale proof, revoked COD and unverified prepaid cannot complete or consume gas"
+      ],
+      "evidence": [
+        "docs/doorstep-refill/evidence/full-suite.txt",
+        "docs/doorstep-refill/evidence/final-copy-regression.txt",
+        "docs/doorstep-refill/evidence/postgres-stock-race.txt",
+        "docs/doorstep-refill/evidence/driver-component.txt",
+        "docs/doorstep-refill/evidence/build.txt",
+        "docs/doorstep-refill/evidence/typecheck.txt",
+        "docs/doorstep-refill/evidence/candidate-hosted.txt",
+        "docs/doorstep-refill/evidence/stable-final-hosted.txt",
+        "docs/doorstep-refill/evidence/remote-source-verification.json",
+        "docs/doorstep-refill/evidence/release-verification.json",
+        "docs/doorstep-refill/evidence/live-dispatch.jpg"
+      ],
+      "acceptanceGate": "DRF-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Canonical customer order\u2192driver/tanker\u2192actual doorstep mass\u2192fresh photo\u2192completion passes connected COD and same-visit tests. Corrected web/backend published to existing demo.",
+      "testResult": "PASS \u20141311/1311 full regressions,0failed,0skipped before final help-copy edit;15/15 targeted checks plus build/types after it; PostgreSQL concurrency and hosted checks pass. Device acceptance is not claimed.",
+      "outstandingWork": "None for this bounded software/web-demo requirement. Wider physical operations, live providers, production NO-GO and native/device holds remain separate."
+    },
+    {
+      "id": "DRF-02",
+      "requirement": "Remove customer-cylinder registration, serial and pre-dispatch inspection/fill-allowance prerequisites for bulk refills, preserving historical records and separately sold cylinder stock",
+      "priority": "P1",
+      "scope": "User correction25 November2026: customer-owned cylinders are filled at doorstep from vehicle tank; business does not register or inspect them. Separate cylinder product/inventory histories remain.",
+      "uiReference": "User clarification: phone order\u2192driver with vehicle gas tank\u2192fill requested amount\u2192photo evidence\u2192complete",
+      "route": "/admin/orders, /admin/deliveries, /driver and native Driver workspace",
+      "implementationFiles": [
+        "apps/web/lib/gas-delivery.ts",
+        "apps/web/lib/dispatch-centre.ts",
+        "apps/web/components/admin-order-details.tsx",
+        "apps/web/components/gas-delivery-admin.tsx"
+      ],
+      "dataSource": "Canonical orders/order_gas_lines, driver trips, bulk LPG allocations/load/meter/events, delivery attempts/private photos and payment/cash ledgers",
+      "securityControl": "Assigned driver/branch and active trip, genuine acknowledged mass/metrology, current private photo, strict/idempotent writes; independent finance after actual COD; no fabricated cylinder records",
+      "testFiles": [
+        "tests/doorstep-refill.test.ts",
+        "tests/driver-lpg-workflow.test.ts",
+        "tests/same-visit-orders.test.ts"
+      ],
+      "testIds": [
+        "DRF-JOURNEY",
+        "DLPG-04",
+        "VISIT-SERIAL"
+      ],
+      "negativeTests": [
+        "DRF-NEG: wrong roles, partial or excess mass, missing/stale proof, revoked COD and unverified prepaid cannot complete or consume gas"
+      ],
+      "evidence": [
+        "docs/doorstep-refill/evidence/full-suite.txt",
+        "docs/doorstep-refill/evidence/final-copy-regression.txt",
+        "docs/doorstep-refill/evidence/postgres-stock-race.txt",
+        "docs/doorstep-refill/evidence/driver-component.txt",
+        "docs/doorstep-refill/evidence/build.txt",
+        "docs/doorstep-refill/evidence/typecheck.txt",
+        "docs/doorstep-refill/evidence/candidate-hosted.txt",
+        "docs/doorstep-refill/evidence/stable-final-hosted.txt",
+        "docs/doorstep-refill/evidence/remote-source-verification.json",
+        "docs/doorstep-refill/evidence/release-verification.json",
+        "docs/doorstep-refill/evidence/live-dispatch.jpg"
+      ],
+      "acceptanceGate": "DRF-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "No new customer-cylinder rows or inspections required; actual live order no longer offers Inspect6kg. Historical customer records remain; separately sold empty-cylinder serial controls still pass.",
+      "testResult": "PASS \u20141311/1311 full regressions,0failed,0skipped before final help-copy edit;15/15 targeted checks plus build/types after it; PostgreSQL concurrency and hosted checks pass. Device acceptance is not claimed.",
+      "outstandingWork": "None for this bounded software/web-demo requirement. Wider physical operations, live providers, production NO-GO and native/device holds remain separate."
+    },
+    {
+      "id": "DRF-03",
+      "requirement": "Retain genuine tank load acknowledgement, assigned trip/driver/branch, current metering, exact requested quantity, stock conservation and trip reconciliation",
+      "priority": "P1",
+      "scope": "User correction25 November2026: customer-owned cylinders are filled at doorstep from vehicle tank; business does not register or inspect them. Separate cylinder product/inventory histories remain.",
+      "uiReference": "User clarification: phone order\u2192driver with vehicle gas tank\u2192fill requested amount\u2192photo evidence\u2192complete",
+      "route": "/admin/orders, /admin/deliveries, /driver and native Driver workspace",
+      "implementationFiles": [
+        "apps/web/lib/tanker-orders.ts",
+        "apps/web/lib/operations.ts",
+        "apps/web/lib/fleet-constraints.ts",
+        "apps/web/lib/order-tracking.ts",
+        "apps/web/lib/bulk-lpg.ts"
+      ],
+      "dataSource": "Canonical orders/order_gas_lines, driver trips, bulk LPG allocations/load/meter/events, delivery attempts/private photos and payment/cash ledgers",
+      "securityControl": "Assigned driver/branch and active trip, genuine acknowledged mass/metrology, current private photo, strict/idempotent writes; independent finance after actual COD; no fabricated cylinder records",
+      "testFiles": [
+        "tests/doorstep-refill.test.ts",
+        "tests/doorstep-refill-postgres.test.ts"
+      ],
+      "testIds": [
+        "DRF-JOURNEY",
+        "DRF-TANK",
+        "DRF-TANK-DEPOT",
+        "DRF-PG"
+      ],
+      "negativeTests": [
+        "DRF-NEG: wrong roles, partial or excess mass, missing/stale proof, revoked COD and unverified prepaid cannot complete or consume gas"
+      ],
+      "evidence": [
+        "docs/doorstep-refill/evidence/full-suite.txt",
+        "docs/doorstep-refill/evidence/final-copy-regression.txt",
+        "docs/doorstep-refill/evidence/postgres-stock-race.txt",
+        "docs/doorstep-refill/evidence/driver-component.txt",
+        "docs/doorstep-refill/evidence/build.txt",
+        "docs/doorstep-refill/evidence/typecheck.txt",
+        "docs/doorstep-refill/evidence/candidate-hosted.txt",
+        "docs/doorstep-refill/evidence/stable-final-hosted.txt",
+        "docs/doorstep-refill/evidence/remote-source-verification.json",
+        "docs/doorstep-refill/evidence/release-verification.json",
+        "docs/doorstep-refill/evidence/live-dispatch.jpg"
+      ],
+      "acceptanceGate": "DRF-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Preloaded tank stock is offered and reserved once, assignment transfers a depot reservation without duplication, competing independent PostgreSQL connections cannot oversell, actual dispensing/return/independent reconciliation gates trip end.",
+      "testResult": "PASS \u20141311/1311 full regressions,0failed,0skipped before final help-copy edit;15/15 targeted checks plus build/types after it; PostgreSQL concurrency and hosted checks pass. Device acceptance is not claimed.",
+      "outstandingWork": "None for this bounded software/web-demo requirement. Wider physical operations, live providers, production NO-GO and native/device holds remain separate."
+    },
+    {
+      "id": "DRF-04",
+      "requirement": "Complete pure gas refills with owned current-visit photo and actual dispense; no customer OTP, no stale/foreign/missing photo or completion replay duplication",
+      "priority": "P1",
+      "scope": "User correction25 November2026: customer-owned cylinders are filled at doorstep from vehicle tank; business does not register or inspect them. Separate cylinder product/inventory histories remain.",
+      "uiReference": "User clarification: phone order\u2192driver with vehicle gas tank\u2192fill requested amount\u2192photo evidence\u2192complete",
+      "route": "/admin/orders, /admin/deliveries, /driver and native Driver workspace",
+      "implementationFiles": [
+        "apps/web/lib/refill-fulfilment.ts",
+        "apps/web/lib/delivery.ts",
+        "apps/web/lib/driver-workspace.ts",
+        "apps/web/components/driver-delivery-controls.tsx"
+      ],
+      "dataSource": "Canonical orders/order_gas_lines, driver trips, bulk LPG allocations/load/meter/events, delivery attempts/private photos and payment/cash ledgers",
+      "securityControl": "Assigned driver/branch and active trip, genuine acknowledged mass/metrology, current private photo, strict/idempotent writes; independent finance after actual COD; no fabricated cylinder records",
+      "testFiles": [
+        "tests/doorstep-refill.test.ts",
+        "tests/doorstep-refill-components.test.ts"
+      ],
+      "testIds": [
+        "DRF-JOURNEY",
+        "DRF-NEG",
+        "DRF-UI"
+      ],
+      "negativeTests": [
+        "DRF-NEG: wrong roles, partial or excess mass, missing/stale proof, revoked COD and unverified prepaid cannot complete or consume gas"
+      ],
+      "evidence": [
+        "docs/doorstep-refill/evidence/full-suite.txt",
+        "docs/doorstep-refill/evidence/final-copy-regression.txt",
+        "docs/doorstep-refill/evidence/postgres-stock-race.txt",
+        "docs/doorstep-refill/evidence/driver-component.txt",
+        "docs/doorstep-refill/evidence/build.txt",
+        "docs/doorstep-refill/evidence/typecheck.txt",
+        "docs/doorstep-refill/evidence/candidate-hosted.txt",
+        "docs/doorstep-refill/evidence/stable-final-hosted.txt",
+        "docs/doorstep-refill/evidence/remote-source-verification.json",
+        "docs/doorstep-refill/evidence/release-verification.json",
+        "docs/doorstep-refill/evidence/live-dispatch.jpg"
+      ],
+      "acceptanceGate": "DRF-G04",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Pure gas completes with exact dispensing and own retained current-visit photo without OTP; missing/pre-fill/expired/foreign proof denied. Exact-operation replay creates one completion/cash record; product code field retained.",
+      "testResult": "PASS \u20141311/1311 full regressions,0failed,0skipped before final help-copy edit;15/15 targeted checks plus build/types after it; PostgreSQL concurrency and hosted checks pass. Device acceptance is not claimed.",
+      "outstandingWork": "None for this bounded software/web-demo requirement. Wider physical operations, live providers, production NO-GO and native/device holds remain separate."
+    },
+    {
+      "id": "DRF-05",
+      "requirement": "Allow approved COD dispensing and actual driver collection with later independent finance reconciliation; retain prepaid, refund, duplicate collection and corrected-obligation checks",
+      "priority": "P1",
+      "scope": "User correction25 November2026: customer-owned cylinders are filled at doorstep from vehicle tank; business does not register or inspect them. Separate cylinder product/inventory histories remain.",
+      "uiReference": "User clarification: phone order\u2192driver with vehicle gas tank\u2192fill requested amount\u2192photo evidence\u2192complete",
+      "route": "/admin/orders, /admin/deliveries, /driver and native Driver workspace",
+      "implementationFiles": [
+        "apps/web/lib/bulk-lpg.ts",
+        "apps/web/lib/delivery.ts",
+        "apps/web/lib/driver-workspace.ts",
+        "apps/web/lib/order-tracking.ts"
+      ],
+      "dataSource": "Canonical orders/order_gas_lines, driver trips, bulk LPG allocations/load/meter/events, delivery attempts/private photos and payment/cash ledgers",
+      "securityControl": "Assigned driver/branch and active trip, genuine acknowledged mass/metrology, current private photo, strict/idempotent writes; independent finance after actual COD; no fabricated cylinder records",
+      "testFiles": [
+        "tests/doorstep-refill.test.ts",
+        "tests/bulk-lpg.test.ts",
+        "tests/doorstep-execution.test.ts"
+      ],
+      "testIds": [
+        "DRF-JOURNEY",
+        "DRF-NEG",
+        "BULK-05",
+        "DOOR-01"
+      ],
+      "negativeTests": [
+        "DRF-NEG: wrong roles, partial or excess mass, missing/stale proof, revoked COD and unverified prepaid cannot complete or consume gas"
+      ],
+      "evidence": [
+        "docs/doorstep-refill/evidence/full-suite.txt",
+        "docs/doorstep-refill/evidence/final-copy-regression.txt",
+        "docs/doorstep-refill/evidence/postgres-stock-race.txt",
+        "docs/doorstep-refill/evidence/driver-component.txt",
+        "docs/doorstep-refill/evidence/build.txt",
+        "docs/doorstep-refill/evidence/typecheck.txt",
+        "docs/doorstep-refill/evidence/candidate-hosted.txt",
+        "docs/doorstep-refill/evidence/stable-final-hosted.txt",
+        "docs/doorstep-refill/evidence/remote-source-verification.json",
+        "docs/doorstep-refill/evidence/release-verification.json",
+        "docs/doorstep-refill/evidence/live-dispatch.jpg"
+      ],
+      "acceptanceGate": "DRF-G05",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Approved COD permits dispense, actual full cash recorded at delivery, independent finance later. Revoked COD/unverified prepaid/partial payment/refund/duplicate principal/corrected-invoice controls and legacy supplementary settlement regressions pass.",
+      "testResult": "PASS \u20141311/1311 full regressions,0failed,0skipped before final help-copy edit;15/15 targeted checks plus build/types after it; PostgreSQL concurrency and hosted checks pass. Device acceptance is not claimed.",
+      "outstandingWork": "None for this bounded software/web-demo requirement. Wider physical operations, live providers, production NO-GO and native/device holds remain separate."
+    },
+    {
+      "id": "DRF-06",
+      "requirement": "Provide consistent simple web/native driver and admin screens with no refill cylinder-registry instruction and no unconfirmed/offline success",
+      "priority": "P1",
+      "scope": "User correction25 November2026: customer-owned cylinders are filled at doorstep from vehicle tank; business does not register or inspect them. Separate cylinder product/inventory histories remain.",
+      "uiReference": "User clarification: phone order\u2192driver with vehicle gas tank\u2192fill requested amount\u2192photo evidence\u2192complete",
+      "route": "/admin/orders, /admin/deliveries, /driver and native Driver workspace",
+      "implementationFiles": [
+        "apps/mobile/BulkLPG.tsx",
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/web/components/driver-lpg-controls.tsx",
+        "apps/web/components/driver-delivery-controls.tsx",
+        "packages/business-rules/src/refill-workflow.ts"
+      ],
+      "dataSource": "Canonical orders/order_gas_lines, driver trips, bulk LPG allocations/load/meter/events, delivery attempts/private photos and payment/cash ledgers",
+      "securityControl": "Assigned driver/branch and active trip, genuine acknowledged mass/metrology, current private photo, strict/idempotent writes; independent finance after actual COD; no fabricated cylinder records",
+      "testFiles": [
+        "tests/doorstep-refill-components.test.ts",
+        "tests/doorstep-refill-source.test.ts",
+        "tests/doorstep-refill.test.ts"
+      ],
+      "testIds": [
+        "DRF-UI",
+        "DRF-SOURCE"
+      ],
+      "negativeTests": [
+        "DRF-NEG: wrong roles, partial or excess mass, missing/stale proof, revoked COD and unverified prepaid cannot complete or consume gas"
+      ],
+      "evidence": [
+        "docs/doorstep-refill/evidence/full-suite.txt",
+        "docs/doorstep-refill/evidence/final-copy-regression.txt",
+        "docs/doorstep-refill/evidence/postgres-stock-race.txt",
+        "docs/doorstep-refill/evidence/driver-component.txt",
+        "docs/doorstep-refill/evidence/build.txt",
+        "docs/doorstep-refill/evidence/typecheck.txt",
+        "docs/doorstep-refill/evidence/candidate-hosted.txt",
+        "docs/doorstep-refill/evidence/stable-final-hosted.txt",
+        "docs/doorstep-refill/evidence/remote-source-verification.json",
+        "docs/doorstep-refill/evidence/release-verification.json",
+        "docs/doorstep-refill/evidence/live-dispatch.jpg",
+        "docs/doorstep-refill/evidence/native-source-check.txt",
+        "docs/doorstep-refill/evidence/matrix-validation.txt",
+        "docs/doorstep-refill/evidence/cleanup-hosted.txt"
+      ],
+      "acceptanceGate": "DRF-G06",
+      "status": "PARTIAL",
+      "reason": "Actual web component and exact native source hash checks pass. DriverWorkspace source bundles locally with external packages/assets; this is not native type/render/device acceptance. Revised native preview/device refill walkthrough has not been executed in this phase; no signed mobile binary produced.",
+      "testResult": "PASS \u20141311/1311 full regressions,0failed,0skipped before final help-copy edit;15/15 targeted checks plus build/types after it; PostgreSQL concurrency and hosted checks pass. Device acceptance is not claimed.",
+      "outstandingWork": "Execute revised native preview/device refill journey; distribute a signed binary only in a separately authorised release."
+    },
+    {
+      "id": "DRF-07",
+      "requirement": "Verify connected positive/negative/race journeys and update manual/affected traceability scope changes honestly",
+      "priority": "P1",
+      "scope": "User correction25 November2026: customer-owned cylinders are filled at doorstep from vehicle tank; business does not register or inspect them. Separate cylinder product/inventory histories remain.",
+      "uiReference": "User clarification: phone order\u2192driver with vehicle gas tank\u2192fill requested amount\u2192photo evidence\u2192complete",
+      "route": "/admin/orders, /admin/deliveries, /driver and native Driver workspace",
+      "implementationFiles": [
+        "docs/user-manual/doorstep-gas-refills.md",
+        "docs/user-manual/dispatch-setup.md",
+        "docs/user-manual/order-to-delivery.md",
+        "docs/user-manual/same-visit-orders.md",
+        "docs/user-manual/owner-settings-complete.md",
+        "docs/doorstep-refill/reviewed-source-changes.json"
+      ],
+      "dataSource": "Canonical orders/order_gas_lines, driver trips, bulk LPG allocations/load/meter/events, delivery attempts/private photos and payment/cash ledgers",
+      "securityControl": "Assigned driver/branch and active trip, genuine acknowledged mass/metrology, current private photo, strict/idempotent writes; independent finance after actual COD; no fabricated cylinder records",
+      "testFiles": [
+        "tests/doorstep-refill.test.ts",
+        "tests/doorstep-refill-postgres.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/doorstep-refill-source.test.ts"
+      ],
+      "testIds": [
+        "DRF-JOURNEY",
+        "DRF-PG",
+        "DRF-SOURCE"
+      ],
+      "negativeTests": [
+        "DRF-NEG: wrong roles, partial or excess mass, missing/stale proof, revoked COD and unverified prepaid cannot complete or consume gas"
+      ],
+      "evidence": [
+        "docs/doorstep-refill/evidence/full-suite.txt",
+        "docs/doorstep-refill/evidence/final-copy-regression.txt",
+        "docs/doorstep-refill/evidence/postgres-stock-race.txt",
+        "docs/doorstep-refill/evidence/driver-component.txt",
+        "docs/doorstep-refill/evidence/build.txt",
+        "docs/doorstep-refill/evidence/typecheck.txt",
+        "docs/doorstep-refill/evidence/candidate-hosted.txt",
+        "docs/doorstep-refill/evidence/stable-final-hosted.txt",
+        "docs/doorstep-refill/evidence/remote-source-verification.json",
+        "docs/doorstep-refill/evidence/release-verification.json",
+        "docs/doorstep-refill/evidence/live-dispatch.jpg"
+      ],
+      "acceptanceGate": "DRF-G07",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Connected positive/negative journeys, independent PostgreSQL stock race,1311 full regressions,15 final-copy/source/component/assignment checks, build/types and RTM validation. Active manuals corrected; stable historical IDs and proofs retained with explicit scope amendments.",
+      "testResult": "PASS \u20141311/1311 full regressions,0failed,0skipped before final help-copy edit;15/15 targeted checks plus build/types after it; PostgreSQL concurrency and hosted checks pass. Device acceptance is not claimed.",
+      "outstandingWork": "None for this bounded software/web-demo requirement. Wider physical operations, live providers, production NO-GO and native/device holds remain separate."
+    },
+    {
+      "id": "DRF-08",
+      "requirement": "Publish only this approved correction to existing demo, verify hosted source/roles/reads/UI and preserve unrelated work, commercial NO-GO and native binary holds",
+      "priority": "P1",
+      "scope": "User correction25 November2026: customer-owned cylinders are filled at doorstep from vehicle tank; business does not register or inspect them. Separate cylinder product/inventory histories remain.",
+      "uiReference": "User clarification: phone order\u2192driver with vehicle gas tank\u2192fill requested amount\u2192photo evidence\u2192complete",
+      "route": "/admin/orders, /admin/deliveries, /driver and native Driver workspace",
+      "implementationFiles": [
+        "scripts/verify-doorstep-refill-hosted.mjs",
+        "docs/doorstep-refill/evidence/release-source-isolation.json",
+        "docs/doorstep-refill/evidence/remote-source-verification.json"
+      ],
+      "dataSource": "Canonical orders/order_gas_lines, driver trips, bulk LPG allocations/load/meter/events, delivery attempts/private photos and payment/cash ledgers",
+      "securityControl": "Assigned driver/branch and active trip, genuine acknowledged mass/metrology, current private photo, strict/idempotent writes; independent finance after actual COD; no fabricated cylinder records",
+      "testFiles": [
+        "tests/doorstep-refill-source.test.ts",
+        "tests/doorstep-refill.test.ts"
+      ],
+      "testIds": [
+        "DRF-SOURCE"
+      ],
+      "negativeTests": [
+        "DRF-NEG: wrong roles, partial or excess mass, missing/stale proof, revoked COD and unverified prepaid cannot complete or consume gas"
+      ],
+      "evidence": [
+        "docs/doorstep-refill/evidence/full-suite.txt",
+        "docs/doorstep-refill/evidence/final-copy-regression.txt",
+        "docs/doorstep-refill/evidence/postgres-stock-race.txt",
+        "docs/doorstep-refill/evidence/driver-component.txt",
+        "docs/doorstep-refill/evidence/build.txt",
+        "docs/doorstep-refill/evidence/typecheck.txt",
+        "docs/doorstep-refill/evidence/candidate-hosted.txt",
+        "docs/doorstep-refill/evidence/stable-final-hosted.txt",
+        "docs/doorstep-refill/evidence/remote-source-verification.json",
+        "docs/doorstep-refill/evidence/release-verification.json",
+        "docs/doorstep-refill/evidence/live-dispatch.jpg"
+      ],
+      "acceptanceGate": "DRF-G08",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Existing demo promoted to READY dpl_GBXbcfUUcSWzEYsU2cnpGoCVWAUy. Actual463-file archive verified; only help copy differs from fully-tested first candidate. Hosted roles/read/preservation and actual owner assignment UI pass. No schema/data migration or mobile binary; QA sessions cleaned up.",
+      "testResult": "PASS \u20141311/1311 full regressions,0failed,0skipped before final help-copy edit;15/15 targeted checks plus build/types after it; PostgreSQL concurrency and hosted checks pass. Device acceptance is not claimed.",
+      "outstandingWork": "None for this bounded software/web-demo requirement. Wider physical operations, live providers, production NO-GO and native/device holds remain separate."
+    }
+  ],
+  "gates": [
+    {
+      "id": "DRF-G01",
+      "description": "Use customer call/order, driver/tanker assignment, doorstep dispensing, photo and completion as the canonical bulk refill workflow",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Canonical customer order\u2192driver/tanker\u2192actual doorstep mass\u2192fresh photo\u2192completion passes connected COD and same-visit tests. Corrected web/backend published to existing demo."
+    },
+    {
+      "id": "DRF-G02",
+      "description": "Remove customer-cylinder registration, serial and pre-dispatch inspection/fill-allowance prerequisites for bulk refills, preserving historical records and separately sold cylinder stock",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "No new customer-cylinder rows or inspections required; actual live order no longer offers Inspect6kg. Historical customer records remain; separately sold empty-cylinder serial controls still pass."
+    },
+    {
+      "id": "DRF-G03",
+      "description": "Retain genuine tank load acknowledgement, assigned trip/driver/branch, current metering, exact requested quantity, stock conservation and trip reconciliation",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Preloaded tank stock is offered and reserved once, assignment transfers a depot reservation without duplication, competing independent PostgreSQL connections cannot oversell, actual dispensing/return/independent reconciliation gates trip end."
+    },
+    {
+      "id": "DRF-G04",
+      "description": "Complete pure gas refills with owned current-visit photo and actual dispense; no customer OTP, no stale/foreign/missing photo or completion replay duplication",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Pure gas completes with exact dispensing and own retained current-visit photo without OTP; missing/pre-fill/expired/foreign proof denied. Exact-operation replay creates one completion/cash record; product code field retained."
+    },
+    {
+      "id": "DRF-G05",
+      "description": "Allow approved COD dispensing and actual driver collection with later independent finance reconciliation; retain prepaid, refund, duplicate collection and corrected-obligation checks",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Approved COD permits dispense, actual full cash recorded at delivery, independent finance later. Revoked COD/unverified prepaid/partial payment/refund/duplicate principal/corrected-invoice controls and legacy supplementary settlement regressions pass."
+    },
+    {
+      "id": "DRF-G06",
+      "description": "Provide consistent simple web/native driver and admin screens with no refill cylinder-registry instruction and no unconfirmed/offline success",
+      "status": "PARTIAL",
+      "reason": "Actual web component and exact native source hash checks pass. DriverWorkspace source bundles locally with external packages/assets; this is not native type/render/device acceptance. Revised native preview/device refill walkthrough has not been executed in this phase; no signed mobile binary produced."
+    },
+    {
+      "id": "DRF-G07",
+      "description": "Verify connected positive/negative/race journeys and update manual/affected traceability scope changes honestly",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Connected positive/negative journeys, independent PostgreSQL stock race,1311 full regressions,15 final-copy/source/component/assignment checks, build/types and RTM validation. Active manuals corrected; stable historical IDs and proofs retained with explicit scope amendments."
+    },
+    {
+      "id": "DRF-G08",
+      "description": "Publish only this approved correction to existing demo, verify hosted source/roles/reads/UI and preserve unrelated work, commercial NO-GO and native binary holds",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Existing demo promoted to READY dpl_GBXbcfUUcSWzEYsU2cnpGoCVWAUy. Actual463-file archive verified; only help copy differs from fully-tested first candidate. Hosted roles/read/preservation and actual owner assignment UI pass. No schema/data migration or mobile binary; QA sessions cleaned up."
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "verified": 7,
+    "partial": 1,
+    "blocked": 0,
+    "defective": 0,
+    "untested": 0,
+    "excluded": 0
+  },
+  "productionDecision": "Existing commercial production NO-GO, actual-import/retain-all and unrelated provider/device/native-binary holds preserved.",
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "User explicitly corrects earlier implementation assumption: customer-owned refill cylinders are not registered or inspected by the business. Supersedes mandatory refill-cylinder registry/inspection gates (including previous VISIT-01/04 preparation expectations) for doorstep bulk refill; preserve actual quantity/tank custody/proof/finance and separate cylinder-product controls. Photo replaces OTP for pure refills; ordinary physical product delivery keeps its existing contract. Approved branch COD is recorded at delivery and independently reconciled later."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Corrected implementation published; preloaded tanker reservation and concurrency verified.1311 regressions pass. Live readback caught final generic inspection help copy: changed inspection\u2192stock,15 targeted tests/build/types pass, verified only that one file differs from fully-tested candidate. Final463-file remote archive and stable alias verified. DRF-06 remains PARTIAL for native-device walkthrough; all8 requirements remain in denominator."
+    }
+  ],
+  "routeCoverage": {
+    "web": "Actual owner assignment UI and hosted role/branch/read checks verified; no business mutations in hosted acceptance.",
+    "native": "Source continuation reviewed; revised native-device journey unverified; retained in DRF-06 denominator."
+  },
+  "currentScopeAmendments": [
+    {
+      "date": "2026-11-25",
+      "requirements": [
+        "DRF-01",
+        "DRF-05",
+        "DRF-07"
+      ],
+      "approvedChange": "PPAY supersedes phone-order COD and immediate unpaid extra assignment: every phone order requires customer profile/address and verified prepayment, while fee-free same-visit/original driver and doorstep dispense/photo remain. Historical evidence and stable IDs retained; self-service COD and original production holds unchanged.",
+      "currentMatrix": "phone-order-payments-rtm.json"
+    }
+  ]
+}

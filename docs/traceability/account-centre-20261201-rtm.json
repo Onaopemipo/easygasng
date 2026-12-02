@@ -1,0 +1,216 @@
+{
+  "phase": "Account page and loader centring",
+  "date": "2026-12-01",
+  "productionDecision": "Existing production NO-GO/provider/hosting/physical/signed/offline/import/retain-all holds remain unchanged",
+  "requirements": [
+    {
+      "id": "AC01-01",
+      "requirement": "Centre sign-in, registration and related account-entry cards in the usable viewport",
+      "priority": "P1",
+      "scope": "Web account entry layout only; inline/button loaders and native screens retain context",
+      "uiReference": "User sign-in and registration screenshots,1December2026",
+      "route": [
+        "/login",
+        "/register",
+        "/forgot-password",
+        "/reset-password",
+        "/verify-email",
+        "/accept-invitation"
+      ],
+      "dataSource": "Existing authPath/session state and account forms; CSS viewport geometry, no new data",
+      "securityControl": "No changes to server authentication, roles, grants, tokens, return-target validation, persistence or mutation handlers",
+      "implementationFiles": [
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth.css"
+      ],
+      "testFiles": [
+        "tests/account-centre-source.test.ts",
+        "tests/account-centre-tamper.test.ts",
+        "tests/auth-redesign.test.ts",
+        "tests/easygas-loader.test.ts",
+        "tests/home-continuity-ui.test.ts"
+      ],
+      "testIds": [
+        "AC01-LOCAL-LOGIN",
+        "AC01-LOCAL-REGISTER",
+        "AC01-LIVE-LOGIN",
+        "AC01-LIVE-REGISTER"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/account-centre-20261201/regression-tests.txt",
+        "docs/account-centre-20261201/tamper-tests.txt",
+        "docs/account-centre-20261201/local-browser.json",
+        "docs/account-centre-20261201/live-browser.json",
+        "docs/account-centre-20261201/candidate-hosted.json",
+        "docs/account-centre-20261201/stable-hosted.json",
+        "docs/account-centre-20261201/deployed-source.json"
+      ],
+      "acceptanceGate": "AC01-01-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Passed actual usable-viewport geometry and short-window/mobile scrolling,16local/8live browser cases,73focused regressions,5isolated tamper controls,types/build and candidate/stable9anonymous checks each.",
+      "testResult": "PASS \u201473/73regressions,5/5isolated source controls;16local/8live browser cases;candidate/stable9each;535remote files match and533unchanged.",
+      "outstandingWork": "None for this bounded layout requirement; earlier production/native/provider/hosting/import/retain-all holds remain."
+    },
+    {
+      "id": "AC01-02",
+      "requirement": "Centre page-level session loaders and retry/redirect states in the same account layout",
+      "priority": "P1",
+      "scope": "Web account entry layout only; inline/button loaders and native screens retain context",
+      "uiReference": "User sign-in and registration screenshots,1December2026",
+      "route": [
+        "/login",
+        "/register",
+        "/forgot-password",
+        "/reset-password",
+        "/verify-email",
+        "/accept-invitation"
+      ],
+      "dataSource": "Existing authPath/session state and account forms; CSS viewport geometry, no new data",
+      "securityControl": "No changes to server authentication, roles, grants, tokens, return-target validation, persistence or mutation handlers",
+      "implementationFiles": [
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth.css"
+      ],
+      "testFiles": [
+        "tests/account-centre-source.test.ts",
+        "tests/account-centre-tamper.test.ts",
+        "tests/auth-redesign.test.ts",
+        "tests/easygas-loader.test.ts",
+        "tests/home-continuity-ui.test.ts"
+      ],
+      "testIds": [
+        "AC01-LOCAL-LOADER",
+        "AC01-LOCAL-MOBILE-LOADER",
+        "AC01-LOCAL-RETRY",
+        "AUTH-SESSION"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/account-centre-20261201/regression-tests.txt",
+        "docs/account-centre-20261201/tamper-tests.txt",
+        "docs/account-centre-20261201/local-browser.json",
+        "docs/account-centre-20261201/live-browser.json",
+        "docs/account-centre-20261201/candidate-hosted.json",
+        "docs/account-centre-20261201/stable-hosted.json",
+        "docs/account-centre-20261201/deployed-source.json"
+      ],
+      "acceptanceGate": "AC01-02-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Passed actual usable-viewport geometry and short-window/mobile scrolling,16local/8live browser cases,73focused regressions,5isolated tamper controls,types/build and candidate/stable9anonymous checks each.",
+      "testResult": "PASS \u201473/73regressions,5/5isolated source controls;16local/8live browser cases;candidate/stable9each;535remote files match and533unchanged.",
+      "outstandingWork": "None for this bounded layout requirement; earlier production/native/provider/hosting/import/retain-all holds remain."
+    },
+    {
+      "id": "AC01-03",
+      "requirement": "Preserve scrolling, small-screen access, keyboard behaviour, authentication and safe return navigation",
+      "priority": "P1",
+      "scope": "Web account entry layout only; inline/button loaders and native screens retain context",
+      "uiReference": "User sign-in and registration screenshots,1December2026",
+      "route": [
+        "/login",
+        "/register",
+        "/forgot-password",
+        "/reset-password",
+        "/verify-email",
+        "/accept-invitation"
+      ],
+      "dataSource": "Existing authPath/session state and account forms; CSS viewport geometry, no new data",
+      "securityControl": "No changes to server authentication, roles, grants, tokens, return-target validation, persistence or mutation handlers",
+      "implementationFiles": [
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth.css"
+      ],
+      "testFiles": [
+        "tests/account-centre-source.test.ts",
+        "tests/account-centre-tamper.test.ts",
+        "tests/auth-redesign.test.ts",
+        "tests/easygas-loader.test.ts",
+        "tests/home-continuity-ui.test.ts"
+      ],
+      "testIds": [
+        "AC01-SOURCE",
+        "AC01-AUTH-PRESERVED",
+        "AC01-TAMPER",
+        "AC01-LOCAL-SHORT-REGISTER",
+        "AC01-LOCAL-KEYBOARD",
+        "AC01-WORKSPACE"
+      ],
+      "negativeTests": [
+        "AC01-SOURCE",
+        "AC01-TAMPER"
+      ],
+      "evidence": [
+        "docs/account-centre-20261201/regression-tests.txt",
+        "docs/account-centre-20261201/tamper-tests.txt",
+        "docs/account-centre-20261201/local-browser.json",
+        "docs/account-centre-20261201/live-browser.json",
+        "docs/account-centre-20261201/candidate-hosted.json",
+        "docs/account-centre-20261201/stable-hosted.json",
+        "docs/account-centre-20261201/deployed-source.json",
+        "docs/account-centre-20261201/workspace-preservation.json",
+        "docs/account-centre-20261201/workspace-tests.txt"
+      ],
+      "acceptanceGate": "AC01-03-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Exact two-file class/CSS continuation, authentication regression, desktop/mobile/short-window browser acceptance, anonymous hosted guards and guarded root integration all pass.",
+      "testResult": "PASS \u201473/73regressions,5/5isolated source controls;16local/8live browser cases;candidate/stable9each;535remote files match and533unchanged.",
+      "outstandingWork": "None in this bounded web layout phase. Existing production/native/provider/hosting/import/retain-all holds remain unchanged."
+    }
+  ],
+  "gates": [
+    {
+      "id": "AC01-01-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "AC01-01"
+      ],
+      "reason": "Passed actual usable-viewport geometry and short-window/mobile scrolling,16local/8live browser cases,73focused regressions,5isolated tamper controls,types/build and candidate/stable9anonymous checks each.",
+      "evidence": "Executed evidence mapped in requirement."
+    },
+    {
+      "id": "AC01-02-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "AC01-02"
+      ],
+      "reason": "Passed actual usable-viewport geometry and short-window/mobile scrolling,16local/8live browser cases,73focused regressions,5isolated tamper controls,types/build and candidate/stable9anonymous checks each.",
+      "evidence": "Executed evidence mapped in requirement."
+    },
+    {
+      "id": "AC01-03-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "AC01-03"
+      ],
+      "reason": "Exact two-file class/CSS continuation, authentication regression, desktop/mobile/short-window browser acceptance, anonymous hosted guards and guarded root integration all pass.",
+      "evidence": "Executed evidence mapped in requirement."
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-12-01",
+      "change": "Approved presentation-only centring for account entry pages and their page-level session loading/retry states. Existing auth flows, business controls and history retained."
+    },
+    {
+      "date": "2026-12-01",
+      "change": "Published exact two-file presentation runtime72d16f8 to existing demo. All535files match,533unchanged; no auth/account/business/schema/environment/native mutation. Hosted pending session loader geometry is tested using a disposable held local response; all six live forms plus mobile states were measured after publication."
+    },
+    {
+      "date": "2026-12-01",
+      "change": "Published runtime72d16f8 to existing demo;535remote files match,533unchanged.16local/8live browser cases,73focused regressions,5isolated tamper controls,candidate/stable9each,14root checks and types/build pass.8244original inputs accounted for,8240outside phase unchanged;rootbranch/index unchanged;no root staging. No account/business/schema/environment/native changes."
+    }
+  ],
+  "coverage": {
+    "requirements": 3,
+    "implemented": 3,
+    "verified": 3,
+    "criticalRequirements": 0,
+    "criticalVerified": 0,
+    "routes": 6,
+    "routesVerified": 6,
+    "gates": 3,
+    "gatesPassed": 3,
+    "excluded": 0
+  }
+}

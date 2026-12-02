@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-02",
+  "scope": "Local development and native offline source UX; no new iOS/Android binaries",
+  "fullRegression": {
+    "evidence": "docs/offline-local-20261202/evidence/full-regression.txt",
+    "sha256": "d28a568c901b2c5ba59b2849903ddca6a21dee629ad730b4997df63ca7b77fc8",
+    "tests": 1632,
+    "pass": 1631,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "resolvedFailure": {
+    "id": "FC-02",
+    "productFix": "New native offline search uses the existing shared typography TextInput instead of importing react-native TextInput. Test expectations unchanged.",
+    "correctionRerun": {
+      "evidence": "docs/offline-local-20261202/evidence/input-correction.txt",
+      "sha256": "3289d5c161a4125199629e99c75b29cfdeae9364255e52a585e791e00dae0563",
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "focusedFinal": {
+    "evidence": "docs/offline-local-20261202/evidence/focused-final.txt",
+    "sha256": "91cda045d41c3566eda5c09180c4b958102bf0550099aed4be5bb949707c1040",
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "finalSourceAndTraceability": {
+    "evidence": "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+    "sha256": "7ff28e3b74f7ea9af5b1542b254decee122843c105324e369fdf2ecaaf8ff3e7",
+    "tests": 40,
+    "pass": 40,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "unresolvedTestFailures": 0,
+  "overlap": "Focused, correction and source reruns overlap the full1632 denominator. This is not a clean original full-run result or whole-project percentage.",
+  "checks": {
+    "webProductionBuild": {
+      "result": "PASS",
+      "exitCode": 0,
+      "evidence": "docs/offline-local-20261202/evidence/web-build.txt"
+    },
+    "webTypes": {
+      "result": "PASS",
+      "exitCode": 0,
+      "evidence": "docs/offline-local-20261202/evidence/web-types.txt"
+    },
+    "nativeSourceTypes": {
+      "result": "PASS",
+      "exitCode": 0,
+      "evidence": "docs/offline-local-20261202/evidence/native-types.txt"
+    },
+    "postgresCleanup": {
+      "result": "STOPPED",
+      "exitCode": 0,
+      "evidence": "docs/offline-local-20261202/evidence/postgres-stop.txt"
+    }
+  },
+  "deviceAcceptance": {
+    "status": "NOT_RUN",
+    "evidence": "docs/offline-local-20261202/evidence/device-surface-check.json",
+    "reason": "Device Hub had no accessible window. No native build/export/installation performed."
+  },
+  "preservationEvidence": "docs/offline-local-20261202/evidence/preservation.json",
+  "sourceManifest": "docs/offline-local-20261202/source-changes.json",
+  "productionDecision": "NO-GO retained",
+  "outstanding": "Hosting/provider contracts and live acceptance, physical installed-device lifecycle acceptance, independent business/safety/finance/release acceptance and approved unresolved financial policy. Actual-import and retain-all holds preserved."
+}

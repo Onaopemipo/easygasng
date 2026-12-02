@@ -1,0 +1,272 @@
+{
+  "phase": "Dispatch Centre workspace redesign",
+  "date": "2026-11-30",
+  "productionDecision": "Existing production NO-GO/import/retain-all/provider/hosting/physical/signed/offline holds preserved",
+  "requirements": [
+    {
+      "id": "DSP30-01",
+      "requirement": "Compact Today workspace with daily gas summary and separate Tracking, Fleet/history and Setup views",
+      "priority": "P1",
+      "scope": "One-vehicle daily office workflow; existing legacy records retained",
+      "uiReference": "Three user screenshots of /admin/deliveries; actual Chrome desktop and390px published demo acceptance, live-today.jpg and live-mobile-modal.jpg.",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing daily runs, weights, allocations, canonical queue, orders, payment ledger, dispatch, drivers and fleet",
+      "securityControl": "Existing role/branch/mutation/reauth/version/idempotency rules retained; shared focus-trapping dialog and unsaved/pending guards",
+      "implementationFiles": [
+        "apps/web/components/dispatch-centre.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/app/saas-ui.css"
+      ],
+      "testFiles": [
+        "tests/dispatch-design-components.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-ready-queue-components.test.ts",
+        "tests/dispatch-design-source.test.ts",
+        "tests/dispatch-design-tamper.test.ts",
+        "tests/daily-fulfilment.test.ts"
+      ],
+      "testIds": [
+        "DSP30-WORKSPACE",
+        "DSP30-BROWSER-FLEET",
+        "DSP30-BROWSER-TRACKING",
+        "DSP30-LIVE-RETENTION"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/dispatch-design-20261130/component-tests.txt",
+        "docs/dispatch-design-20261130/source-matrix-tests.txt",
+        "docs/dispatch-design-20261130/regression-tests.txt",
+        "docs/dispatch-design-20261130/isolated-source-tests.txt",
+        "docs/dispatch-design-20261130/local-browser.json",
+        "docs/dispatch-design-20261130/local-authority.json",
+        "docs/dispatch-design-20261130/live-browser.json",
+        "docs/dispatch-design-20261130/candidate-hosted.json",
+        "docs/dispatch-design-20261130/stable-hosted.json",
+        "docs/dispatch-design-20261130/workspace-tests.txt"
+      ],
+      "acceptanceGate": "DSP30-01-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Passed actual disposable full daily-modal journey, authoritative local record checks, live demo desktop/narrow acceptance and exact-source release verification. Default Today is bounded; hidden daily data/polling and search state survive view changes.",
+      "testResult": "PASS \u20141489/1489 final regression,0fail/0skip;3isolated source negatives;16final component and5source/matrix checks;13local browser,2canonical record,5live browser and candidate/stable6each.",
+      "outstandingWork": "None for this bounded web redesign. Existing production NO-GO, commercial hosting/providers, physical/signed/offline/native acceptance, import and retain-all holds remain separate."
+    },
+    {
+      "id": "DSP30-02",
+      "requirement": "Focused accessible modal forms for start, added gas, closing, gas breakdown and follow-up; local errors and safe cancellation",
+      "priority": "P1",
+      "scope": "One-vehicle daily office workflow; existing legacy records retained",
+      "uiReference": "Three user screenshots of /admin/deliveries; actual Chrome desktop and390px published demo acceptance, live-today.jpg and live-mobile-modal.jpg.",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing daily runs, weights, allocations, canonical queue, orders, payment ledger, dispatch, drivers and fleet",
+      "securityControl": "Existing role/branch/mutation/reauth/version/idempotency rules retained; shared focus-trapping dialog and unsaved/pending guards",
+      "implementationFiles": [
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/daily-ready-queue.tsx"
+      ],
+      "testFiles": [
+        "tests/dispatch-design-components.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-ready-queue-components.test.ts",
+        "tests/dispatch-design-source.test.ts",
+        "tests/dispatch-design-tamper.test.ts",
+        "tests/daily-fulfilment.test.ts"
+      ],
+      "testIds": [
+        "DSP30-MODAL",
+        "DSP30-BROWSER-ADD",
+        "DSP30-BROWSER-CLOSE",
+        "DSP30-BROWSER-START",
+        "DSP30-BROWSER-DISCARD",
+        "DSP30-LIVE-MODAL"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/dispatch-design-20261130/component-tests.txt",
+        "docs/dispatch-design-20261130/source-matrix-tests.txt",
+        "docs/dispatch-design-20261130/regression-tests.txt",
+        "docs/dispatch-design-20261130/isolated-source-tests.txt",
+        "docs/dispatch-design-20261130/local-browser.json",
+        "docs/dispatch-design-20261130/local-authority.json",
+        "docs/dispatch-design-20261130/live-browser.json",
+        "docs/dispatch-design-20261130/candidate-hosted.json",
+        "docs/dispatch-design-20261130/stable-hosted.json",
+        "docs/dispatch-design-20261130/workspace-tests.txt"
+      ],
+      "acceptanceGate": "DSP30-02-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Passed actual disposable full daily-modal journey, authoritative local record checks, live demo desktop/narrow acceptance and exact-source release verification. Default Today is bounded; hidden daily data/polling and search state survive view changes.",
+      "testResult": "PASS \u20141489/1489 final regression,0fail/0skip;3isolated source negatives;16final component and5source/matrix checks;13local browser,2canonical record,5live browser and candidate/stable6each.",
+      "outstandingWork": "None for this bounded web redesign. Existing production NO-GO, commercial hosting/providers, physical/signed/offline/native acceptance, import and retain-all holds remain separate."
+    },
+    {
+      "id": "DSP30-03",
+      "requirement": "Compact searchable and paginated queue with office-controlled assignment, automatic reservation and record-specific order modal",
+      "priority": "P1",
+      "scope": "One-vehicle daily office workflow; existing legacy records retained",
+      "uiReference": "Three user screenshots of /admin/deliveries; actual Chrome desktop and390px published demo acceptance, live-today.jpg and live-mobile-modal.jpg.",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing daily runs, weights, allocations, canonical queue, orders, payment ledger, dispatch, drivers and fleet",
+      "securityControl": "Existing role/branch/mutation/reauth/version/idempotency rules retained; shared focus-trapping dialog and unsaved/pending guards",
+      "implementationFiles": [
+        "apps/web/components/daily-ready-queue.tsx",
+        "apps/web/components/dispatch-centre.tsx"
+      ],
+      "testFiles": [
+        "tests/dispatch-design-components.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-ready-queue-components.test.ts",
+        "tests/dispatch-design-source.test.ts",
+        "tests/dispatch-design-tamper.test.ts",
+        "tests/daily-fulfilment.test.ts"
+      ],
+      "testIds": [
+        "DSP30-QUEUE",
+        "DSP30-BROWSER-PAGE",
+        "DSP30-BROWSER-SEARCH",
+        "DSP30-BROWSER-DETAILS",
+        "DSP30-BROWSER-ASSIGN"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/dispatch-design-20261130/component-tests.txt",
+        "docs/dispatch-design-20261130/source-matrix-tests.txt",
+        "docs/dispatch-design-20261130/regression-tests.txt",
+        "docs/dispatch-design-20261130/isolated-source-tests.txt",
+        "docs/dispatch-design-20261130/local-browser.json",
+        "docs/dispatch-design-20261130/local-authority.json",
+        "docs/dispatch-design-20261130/live-browser.json",
+        "docs/dispatch-design-20261130/candidate-hosted.json",
+        "docs/dispatch-design-20261130/stable-hosted.json",
+        "docs/dispatch-design-20261130/workspace-tests.txt"
+      ],
+      "acceptanceGate": "DSP30-03-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Passed actual disposable full daily-modal journey, authoritative local record checks, live demo desktop/narrow acceptance and exact-source release verification. Default Today is bounded; hidden daily data/polling and search state survive view changes.",
+      "testResult": "PASS \u20141489/1489 final regression,0fail/0skip;3isolated source negatives;16final component and5source/matrix checks;13local browser,2canonical record,5live browser and candidate/stable6each.",
+      "outstandingWork": "None for this bounded web redesign. Existing production NO-GO, commercial hosting/providers, physical/signed/offline/native acceptance, import and retain-all holds remain separate."
+    },
+    {
+      "id": "DSP30-04",
+      "requirement": "Preserve authorisation, stale-scope isolation, idempotency, stock/measurement controls and existing routes; verify deployed desktop/narrow workflow",
+      "priority": "P0",
+      "scope": "One-vehicle daily office workflow; existing legacy records retained",
+      "uiReference": "Three user screenshots of /admin/deliveries; actual Chrome desktop and390px published demo acceptance, live-today.jpg and live-mobile-modal.jpg.",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing daily runs, weights, allocations, canonical queue, orders, payment ledger, dispatch, drivers and fleet",
+      "securityControl": "Existing role/branch/mutation/reauth/version/idempotency rules retained; shared focus-trapping dialog and unsaved/pending guards",
+      "implementationFiles": [
+        "apps/web/components/dispatch-centre.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/daily-ready-queue.tsx"
+      ],
+      "testFiles": [
+        "tests/dispatch-design-components.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-ready-queue-components.test.ts",
+        "tests/dispatch-design-source.test.ts",
+        "tests/dispatch-design-tamper.test.ts",
+        "tests/daily-fulfilment.test.ts"
+      ],
+      "testIds": [
+        "DSP30-SCOPE",
+        "DSP30-SOURCE",
+        "DSP30-HOST-AUTH",
+        "DSP30-HOST-BRANCH",
+        "DSP30-HOST-DRIVER",
+        "DSP30-LIVE-MOBILE"
+      ],
+      "negativeTests": [
+        "DSP30-SCOPE"
+      ],
+      "evidence": [
+        "docs/dispatch-design-20261130/component-tests.txt",
+        "docs/dispatch-design-20261130/source-matrix-tests.txt",
+        "docs/dispatch-design-20261130/regression-tests.txt",
+        "docs/dispatch-design-20261130/isolated-source-tests.txt",
+        "docs/dispatch-design-20261130/local-browser.json",
+        "docs/dispatch-design-20261130/local-authority.json",
+        "docs/dispatch-design-20261130/live-browser.json",
+        "docs/dispatch-design-20261130/candidate-hosted.json",
+        "docs/dispatch-design-20261130/stable-hosted.json",
+        "docs/dispatch-design-20261130/workspace-tests.txt"
+      ],
+      "acceptanceGate": "DSP30-04-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Passed actual disposable full daily-modal journey, authoritative local record checks, live demo desktop/narrow acceptance and exact-source release verification. Default Today is bounded; hidden daily data/polling and search state survive view changes.",
+      "testResult": "PASS \u20141489/1489 final regression,0fail/0skip;3isolated source negatives;16final component and5source/matrix checks;13local browser,2canonical record,5live browser and candidate/stable6each.",
+      "outstandingWork": "None for this bounded web redesign. Existing production NO-GO, commercial hosting/providers, physical/signed/offline/native acceptance, import and retain-all holds remain separate."
+    }
+  ],
+  "gates": [
+    {
+      "id": "DSP30-01-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "DSP30-01"
+      ],
+      "reason": "Executed component, security, browser and release evidence mapped to requirement.",
+      "evidence": "Executed component, security, actual browser and exact-source deployed acceptance mapped in the requirement."
+    },
+    {
+      "id": "DSP30-02-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "DSP30-02"
+      ],
+      "reason": "Executed component, security, browser and release evidence mapped to requirement.",
+      "evidence": "Executed component, security, actual browser and exact-source deployed acceptance mapped in the requirement."
+    },
+    {
+      "id": "DSP30-03-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "DSP30-03"
+      ],
+      "reason": "Executed component, security, browser and release evidence mapped to requirement.",
+      "evidence": "Executed component, security, actual browser and exact-source deployed acceptance mapped in the requirement."
+    },
+    {
+      "id": "DSP30-04-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "DSP30-04"
+      ],
+      "reason": "Executed component, security, browser and release evidence mapped to requirement.",
+      "evidence": "Executed component, security, actual browser and exact-source deployed acceptance mapped in the requirement."
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-11-30",
+      "change": "DSP30-01\u201304 refine layout and presentation while retaining DF29 and DQR30 IDs, canonical endpoints and controls. Default Start Day form is now explicitly opened; prior UI tests updated to follow this approved interaction."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "Explicitly preserve daily queue state and polling across views using a hidden retained Today panel. Historical source and renderer expectations updated for current approved modal/icon interactions; original manifests and all prior requirements remain."
+    },
+    {
+      "date": "2026-12-03",
+      "change": "BS03 presentation-only continuation simplifies Branch setup into one scoped panel and removes duplicate actions. Original requirement IDs, sources/security/full coverage and previous release evidence/statuses remain. Current local evidence:docs/traceability/branch-setup-design-20261203-rtm.json; hosted rollout not performed."
+    }
+  ],
+  "coverage": {
+    "requirements": 4,
+    "implemented": 4,
+    "verified": 4,
+    "criticalRequirements": 1,
+    "criticalVerified": 1,
+    "routes": 1,
+    "routesVerified": 1,
+    "gates": 4,
+    "gatesPassed": 4,
+    "excluded": 0
+  }
+}

@@ -8,11 +8,11 @@ This guide supplements the historical Word/PDF manual. Use the **Orders** order-
 2. Read **Driver readiness**. Confirm the displayed fulfilment branch. Drivers in other branches are excluded.
 3. For each blocked driver, read the exact requirement, the responsible person and the resolution steps. A blocked driver cannot be selected.
 4. Resolve the issue through its normal workflow. Select **Refresh eligibility** when finished. Refresh clears the previous selection while preserving your operational note.
-5. Choose an eligible driver, enter the operational note and submit. The server rechecks current payment, safety, stock/custody, driver, vehicle and order-version requirements.
+5. Choose an eligible driver, optionally add an operational note and submit. The server rechecks current payment, safety, stock/custody, driver, vehicle and order-version requirements.
 
 ## Assign or reassign from Deliveries
 
-Open **Assign Driver** (or the reassignment action), review the same readiness cards, select an eligible driver and enter the required assignment reason. Refresh after resolving a blocker. If a requirement changes before submission, the drawer keeps the reason and displays the rejection; refresh and select again. A prior green check is a snapshot, not a guarantee or authorisation to skip final checks.
+Open **Assign Driver** (or the reassignment action), review the same readiness cards, select an eligible driver and submit. Notes are optional for initial assignment; reassignment requires the actual reason. Refresh after resolving a blocker. If a requirement changes before submission, the drawer keeps the reason and displays the rejection; refresh and select again. A prior green check is a snapshot, not a guarantee or authorisation to skip final checks.
 
 ## What each blocker means
 
@@ -22,7 +22,7 @@ The verified client-demo screens below show a driver with **two** independent re
 
 ![Dispatch Centre uses the same driver readiness cards](../driver-assignment/evidence/dispatch-desktop-light.jpg)
 
-On a phone, scroll within the assignment panel. The confirmation stays disabled until an eligible driver is selected and the required note is supplied; the demo notice clears the action.
+On a phone, scroll within the assignment panel. The confirmation stays disabled until an eligible driver is selected and current order requirements are satisfied; the demo notice clears the action.
 
 ![Phone assignment action remains blocked with the reason preserved](../driver-assignment/evidence/dispatch-phone-action.jpg)
 
@@ -66,3 +66,29 @@ Current Dispatch setup: use the [single branch checklist](dispatch-setup.md) bef
 ## Change or end a driver’s current trip
 
 An owner or authorised branch manager can use **Deliveries → Manage trips** without signing in as the driver. Select the current trip, resolve the displayed custody/delivery blockers, then end it or change its vehicle with actual odometer readings and your own password. Changing vehicles is one atomic action; failed replacement leaves the original trip intact. This does not reassign orders, transfer stock, change availability or grant GPS consent. [Step-by-step trip controls](dispatch-setup.md#end-a-trip-or-change-its-vehicle-as-an-administrator).
+
+## Selecting a ready driver before order preparation is complete
+
+Click anywhere on a ready driver row, or focus its radio button and press Space. A larger green radio, outlined card and **Selected** badge show the current choice. This is a draft selection; it does not assign, reserve or dispatch anything. You can select a ready driver while **Order preparation** still lists a requirement.
+
+For an address-coverage warning, use **Confirm address coverage**, check the actual street address against the approved branch coverage and save the genuine confirmation. Return to assignment, refresh eligibility and choose the driver again if the form was reopened. Complete all current payment/stock/vehicle requirements before **Assign driver** becomes available. The operational note is optional. Changing the driver does not clear an order blocker. Blocked drivers and release-disabled assignment remain unavailable.
+
+## Accepting an assigned order or service job — 25 November 2026
+
+Drivers: tap **Accept order** in the assignment popup or open the assigned order and tap **Accept order**. Technicians: open the assigned job and tap **Accept order**. No acknowledgement note or typed confirmation is required. Wait for server confirmation before continuing. If the connection fails, retry; if acceptance succeeds but refresh fails, refresh the record to see the latest status.
+
+To refuse an assignment, choose **Decline order**, enter the reason and send it to dispatch. Reviewing or dismissing an alert does not accept it. Acceptance records the signed-in staff member and time, and does not mark an order delivered or authorise paid service work. Existing payment, stock custody, qualification, proof and completion checks still apply.
+
+Expo Go users should reload the current preview to receive the updated controls. TestFlight installations require a future native release; this change does not build a new binary.
+
+### Pickup confirmation after acceptance
+
+**Accept order** is note-free. Pickup is a separate action: check the actual vehicle load, enter **Pickup confirmation note**, then select **Confirm gas ready** (gas) or **Confirm pickup** (products) and **On the Way**. Admin **Start delivery** is allowed only after this pickup record exists. For a gas refill, confirm allocated vehicle gas rather than registering the customer’s cylinder. The earlier acceptance-note removal accidentally hid this separate pickup input; the current Expo Go source restores it. Reload the preview to receive the repair.
+
+### Readable driver load summary
+
+The driver now sees **Load for this delivery** with the gas quantity (for example **6 kg gas**) and any separately sold products and their allocated serials. Internal database IDs, JSON field names and refill capacity metadata are not shown. Check the actual load, enter the pickup note, then tap **Confirm gas ready** for a refill or **Confirm pickup** for physical products. If load details are unavailable, refresh or contact dispatch. A missing directions button remains a separate destination-confirmation issue for dispatch; this presentation change does not confirm a map pin. Reload Expo Go to receive the updated screen.
+
+## Seamless ordering continuation
+
+See [the current end-to-end guide](seamless-ordering.md) for customer-confirmed map pins, phone-payment sharing, explicit one-step preparation/assignment and driver load/departure. It supersedes earlier routine typed pickup/arrival instructions while retaining actual supply/photo evidence and reconciliation requirements.

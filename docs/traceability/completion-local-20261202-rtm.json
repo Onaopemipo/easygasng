@@ -1,0 +1,854 @@
+{
+  "phase": "Remaining development local-first continuation",
+  "date": "2026-12-02",
+  "productionDecision": "NO-GO preserved; no hosting/live activation/native build/import/destructive retention",
+  "scopeChanges": [
+    {
+      "date": "2026-12-02",
+      "change": "User authorises remaining development local-first; one vehicle and office assignment retained; no new iOS or Android builds. All original scope and gates remain."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "LOCAL02-01",
+      "priorRequirementIds": [
+        "PAY-R11",
+        "E2E-02"
+      ],
+      "requirement": "Provider refund request approval execution and recovery",
+      "priority": "P0",
+      "scope": "Registered local-first continuation; bounded executed capability below, full original predecessor scope retained",
+      "implementationFiles": [
+        "database/migrations/087_payment_recovery.sql",
+        "apps/web/lib/payments/refunds.ts",
+        "apps/web/lib/payments/refund-provider.ts",
+        "apps/web/lib/commerce.ts",
+        "apps/web/components/workflows.tsx",
+        "scripts/worker.ts"
+      ],
+      "dataSource": "Original credit_requests, verified_payments, payment_intents/attempts/postings and original order/service; immutable payment_refunds approval identity and append-only payment_refund_observations. Provider status is verified before completion; no wallet substitute.",
+      "securityControl": "Existing governed eligible refund decision with the approved Admin single-review policy retained, exact branch/finance privilege and recent password; test-only/OFF runtime; principal reservation under canonical locks; stable reference, exact transaction/currency/domain/amount, tokenized worker leases, immutable histories, forced RLS/trusted-server-only grants.",
+      "testFiles": [
+        "tests/payment-recovery.test.ts",
+        "tests/payment-provider-recovery.test.ts",
+        "tests/payment-recovery-http.test.ts",
+        "tests/payment-recovery-postgres.test.ts"
+      ],
+      "evidence": [
+        "docs/completion-local-20261202/evidence/refund-pagination-final.txt",
+        "docs/completion-local-20261202/evidence/service-provider-refund-final.txt",
+        "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+        "docs/completion-local-20261202/evidence/browser-acceptance.json",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ],
+      "acceptanceGate": "LOCAL02-01-G",
+      "status": "PARTIAL",
+      "reason": "Local order/service full/partial principal approval and provider-boundary recovery pass, including failed service, stale worker, rollback and no wallet double-credit. Six local browser cases pass. Broader merchant/refund/reversal scope is retained.",
+      "outstandingWork": "Actual merchant refund/fee/liability policy and sandbox/provider receipt acceptance; mixed-rail allocation, wallet-funding refund/reversal/chargeback policy and complete all-role/native/business journeys. Processing remains OFF; live unsupported.",
+      "uiReference": "Existing Credits & Refunds focused review modal and provider status check",
+      "route": [
+        "/admin/credits",
+        "/api/payment.refund.check"
+      ],
+      "testResult": "PASS: mapped bounded local acceptance. Full regression1611 total,1610 pass,1 historical source-check expectation failure,0 skips; sole failure fixed with no application change and exact source/tamper rerun4/4 pass. No unresolved failures; focused cases overlap the1611 denominator. Complete predecessor business/provider/native/production scope is not inferred.",
+      "negativeTests": [
+        "LOCAL02-REFUND-NEGATIVE",
+        "LOCAL02-HOLD"
+      ],
+      "testIds": [
+        "LOCAL02-REFUND",
+        "LOCAL02-REFUND-NEGATIVE",
+        "LOCAL02-PARTIAL-REFUND",
+        "LOCAL02-LEASE",
+        "LOCAL02-SERVICE-REFUND"
+      ],
+      "continuations": [
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
+    },
+    {
+      "id": "LOCAL02-02",
+      "priorRequirementIds": [
+        "PAY-R12",
+        "E2E-11"
+      ],
+      "requirement": "Collections pagination export and explicit settlement matching",
+      "priority": "P1",
+      "scope": "Registered local-first continuation; bounded executed capability below, full original predecessor scope retained",
+      "implementationFiles": [
+        "apps/web/lib/payments/reporting.ts",
+        "apps/web/lib/payments/settlements.ts",
+        "apps/web/lib/financial-reports.ts",
+        "apps/web/components/paystack-reconciliation.tsx",
+        "apps/web/components/payment-settlement-review.tsx",
+        "apps/web/app/api/[action]/route.ts",
+        "database/migrations/087_payment_recovery.sql"
+      ],
+      "dataSource": "Immutable payment_postings and payment_exceptions with scoped keyset cursors; documented original bank/provider references and exact statement comparison; append-only payment_settlement_reviews/items. Full-window totals, explicit current-page CSV.",
+      "securityControl": "Authenticated GET-only report reads; finance/branch/recent password on review; branch-row lock, case-insensitive matched reference uniqueness, one allocation per posting, idempotency fingerprint and forced RLS. Comparisons never post revenue or wallet value.",
+      "testFiles": [
+        "tests/payment-recovery.test.ts",
+        "tests/payment-recovery-http.test.ts",
+        "tests/payment-recovery-postgres.test.ts"
+      ],
+      "evidence": [
+        "docs/completion-local-20261202/evidence/refund-pagination-final.txt",
+        "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+        "docs/completion-local-20261202/evidence/browser-acceptance.json",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ],
+      "acceptanceGate": "LOCAL02-02-G",
+      "status": "PARTIAL",
+      "reason": "Bounded local manual comparison, corrected discrepancy, concurrent one-time allocation, replay, pagination/filter isolation and real HTTP handlers pass. Desktop/390px phone acceptance recorded.",
+      "outstandingWork": "Real provider settlement and bank evidence/finance sign-off; large realistic dataset/assistive/theme/all-role acceptance and any authorized automatic settlement-import contract. Current CSV deliberately exports the labelled displayed page.",
+      "uiReference": "Existing collections report and Compare a payout dialog; exact kobo, discrepancy history, scoped pages",
+      "route": [
+        "/admin/reconciliation",
+        "/api/finance.paystack",
+        "/api/finance.settlements",
+        "/api/finance.settlement.review"
+      ],
+      "testResult": "PASS: mapped bounded local acceptance. Full regression1611 total,1610 pass,1 historical source-check expectation failure,0 skips; sole failure fixed with no application change and exact source/tamper rerun4/4 pass. No unresolved failures; focused cases overlap the1611 denominator. Complete predecessor business/provider/native/production scope is not inferred.",
+      "negativeTests": [],
+      "testIds": [
+        "LOCAL02-SETTLEMENT",
+        "LOCAL02-COLLECTIONS",
+        "LOCAL02-WEB-MATCH",
+        "LOCAL02-WEB-DISCREPANCY"
+      ],
+      "continuations": [
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
+    },
+    {
+      "id": "LOCAL02-03",
+      "priorRequirementIds": [
+        "PM-R12",
+        "E2E-05",
+        "E2E-06"
+      ],
+      "requirement": "Messaging contracts consent receipts and campaign lifecycle",
+      "priority": "P1",
+      "scope": "Registered local-first continuation; bounded executed capability below, full original predecessor scope retained",
+      "implementationFiles": [
+        "apps/web/lib/channel-messaging.ts",
+        "apps/web/lib/phone-activation.ts",
+        "apps/web/lib/termii-receipts.ts",
+        "apps/web/app/api/messaging/termii/route.ts",
+        "apps/web/app/api/messaging/meta/route.ts",
+        "apps/web/lib/operations.ts",
+        "apps/web/lib/customer-management.ts"
+      ],
+      "dataSource": "Existing encrypted message_outbox, verified contact identity, channel_consents and immutable channel_receipts; provider message ID/recipient matching; existing CRM campaigns and follow-ups, not synthetic attribution.",
+      "securityControl": "Raw payload signature and 256KB bound before DB; dedicated server secret; OTP original code/template checks; incoming STOP event consumed once even for unknown recipient; monotonic receipt state; existing consent/quiet hours/campaign approvals; no body/phone in new receipt audit.",
+      "testFiles": [
+        "tests/messaging-recovery.test.ts",
+        "tests/staff-messaging-storage.test.ts"
+      ],
+      "evidence": [
+        "docs/completion-local-20261202/evidence/messaging-final.txt",
+        "docs/completion-local-20261202/evidence/workflow-regressions.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ],
+      "acceptanceGate": "LOCAL02-03-G",
+      "status": "PARTIAL",
+      "reason": "Signed receipt, exact OTP, repeated/unknown-recipient STOP and delayed callback checks pass locally. Existing lifecycle is retained, not replaced or reported missing.",
+      "outstandingWork": "Official SMS/WhatsApp account/template/sender/receipt acceptance; SMS signed inbound opt-out contract and policy; representative campaign lifecycle/all-role/load/query-plan acceptance. All outbound activation remains OFF.",
+      "uiReference": "Existing campaign/consent workflow; no new campaign console",
+      "route": [
+        "/api/messaging/meta",
+        "/api/messaging/termii",
+        "/admin/campaigns"
+      ],
+      "testResult": "PASS: mapped bounded local acceptance. Full regression1611 total,1610 pass,1 historical source-check expectation failure,0 skips; sole failure fixed with no application change and exact source/tamper rerun4/4 pass. No unresolved failures; focused cases overlap the1611 denominator. Complete predecessor business/provider/native/production scope is not inferred.",
+      "negativeTests": [],
+      "testIds": [
+        "LOCAL02-MESSAGING",
+        "LOCAL02-SMS-HTTP",
+        "LOCAL02-OTP",
+        "LOCAL02-OPTOUT",
+        "LOCAL02-RECEIPT-ORDER"
+      ],
+      "continuations": [
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
+    },
+    {
+      "id": "LOCAL02-04",
+      "priorRequirementIds": [
+        "E2E-01",
+        "E2E-02",
+        "E2E-03",
+        "DF29-01"
+      ],
+      "requirement": "One-vehicle service and dispatch exception journeys",
+      "priority": "P1",
+      "scope": "Registered local-first continuation; bounded executed capability below, full original predecessor scope retained",
+      "implementationFiles": [
+        "apps/mobile/DriverLoadReadiness.tsx",
+        "apps/mobile/DailyDriverGuide.tsx",
+        "apps/web/lib/daily-delivery.ts",
+        "apps/web/lib/daily-fulfilment.ts",
+        "apps/web/lib/service-settlements.ts",
+        "apps/web/lib/service-material-recovery.ts",
+        "apps/web/lib/dispatch-routing.ts",
+        "apps/web/lib/payments/refunds.ts"
+      ],
+      "dataSource": "Existing daily_delivery_days/reservations, canonical original order/booking, actual service reports/material custody and approved routing estimates; no new dispatch ledger.",
+      "securityControl": "Office assignment retained; canonical daily/legacy distinction; no departure after closure or without assignment; existing scoped field roles, stock/meter/proof/independent approvals remain. Failed service refund cannot certify work.",
+      "testFiles": [
+        "tests/driver-load-readiness.test.ts",
+        "tests/service-exception-settlements.test.ts",
+        "tests/service-material-recovery.test.ts",
+        "tests/dispatch-routing.test.ts",
+        "tests/payment-recovery.test.ts"
+      ],
+      "evidence": [
+        "docs/completion-local-20261202/evidence/workflow-regressions.txt",
+        "docs/completion-local-20261202/evidence/service-provider-refund-final.txt",
+        "docs/completion-local-20261202/evidence/full-regression.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ],
+      "acceptanceGate": "LOCAL02-04-G",
+      "status": "PARTIAL",
+      "reason": "Retained exception/custody/routing regressions and actual paid failed-service refund pass; normal daily component path exercised separately from explicitly legacy custody fixtures.",
+      "outstandingWork": "Representative all-role/browser/business/safety acceptance for physical/multi-cylinder/stopped/changed-scope/cash/credit-void variants; actual approved operating policy and field acceptance. No new iOS/Android build.",
+      "uiReference": "Existing Today tab and daily driver guide, single vehicle and office-controlled assignments",
+      "route": [
+        "/admin/deliveries",
+        "existing driver Orders and daily workflow",
+        "/admin/services"
+      ],
+      "testResult": "PASS: mapped bounded local acceptance. Full regression1611 total,1610 pass,1 historical source-check expectation failure,0 skips; sole failure fixed with no application change and exact source/tamper rerun4/4 pass. No unresolved failures; focused cases overlap the1611 denominator. Complete predecessor business/provider/native/production scope is not inferred.",
+      "negativeTests": [],
+      "testIds": [
+        "LOCAL02-DAILY",
+        "LOCAL02-SERVICE-REFUND"
+      ],
+      "continuations": [
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
+    },
+    {
+      "id": "LOCAL02-05",
+      "priorRequirementIds": [
+        "E2E-04",
+        "E2E-10",
+        "PR-R08",
+        "PR-R14"
+      ],
+      "requirement": "Native source and offline recovery without new binaries",
+      "priority": "P1",
+      "scope": "Registered local-first continuation; bounded executed capability below, full original predecessor scope retained",
+      "implementationFiles": [
+        "packages/business-rules/src/refund-method.ts",
+        "apps/mobile/CustomerOrderRefunds.tsx",
+        "apps/mobile/EasyRewards.tsx",
+        "apps/mobile/Services.tsx",
+        "apps/mobile/OrderVisit.tsx",
+        "apps/mobile/field-queue.ts",
+        "apps/mobile/driver-location.ts"
+      ],
+      "dataSource": "Existing authenticated server order/service/refund records and encrypted field queues/operation identities. Source wording describes original-provider versus purchase-credit refund rails.",
+      "securityControl": "No native build/export/upload; existing encrypted identity-scoped recovery, server receipts, stale assignment/version holds and driver capability checks retained; exact source continuation/tamper guards.",
+      "testFiles": [
+        "tests/native-order-authority.test.ts",
+        "tests/mobile-native-next-traceability.test.ts",
+        "tests/local-completion-source.test.ts"
+      ],
+      "evidence": [
+        "docs/completion-local-20261202/evidence/native-source-regressions.txt",
+        "docs/completion-local-20261202/evidence/native-source-typecheck.txt",
+        "docs/completion-local-20261202/evidence/native-scope-final.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ],
+      "acceptanceGate": "LOCAL02-05-G",
+      "status": "PARTIAL",
+      "reason": "Native offline read/cache/draft-review/recovery UX now implemented and locally exercised under OFF02-01\u201304. Full installed-device requirement remains PARTIAL; no new binaries.",
+      "outstandingWork": "Installed iOS/Android storage/camera/background/locked/process-death/lifecycle/assistive and full signed-device acceptance. Offline UX engineering is complete locally; no new native build authorized.",
+      "uiReference": "Existing native refund forms and field queue; source-only change",
+      "route": [
+        "Existing native Customer refunds, Services and Order visit"
+      ],
+      "testResult": "PASS: mapped bounded local acceptance. Full regression1611 total,1610 pass,1 historical source-check expectation failure,0 skips; sole failure fixed with no application change and exact source/tamper rerun4/4 pass. No unresolved failures; focused cases overlap the1611 denominator. Complete predecessor business/provider/native/production scope is not inferred.",
+      "negativeTests": [],
+      "testIds": [],
+      "continuations": [
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
+    },
+    {
+      "id": "LOCAL02-06",
+      "priorRequirementIds": [
+        "E2E-09",
+        "PR-R04",
+        "PR-R07",
+        "PR-R09"
+      ],
+      "requirement": "Local worker restart backup restore and security rehearsal",
+      "priority": "P0",
+      "scope": "Registered local-first continuation; bounded executed capability below, full original predecessor scope retained",
+      "implementationFiles": [
+        "scripts/worker.ts",
+        "apps/web/lib/postgres-backup.ts",
+        "scripts/postgres-backup.ts",
+        "database/migrations/087_payment_recovery.sql",
+        "apps/web/lib/release-checks.ts"
+      ],
+      "dataSource": "Owned disposable PostgreSQL synthetic source and isolated empty restore target; all164 canonical table digests, schema migrations, pending refund jobs and immutable financial/custody records.",
+      "securityControl": "Encrypted authenticated archive, wrong-key/tamper/nonempty/active-target refusal; no active DB overwrite; real unprivileged role denied four new tables, forced RLS; worker SIGTERM/restart; no external sends; only owned fixtures cleaned.",
+      "testFiles": [
+        "tests/operational-recovery-postgres.test.ts",
+        "tests/payment-recovery-postgres.test.ts",
+        "tests/payment-recovery.test.ts"
+      ],
+      "evidence": [
+        "docs/completion-local-20261202/evidence/operational-recovery-tests.txt",
+        "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+        "docs/completion-local-20261202/evidence/restore-comparison.json",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ],
+      "acceptanceGate": "LOCAL02-06-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded local tooling gate executed on actual PostgreSQL with SIGTERM/restart, full canonical hash comparison and negative restore/role controls. Does not close production host recovery.",
+      "outstandingWork": "No remaining work for the bounded disposable-local rehearsal. Actual off-site/PITR/retention/RPO-RTO/grants/host supervision/alerts and commercial restore drill remain E2E-09/PR gates.",
+      "uiReference": "Existing operator tools, no new business-facing recovery controls",
+      "route": [
+        "Operator worker/backup CLI; /admin/readiness"
+      ],
+      "testResult": "PASS: mapped bounded local acceptance. Full regression1611 total,1610 pass,1 historical source-check expectation failure,0 skips; sole failure fixed with no application change and exact source/tamper rerun4/4 pass. No unresolved failures; focused cases overlap the1611 denominator. Complete predecessor business/provider/native/production scope is not inferred.",
+      "negativeTests": [
+        "LOCAL02-OPERATIONS",
+        "LOCAL02-HOLD"
+      ],
+      "testIds": [
+        "LOCAL02-OPERATIONS"
+      ]
+    },
+    {
+      "id": "LOCAL02-07",
+      "priorRequirementIds": [
+        "E2E-11",
+        "PM-R16"
+      ],
+      "requirement": "Simple operating handover and traceability reconciliation",
+      "priority": "P1",
+      "scope": "Registered local-first continuation; bounded executed capability below, full original predecessor scope retained",
+      "implementationFiles": [
+        "docs/user-manual/local-completion-20261202.md",
+        "docs/completion-local-20261202/README.md",
+        "docs/completion-local-20261202/source-changes.json",
+        "scripts/lib/reviewed-local-completion-source.mjs",
+        "scripts/lib/reviewed-authentication-source.mjs"
+      ],
+      "dataSource": "Actual implementation, executed acceptance logs and exact committed predecessors; prior RTM IDs/denominators and NO-GO retained.",
+      "securityControl": "No root staging/reset/commit/branch change; exact32-path application continuation, immutable earlier seals and unknown-source/tamper refusal; private config/backups excluded from public evidence.",
+      "testFiles": [
+        "tests/customer-traceability.test.ts",
+        "tests/local-completion-source.test.ts",
+        "tests/admin-loading-source.test.ts",
+        "tests/auth-redesign.test.ts"
+      ],
+      "evidence": [
+        "docs/completion-local-20261202/evidence/native-scope-final.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ],
+      "acceptanceGate": "LOCAL02-07-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded handover mapped to actual local behavior and retained scope; executed historical native-scope checks retain committed predecessors and exact approved continuation.",
+      "outstandingWork": "No remaining work for this bounded handover. Full customer training/business acceptance, final production-revision CI/release sign-off and earlier feature gates remain open.",
+      "uiReference": "Short one-vehicle daily/refund/payout/recovery operating sequence",
+      "route": [
+        "Existing delivery/finance screens; documentation only"
+      ],
+      "testResult": "PASS: mapped bounded local acceptance. Full regression1611 total,1610 pass,1 historical source-check expectation failure,0 skips; sole failure fixed with no application change and exact source/tamper rerun4/4 pass. No unresolved failures; focused cases overlap the1611 denominator. Complete predecessor business/provider/native/production scope is not inferred.",
+      "negativeTests": [],
+      "testIds": [
+        "AL-SOURCE",
+        "AUTH-SOURCE"
+      ],
+      "continuations": [
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
+    },
+    {
+      "id": "LOCAL02-08",
+      "priorRequirementIds": [
+        "PR-R12",
+        "PR-R13",
+        "E2E-05",
+        "E2E-09",
+        "E2E-10"
+      ],
+      "requirement": "Production hosting live providers and physical-device acceptance",
+      "priority": "P0",
+      "scope": "Registered local-first continuation; bounded executed capability below, full original predecessor scope retained",
+      "implementationFiles": [
+        "docs/completion-local-20261202/README.md",
+        "docs/traceability/production-end-to-end-rtm.json",
+        "docs/traceability/paystack-rtm.json",
+        "docs/traceability/production-release-rtm.json"
+      ],
+      "dataSource": "Existing authoritative production/provider/device/business gate registers and user no-build instruction; no invented external observations.",
+      "securityControl": "Production NO-GO; live provider activation unsupported/OFF; no hosting migration or native binary/export/store activity, no historical import/destructive retention.",
+      "testFiles": [
+        "tests/payment-recovery.test.ts"
+      ],
+      "evidence": [
+        "docs/completion-local-20261202/evidence/refund-pagination-final.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ],
+      "acceptanceGate": "LOCAL02-08-G",
+      "status": "BLOCKED",
+      "reason": "Actual commercial host/provider/business/physical-device acceptance is unavailable; user explicitly excludes new iOS/Android builds. Local fixture tests cannot satisfy these gates.",
+      "outstandingWork": "Authorize/provision commercial host and trusted providers, approve policies/operating data, perform independent safety/finance/security/restore/physical-device acceptance and explicitly authorize release. Historical import remains held; retained-all records preserved.",
+      "uiReference": "No production release UI introduced",
+      "route": [
+        "Commercial deployment and installed physical devices"
+      ],
+      "testResult": "PASS: mapped bounded local acceptance. Full regression1611 total,1610 pass,1 historical source-check expectation failure,0 skips; sole failure fixed with no application change and exact source/tamper rerun4/4 pass. No unresolved failures; focused cases overlap the1611 denominator. External acceptance remains blocked/not run.",
+      "negativeTests": [
+        "LOCAL02-HOLD"
+      ],
+      "testIds": [
+        "LOCAL02-HOLD"
+      ],
+      "continuations": [
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "LOCAL02-01-G",
+      "status": "PARTIAL",
+      "requirementIds": [
+        "LOCAL02-01"
+      ],
+      "reason": "Local order/service full/partial principal approval and provider-boundary recovery pass, including failed service, stale worker, rollback and no wallet double-credit. Six local browser cases pass. Broader merchant/refund/reversal scope is retained.",
+      "evidence": [
+        "docs/completion-local-20261202/evidence/refund-pagination-final.txt",
+        "docs/completion-local-20261202/evidence/service-provider-refund-final.txt",
+        "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+        "docs/completion-local-20261202/evidence/browser-acceptance.json",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "LOCAL02-02-G",
+      "status": "PARTIAL",
+      "requirementIds": [
+        "LOCAL02-02"
+      ],
+      "reason": "Bounded local manual comparison, corrected discrepancy, concurrent one-time allocation, replay, pagination/filter isolation and real HTTP handlers pass. Desktop/390px phone acceptance recorded.",
+      "evidence": [
+        "docs/completion-local-20261202/evidence/refund-pagination-final.txt",
+        "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+        "docs/completion-local-20261202/evidence/browser-acceptance.json",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "LOCAL02-03-G",
+      "status": "PARTIAL",
+      "requirementIds": [
+        "LOCAL02-03"
+      ],
+      "reason": "Signed receipt, exact OTP, repeated/unknown-recipient STOP and delayed callback checks pass locally. Existing lifecycle is retained, not replaced or reported missing.",
+      "evidence": [
+        "docs/completion-local-20261202/evidence/messaging-final.txt",
+        "docs/completion-local-20261202/evidence/workflow-regressions.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "LOCAL02-04-G",
+      "status": "PARTIAL",
+      "requirementIds": [
+        "LOCAL02-04"
+      ],
+      "reason": "Retained exception/custody/routing regressions and actual paid failed-service refund pass; normal daily component path exercised separately from explicitly legacy custody fixtures.",
+      "evidence": [
+        "docs/completion-local-20261202/evidence/workflow-regressions.txt",
+        "docs/completion-local-20261202/evidence/service-provider-refund-final.txt",
+        "docs/completion-local-20261202/evidence/full-regression.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "LOCAL02-05-G",
+      "status": "PARTIAL",
+      "requirementIds": [
+        "LOCAL02-05"
+      ],
+      "reason": "Native source types and existing authority/component/feature-denominator checks pass; exact approved source wording advanced without changing prior binaries.",
+      "evidence": [
+        "docs/completion-local-20261202/evidence/native-source-regressions.txt",
+        "docs/completion-local-20261202/evidence/native-source-typecheck.txt",
+        "docs/completion-local-20261202/evidence/native-scope-final.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "LOCAL02-06-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "LOCAL02-06"
+      ],
+      "reason": "Bounded local tooling gate executed on actual PostgreSQL with SIGTERM/restart, full canonical hash comparison and negative restore/role controls. Does not close production host recovery.",
+      "evidence": [
+        "docs/completion-local-20261202/evidence/operational-recovery-tests.txt",
+        "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+        "docs/completion-local-20261202/evidence/restore-comparison.json",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "LOCAL02-07-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "LOCAL02-07"
+      ],
+      "reason": "Bounded handover mapped to actual local behavior and retained scope; executed historical native-scope checks retain committed predecessors and exact approved continuation.",
+      "evidence": [
+        "docs/completion-local-20261202/evidence/native-scope-final.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ]
+    },
+    {
+      "id": "LOCAL02-08-G",
+      "status": "BLOCKED",
+      "requirementIds": [
+        "LOCAL02-08"
+      ],
+      "reason": "Actual commercial host/provider/business/physical-device acceptance is unavailable; user explicitly excludes new iOS/Android builds. Local fixture tests cannot satisfy these gates.",
+      "evidence": [
+        "docs/completion-local-20261202/evidence/refund-pagination-final.txt",
+        "docs/completion-local-20261202/evidence/final-acceptance.json"
+      ]
+    }
+  ],
+  "coverage": {
+    "requirementsDenominator": 8,
+    "implementation": {
+      "implementedBoundedLocalCapabilities": 7,
+      "blockedExternal": 1,
+      "note": "PARTIAL rows contain implemented and tested local work; not equivalent to complete approved requirements."
+    },
+    "verification": {
+      "verifiedComplete": 2,
+      "partial": 5,
+      "blocked": 1,
+      "excluded": 0
+    },
+    "critical": {
+      "denominator": 3,
+      "verifiedComplete": 1,
+      "partial": 1,
+      "blocked": 1
+    },
+    "routes": {
+      "status": "BOUNDED_ONLY",
+      "verifiedBrowserCases": 6,
+      "note": "Local finance desktop/phone dialogs only; complete route/journey coverage not measured."
+    },
+    "gates": {
+      "denominator": 8,
+      "passed": 2,
+      "partial": 5,
+      "blocked": 1
+    },
+    "priorScope": "All11 E2E areas,18 Paystack requirements/82 scenarios/26 gates,14 release requirements and full native feature leaves remain in their original denominators."
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-02",
+      "change": "Registered8 IDs before implementation; corrected shorthand predecessor IDs to stable full IDs without removing scope. Implemented local refund/collections/messaging/recovery continuation; source-only native wording; preserved full PARTIAL/BLOCKED gates and NO-GO. No mobile builds/hosted rollout/live provider/import/erasure."
+    },
+    {
+      "phase": "offline-local-20261202",
+      "date": "2026-12-02",
+      "change": "Explicit user authorization implemented local native offline read/cache/review UX without app builds and extended local finance/campaign acceptance. Supersedes source-UX engineering gap only; all prior IDs/scenarios/statuses/gates and NO-GO/import/retain-all holds remain."
+    }
+  ],
+  "executionSummary": {
+    "evidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+    "broadRegression": {
+      "log": "docs/completion-local-20261202/evidence/full-regression.txt",
+      "tests": 1611,
+      "pass": 1610,
+      "fail": 1,
+      "skipped": 0,
+      "durationMs": 900015.871417,
+      "remainingFailure": "VEH30-SOURCE historical expected-after hash; resolved by exact sealed continuation in focused rerun, not by changing application behavior."
+    },
+    "focusedCorrection": {
+      "log": "docs/completion-local-20261202/evidence/source-final-rerun.txt",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "note": "Overlaps broad tests; do not add four to the1611 denominator. Sole failing case now passes; originals and tamper refusal retained."
+    },
+    "unresolvedTestFailures": 0,
+    "applicationSourceChangedForCorrection": false
+  }
+}

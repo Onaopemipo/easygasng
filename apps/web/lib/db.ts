@@ -522,6 +522,12 @@ export async function migrate(db: DB) {
       ["079", "database/migrations/079_staff_invitation_access.sql"],
       ["080", "database/migrations/080_checkout_delivery_phone.sql"],
       ["081", "database/migrations/081_service_booking_requests.sql"],
+      ["082", "database/migrations/082_same_visit_orders.sql"],
+      ["083", "database/migrations/083_phone_order_payments.sql"],
+      ["084", "database/migrations/084_default_user_branch.sql"],
+      ["085", "database/migrations/085_admin_single_approval.sql"],
+      ["086", "database/migrations/086_daily_delivery.sql"],
+      ["087", "database/migrations/087_payment_recovery.sql"],
     ]) {
       if (
         version === "044" &&
@@ -568,7 +574,7 @@ export async function migrate(db: DB) {
     }
   });
 }
-export const localSchemaRevision = 81;
+export const localSchemaRevision = 87;
 export async function getDb() {
   const db = await (globalDb.easygasDb ??= createDatabase());
   // Apply local upgrades once after development hot reload, on the existing DB connection.

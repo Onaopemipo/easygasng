@@ -1,4 +1,6 @@
 "use client";
+import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
+
 import { RecoveryRequest } from "./auth-recovery-request";
 import { AuthShell } from "./auth-presentation";
 import { authRequest } from "./auth-request";
@@ -63,6 +65,8 @@ export function ActionForm({
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [success, setSuccess] = useState("");
+  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : "")])));
+  const fieldRequired = (f: Field) => operationNoteRequired(action, f.name, fieldValues, f.required !== false);
   const [dirty, setDirty] = useState(false);
   const lifecycle = useRef<AbortController|null>(null);
   useEffect(() => { lifecycle.current = new AbortController(); return () => lifecycle.current?.abort(); }, []);
@@ -81,7 +85,7 @@ export function ActionForm({
       const raw = fd.get(f.name);
       if (
         raw === "" &&
-        f.required === false &&
+        !fieldRequired(f) &&
         !["nullable", "nullable-number"].includes(f.type ?? "")
       )
         continue;
@@ -105,7 +109,7 @@ export function ActionForm({
       else if (f.type === "nullable-number")
         data[f.name] = raw === "" ? null : Number(raw);
       else if (f.type === "nullable") data[f.name] = raw === "" ? null : raw;
-      else if (raw !== "" || f.required !== false) data[f.name] = raw;
+      else if (raw !== "" || fieldRequired(f)) data[f.name] = raw;
     }
     for (const key of Object.keys(data)) {
       if (key.startsWith("address.") || key.startsWith("config.")) {
@@ -136,7 +140,7 @@ export function ActionForm({
     }
   }
   return (
-    <form className={`surface workflow-form product-form ${contextual ? "support-dialog-form" : ""}`} onSubmit={send} onChange={contextual ? () => setDirty(true) : undefined} data-unsaved={contextual && dirty ? "true" : undefined}>
+    <form className={`surface workflow-form product-form ${contextual ? "support-dialog-form" : ""}`} onSubmit={send} onChange={(e) => { const target = e.target as HTMLInputElement; setFieldValues(v => ({...v, [target.name]: target.type === "checkbox" ? target.checked : target.value})); if (contextual) setDirty(true); }} data-unsaved={contextual && dirty ? "true" : undefined}>
       {!contextual && <h3>{title}</h3>}
       {fields.map((f) =>
         action === "address.save" && f.name === "locationId" ? null : action ===
@@ -153,7 +157,7 @@ export function ActionForm({
         ) : (
           <label key={f.name} data-field-type={f.type ?? "text"}>
             {!["hidden", "boolean-hidden", "number-hidden"].includes(f.type ?? "") && (
-              <FieldCaption required={f.captionRequired ?? (f.type === "checkbox" ? f.needsConsent === true : f.required !== false)}>
+              <FieldCaption required={f.captionRequired ?? (f.type === "checkbox" ? f.needsConsent === true : fieldRequired(f))}>
                 {f.label}
               </FieldCaption>
             )}
@@ -161,7 +165,7 @@ export function ActionForm({
               <select
                 name={f.name}
                 defaultValue={f.value ?? ""}
-                required={f.required !== false}
+                required={fieldRequired(f)}
               >
                 <option value="">Choose…</option>
                 {f.options.map((o) => (
@@ -174,7 +178,7 @@ export function ActionForm({
               <textarea
                 name={f.name}
                 defaultValue={f.value ?? ""}
-                required={f.required !== false}
+                required={fieldRequired(f)}
                 minLength={f.minLength}
                 maxLength={f.maxLength ?? 2000}
               />
@@ -195,7 +199,7 @@ export function ActionForm({
                 defaultChecked={
                   f.type === "checkbox" ? Boolean(f.value) : undefined
                 }
-                required={f.type !== "checkbox" && f.required !== false}
+                required={f.type !== "checkbox" && fieldRequired(f)}
                 min={
                   f.min ??
                   (["number", "money"].includes(f.type ?? "") ? 0 : undefined)
@@ -653,7 +657,7 @@ function Purchasing() {
           </p>
           {((p.status === "draft" &&
             data.permissions.canApprove &&
-            p.requested_by !== data.permissions.userId) ||
+            (data.permissions.adminFinalApproval || p.requested_by !== data.permissions.userId)) ||
             (p.status === "approved" && data.permissions.canReceive)) && (
             <ActionForm
               action="purchase.update"
@@ -1056,6 +1060,7 @@ export function CustomerCreditRequestForm({customer,onDone}:{customer:CreditCust
       /></div>);
 }
 export function CreditManagement() {
+  const [providerError,setProviderError]=useState("");
   const [selectedCustomer, setSelectedCustomer] = useState<CreditCustomer | null>(null);
   const [dialog, setDialog] = useState<"credit" | "refund" | null>(null);
   const [tab, setTab] = useState("all");
@@ -1079,12 +1084,12 @@ export function CreditManagement() {
         <button className="button secondary" onClick={() => { setTab("refunds"); setPage(1); }}>Review refunds</button>
         <button className="button" onClick={() => setDialog("credit")}>Record credit</button>
       </div></div>
-      {error && <Notice type="error" message={error} />}
+      {(providerError||error) && <Notice type="error" message={providerError||error||""} />}
       {!data && !error && <Loading />}
       {data && <div className="finance-primary">
         {[
           ["Total credits", amount(data.summary.creditsKobo)],
-          ["Refunds credited to wallets", amount(data.summary.refundsKobo)],
+          ["Confirmed refunds", amount(data.summary.refundsKobo)],
           ["Pending requests", data.summary.pending],
           ["Completed approvals", data.summary.completed],
         ].map(([label, value]) => <article className="surface finance-metric" key={label}><span>{label}</span><strong>{value}</strong></article>)}
@@ -1113,10 +1118,10 @@ export function CreditManagement() {
         <p>Customers can request eligible refunds from their orders. Approved purchase-credit refunds post to the wallet. Provider-funded refunds require the provider workflow.</p>
         <button className="button" onClick={() => { setTab("refunds"); setPage(1); setDialog(null); }}>Show refund requests</button>
       </Modal>}
-      {c && <Modal className="compact-dialog" title="Request details" onClose={() => setSelectedId(null)}>
+      {c && <Modal className="compact-dialog" title="Request details" onClose={() => {setSelectedId(null);setProviderError("");}}>
         <section className="surface workflow-form" key={c.id}>
           <h3>
-            {c.customer_name} · {money(c.amount_kobo)} ·{" "}
+            {c.customer_name} · {gasMoney(c.amount_kobo)} ·{" "}
             {c.kind.replaceAll("_", " ")}
           </h3>
           <p>
@@ -1148,6 +1153,13 @@ export function CreditManagement() {
                 : "Full service review; approval reverses service rewards"}
             </p>
           )}
+          {!!c.provider_refunds?.length && <section className="stack">
+            <h3>Original payment provider refund</h3>
+            {providerError&&<Notice type="error" message={providerError}/>}
+            <p>Approval is separate from provider confirmation. No wallet credit is created. Processing charges are excluded from this principal refund.</p>
+            {c.provider_refunds.map((r:any)=><div key={r.id} className="compact-actions"><span>{gasMoney(r.amount_kobo)} · {r.state.replaceAll("_"," ")}</span>{r.state!=="processed"&&<button type="button" className="button secondary" onClick={async()=>{try{setProviderError("");await api("payment.refund.check",{id:r.id});reload();}catch(e:any){setProviderError(e.message);}}}>Check provider status</button>}{["failed","needs_attention"].includes(r.state)&&<span>Finance review required. Do not issue another refund until this result is reconciled.</span>}</div>)}
+            <ActionForm contextual action="reauth" title="Verify identity" fields={[{name:"password",label:"Your password",type:"password"}]} submit="Verify identity" />
+          </section>}
           {c.can_decide && <>
             <ActionForm contextual action="reauth" title="Verify identity" fields={[{ name: "password", label: "Your password", type: "password" }]} submit="Verify identity" />
             <ActionForm contextual
@@ -1159,7 +1171,7 @@ export function CreditManagement() {
                   name: "decision",
                   label: "Decision",
                   options: [
-                    { value: "approved", label: "Approve verified credit" },
+                    { value: "approved", label: c.kind==="refund"?"Approve refund":"Approve verified credit" },
                     { value: "rejected", label: "Reject request" },
                   ],
                 },
@@ -1686,8 +1698,7 @@ function Delegations() {
       <h2>Limited approval delegation</h2>
       <p>
         Only Level 2 catalogue publication and delivery-capacity reviews are
-        supported. Financial and security authority cannot be delegated. A
-        separate owner must approve each grant; the recipient cannot approve
+        supported. Financial and security authority cannot be delegated. An Admin can approve their own grant once; the recipient cannot approve
         their own requests, grantor requests or redelegate granted authority.
       </p>
       <ActionForm
@@ -1741,7 +1752,7 @@ function Delegations() {
           {d.status === "pending" && (
             <ActionForm
               action="delegation.decide"
-              title="Independent owner review"
+              title="Admin review"
               fields={[
                 { name: "id", label: "", type: "hidden", value: d.id },
                 {

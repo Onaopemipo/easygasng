@@ -1,4 +1,5 @@
 "use client";
+import { publicHomeCache } from "./public-home-cache";
 import { analyticsNavigate } from "../lib/analytics-browser";
 import { CheckoutPaymentMethods } from "./checkout-payment-methods";
 import { SaveCheckoutDetails } from "./save-checkout-details";
@@ -115,21 +116,28 @@ export default function Site({
   initialUser?: any;
   initialCatalogue?: any;
 }) {
-  const [catalogue, setCatalogue] = useState<any>(initialCatalogue),
+  const pathname = usePathname();
+  const [catalogue, setCatalogue] = useState<any>(() => initialCatalogue ?? (pathname === "/" ? publicHomeCache.read() : null)),
     [user, setUser] = useState<any>(initialUser),
     [cart, setCart] = useState<CartItem[]>([]),
     [ready, setReady] = useState(false),
     [authSessionCheck, setAuthSessionCheck] = useState(initialUser ? "complete" : "pending"),
     [toast, setToast] = useState(""),
     [error, setError] = useState("");
-  const pathname = usePathname(),
-    router = useRouter();
+  const router = useRouter();
+  const [homeRefreshError, setHomeRefreshError] = useState("");
+  useEffect(() => {
+    if (pathname === "/" && catalogue) publicHomeCache.remember(catalogue);
+  }, [pathname, catalogue]);
   const authPath = ["/login", "/register", "/forgot-password", "/reset-password", "/verify-email", "/accept-invitation"].includes(pathname);
   useEffect(() => {
+    if (pathname === "/" && initialCatalogue) { setCatalogue(initialCatalogue); setError(""); setHomeRefreshError(""); return; }
+    let live = true;
     api(pathname === "/" ? "catalogue?view=homepage" : "catalogue")
-      .then(setCatalogue)
-      .catch((e) => setError(e.message));
-  }, [pathname === "/"]);
+      .then(value => { if (live) { setCatalogue(value); setHomeRefreshError(""); } })
+      .catch((e) => { if (live) { if (pathname === "/" && catalogue) setHomeRefreshError(e.message); else setError(e.message); } });
+    return () => { live = false; };
+  }, [pathname === "/", initialCatalogue]);
   // Hydrate once per mount, independently of catalogue/navigation refreshes.
   useEffect(() => {
     try {
@@ -292,7 +300,7 @@ export default function Site({
       <CustomerFrame workspace={workspace} user={user} onLogout={signOut} cartCount={cart.reduce((n, i) => n + i.quantity, 0)}>
         <main
           id="main"
-          className={!workspace && publicWidthPaths.has(pathname) ? "public-width" : undefined}
+          className={authPath ? "account-access-page" : !workspace && publicWidthPaths.has(pathname) ? "public-width" : undefined}
         >
           {pathname === "/about" ? (
             <AboutPage />
@@ -304,7 +312,7 @@ export default function Site({
             } />
           ) : pathname === "/login" || pathname === "/register" ? (
             ready && (user || authSessionCheck === "complete") ? <Auth key={pathname} register={pathname === "/register"} /> : authSessionCheck === "unavailable" ? <div className="container page"><Notice type="error" message="We could not check your session. Reconnect and try again." /><button className="button" onClick={() => window.location.reload()}>Retry session check</button></div> : <Loading label="Checking your session" />
-          ) : !ready || (protectedPath && !user) ? (
+          ) : (!ready && !(pathname === "/" && catalogue)) || (protectedPath && !user) ? (
             <Loading page />
           ) : pathname === "/account" && workspace ? (
             <CustomerDashboard user={user} />
@@ -318,7 +326,10 @@ export default function Site({
           ) : !catalogue ? (
             <Loading page />
           ) : pathname === "/" ? (
-            <Home />
+            <>
+              {homeRefreshError && <div className="container"><Notice type="error" message={"Showing your loaded homepage. We could not refresh it: " + homeRefreshError}/><button className="button secondary" onClick={() => location.reload()}>Retry homepage refresh</button></div>}
+              <Home />
+            </>
           ) : [
               "/policies",
               "/privacy",
@@ -1645,7 +1656,7 @@ function Cart({ checkout = false }: { checkout?: boolean }) {
                   onSubmit={submit}
                 >
                   <h2>Where are we delivering?</h2>
-                  <CheckoutDeliveryFields user={user} zones={catalogue.zones} draftStreet={draft.address} />
+                  <CheckoutDeliveryFields user={user} zones={catalogue.zones} mapAreas={catalogue.gas?.locations} draftStreet={draft.address} />
                   <div className="form-columns">
                     <label>
                       <FieldCaption required={true}>Delivery date</FieldCaption>

@@ -1,0 +1,63 @@
+✔ DDI-S024: unavailable drivers cannot receive a legacy manual assignment (1089.802958ms)
+✔ DDI-S024B: enhanced manual assignment rejects unavailable drivers before trip or route selection (788.4045ms)
+✔ DDI-READ01: scoped counts include every matching record and pagination never changes totals (861.5355ms)
+✔ DDI-READ02: dispatch reads reject customer/driver access and cross-branch filters (768.2475ms)
+✔ DDI-READ03: empty-date dashboard reports actual zeros and unknown contact (745.849125ms)
+✔ DDI-CONTACT01: foreground contact is independently measured, scoped and expires without changing availability (758.218ms)
+✔ DDI-PAY01: unverified payment and revoked COD exception block canonical assignment with no attempt (774.983208ms)
+✔ DDI-S031: expired authorisation prevents driver acknowledgement without a response (792.607583ms)
+✔ DDI-AUDIT01: grouped navigation, customer/technician apps and financial orchestrator retain reviewed hashes (171.404958ms)
+✔ DDI-S016: Lagos date boundaries and contact freshness never use upload time or future observations (0.618125ms)
+✔ DDI-READ04: literal search and status filters share scope and hide private order internals (756.924667ms)
+✔ DDI-KPI01: completed counts use actual Lagos delivery date rather than scheduled date (757.727291ms)
+✔ DDI-MASS01: vehicle mass is read once from custody and never added to inclusive branch stock (867.276375ms)
+✔ DDI-DECLINE01: declined assignments surface in exceptions and replay retains one response (774.323125ms)
+✔ DDI-S084: production assignment stays disabled without both explicit release approvals (773.51375ms)
+✔ DDI-PAY02: legacy invoice-less fulfilment uses the shared net-payment authority after an approved refund (736.936542ms)
+✔ DDI-S060: missing serialized cylinder allocation blocks dispatch before a delivery attempt (759.511208ms)
+✔ DJ-GAS: real admin vehicle assignment and manager order assignment lead through qualified gas pickup, restricted-driver metering/proof/handover, independent remainder receipt and admin closure exactly once (1494.370791ms)
+✔ DJ-COD: actual product delivery and surplus manifests retain independent cash and physical return controls before admin trip closure (1062.260125ms)
+✔ DJ-RETRY: failed wallet delivery requires independent exact return; retry keeps one debit/reservation, requires new attempt proof and ends only after final handover (1319.575667ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ DS-ACTIONS: actual checklist shows missing prerequisites, scoped links, owner-only registration and direct fleet action (20.658667ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ DS-CHOICES: actual assignment puts ready drivers first and keeps false/null drivers in a collapsed disabled group (2.66175ms)
+✔ DS-RECOVERY: scope changes clear old setup; late success is ignored; errors and retry never imply readiness (6.709542ms)
+✔ TC-END: owner/manager end a reconciled driver trip with their own audited identity and password; GPS stops, availability stays and exact replay creates no duplicate (1099.803125ms)
+✔ TC-CHANGE: vehicle replacement atomically closes the old trip and starts one new trip with separate odometers, no GPS consent and unchanged availability (914.858958ms)
+✔ TC-CUSTODY: every unreconciled product/LPG state and assigned/outbound/held failed delivery blocks both admin actions without clearing custody; driver baseline still blocks physical loads (944.14425ms)
+✔ TC-RECEIVE: actual qualified manifest return and independent receipt clears the existing reconciliation gate before admin closure (846.1105ms)
+✔ TC-AUTH: all roles, branch/revoked/password/release/version/odometer/replacement exceptions fail closed and preserve the original trip (916.914458ms)
+﹣ TC-PG: concurrent end/change and replacement claims serialize; stale replacement never strands the driver or closes the old trip (0.13075ms) # Explicit disposable PostgreSQL required; PGlite is not concurrency evidence
+✔ DASSIGN-SOURCE: historical proofs accept only the explicit six-file web continuation and reject changed baselines (390.424708ms)
+✔ DASSIGN-EXACT: missing trip, inactive account, availability, unsuitable/inactive/wrong-branch vehicle and trip have distinct resolutions (1171.602834ms)
+✔ DASSIGN-NEG: readiness probes preserve business state and deny other roles and branches; final assignment rechecks changed eligibility (873.086458ms)
+✔ DASSIGN-CAPACITY: exact demand and approved limit are shown without allocating stock or ignoring extra vehicle custody (787.774041ms)
+✔ DASSIGN-UI: actual shared cards show exact blockers, responsible next steps, scoped help and disabled blocked drivers (6.255958ms)
+✔ ADD-01: staff addition reserves current stock once on the original order with unchanged delivery fee and immutable history (1061.687125ms)
+✔ ADD-02: customer, driver and cross-branch staff cannot quote or create additions (815.361792ms)
+✔ ADD-03: assignment/departure cutoff rejects stale quotes and preserves quantities (812.215ms)
+✔ ADD-04: stale prices, insufficient stock, paid orders and forged financial/address fields cannot alter the order (847.386083ms)
+✔ ADD-05: gas additions use configured pricing and reservations and require fresh inspection before dispatch (783.752375ms)
+✔ ADD-UI: staff detail exposes quote/confirmation and history without customer or driver controls (4.247458ms)
+✔ ADD-06: invoicing, loading and any prior delivery attempt close additions even if a status is reset (779.940834ms)
+EasyGas incident diagnostic {
+  reference: '9ede8d5e-7fde-4be9-abe9-0394966298ff',
+  action: 'order.addition.create',
+  sqlState: 'P0001'
+}
+✔ ADD-07: late failure rolls back added quantities, reservations, totals and history together (784.089417ms)
+✔ ADD-08: unprepared unpaid card order can be extended without creating a charge, but any prepared payment closes additions (778.617625ms)
+✔ VISIT-SOURCE: explicit web-only continuation retains committed historical proofs, exact current application bytes and separate new files (226.422875ms)
+✔ MANIFEST-01: qualified issue, independent exact receipt and measured capacity protect canonical branch inventory (1151.809042ms)
+✔ MANIFEST-02: loss/quarantine remains held until exact independent owner and finance recovery; no fabricated cost (852.372ms)
+✔ MANIFEST-03: inactive-driver custody needs exact independent recovery approval even when all stock is found (856.312ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 36838.439209

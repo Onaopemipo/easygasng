@@ -1,0 +1,224 @@
+{
+  "phase": "Driver vehicle gas readiness \u201425 November2026",
+  "scope": "Native prerequisite guidance and read-only hosted diagnosis; actual measured setup tracked separately",
+  "requirements": [
+    {
+      "scope": "Native prerequisite guidance and read-only hosted diagnosis; actual measured setup tracked separately",
+      "uiReference": "User error after accepting EG-2026-75ADFA5D and explicit choice to enter actual measured details,25 November2026",
+      "route": [
+        "iOS DriverWorkspace order detail",
+        "iOS Trip & custody / LPG",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing authenticated orders, driver.summary trip, dispatch response, bulk.summary scoped loads/allocations and vehicle meter calibration; hosted read-only evidence",
+      "securityControl": "Presentation only; canonical role/branch/trip/order/quantity/payment/custody/version checks retained. Independent qualified load issue and assigned driver receipt remain required. No fabricated measurements or hosted business writes.",
+      "testFiles": [
+        "tests/driver-load-readiness.test.ts"
+      ],
+      "evidence": [
+        "docs/driver-load-readiness/README.md",
+        "docs/driver-load-readiness/evidence/readiness-tests.txt",
+        "docs/driver-load-readiness/evidence/regression.txt",
+        "docs/driver-load-readiness/evidence/native-types.txt",
+        "docs/driver-load-readiness/evidence/hosted-readback.json",
+        "docs/driver-load-readiness/evidence/ios-load-guidance.txt"
+      ],
+      "outstandingWork": "No remaining bounded source/preview work; actual measured hosted setup is DLREADY-04. Signed-build and physical-device gates remain in IOSDRV-06.",
+      "id": "DLREADY-01",
+      "requirement": "Distinguish accepted assignment from missing or unconfirmed vehicle gas custody before starting delivery",
+      "priority": "P0",
+      "implementationFiles": [
+        "apps/mobile/DriverLoadReadiness.tsx",
+        "apps/mobile/DriverWorkspace.tsx",
+        "packages/business-rules/src/driver-load-readiness.ts"
+      ],
+      "testIds": [
+        "DLREADY-UI",
+        "DLREADY-CANONICAL"
+      ],
+      "negativeTests": [
+        "departure remains blocked"
+      ],
+      "acceptanceGate": "DLREADY-G-01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded component/canonical tests pass; actual iOS preview displays guidance and opens the correct LPG screen. No hosted measurements invented.",
+      "testResult": "PASS \u20145 focused cases and25 overlapping regression cases, zero failures/skips; native types and actual iOS guidance/navigation observation pass."
+    },
+    {
+      "scope": "Native prerequisite guidance and read-only hosted diagnosis; actual measured setup tracked separately",
+      "uiReference": "User error after accepting EG-2026-75ADFA5D and explicit choice to enter actual measured details,25 November2026",
+      "route": [
+        "iOS DriverWorkspace order detail",
+        "iOS Trip & custody / LPG",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing authenticated orders, driver.summary trip, dispatch response, bulk.summary scoped loads/allocations and vehicle meter calibration; hosted read-only evidence",
+      "securityControl": "Presentation only; canonical role/branch/trip/order/quantity/payment/custody/version checks retained. Independent qualified load issue and assigned driver receipt remain required. No fabricated measurements or hosted business writes.",
+      "testFiles": [
+        "tests/driver-load-readiness.test.ts"
+      ],
+      "evidence": [
+        "docs/driver-load-readiness/README.md",
+        "docs/driver-load-readiness/evidence/readiness-tests.txt",
+        "docs/driver-load-readiness/evidence/regression.txt",
+        "docs/driver-load-readiness/evidence/native-types.txt",
+        "docs/driver-load-readiness/evidence/hosted-readback.json",
+        "docs/driver-load-readiness/evidence/ios-load-guidance.txt"
+      ],
+      "outstandingWork": "No remaining bounded source/preview work; actual measured hosted setup is DLREADY-04. Signed-build and physical-device gates remain in IOSDRV-06.",
+      "id": "DLREADY-02",
+      "requirement": "Require current order/trip/driver/branch allocation and fail closed on stale responses, invalid custody or timed-out reads",
+      "priority": "P0",
+      "implementationFiles": [
+        "apps/mobile/DriverLoadReadiness.tsx",
+        "apps/mobile/DriverWorkspace.tsx",
+        "packages/business-rules/src/driver-load-readiness.ts"
+      ],
+      "testIds": [
+        "DLREADY-SCOPE",
+        "DLREADY-LATE",
+        "DLREADY-TIMEOUT"
+      ],
+      "negativeTests": [
+        "foreign trip/driver/branch",
+        "late result from an old order",
+        "hanging custody read"
+      ],
+      "acceptanceGate": "DLREADY-G-02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded component/canonical tests pass; actual iOS preview displays guidance and opens the correct LPG screen. No hosted measurements invented.",
+      "testResult": "PASS \u20145 focused cases and25 overlapping regression cases, zero failures/skips; native types and actual iOS guidance/navigation observation pass."
+    },
+    {
+      "scope": "Native prerequisite guidance and read-only hosted diagnosis; actual measured setup tracked separately",
+      "uiReference": "User error after accepting EG-2026-75ADFA5D and explicit choice to enter actual measured details,25 November2026",
+      "route": [
+        "iOS DriverWorkspace order detail",
+        "iOS Trip & custody / LPG",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing authenticated orders, driver.summary trip, dispatch response, bulk.summary scoped loads/allocations and vehicle meter calibration; hosted read-only evidence",
+      "securityControl": "Presentation only; canonical role/branch/trip/order/quantity/payment/custody/version checks retained. Independent qualified load issue and assigned driver receipt remain required. No fabricated measurements or hosted business writes.",
+      "testFiles": [
+        "tests/driver-load-readiness.test.ts"
+      ],
+      "evidence": [
+        "docs/driver-load-readiness/README.md",
+        "docs/driver-load-readiness/evidence/readiness-tests.txt",
+        "docs/driver-load-readiness/evidence/regression.txt",
+        "docs/driver-load-readiness/evidence/native-types.txt",
+        "docs/driver-load-readiness/evidence/hosted-readback.json",
+        "docs/driver-load-readiness/evidence/ios-load-guidance.txt"
+      ],
+      "outstandingWork": "No remaining bounded source/preview work; actual measured hosted setup is DLREADY-04. Signed-build and physical-device gates remain in IOSDRV-06.",
+      "id": "DLREADY-03",
+      "requirement": "Open vehicle LPG receipt directly and document actual calibration, loading and receipt steps without fabricating evidence",
+      "priority": "P1",
+      "implementationFiles": [
+        "apps/mobile/BulkLPG.tsx",
+        "apps/mobile/DriverWorkspace.tsx",
+        "docs/user-manual/dispatch-setup.md",
+        "docs/user-manual/seamless-ordering.md"
+      ],
+      "testIds": [
+        "DLREADY-UI",
+        "DLREADY-CANONICAL"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "DLREADY-G-03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded component/canonical tests pass; actual iOS preview displays guidance and opens the correct LPG screen. No hosted measurements invented.",
+      "testResult": "PASS \u20145 focused cases and25 overlapping regression cases, zero failures/skips; native types and actual iOS guidance/navigation observation pass."
+    },
+    {
+      "scope": "Native prerequisite guidance and read-only hosted diagnosis; actual measured setup tracked separately",
+      "uiReference": "User error after accepting EG-2026-75ADFA5D and explicit choice to enter actual measured details,25 November2026",
+      "route": [
+        "iOS DriverWorkspace order detail",
+        "iOS Trip & custody / LPG",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Existing authenticated orders, driver.summary trip, dispatch response, bulk.summary scoped loads/allocations and vehicle meter calibration; hosted read-only evidence",
+      "securityControl": "Presentation only; canonical role/branch/trip/order/quantity/payment/custody/version checks retained. Independent qualified load issue and assigned driver receipt remain required. No fabricated measurements or hosted business writes.",
+      "testFiles": [
+        "tests/driver-load-readiness.test.ts"
+      ],
+      "evidence": [
+        "docs/driver-load-readiness/README.md",
+        "docs/driver-load-readiness/evidence/readiness-tests.txt",
+        "docs/driver-load-readiness/evidence/regression.txt",
+        "docs/driver-load-readiness/evidence/native-types.txt",
+        "docs/driver-load-readiness/evidence/hosted-readback.json",
+        "docs/driver-load-readiness/evidence/ios-load-guidance.txt"
+      ],
+      "outstandingWork": "Business must record genuine current meter calibration evidence, actual loaded mass/starting cumulative reading for EG-2026-75ADFA5D, and assigned driver must independently confirm receipt before refreshed readiness/departure.",
+      "id": "DLREADY-04",
+      "requirement": "Resolve the reported hosted order using actual current calibration evidence, measured load and independent driver receipt",
+      "priority": "P1",
+      "implementationFiles": [
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/components/lpg-load-issue.tsx",
+        "apps/mobile/BulkLPG.tsx"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "acceptanceGate": "DLREADY-G-04",
+      "status": "PARTIAL",
+      "reason": "User chose to enter actual details. Hosted read-only check proves missing current-trip load and expired meter; no measurements or certificate evidence supplied. Software fixture verification cannot establish physical custody.",
+      "testResult": "PARTIAL \u2014read-only diagnosis and software path verified; actual hosted load/renewal/receipt/departure not executed."
+    }
+  ],
+  "gates": [
+    {
+      "id": "DLREADY-G-01",
+      "status": "PASS",
+      "reason": "Bounded component/canonical tests pass; actual iOS preview displays guidance and opens the correct LPG screen. No hosted measurements invented."
+    },
+    {
+      "id": "DLREADY-G-02",
+      "status": "PASS",
+      "reason": "Bounded component/canonical tests pass; actual iOS preview displays guidance and opens the correct LPG screen. No hosted measurements invented."
+    },
+    {
+      "id": "DLREADY-G-03",
+      "status": "PASS",
+      "reason": "Bounded component/canonical tests pass; actual iOS preview displays guidance and opens the correct LPG screen. No hosted measurements invented."
+    },
+    {
+      "id": "DLREADY-G-04",
+      "status": "PARTIAL",
+      "reason": "User chose to enter actual details. Hosted read-only check proves missing current-trip load and expired meter; no measurements or certificate evidence supplied. Software fixture verification cannot establish physical custody."
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "implemented": 4,
+    "verified": 3,
+    "partial": 1,
+    "excluded": 0,
+    "criticalTotal": 2,
+    "criticalVerified": 2,
+    "gates": 4,
+    "gatesPassed": 3,
+    "routesTotal": 3,
+    "routesCovered": 3,
+    "routesVerified": 2,
+    "routeReason": "iOS detail and LPG navigation observed; web admin configuration actions documented from existing implementation, no hosted configuration mutation executed."
+  },
+  "productionDecision": "NO-GO unchanged; provider/physical/signed-native/import/retain-all and unrelated holds remain.",
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "Continue DLOAD-01/02, IOSDRV-01\u201306 and SEAM-09 without changing their IDs or prior runtime evidence. Add prerequisite guidance and exact source continuation; retain actual measured setup as DLREADY-04 rather than inventing demo records."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "ONOTE continuation makes routine operational commentary optional in shared forms/server; actual load/calibration/evidence and existing requirement statuses/gates remain. Historical runtime hashes retained; no new signed build.",
+      "traceability": "docs/traceability/optional-operation-notes-rtm.json"
+    },
+    {
+      "date": "2026-11-25",
+      "change": "OMLPG-01\u201304 add scoped calibration renewal and measured LPG load directly inside the existing order modal. Prior IDs, verified historical evidence, production NO-GO and actual hosted physical-data gaps remain unchanged. See order-modal-lpg-rtm.json."
+    }
+  ]
+}

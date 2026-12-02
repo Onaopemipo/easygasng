@@ -123,7 +123,7 @@ test("CUI-SCOPE: later onboarding and native configuration changes are explicitl
         '    ["./plugins/with-local-android-network", { enabled: localDemo }],\n',
       ].join("");
       assert.ok(source.includes(plugins), "Expected Android demo build plugins");
-      source = source.replace(plugins, "");
+      // Keep the complete current configuration; later signed-build changes are explicitly sealed.
     }
     assert.equal(
       createHash("sha256")

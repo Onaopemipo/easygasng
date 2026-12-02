@@ -94,7 +94,8 @@ export async function fieldQueue(
         from: dir + file,
         to: dir + e.id + ".sealed",
       });
-    const review = dir + e.id + ".review";
+    const journals=names.filter(n=>n.startsWith(e.id+".manual-review.")&&(n.endsWith(".sealed")||n.endsWith(".sealed.pending"))).sort();
+    const review = dir + (journals.at(-1) ?? e.id + ".review");
     if ((await FileSystem.getInfoAsync(review)).exists) {
       const state = openFieldRecord(
         await FileSystem.readAsStringAsync(review),
@@ -104,6 +105,7 @@ export async function fieldQueue(
       if (state.id !== e.id) throw new Error("Review identity conflict.");
       e.syncState = state.syncState;
       e.lastError = state.lastError;
+      if(review.endsWith(".pending")){e.syncState="Held for review";e.lastError="Interrupted review write. Original evidence retained; review again online.";}
     }
     entries.push(e);
   }
@@ -306,7 +308,9 @@ export function syncDriverFieldQueue(
     const summaries = await fieldQueue(userId, true);
     let sent = 0;
     const conflicts: string[] = [];
-    const blockedOrders = new Set<string>();
+    const heldOrders=[...new Set(summaries.filter(e=>e.tripId.startsWith("order:")&&e.syncState==="Held for review").map(e=>e.tripId.slice(6)))];
+    const blockedOrders = new Set<string>(heldOrders);
+    for(const _order of heldOrders)conflicts.push("Saved delivery records held for office review; evidence retained.");
     for (const summary of summaries) {
       if (
         !summary.tripId.startsWith("order:") ||
@@ -323,7 +327,7 @@ export function syncDriverFieldQueue(
         throw new Error("Queue identity conflict; encrypted records retained.");
       const orderId = e.tripId.slice(6);
       if (blockedOrders.has(orderId)) continue;
-      if (summary.syncState === "Conflict") {
+      if (["Conflict", "Held for review"].includes(summary.syncState ?? "")) {
         conflicts.push(summary.lastError ?? "Requires dispatch review.");
         blockedOrders.add(orderId);
         continue;
@@ -394,14 +398,7 @@ export function syncDriverFieldQueue(
           : "Pending Sync. Connection or authenticated review required.";
         conflicts.push(message);
         if (conflict) {
-          await FileSystem.writeAsStringAsync(
-            directory(userId) + e.id + ".review",
-            sealFieldRecord(
-              { ...e, payload: {}, syncState: "Conflict", lastError: message },
-              await encryptionKey(userId),
-              await getRandomBytesAsync(24),
-            ),
-          );
+          await persistFieldReview(userId,e,"Conflict",message);
           blockedOrders.add(orderId);
           continue;
         }
@@ -496,15 +493,7 @@ export function syncTechnicianFieldQueue(
     reconcileTechnicianRecords(await fieldQueue(userId), userId, {
       api,
       ack: (e) => eraseFieldEvent(userId, e.id),
-      review: async (e, message) =>
-        FileSystem.writeAsStringAsync(
-          directory(userId) + e.id + ".review",
-          sealFieldRecord(
-            { ...e, payload: {}, syncState: "Conflict", lastError: message },
-            await encryptionKey(userId),
-            await getRandomBytesAsync(24),
-          ),
-        ),
+      review: async (e, message) => persistFieldReview(userId,e,"Conflict",message),
       ...(uploadPhoto ? { upload: (e) => uploadPhoto(e as FieldEvent) } : {}),
     }),
   );
@@ -518,4 +507,32 @@ export async function prepareBackgroundFieldQueue(userId: string) {
       keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
     });
   });
+}
+
+/** Review never changes payload/version/operation identity or deletes unconfirmed evidence. */
+export function readFieldEvent(userId: string, eventId: string) {
+  return exclusive(async () => {
+    if (!/^[a-f0-9-]{36}$/i.test(eventId)) throw new Error("Invalid saved record.");
+    const e = openFieldRecord(await FileSystem.readAsStringAsync(directory(userId)+eventId+".sealed"),await encryptionKey(userId),userId) as FieldEvent;
+    if(e.id!==eventId)throw new Error("Saved record identity mismatch.");
+    return e;
+  });
+}
+export function setFieldReview(userId: string, eventId: string, hold: boolean) {
+  return exclusive(async () => {
+    if (!/^[a-f0-9-]{36}$/i.test(eventId)) throw new Error("Invalid saved record.");
+    const e=openFieldRecord(await FileSystem.readAsStringAsync(directory(userId)+eventId+".sealed"),await encryptionKey(userId),userId) as FieldEvent;
+    if(e.id!==eventId||! /^(order:|booking:)/.test(e.tripId))throw new Error("Only your saved delivery/service records can be reviewed here.");
+    await persistFieldReview(userId,e,hold?"Held for review":"Pending Sync",hold?"Kept for office review. Not discarded or replayed.":"Current assignment checked; original request retained for reconciliation.");
+  });
+}
+
+async function persistFieldReview(userId:string,e:any,syncState:string,lastError:string){
+  const dir=directory(userId),names=(await FileSystem.readDirectoryAsync(dir)).filter(n=>n.startsWith(e.id+".manual-review.")&&(n.endsWith(".sealed")||n.endsWith(".sealed.pending"))).sort();
+  if(names.length>=100)throw new Error("Saved review history is full. Contact the office; original evidence retained.");
+  const previous=Number(names.at(-1)?.split(".")[2]??0),stamp=Math.max(Date.now(),previous+1);
+  const state={...e,payload:{},syncState,lastError,reviewedAt:new Date(stamp).toISOString()};
+  const destination=dir+e.id+".manual-review."+String(stamp).padStart(13,"0")+"."+randomUUID()+".sealed";
+  await FileSystem.writeAsStringAsync(destination+".pending",sealFieldRecord(state,await encryptionKey(userId),await getRandomBytesAsync(24)));
+  await FileSystem.moveAsync({from:destination+".pending",to:destination});
 }

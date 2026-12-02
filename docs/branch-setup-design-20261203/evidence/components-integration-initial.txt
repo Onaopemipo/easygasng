@@ -1,0 +1,54 @@
+✘ [ERROR] No matching export in "../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-bs03-lGFUns/ui.tsx" for import "useModalClose"
+
+    apps/web/components/daily-delivery.tsx:4:29:
+      4 │ import { api, Notice, Modal, useModalClose } from "./ui";
+        ╵                              ~~~~~~~~~~~~~
+
+node:internal/test_runner/harness:124
+      throw err;
+      ^
+
+Error: Build failed with 1 error:
+apps/web/components/daily-delivery.tsx:4:29: ERROR: No matching export in "../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-bs03-lGFUns/ui.tsx" for import "useModalClose"
+    at failureErrorWithLog (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/esbuild/lib/main.js:1467:15)
+    at /Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/esbuild/lib/main.js:926:25
+    at runOnEndCallbacks (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/esbuild/lib/main.js:1307:45)
+    at buildResponseToResult (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/esbuild/lib/main.js:924:7)
+    at /Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/esbuild/lib/main.js:951:16
+    at responseCallbacks.<computed> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/esbuild/lib/main.js:603:9)
+    at handleIncomingPacket (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/esbuild/lib/main.js:658:12)
+    at Socket.readFromStdout (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/esbuild/lib/main.js:581:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:568:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.21.0
+✖ tests/branch-setup-design-components.test.ts (194.341ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ DSP30-WORKSPACE: Today excludes secondary tools; view switches retain the hidden live daily queue and record review opens a scoped modal (30.643125ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ DSP30-MODAL: gas forms are absent until opened, failed submissions stay in the modal, pending writes disable dismissal and retries retain their identity (13.779375ms)
+✔ DSP30-SCOPE: changing branch while an order modal read is pending cannot reopen or leak the previous branch record (10.703375ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ DS-ACTIONS: actual checklist shows missing prerequisites, scoped links, registration permissions and direct fleet action (23.256917ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ DS-CHOICES: actual assignment puts ready drivers first and keeps false/null drivers in a collapsed disabled group (3.065916ms)
+✔ DS-RECOVERY: scope changes clear old setup; late success is ignored; errors and retry never imply readiness (9.219667ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 699.430875
+
+✖ failing tests:
+
+test at tests/branch-setup-design-components.test.ts:1:1
+✖ tests/branch-setup-design-components.test.ts (194.341ms)
+  'test failed'

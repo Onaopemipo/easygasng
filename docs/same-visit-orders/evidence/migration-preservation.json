@@ -1,0 +1,42 @@
+{
+  "project": "silent-sun-90759854",
+  "branch": "br-old-cloud-baisdpke",
+  "migration": "082",
+  "appliedAtUtc": "2026-11-24T20:25:49.105304Z",
+  "migrationTransaction": "428060",
+  "operator": "neondb_owner via existing authorised SQL Editor; no credential copied",
+  "historicalSnapshotUtc": "2026-11-24T20:25:00.000Z",
+  "originalTables": 152,
+  "fullyUnchangedTables": 150,
+  "changedTables": [
+    "audit_events",
+    "users"
+  ],
+  "users": {
+    "count": 37,
+    "unchangedAllFieldsExcept": "driver_last_seen_at",
+    "checksum": "2a57386a74fdb1f2def4919eca5d4477",
+    "reason": "Existing signed-in driver preview continues its ordinary15-second heartbeat; preview was not stopped or modified."
+  },
+  "audit": {
+    "originalHistoryFingerprint": "ceafdf33d7b5e38d90a8157a8e2ba4ff",
+    "currentPrefixFingerprint": "ceafdf33d7b5e38d90a8157a8e2ba4ff",
+    "preserved": true,
+    "newActionsAtVerification": [
+      {
+        "action": "security.denied",
+        "records": 10
+      }
+    ],
+    "reason": "Background authenticated requests continue to append denials; no original audit row rewritten or deleted."
+  },
+  "forcedRowSecurity": true,
+  "publicGrants": 0,
+  "immutableTriggers": 2,
+  "runtimeSchemaCreate": false,
+  "newLinkedOrders": 0,
+  "newLinkedProductReservations": 0,
+  "noBusinessRecordMutation": true,
+  "timeTravelRestoredToCurrent": true,
+  "scope": "Only additive schema082 applied. Bootstrap not run; no grants to browser roles, auth/credential resets, real messages, payments or mobile binaries."
+}

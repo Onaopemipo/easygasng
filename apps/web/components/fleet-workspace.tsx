@@ -9,6 +9,7 @@ import {
   Truck,
 } from "lucide-react";
 import { api, Loading, Modal, Notice, money } from "./ui";
+import { TripLPGOrders } from "./lpg-setup-access";
 
 const roles = ["owner", "manager", "finance", "driver"];
 const pageSize = 10;
@@ -52,8 +53,10 @@ export function FleetWorkspace({
   user,
   Form,
   TripActions,
+  initialTab = "trips",
 }: {
   user: any;
+  initialTab?: "trips" | "vehicles";
   Form: React.ComponentType<any>;
   TripActions: React.ComponentType<any>;
 }) {
@@ -70,7 +73,7 @@ export function FleetWorkspace({
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [revision, setRevision] = useState(0);
-  const [tab, setTab] = useState<"trips" | "vehicles">("trips");
+  const [tab, setTab] = useState<"trips" | "vehicles">(initialTab);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
@@ -112,6 +115,8 @@ export function FleetWorkspace({
     setDialog(null);
     refresh();
   };
+  const canManage =
+    data?.canManageVehicles ?? (user.role === "owner" && Boolean(data));
   const trips = data?.trips ?? [];
   const vehicles = data?.vehicles ?? [];
   const activeTrip = trips.find(
@@ -144,6 +149,8 @@ export function FleetWorkspace({
     (currentPage - 1) * pageSize,
     currentPage * pageSize,
   );
+  const vehicle = vehicles.find((v: any) => dialog?.split(":")[1] === v.id);
+  const vehicleMode = dialog?.split(":")[0];
   const trip = trips.find((t: any) => t.id === dialog);
   const startVehicles = vehicles.filter(
     (v: any) =>
@@ -164,8 +171,12 @@ export function FleetWorkspace({
       <header className="fleet-heading">
         <div>
           <span className="fleet-eyebrow">DELIVERY OPERATIONS</span>
-          <h2>Fleet &amp; trips</h2>
-          <p>Vehicles, duty trips and fuel records in one place.</p>
+          <h2>{initialTab === "vehicles" ? "Vehicles" : "Fleet & trips"}</h2>
+          <p>
+            {initialTab === "vehicles"
+              ? "Register new vehicles, update approved capacities and manage active vehicles."
+              : "Vehicles, duty trips and fuel records in one place."}
+          </p>
         </div>
         <div className="fleet-actions">
           <button
@@ -177,7 +188,7 @@ export function FleetWorkspace({
           >
             <RefreshCw size={17} /> Refresh
           </button>
-          {user.role === "owner" && (
+          {canManage && (
             <button
               type="button"
               className="button"
@@ -437,6 +448,46 @@ export function FleetWorkspace({
                           <td>
                             <strong>{v.label}</strong>
                             <small>{shortId(v.id)}</small>
+                            <div className="fleet-actions">
+                              <button
+                                type="button"
+                                className="fleet-text-button"
+                                aria-label={`View vehicle ${v.label}`}
+                                onClick={() => setDialog(`vehicle:${v.id}`)}
+                              >
+                                Details
+                              </button>
+                              {canManage && (
+                                <button
+                                  type="button"
+                                  className="fleet-text-button"
+                                  aria-label={`Edit vehicle ${v.label}`}
+                                  onClick={() => setDialog(`edit:${v.id}`)}
+                                >
+                                  Edit
+                                </button>
+                              )}
+                              {canManage && v.active && (
+                                <button
+                                  type="button"
+                                  className="fleet-text-button"
+                                  aria-label={`Delete vehicle ${v.label}`}
+                                  onClick={() => setDialog(`delete:${v.id}`)}
+                                >
+                                  Delete
+                                </button>
+                              )}
+                              {canManage && !v.active && (
+                                <button
+                                  type="button"
+                                  className="fleet-text-button"
+                                  aria-label={`Restore vehicle ${v.label}`}
+                                  onClick={() => setDialog(`restore:${v.id}`)}
+                                >
+                                  Restore
+                                </button>
+                              )}
+                            </div>
                           </td>
                           <td>{branchName(v.branch_id)}</td>
                           <td>
@@ -497,7 +548,183 @@ export function FleetWorkspace({
           </p>
         </>
       )}
-      {dialog === "register" && user.role === "owner" && data && (
+      {vehicle && data && (vehicleMode === "vehicle" || canManage) && (
+        <Modal
+          key={dialog}
+          title={
+            vehicleMode === "edit"
+              ? "Edit vehicle"
+              : vehicleMode === "restore"
+                ? "Restore vehicle"
+                : vehicleMode === "delete"
+                  ? "Delete vehicle"
+                  : "Vehicle details"
+          }
+          className="fleet-dialog vehicle-management-dialog"
+          onClose={() => setDialog(null)}
+        >
+          <p className="fleet-dialog-intro">
+            <strong>{vehicle.label}</strong> · {branchName(vehicle.branch_id)}
+          </p>
+          {vehicleMode === "vehicle" ? (
+            <>
+              <dl className="vehicle-details">
+                <div>
+                  <dt>Status</dt>
+                  <dd>{vehicle.active ? "Active" : "Inactive"}</dd>
+                </div>
+                <div>
+                  <dt>Approved LPG capacity</dt>
+                  <dd>{kg(vehicle.capacity_grams)}</dd>
+                </div>
+                <div>
+                  <dt>Approved product payload</dt>
+                  <dd>{kg(vehicle.physical_capacity_grams)}</dd>
+                </div>
+                <div>
+                  <dt>LPG suitability</dt>
+                  <dd>{vehicle.lpg_suitable ? "Verified" : "Not verified"}</dd>
+                </div>
+                <div>
+                  <dt>Estimated fuel use</dt>
+                  <dd>
+                    {vehicle.estimated_litres_per_100km == null
+                      ? "Not configured"
+                      : `${number(vehicle.estimated_litres_per_100km)} L / 100 km`}
+                  </dd>
+                </div>
+              </dl>
+              {canManage && (
+                <div className="fleet-actions">
+                  <button
+                    type="button"
+                    className="button"
+                    onClick={() => setDialog(`edit:${vehicle.id}`)}
+                  >
+                    Edit vehicle
+                  </button>
+                  {vehicle.active && (
+                    <button
+                      type="button"
+                      className="button secondary"
+                      onClick={() => setDialog(`delete:${vehicle.id}`)}
+                    >
+                      Delete vehicle
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
+          ) : vehicleMode === "delete" ? (
+            <>
+              <p className="fleet-dialog-intro">
+                Remove this vehicle from active use? Past trips, gas and audit
+                records are retained. You can restore it later using Edit.
+                Vehicles in use cannot be deleted.
+              </p>
+              <Form
+                title="Delete vehicle"
+                action="fleet.vehicle.delete"
+                requireVerification
+                onDone={saved}
+                fields={[
+                  {
+                    name: "vehicleId",
+                    type: "hidden",
+                    label: "Vehicle",
+                    value: vehicle.id,
+                  },
+                  {
+                    name: "editToken",
+                    type: "hidden",
+                    label: "Revision",
+                    value: vehicle.editToken,
+                  },
+                ]}
+              />
+            </>
+          ) : (
+            <>
+              <p className="fleet-dialog-intro">
+                Update this vehicle’s approved LPG capacity here, including an
+                approved increase. Close its delivery day, end its trip and
+                reconcile remaining stock first. Changing capacity does not add
+                gas or change recorded loads. Register a separate vehicle when
+                the organisation acquires another one.
+              </p>
+              <Form
+                title="Save vehicle"
+                action="fleet.vehicle.update"
+                requireVerification
+                onDone={saved}
+                mapRequest={(d: any) => ({
+                  ...vehicleRegistrationRequest(d),
+                  physicalCapacityGrams:
+                    d.physicalCapacityKg === undefined
+                      ? null
+                      : vehicleRegistrationRequest(d).physicalCapacityGrams,
+                  estimatedLitresPer100km: d.estimatedLitresPer100km ?? null,
+                })}
+                fields={[
+                  {
+                    name: "vehicleId",
+                    type: "hidden",
+                    label: "Vehicle",
+                    value: vehicle.id,
+                  },
+                  {
+                    name: "editToken",
+                    type: "hidden",
+                    label: "Revision",
+                    value: vehicle.editToken,
+                  },
+                  {
+                    name: "label",
+                    label: "Registration / vehicle name",
+                    value: vehicle.label,
+                  },
+                  {
+                    name: "capacityKg",
+                    label: "Approved LPG capacity (kg)",
+                    type: "number",
+                    value: Number(vehicle.capacity_grams) / 1000,
+                  },
+                  {
+                    name: "physicalCapacityKg",
+                    label: "Approved product payload (kg)",
+                    type: "number",
+                    optional: true,
+                    value:
+                      vehicle.physical_capacity_grams == null
+                        ? ""
+                        : Number(vehicle.physical_capacity_grams) / 1000,
+                  },
+                  {
+                    name: "estimatedLitresPer100km",
+                    label: "Estimated fuel use (L / 100 km)",
+                    type: "number",
+                    optional: true,
+                    value: vehicle.estimated_litres_per_100km ?? "",
+                  },
+                  {
+                    name: "lpgSuitable",
+                    label: "Verified suitable for LPG",
+                    type: "checkbox",
+                    value: vehicle.lpg_suitable,
+                  },
+                  {
+                    name: "active",
+                    label: "Active vehicle (select to restore)",
+                    type: "checkbox",
+                    value: vehicleMode === "restore" ? true : vehicle.active,
+                  },
+                ]}
+              />
+            </>
+          )}
+        </Modal>
+      )}
+      {dialog === "register" && canManage && data && (
         <Modal
           title="Register vehicle"
           className="fleet-dialog"
@@ -592,6 +819,7 @@ export function FleetWorkspace({
           className="fleet-dialog fleet-trip-dialog"
           onClose={() => setDialog(null)}
         >
+          <TripLPGOrders trip={trip} user={user} />
           <TripDetail trip={trip} branchName={branchName(trip.branch_id)} />
           {user.role === "driver" &&
             trip.driver_id === user.id &&

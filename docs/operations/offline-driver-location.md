@@ -1,5 +1,22 @@
 # Driver offline GPS recording and delayed history
 
+**29 November 2026 audit:** the current daily workflow cannot enable consent on the already-open trip, and navigating away from the legacy GPS screen stops its tracker. The current Expo preview also has a startup module-resolution error. These instructions describe intended capability; they do not establish working daily tracking. See the [audit and required fixes](../driver-location-test-20261129/README.md).
+
+
+## Current daily workflow — 29 November 2026
+
+The earlier consent/navigation/startup defects above are repaired; see the [current source and acceptance report](../daily-driver-location-fix-20261129/README.md).
+
+1. The office starts the delivery day with the actual gas-only opening weight.
+2. The driver signs in, chooses **Enable driver location** on Today or Daily gas, and grants the desired phone permission. This opts in to the existing daily trip; it does not start another trip.
+3. The driver can leave those controls and use Deliveries/order screens. Expo Go records while the app is open; a supported native build and permission are required for background recording. The UI states its current mode.
+4. The office sees recorded observations, observation/receipt time and accuracy. Main Dispatch auto-refreshes; Fleet history has a Refresh control. Missing/stale data is not a live location or ETA.
+5. Stop sharing withdraws trip consent; sign-out stops local capture. Office day closure is detected on the next authenticated refresh. Offline phones cannot learn an immediate remote change; the local recording lease remains bounded. Queued records stay encrypted and are uploaded only under current trip authority.
+
+Actual iOS simulator foreground-to-office/navigation/withdrawal/sign-out passed. Physical/background/locked/offline/signed-installed acceptance remains open. No customer-GPS/provider switch was activated and no new signed binary was uploaded by this repair.
+
+## Historical 8 November implementation and limits
+
 8 November 2026. Source implementation extends existing driver trips, encrypted field queue and trip_events. It does not create another delivery or customer system. Production NO-GO remains. The user deferred mobile builds and server deployment; neither was performed here.
 
 ## What offline tracking means

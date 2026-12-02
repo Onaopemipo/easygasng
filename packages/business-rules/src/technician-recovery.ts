@@ -57,6 +57,7 @@ export type ServiceRecoveryRecord = {
   operationKey: string;
   tripId: string;
   kind: string;
+  syncState?: string;
   payload: Record<string, any>;
 };
 export async function reconcileTechnicianRecords(
@@ -69,13 +70,19 @@ export async function reconcileTechnicianRecords(
     upload?: (record: ServiceRecoveryRecord) => Promise<unknown>;
   },
 ) {
-  const blocked = new Set<string>();
+  const held=[...new Set(records.filter(e=>e.tripId.startsWith("booking:")&&e.syncState==="Held for review").map(e=>e.tripId.slice(8)))];
+  const blocked = new Set<string>(held);
   let sent = 0;
-  const conflicts: string[] = [];
+  const conflicts: string[] = held.map(()=>"Saved service records held for office review; evidence retained.");
   for (const e of records) {
     if (!e.tripId.startsWith("booking:")) continue;
     const bookingId = e.tripId.slice(8);
     if (blocked.has(bookingId)) continue;
+    if (e.syncState === "Held for review") {
+      conflicts.push("Saved service record held for office review; evidence retained.");
+      blocked.add(bookingId);
+      continue;
+    }
     try {
       if (e.userId !== userId || e.payload.technicianId !== userId)
         throw new Error("Queue account identity conflict.");

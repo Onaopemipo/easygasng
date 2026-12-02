@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "DQR30-BROWSER-LOAD",
+      "status": "PASS",
+      "detail": "Actual stable demo queue loaded on page open and reload, showed four assignment buttons and no raw cancellation error."
+    },
+    {
+      "id": "DQR30-BROWSER-DESKTOP",
+      "status": "PASS",
+      "detail": "Daily controls show a 12px horizontal gap at desktop width.",
+      "metrics": {
+        "buttons": [
+          {
+            "bottom": 510.28125,
+            "height": 50,
+            "right": 398.421875,
+            "text": "Add gas",
+            "width": 104.421875,
+            "x": 294,
+            "y": 460.28125
+          },
+          {
+            "bottom": 510.28125,
+            "height": 50,
+            "right": 585.9375,
+            "text": "Close delivery day",
+            "width": 175.515625,
+            "x": 410.421875,
+            "y": 460.28125
+          }
+        ],
+        "display": "flex",
+        "gap": "12px",
+        "horizontalGap": 12,
+        "viewport": 1728,
+        "wrap": "wrap"
+      }
+    },
+    {
+      "id": "DQR30-BROWSER-NARROW",
+      "status": "PASS",
+      "detail": "390px viewport stacks two 50px-high controls with a 12px vertical gap. Additional gas form opened and cancelled without recording gas.",
+      "metrics": {
+        "buttons": [
+          {
+            "bottom": 840.875,
+            "height": 50,
+            "right": 374,
+            "text": "Add gas",
+            "width": 358,
+            "x": 16,
+            "y": 790.875
+          },
+          {
+            "bottom": 902.875,
+            "height": 50,
+            "right": 374,
+            "text": "Close delivery day",
+            "width": 358,
+            "x": 16,
+            "y": 852.875
+          }
+        ],
+        "gap": "12px",
+        "horizontalGap": -358,
+        "verticalGap": 12,
+        "viewport": 390,
+        "wrap": "wrap"
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/delivery-queue-read-20261130/desktop.png",
+    "docs/delivery-queue-read-20261130/narrow.png"
+  ],
+  "businessMutations": 0,
+  "automaticFollowup": "Existing page poll may create deduplicated office follow-up incidents/notices; no order, gas, assignment or delivery was changed."
+}

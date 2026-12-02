@@ -1,0 +1,372 @@
+{
+  "phase": "Direct Admin reward points — 27 November 2026",
+  "requirements": [
+    {
+      "id": "RADD-01",
+      "requirement": "Admin adds positive reward points immediately without any approval request, with customer/branch selection retained",
+      "priority": "P0",
+      "critical": true,
+      "scope": "Direct positive Admin additions; existing Finance/reversal approval paths and unrelated policies retained",
+      "uiReference": "Explicit user instruction 27 November 2026 to remove two approvals for Admin additions",
+      "route": [
+        "/admin/settings",
+        "/admin/audit",
+        "/api/rewards.add",
+        "/api/rewards.add.operation"
+      ],
+      "acceptanceGate": "RADD-G01",
+      "dataSource": "users, branches, reward_entries, reward_entry_details, business_operation_results, audit_events; existing settings definition authority",
+      "securityControl": "Owner identity and protected privilege, recent verification, positive bounded integer, canonical customer/public ID and branch checks; immutable ledger/audit and actor-bound idempotency",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/lib/business-operation.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "packages/business-rules/src/setting-editor.ts",
+        "packages/business-rules/src/settings-categories.ts",
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/rewards-customer-fields.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/audit-history.tsx"
+      ],
+      "testFiles": [
+        "tests/admin-reward-points.test.ts",
+        "tests/admin-reward-points-ui.test.ts",
+        "tests/admin-reward-points-evidence.test.ts",
+        "tests/audit-pagination.test.ts"
+      ],
+      "evidence": [
+        "docs/admin-reward-points/evidence/backend-tests.txt",
+        "docs/admin-reward-points/evidence/ui-tests.txt",
+        "docs/admin-reward-points/evidence/regression.txt",
+        "docs/admin-reward-points/evidence/audit-regression.txt",
+        "docs/admin-reward-points/evidence/web-types.txt",
+        "docs/admin-reward-points/evidence/web-build.txt",
+        "docs/admin-reward-points/evidence/local-browser.json",
+        "docs/admin-reward-points/evidence/candidate-hosted.json",
+        "docs/admin-reward-points/evidence/stable-hosted.json",
+        "docs/admin-reward-points/evidence/browser-result.json",
+        "docs/admin-reward-points/evidence/visual-review.json",
+        "docs/admin-reward-points/evidence/release-source.json",
+        "docs/admin-reward-points/evidence/stable-identity.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "negativeTests": [
+        "RADD-GUARDS",
+        "RADD-REPLAY",
+        "RADD-ATOMIC",
+        "RADD-CONCURRENCY"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Admin positive additions use the canonical direct API, bypassing creation of any approval request/decision/setting version. Existing customer/public-ID/initial branch selection is retained and both points and initial branch apply atomically on confirmation. Real form→dispatch and actual loopback browser/customer-balance flows pass.",
+      "outstandingWork": "No remaining bounded Admin-addition software/demo work. Finance, reversals and saved legacy requests retain their prior approval policy. Production/provider/physical/native/import/retain-all holds remain in prior matrices.",
+      "testResult": "PASS:64/64 focused regressions incl5backend+2form/recovery cases;2/2audit pagination;types/build;4candidate+4stable API groups;4local and6hosted browser checks. Final matrix/release assertions recorded separately.",
+      "testIds": [
+        "RADD-GUARDS",
+        "RADD-REPLAY",
+        "RADD-ATOMIC",
+        "RADD-CONCURRENCY"
+      ],
+      "negativeTestDescriptions": [
+        "no colleague request is created",
+        "Finance and other roles cannot use direct add",
+        "negative/zero/fractional points rejected"
+      ]
+    },
+    {
+      "id": "RADD-02",
+      "requirement": "Audit history records actor, customer, branch, points, before/after balance, reason, evidence and time",
+      "priority": "P0",
+      "critical": true,
+      "scope": "Direct positive Admin additions; existing Finance/reversal approval paths and unrelated policies retained",
+      "uiReference": "Explicit user instruction 27 November 2026 to remove two approvals for Admin additions",
+      "route": [
+        "/admin/settings",
+        "/admin/audit",
+        "/api/rewards.add",
+        "/api/rewards.add.operation"
+      ],
+      "acceptanceGate": "RADD-G02",
+      "dataSource": "users, branches, reward_entries, reward_entry_details, business_operation_results, audit_events; existing settings definition authority",
+      "securityControl": "Owner identity and protected privilege, recent verification, positive bounded integer, canonical customer/public ID and branch checks; immutable ledger/audit and actor-bound idempotency",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/lib/business-operation.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "packages/business-rules/src/setting-editor.ts",
+        "packages/business-rules/src/settings-categories.ts",
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/rewards-customer-fields.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/audit-history.tsx"
+      ],
+      "testFiles": [
+        "tests/admin-reward-points.test.ts",
+        "tests/admin-reward-points-ui.test.ts",
+        "tests/admin-reward-points-evidence.test.ts",
+        "tests/audit-pagination.test.ts"
+      ],
+      "evidence": [
+        "docs/admin-reward-points/evidence/backend-tests.txt",
+        "docs/admin-reward-points/evidence/ui-tests.txt",
+        "docs/admin-reward-points/evidence/regression.txt",
+        "docs/admin-reward-points/evidence/audit-regression.txt",
+        "docs/admin-reward-points/evidence/web-types.txt",
+        "docs/admin-reward-points/evidence/web-build.txt",
+        "docs/admin-reward-points/evidence/local-browser.json",
+        "docs/admin-reward-points/evidence/candidate-hosted.json",
+        "docs/admin-reward-points/evidence/stable-hosted.json",
+        "docs/admin-reward-points/evidence/browser-result.json",
+        "docs/admin-reward-points/evidence/visual-review.json",
+        "docs/admin-reward-points/evidence/release-source.json",
+        "docs/admin-reward-points/evidence/stable-identity.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "negativeTests": [
+        "RADD-GUARDS",
+        "RADD-REPLAY",
+        "RADD-ATOMIC",
+        "RADD-CONCURRENCY"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "One immutable reward entry/details record and readable append-only rewards.points.added audit record show Admin/customer/branch, amount, before/after balance, reason/evidence, operation reference and timestamp. Customer balance updates; monetary wallet and legacy approval/settings histories remain unchanged. Real Audit History expansion and immutable-update denial pass.",
+      "outstandingWork": "No remaining bounded Admin-addition software/demo work. Finance, reversals and saved legacy requests retain their prior approval policy. Production/provider/physical/native/import/retain-all holds remain in prior matrices.",
+      "testResult": "PASS:64/64 focused regressions incl5backend+2form/recovery cases;2/2audit pagination;types/build;4candidate+4stable API groups;4local and6hosted browser checks. Final matrix/release assertions recorded separately.",
+      "testIds": [
+        "RADD-GUARDS",
+        "RADD-REPLAY",
+        "RADD-ATOMIC",
+        "RADD-CONCURRENCY"
+      ],
+      "negativeTestDescriptions": [
+        "audit record update rejected as immutable",
+        "failure rolls back points, branch and audit",
+        "wallet currency and settings unchanged"
+      ]
+    },
+    {
+      "id": "RADD-03",
+      "requirement": "Server enforces Owner-only direct additions, authenticated verification, valid active customer/branch, atomic updates and retry/concurrency safety",
+      "priority": "P0",
+      "critical": true,
+      "scope": "Direct positive Admin additions; existing Finance/reversal approval paths and unrelated policies retained",
+      "uiReference": "Explicit user instruction 27 November 2026 to remove two approvals for Admin additions",
+      "route": [
+        "/admin/settings",
+        "/admin/audit",
+        "/api/rewards.add",
+        "/api/rewards.add.operation"
+      ],
+      "acceptanceGate": "RADD-G03",
+      "dataSource": "users, branches, reward_entries, reward_entry_details, business_operation_results, audit_events; existing settings definition authority",
+      "securityControl": "Owner identity and protected privilege, recent verification, positive bounded integer, canonical customer/public ID and branch checks; immutable ledger/audit and actor-bound idempotency",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/lib/business-operation.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "packages/business-rules/src/setting-editor.ts",
+        "packages/business-rules/src/settings-categories.ts",
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/rewards-customer-fields.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/audit-history.tsx"
+      ],
+      "testFiles": [
+        "tests/admin-reward-points.test.ts",
+        "tests/admin-reward-points-ui.test.ts",
+        "tests/admin-reward-points-evidence.test.ts",
+        "tests/audit-pagination.test.ts"
+      ],
+      "evidence": [
+        "docs/admin-reward-points/evidence/backend-tests.txt",
+        "docs/admin-reward-points/evidence/ui-tests.txt",
+        "docs/admin-reward-points/evidence/regression.txt",
+        "docs/admin-reward-points/evidence/audit-regression.txt",
+        "docs/admin-reward-points/evidence/web-types.txt",
+        "docs/admin-reward-points/evidence/web-build.txt",
+        "docs/admin-reward-points/evidence/local-browser.json",
+        "docs/admin-reward-points/evidence/candidate-hosted.json",
+        "docs/admin-reward-points/evidence/stable-hosted.json",
+        "docs/admin-reward-points/evidence/browser-result.json",
+        "docs/admin-reward-points/evidence/visual-review.json",
+        "docs/admin-reward-points/evidence/release-source.json",
+        "docs/admin-reward-points/evidence/stable-identity.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "negativeTests": [
+        "RADD-GUARDS",
+        "RADD-REPLAY",
+        "RADD-ATOMIC",
+        "RADD-CONCURRENCY"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Owner identity, protected privilege, recent verification, strict positive integer/current customer/public-ID/branch checks, row lock and required actor/action/payload-bound operation identity enforced. Retry, cross-actor/action/conflicting-key, revoked privilege, invalid values/customer/branch and transaction rollback/concurrency cases pass. Actual browser response loss recovers one committed result.",
+      "outstandingWork": "No remaining bounded Admin-addition software/demo work. Finance, reversals and saved legacy requests retain their prior approval policy. Production/provider/physical/native/import/retain-all holds remain in prior matrices.",
+      "testResult": "PASS:64/64 focused regressions incl5backend+2form/recovery cases;2/2audit pagination;types/build;4candidate+4stable API groups;4local and6hosted browser checks. Final matrix/release assertions recorded separately.",
+      "testIds": [
+        "RADD-GUARDS",
+        "RADD-REPLAY",
+        "RADD-ATOMIC",
+        "RADD-CONCURRENCY"
+      ],
+      "negativeTestDescriptions": [
+        "unauthenticated/non-Admin/revoked permissions denied",
+        "missing verification/key and spoofed public ID denied",
+        "changed payload/foreign actor/foreign action conflicts",
+        "inactive/mismatched/established branch overwrite denied",
+        "concurrent/replayed operation credits once"
+      ]
+    },
+    {
+      "id": "RADD-04",
+      "requirement": "Publish bounded web/API change and verify complete journeys, readable audit trail and updated manuals/traceability",
+      "priority": "P1",
+      "critical": false,
+      "scope": "Direct positive Admin additions; existing Finance/reversal approval paths and unrelated policies retained",
+      "uiReference": "Explicit user instruction 27 November 2026 to remove two approvals for Admin additions",
+      "route": [
+        "/admin/settings",
+        "/admin/audit",
+        "/api/rewards.add",
+        "/api/rewards.add.operation"
+      ],
+      "acceptanceGate": "RADD-G04",
+      "dataSource": "users, branches, reward_entries, reward_entry_details, business_operation_results, audit_events; existing settings definition authority",
+      "securityControl": "Owner identity and protected privilege, recent verification, positive bounded integer, canonical customer/public ID and branch checks; immutable ledger/audit and actor-bound idempotency",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/lib/business-operation.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "packages/business-rules/src/setting-editor.ts",
+        "packages/business-rules/src/settings-categories.ts",
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/rewards-customer-fields.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/audit-history.tsx",
+        "scripts/verify-admin-reward-points-hosted.mjs",
+        "scripts/verify-admin-reward-points-browser.mjs",
+        "scripts/verify-admin-reward-points-local-browser.mjs",
+        "docs/user-manual/admin-reward-points.md",
+        "docs/user-manual/customer-reward-points.md",
+        "docs/user-manual/owner-settings-complete.md"
+      ],
+      "testFiles": [
+        "tests/admin-reward-points.test.ts",
+        "tests/admin-reward-points-ui.test.ts",
+        "tests/admin-reward-points-evidence.test.ts",
+        "tests/audit-pagination.test.ts"
+      ],
+      "evidence": [
+        "docs/admin-reward-points/evidence/backend-tests.txt",
+        "docs/admin-reward-points/evidence/ui-tests.txt",
+        "docs/admin-reward-points/evidence/regression.txt",
+        "docs/admin-reward-points/evidence/audit-regression.txt",
+        "docs/admin-reward-points/evidence/web-types.txt",
+        "docs/admin-reward-points/evidence/web-build.txt",
+        "docs/admin-reward-points/evidence/local-browser.json",
+        "docs/admin-reward-points/evidence/candidate-hosted.json",
+        "docs/admin-reward-points/evidence/stable-hosted.json",
+        "docs/admin-reward-points/evidence/browser-result.json",
+        "docs/admin-reward-points/evidence/visual-review.json",
+        "docs/admin-reward-points/evidence/release-source.json",
+        "docs/admin-reward-points/evidence/stable-identity.json"
+      ],
+      "negativeTests": [],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Final487-file demo published as dpl_Coy1nPuwgY6Zt9xADSu8AZGQYqsE;all remote hashes match the reviewed archive and475files are unchanged. Final64-case regression,2audit-pagination cases, types/build,4candidate+4stable hosted groups, actual isolated mutation/recovery/audit and6published browser review checks pass. Manuals and stable traceability IDs updated; no hosted GY credit/branch change, schema/env/native change or unrelated release.",
+      "outstandingWork": "No remaining bounded Admin-addition software/demo work. Finance, reversals and saved legacy requests retain their prior approval policy. Production/provider/physical/native/import/retain-all holds remain in prior matrices.",
+      "testResult": "PASS:64/64 focused regressions incl5backend+2form/recovery cases;2/2audit pagination;types/build;4candidate+4stable API groups;4local and6hosted browser checks. Final matrix/release assertions recorded separately.",
+      "testIds": []
+    }
+  ],
+  "gates": [
+    {
+      "id": "RADD-G01",
+      "status": "PASS",
+      "reason": "Admin positive additions use the canonical direct API, bypassing creation of any approval request/decision/setting version. Existing customer/public-ID/initial branch selection is retained and both points and initial branch apply atomically on confirmation. Real form→dispatch and actual loopback browser/customer-balance flows pass."
+    },
+    {
+      "id": "RADD-G02",
+      "status": "PASS",
+      "reason": "One immutable reward entry/details record and readable append-only rewards.points.added audit record show Admin/customer/branch, amount, before/after balance, reason/evidence, operation reference and timestamp. Customer balance updates; monetary wallet and legacy approval/settings histories remain unchanged. Real Audit History expansion and immutable-update denial pass."
+    },
+    {
+      "id": "RADD-G03",
+      "status": "PASS",
+      "reason": "Owner identity, protected privilege, recent verification, strict positive integer/current customer/public-ID/branch checks, row lock and required actor/action/payload-bound operation identity enforced. Retry, cross-actor/action/conflicting-key, revoked privilege, invalid values/customer/branch and transaction rollback/concurrency cases pass. Actual browser response loss recovers one committed result."
+    },
+    {
+      "id": "RADD-G04",
+      "status": "PASS",
+      "reason": "Final487-file demo published as dpl_Coy1nPuwgY6Zt9xADSu8AZGQYqsE;all remote hashes match the reviewed archive and475files are unchanged. Final64-case regression,2audit-pagination cases, types/build,4candidate+4stable hosted groups, actual isolated mutation/recovery/audit and6published browser review checks pass. Manuals and stable traceability IDs updated; no hosted GY credit/branch change, schema/env/native change or unrelated release."
+    }
+  ],
+  "productionDecision": "Previous production NO-GO, provider/physical/native/import/retain-all decisions remain unchanged.",
+  "changeLog": [
+    {
+      "date": "2026-11-27",
+      "change": "User explicitly supersedes two independent approvals for positive Admin additions. Existing Finance requests, reversals and pending legacy requests keep their recorded policy; no automatic customer credit or unrelated policy bypass authorised."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "Implemented explicit Admin positive addition endpoint, immediate branch/credit transaction and readable immutable audit details. No general Owner-auto-approval policy or Finance/reversal permission weakened. Previously saved requests remain historical under their original policy."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "Actual synthetic loopback browser tests post/commit/drop-response/recover/customer balance/audit exactly once. Narrow settings action layout fixed;64final regressions+2audit cases pass. Published487verifiedsource files;hosted guards/review leave GY and all reward balances unchanged. No schema/env/mobile binary or unrelated auth release."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "Approved Lagos default successor LAG-01–04 fills missing branches and allows audited Admin customer branch updates. Historical release evidence remains immutable; current source bytes may resolve only through the verified bounded LAG successor. Reward points, positive Admin direct-add policy and staff/reversal approvals are unchanged."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "implemented": 4,
+    "verified": 4,
+    "unverified": 0,
+    "excluded": 0,
+    "criticalTotal": 3,
+    "criticalVerified": 3,
+    "totalGates": 4,
+    "verifiedGates": 4,
+    "totalRoutes": 4,
+    "routesMapped": 4,
+    "localBrowserRoutesVerified": 2,
+    "hostedBrowserRoutesVerified": 1,
+    "apiRoutesVerified": 2,
+    "regressionCases": 64,
+    "regressionPassed": 64,
+    "regressionSkipped": 0,
+    "auditPaginationPassed": 2
+  },
+  "release": {
+    "deploymentId": "dpl_Coy1nPuwgY6Zt9xADSu8AZGQYqsE",
+    "demoUrl": "https://easygas-client-demo.vercel.app",
+    "sourceFiles": 487,
+    "changedExisting": 11,
+    "added": 1,
+    "unchanged": 475
+  },
+  "supersedes": [
+    "ER-21 positive Admin colleague-approval requirement",
+    "RSEL-02/RSEL-03 default Admin positive-addition approval sequence only"
+  ],
+  "validationEvidence": "docs/admin-reward-points/evidence/traceability-tests.txt",
+  "currentDefaultBranchPolicy": "docs/traceability/lagos-default-rtm.json"
+}

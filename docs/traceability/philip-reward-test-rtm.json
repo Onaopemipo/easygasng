@@ -1,0 +1,195 @@
+{
+  "phase": "Philip100-point credit and iOS acceptance —27 November2026",
+  "requirements": [
+    {
+      "id": "PHR-01",
+      "requirement": "Credit the exact active customer philipmuyiwa@gmail.com with one labelled100-point demo award in Lagos",
+      "critical": true,
+      "priority": "P0",
+      "scope": "User explicitly confirmed this customer email for100-point credit and app-balance check; separate from prior GY/demo awards",
+      "dataSource": "users.branch_id, reward_entries, reward_entry_details, business_operation_results, audit_events, authenticated rewards.summary; actual iOS screen",
+      "securityControl": "Existing Admin session with recent verification; exact public ID; persistent operation UUID; no direct SQL, credential reset, session impersonation or extra positive award. Customer session must be GY.",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/rewards.ts",
+        "apps/mobile/EasyRewards.tsx"
+      ],
+      "testFiles": [
+        "scripts/test-philip-reward-points.mjs",
+        "tests/philip-reward-test-evidence.test.ts",
+        "tests/admin-reward-points.test.ts"
+      ],
+      "evidence": [
+        "docs/philip-reward-test/evidence/prepare.txt",
+        "docs/philip-reward-test/evidence/admin-addition.json",
+        "docs/philip-reward-test/evidence/admin-credit-test.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "negativeTests": [
+        "RADD-GUARDS",
+        "RADD-REPLAY"
+      ],
+      "acceptanceGate": "PHR-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Exact email matched active customer EGC-B511EE97E4A5450A89A7E54FC46B5D99 in Lagos. One100-point credit committed;0→100, one audit, same-key replay returned original entry; other rewards, approvals, settings and verified-payment ledger unchanged.",
+      "outstandingWork": "None for this backend step.",
+      "uiReference": "Philip100-point credit and iOS acceptance —27 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/admin/settings",
+        "/rewards"
+      ],
+      "testResult": "PASS — historical executed evidence retained; Exact email matched active customer EGC-B511EE97E4A5450A89A7E54FC46B5D99 in Lagos. One100-point credit committed;0→100, one audit, same-key replay returned original entry; other rewards, approvals, settings and verified-payment ledger unchanged.",
+      "testIds": [
+        "RADD-GUARDS",
+        "RADD-REPLAY"
+      ],
+      "negativeTestDescriptions": [
+        "Existing RADD permission and duplicate-operation controls; actual same-key replay planned"
+      ]
+    },
+    {
+      "id": "PHR-02",
+      "requirement": "Verify immutable audit and same-key replay without duplicate points, preserving other rewards and financial/settings/approval records",
+      "critical": true,
+      "priority": "P0",
+      "scope": "User explicitly confirmed this customer email for100-point credit and app-balance check; separate from prior GY/demo awards",
+      "dataSource": "users.branch_id, reward_entries, reward_entry_details, business_operation_results, audit_events, authenticated rewards.summary; actual iOS screen",
+      "securityControl": "Existing Admin session with recent verification; exact public ID; persistent operation UUID; no direct SQL, credential reset, session impersonation or extra positive award. Customer session must be GY.",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/rewards.ts",
+        "apps/mobile/EasyRewards.tsx"
+      ],
+      "testFiles": [
+        "scripts/test-philip-reward-points.mjs",
+        "tests/philip-reward-test-evidence.test.ts",
+        "tests/admin-reward-points.test.ts"
+      ],
+      "evidence": [
+        "docs/philip-reward-test/evidence/prepare.txt",
+        "docs/philip-reward-test/evidence/admin-addition.json",
+        "docs/philip-reward-test/evidence/admin-credit-test.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "negativeTests": [
+        "RADD-GUARDS",
+        "RADD-REPLAY"
+      ],
+      "acceptanceGate": "PHR-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Exact email matched active customer EGC-B511EE97E4A5450A89A7E54FC46B5D99 in Lagos. One100-point credit committed;0→100, one audit, same-key replay returned original entry; other rewards, approvals, settings and verified-payment ledger unchanged.",
+      "outstandingWork": "None for this backend step.",
+      "uiReference": "Philip100-point credit and iOS acceptance —27 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/admin/settings",
+        "/rewards"
+      ],
+      "testResult": "PASS — historical executed evidence retained; Exact email matched active customer EGC-B511EE97E4A5450A89A7E54FC46B5D99 in Lagos. One100-point credit committed;0→100, one audit, same-key replay returned original entry; other rewards, approvals, settings and verified-payment ledger unchanged.",
+      "testIds": [
+        "RADD-GUARDS",
+        "RADD-REPLAY"
+      ],
+      "negativeTestDescriptions": [
+        "Existing RADD permission and duplicate-operation controls; actual same-key replay planned"
+      ]
+    },
+    {
+      "id": "PHR-03",
+      "requirement": "Authenticate the exact Philip customer in iOS and verify the new total and+100history in EasyRewards",
+      "critical": false,
+      "priority": "P1",
+      "scope": "User explicitly confirmed this customer email for100-point credit and app-balance check; separate from prior GY/demo awards",
+      "dataSource": "users.branch_id, reward_entries, reward_entry_details, business_operation_results, audit_events, authenticated rewards.summary; actual iOS screen",
+      "securityControl": "Existing Admin session with recent verification; exact public ID; persistent operation UUID; no direct SQL, credential reset, session impersonation or extra positive award. Customer session must be GY.",
+      "implementationFiles": [
+        "apps/web/lib/rewards-direct.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/rewards.ts",
+        "apps/mobile/EasyRewards.tsx"
+      ],
+      "testFiles": [
+        "scripts/test-philip-reward-points.mjs",
+        "tests/philip-reward-test-evidence.test.ts"
+      ],
+      "evidence": [
+        "docs/philip-reward-test/evidence/prepare.txt",
+        "docs/philip-reward-test/evidence/admin-addition.json",
+        "docs/philip-reward-test/evidence/admin-credit-test.txt",
+        "docs/philip-reward-test/evidence/customer-app.json",
+        "docs/philip-reward-test/evidence/customer-identity-ax.txt",
+        "docs/philip-reward-test/evidence/customer-rewards-ax.txt",
+        "docs/philip-reward-test/evidence/customer-balance.jpg",
+        "docs/philip-reward-test/evidence/customer-history.jpg",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
+      ],
+      "negativeTests": [
+        "Existing RADD permission and duplicate-operation controls; actual same-key replay planned"
+      ],
+      "acceptanceGate": "PHR-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "User signed in. Actual iOS Account screen matched supplied email and exact credited public ID. EasyRewards showed100availablepoints and Points adjustment · +100points; refresh completed successfully.",
+      "outstandingWork": "None within this acceptance scope.",
+      "uiReference": "Philip100-point credit and iOS acceptance —27 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        "/admin/settings",
+        "/rewards"
+      ],
+      "testResult": "PASS — historical executed evidence retained; User signed in. Actual iOS Account screen matched supplied email and exact credited public ID. EasyRewards showed100availablepoints and Points adjustment · +100points; refresh completed successfully.",
+      "testIds": [
+        "PHR-APP"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "PHR-G01",
+      "status": "PASS",
+      "reason": "Actual hosted credit/audit/replay/preservation acceptance passed"
+    },
+    {
+      "id": "PHR-G02",
+      "status": "PASS",
+      "reason": "Actual hosted credit/audit/replay/preservation acceptance passed"
+    },
+    {
+      "id": "PHR-G03",
+      "status": "PASS",
+      "reason": "Exact customer identity,100-point native balance and+100activity observed on actual iOS preview and matched to ledger/audit receipt."
+    }
+  ],
+  "coverage": {
+    "total": 3,
+    "verified": 3,
+    "criticalTotal": 2,
+    "criticalVerified": 2,
+    "excluded": 0,
+    "totalGates": 3,
+    "verifiedGates": 3
+  },
+  "productionDecision": "Existing production NO-GO and provider/native/import/retain-all holds unchanged. This is an explicitly authorised demo points test, not programme activation.",
+  "changeLog": [
+    {
+      "date": "2026-11-27",
+      "change": "User provided philipmuyiwa@gmail.com and confirmed that account for the100-point test and app check. Preserve previous GY/demo awards; do not reuse their operation keys or impersonate customer sessions."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "Matched exact email; public customer EGC-B511EE97E4A5450A89A7E54FC46B5D99. One award100committed via operationeb48cf80-26bf-41fe-9848-9113949535ab, balance0→100. Audit/replay/preservation verified, temporary Admin session logged out. Exact email prefilled in iOS; user sign-in and native visibility still pending."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "User confirmed sign-in completed. App Account identity matched philipmuyiwa@gmail.com and EGC-B511EE97E4A5450A89A7E54FC46B5D99; actual iOS EasyRewards showed100points and+100history. Refresh succeeded; no additional award or new binary.3/3requirements and gates verified."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
+    }
+  ],
+  "validationEvidence": "docs/philip-reward-test/evidence/traceability-tests.txt"
+}

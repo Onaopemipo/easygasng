@@ -1,0 +1,439 @@
+{
+  "phase": "Overseas ordering with delivery-address lookup",
+  "date": "2026-11-29",
+  "productionDecision": "Existing production NO-GO and unrelated physical/offline/provider/import gates preserved",
+  "requirements": [
+    {
+      "id": "ADDR29-01",
+      "priority": "P1",
+      "requirement": "Find the entered delivery address inside the selected authoritative area without requesting device GPS.",
+      "scope": "Web checkout/private order link and native gas checkout; delivery location not ordering-device country",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "23 executed tests and actual Australia-GPS/Lagos-address browser acceptance pass; types/build pass. Suggestions never auto-confirm; canonical checkout records the driver destination. Existing demo source a800455 is Ready; all 522 remote hashes and hosted Australia/Lagos browser checks pass.",
+      "implementationFiles": [
+        "apps/web/components/delivery-pin-picker.tsx",
+        "apps/mobile/DeliveryPinPicker.tsx",
+        "apps/mobile/GasOrder.tsx",
+        "apps/web/app/api/delivery-address-search/route.ts",
+        "apps/web/lib/delivery-address-search.ts",
+        "packages/business-rules/src/delivery-address-search.ts",
+        "packages/ui/use-delivery-address.ts"
+      ],
+      "dataSource": [
+        "delivery_locations",
+        "settings location mapBounds",
+        "Photon/OpenStreetMap address suggestions; never coverage authority"
+      ],
+      "securityControls": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testFiles": [
+        "tests/delivery-address-search.test.ts",
+        "tests/delivery-address-components.test.ts",
+        "tests/delivery-pin-area.test.ts",
+        "tests/delivery-pin-area-components.test.ts",
+        "tests/seamless-location.test.ts",
+        "scripts/verify-delivery-address-browser-20261129.mjs",
+        "scripts/validate-delivery-address-traceability-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/delivery-address-20261129/tests.txt",
+        "docs/delivery-address-20261129/browser.json",
+        "docs/delivery-address-20261129/browser.txt",
+        "docs/delivery-address-20261129/web-types.txt",
+        "docs/delivery-address-20261129/native-types.txt",
+        "docs/delivery-address-20261129/build.txt",
+        "docs/delivery-address-20261129/reviewed-source.json",
+        "docs/delivery-address-20261129/root-tests.txt",
+        "docs/delivery-address-20261129/root-web-types.txt",
+        "docs/delivery-address-20261129/root-native-types.txt",
+        "docs/delivery-address-20261129/workspace-preservation.json",
+        "docs/delivery-address-20261129/hosted-browser.json",
+        "docs/delivery-address-20261129/hosted-browser.txt",
+        "docs/delivery-address-20261129/candidate.json",
+        "docs/delivery-address-20261129/release.json"
+      ],
+      "acceptanceGate": "ADDR29-01-G",
+      "outstandingWork": "None for bounded implementation; physical/signed-native and original production holds remain separate.",
+      "uiReference": "User requested the ideal address-first delivery map flow following Australia/Lagos delivery-area mismatch.",
+      "route": [
+        "/gas-order",
+        "/checkout",
+        "/phone-order",
+        "/api/delivery-address-search",
+        "native gas checkout"
+      ],
+      "securityControl": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testIds": [
+        "ADDR29-FILTER",
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "negativeTests": [
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "testResult": "PASS 23/23 focused/regression tests, web/native types and production build; six local and six hosted browser/HTTP checks pass. Fresh signed/physical native NOT_RUN."
+    },
+    {
+      "id": "ADDR29-02",
+      "priority": "P1",
+      "requirement": "Show suggested map pin(s), require explicit confirmation and invalidate stale results when address/area changes.",
+      "scope": "Web checkout/private order link and native gas checkout; delivery location not ordering-device country",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "23 executed tests and actual Australia-GPS/Lagos-address browser acceptance pass; types/build pass. Suggestions never auto-confirm; canonical checkout records the driver destination. Existing demo source a800455 is Ready; all 522 remote hashes and hosted Australia/Lagos browser checks pass.",
+      "implementationFiles": [
+        "apps/web/components/delivery-pin-picker.tsx",
+        "apps/mobile/DeliveryPinPicker.tsx",
+        "apps/mobile/GasOrder.tsx",
+        "apps/web/app/api/delivery-address-search/route.ts",
+        "apps/web/lib/delivery-address-search.ts",
+        "packages/business-rules/src/delivery-address-search.ts",
+        "packages/ui/use-delivery-address.ts"
+      ],
+      "dataSource": [
+        "delivery_locations",
+        "settings location mapBounds",
+        "Photon/OpenStreetMap address suggestions; never coverage authority"
+      ],
+      "securityControls": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testFiles": [
+        "tests/delivery-address-search.test.ts",
+        "tests/delivery-address-components.test.ts",
+        "tests/delivery-pin-area.test.ts",
+        "tests/delivery-pin-area-components.test.ts",
+        "tests/seamless-location.test.ts",
+        "scripts/verify-delivery-address-browser-20261129.mjs",
+        "scripts/validate-delivery-address-traceability-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/delivery-address-20261129/tests.txt",
+        "docs/delivery-address-20261129/browser.json",
+        "docs/delivery-address-20261129/browser.txt",
+        "docs/delivery-address-20261129/web-types.txt",
+        "docs/delivery-address-20261129/native-types.txt",
+        "docs/delivery-address-20261129/build.txt",
+        "docs/delivery-address-20261129/reviewed-source.json",
+        "docs/delivery-address-20261129/root-tests.txt",
+        "docs/delivery-address-20261129/root-web-types.txt",
+        "docs/delivery-address-20261129/root-native-types.txt",
+        "docs/delivery-address-20261129/workspace-preservation.json",
+        "docs/delivery-address-20261129/hosted-browser.json",
+        "docs/delivery-address-20261129/hosted-browser.txt",
+        "docs/delivery-address-20261129/candidate.json",
+        "docs/delivery-address-20261129/release.json"
+      ],
+      "acceptanceGate": "ADDR29-02-G",
+      "outstandingWork": "None for bounded implementation; physical/signed-native and original production holds remain separate.",
+      "uiReference": "User requested the ideal address-first delivery map flow following Australia/Lagos delivery-area mismatch.",
+      "route": [
+        "/gas-order",
+        "/checkout",
+        "/phone-order",
+        "/api/delivery-address-search",
+        "native gas checkout"
+      ],
+      "securityControl": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testIds": [
+        "ADDR29-FILTER",
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "negativeTests": [
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "testResult": "PASS 23/23 focused/regression tests, web/native types and production build; six local and six hosted browser/HTTP checks pass. Fresh signed/physical native NOT_RUN."
+    },
+    {
+      "id": "ADDR29-03",
+      "priority": "P1",
+      "requirement": "Keep manual/GPS fallback, prevent out-of-area confirmation and retain backend checkout protection.",
+      "scope": "Web checkout/private order link and native gas checkout; delivery location not ordering-device country",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "23 executed tests and actual Australia-GPS/Lagos-address browser acceptance pass; types/build pass. Suggestions never auto-confirm; canonical checkout records the driver destination. Existing demo source a800455 is Ready; all 522 remote hashes and hosted Australia/Lagos browser checks pass.",
+      "implementationFiles": [
+        "apps/web/components/delivery-pin-picker.tsx",
+        "apps/mobile/DeliveryPinPicker.tsx",
+        "apps/mobile/GasOrder.tsx",
+        "apps/web/app/api/delivery-address-search/route.ts",
+        "apps/web/lib/delivery-address-search.ts",
+        "packages/business-rules/src/delivery-address-search.ts",
+        "packages/ui/use-delivery-address.ts"
+      ],
+      "dataSource": [
+        "delivery_locations",
+        "settings location mapBounds",
+        "Photon/OpenStreetMap address suggestions; never coverage authority"
+      ],
+      "securityControls": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testFiles": [
+        "tests/delivery-address-search.test.ts",
+        "tests/delivery-address-components.test.ts",
+        "tests/delivery-pin-area.test.ts",
+        "tests/delivery-pin-area-components.test.ts",
+        "tests/seamless-location.test.ts",
+        "scripts/verify-delivery-address-browser-20261129.mjs",
+        "scripts/validate-delivery-address-traceability-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/delivery-address-20261129/tests.txt",
+        "docs/delivery-address-20261129/browser.json",
+        "docs/delivery-address-20261129/browser.txt",
+        "docs/delivery-address-20261129/web-types.txt",
+        "docs/delivery-address-20261129/native-types.txt",
+        "docs/delivery-address-20261129/build.txt",
+        "docs/delivery-address-20261129/reviewed-source.json",
+        "docs/delivery-address-20261129/root-tests.txt",
+        "docs/delivery-address-20261129/root-web-types.txt",
+        "docs/delivery-address-20261129/root-native-types.txt",
+        "docs/delivery-address-20261129/workspace-preservation.json",
+        "docs/delivery-address-20261129/hosted-browser.json",
+        "docs/delivery-address-20261129/hosted-browser.txt",
+        "docs/delivery-address-20261129/candidate.json",
+        "docs/delivery-address-20261129/release.json"
+      ],
+      "acceptanceGate": "ADDR29-03-G",
+      "outstandingWork": "None for bounded implementation; physical/signed-native and original production holds remain separate.",
+      "uiReference": "User requested the ideal address-first delivery map flow following Australia/Lagos delivery-area mismatch.",
+      "route": [
+        "/gas-order",
+        "/checkout",
+        "/phone-order",
+        "/api/delivery-address-search",
+        "native gas checkout"
+      ],
+      "securityControl": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testIds": [
+        "ADDR29-FILTER",
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "negativeTests": [
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "testResult": "PASS 23/23 focused/regression tests, web/native types and production build; six local and six hosted browser/HTTP checks pass. Fresh signed/physical native NOT_RUN."
+    },
+    {
+      "id": "ADDR29-04",
+      "priority": "P1",
+      "requirement": "Deliver the same address-based flow in web and native checkout with bounded loading/errors/privacy/provider limits.",
+      "scope": "Web checkout/private order link and native gas checkout; delivery location not ordering-device country",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "23 executed tests and actual Australia-GPS/Lagos-address browser acceptance pass; types/build pass. Suggestions never auto-confirm; canonical checkout records the driver destination. Existing demo source a800455 is Ready; all 522 remote hashes and hosted Australia/Lagos browser checks pass.",
+      "implementationFiles": [
+        "apps/web/components/delivery-pin-picker.tsx",
+        "apps/mobile/DeliveryPinPicker.tsx",
+        "apps/mobile/GasOrder.tsx",
+        "apps/web/app/api/delivery-address-search/route.ts",
+        "apps/web/lib/delivery-address-search.ts",
+        "packages/business-rules/src/delivery-address-search.ts",
+        "packages/ui/use-delivery-address.ts"
+      ],
+      "dataSource": [
+        "delivery_locations",
+        "settings location mapBounds",
+        "Photon/OpenStreetMap address suggestions; never coverage authority"
+      ],
+      "securityControls": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testFiles": [
+        "tests/delivery-address-search.test.ts",
+        "tests/delivery-address-components.test.ts",
+        "tests/delivery-pin-area.test.ts",
+        "tests/delivery-pin-area-components.test.ts",
+        "tests/seamless-location.test.ts",
+        "scripts/verify-delivery-address-browser-20261129.mjs",
+        "scripts/validate-delivery-address-traceability-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/delivery-address-20261129/tests.txt",
+        "docs/delivery-address-20261129/browser.json",
+        "docs/delivery-address-20261129/browser.txt",
+        "docs/delivery-address-20261129/web-types.txt",
+        "docs/delivery-address-20261129/native-types.txt",
+        "docs/delivery-address-20261129/build.txt",
+        "docs/delivery-address-20261129/reviewed-source.json",
+        "docs/delivery-address-20261129/root-tests.txt",
+        "docs/delivery-address-20261129/root-web-types.txt",
+        "docs/delivery-address-20261129/root-native-types.txt",
+        "docs/delivery-address-20261129/workspace-preservation.json",
+        "docs/delivery-address-20261129/hosted-browser.json",
+        "docs/delivery-address-20261129/hosted-browser.txt",
+        "docs/delivery-address-20261129/candidate.json",
+        "docs/delivery-address-20261129/release.json"
+      ],
+      "acceptanceGate": "ADDR29-04-G",
+      "outstandingWork": "None for bounded implementation; physical/signed-native and original production holds remain separate.",
+      "uiReference": "User requested the ideal address-first delivery map flow following Australia/Lagos delivery-area mismatch.",
+      "route": [
+        "/gas-order",
+        "/checkout",
+        "/phone-order",
+        "/api/delivery-address-search",
+        "native gas checkout"
+      ],
+      "securityControl": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testIds": [
+        "ADDR29-FILTER",
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "negativeTests": [
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "testResult": "PASS 23/23 focused/regression tests, web/native types and production build; six local and six hosted browser/HTTP checks pass. Fresh signed/physical native NOT_RUN."
+    },
+    {
+      "id": "ADDR29-05",
+      "priority": "P1",
+      "requirement": "Execute API, component, browser and checkout verification; record release and outstanding device gates.",
+      "scope": "Web checkout/private order link and native gas checkout; delivery location not ordering-device country",
+      "status": "PARTIAL",
+      "reason": "23 executed tests and actual Australia-GPS/Lagos-address browser acceptance pass; types/build pass. Suggestions never auto-confirm; canonical checkout records the driver destination. Existing demo source a800455 is Ready; all 522 remote hashes and hosted Australia/Lagos browser checks pass.",
+      "implementationFiles": [
+        "apps/web/components/delivery-pin-picker.tsx",
+        "apps/mobile/DeliveryPinPicker.tsx",
+        "apps/mobile/GasOrder.tsx",
+        "apps/web/app/api/delivery-address-search/route.ts",
+        "apps/web/lib/delivery-address-search.ts",
+        "packages/business-rules/src/delivery-address-search.ts",
+        "packages/ui/use-delivery-address.ts"
+      ],
+      "dataSource": [
+        "delivery_locations",
+        "settings location mapBounds",
+        "Photon/OpenStreetMap address suggestions; never coverage authority"
+      ],
+      "securityControls": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testFiles": [
+        "tests/delivery-address-search.test.ts",
+        "tests/delivery-address-components.test.ts",
+        "tests/delivery-pin-area.test.ts",
+        "tests/delivery-pin-area-components.test.ts",
+        "tests/seamless-location.test.ts",
+        "scripts/verify-delivery-address-browser-20261129.mjs",
+        "scripts/validate-delivery-address-traceability-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/delivery-address-20261129/tests.txt",
+        "docs/delivery-address-20261129/browser.json",
+        "docs/delivery-address-20261129/browser.txt",
+        "docs/delivery-address-20261129/web-types.txt",
+        "docs/delivery-address-20261129/native-types.txt",
+        "docs/delivery-address-20261129/build.txt",
+        "docs/delivery-address-20261129/reviewed-source.json",
+        "docs/delivery-address-20261129/root-tests.txt",
+        "docs/delivery-address-20261129/root-web-types.txt",
+        "docs/delivery-address-20261129/root-native-types.txt",
+        "docs/delivery-address-20261129/workspace-preservation.json",
+        "docs/delivery-address-20261129/hosted-browser.json",
+        "docs/delivery-address-20261129/hosted-browser.txt",
+        "docs/delivery-address-20261129/candidate.json",
+        "docs/delivery-address-20261129/release.json"
+      ],
+      "acceptanceGate": "ADDR29-05-G",
+      "outstandingWork": "Fresh signed/installed iOS/Android acceptance remains NOT_RUN; native source/types/components pass, but existing TestFlight 0.1.0 (7) is unchanged. Web release and hosted acceptance completed.",
+      "uiReference": "User requested the ideal address-first delivery map flow following Australia/Lagos delivery-area mismatch.",
+      "route": [
+        "/gas-order",
+        "/checkout",
+        "/phone-order",
+        "/api/delivery-address-search",
+        "native gas checkout"
+      ],
+      "securityControl": "Explicit address-bound pin confirmation and existing server area/checkout checks; no client-supplied provider URL, no device/IP location for geocoding",
+      "testIds": [
+        "ADDR29-FILTER",
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "negativeTests": [
+        "ADDR29-API",
+        "ADDR29-WEB",
+        "ADDR29-NATIVE"
+      ],
+      "testResult": "PASS 23/23 focused/regression tests, web/native types and production build; six local and six hosted browser/HTTP checks pass. Fresh signed/physical native NOT_RUN."
+    }
+  ],
+  "coverage": {
+    "total": 5,
+    "verified": 4,
+    "partial": 1,
+    "excluded": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-11-29",
+      "change": "User approved automatic address-based lookup and confirmation; device country must not restrict in-area delivery."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Retain five additional existing checkout/private-link assertions from the root workspace; both final release and working-copy acceptance are 23/23. No root test/assertion was replaced."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Existing demo promoted to a800455 after exact 522-source verification and read-only schema/build gates. Six hosted browser/HTTP checks pass with Australia GPS and Lagos delivery, including provider failure/manual fallback. Native signed/device requirement remains partial, never excluded."
+    }
+  ],
+  "gates": [
+    {
+      "id": "ADDR29-01-G",
+      "status": "PASS",
+      "reason": "None for bounded implementation; physical/signed-native and original production holds remain separate."
+    },
+    {
+      "id": "ADDR29-02-G",
+      "status": "PASS",
+      "reason": "None for bounded implementation; physical/signed-native and original production holds remain separate."
+    },
+    {
+      "id": "ADDR29-03-G",
+      "status": "PASS",
+      "reason": "None for bounded implementation; physical/signed-native and original production holds remain separate."
+    },
+    {
+      "id": "ADDR29-04-G",
+      "status": "PASS",
+      "reason": "None for bounded implementation; physical/signed-native and original production holds remain separate."
+    },
+    {
+      "id": "ADDR29-05-G",
+      "status": "PARTIAL",
+      "reason": "Fresh signed/installed iOS/Android acceptance remains NOT_RUN; native source/types/components pass, but existing TestFlight 0.1.0 (7) is unchanged. Web release and hosted acceptance completed."
+    }
+  ],
+  "implementationCoverage": {
+    "mapped": 5,
+    "applicable": 5
+  },
+  "verificationCoverage": {
+    "verified": 4,
+    "applicable": 5
+  },
+  "criticalCoverage": {
+    "verified": 0,
+    "applicable": 0,
+    "reason": "P1 continuation; prior critical security requirements retained"
+  },
+  "gateCoverage": {
+    "passed": 4,
+    "applicable": 5
+  },
+  "routeCoverage": {
+    "sharedWebPicker": [
+      "/gas-order",
+      "/checkout",
+      "/phone-order"
+    ],
+    "nativeGasCheckout": "component PASS; new signed/device NOT_RUN"
+  }
+}

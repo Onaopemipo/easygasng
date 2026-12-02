@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-03",
+  "status": "PASS",
+  "scope": "Bounded local Branch setup SaaS presentation; hosted rollout not performed",
+  "targetedRegression": {
+    "evidence": "docs/branch-setup-design-20261203/evidence/targeted-regression.txt",
+    "sha256": "64c1a51744d01b70945b5c156105cc0540de5eb10f7f648d5c5c865aa6ba1853",
+    "tests": 35,
+    "pass": 35,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "sourceTraceability": {
+    "evidence": "docs/branch-setup-design-20261203/evidence/source-trace-regression.txt",
+    "sha256": "d2c1ccf44bf8e4875bc8ee0e3f6b1778f1ae73d122f8e98455a08f0dd3743af4",
+    "tests": 44,
+    "pass": 44,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "browserAcceptance": {
+    "date": "2026-12-03",
+    "status": "PASS",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "scope": "Actual local CUA browser UI on disposable canonical Next.js fixture; no hosted/native acceptance claimed",
+    "cases": [
+      {
+        "id": "BS03-BROWSER-DESKTOP",
+        "status": "PASS",
+        "observation": "Manager Branch setup has one panel, four rows and one assignment button. At1280\u00d7720, panel951px wide and631px high; document width1265px, no page overflow."
+      },
+      {
+        "id": "BS03-BROWSER-PHONE",
+        "status": "PASS",
+        "observation": "390\u00d7844 viewport: document width390px, panel358px wide, four rows and one assignment button; no horizontal page overflow. Refresh44\u00d744 and action heights44\u201364px. Navigation drawer closes and layout stacks."
+      },
+      {
+        "id": "BS03-BROWSER-DARK",
+        "status": "PASS",
+        "observation": "Dark palette preserves readable content; primary action is rgb6,43,22 on rgb124,235,160. Fixed footer surface is rgb12,41,33 with text rgb180,200,189. Dark screenshot saved; returned to light."
+      },
+      {
+        "id": "BS03-BROWSER-ASSIGN",
+        "status": "PASS",
+        "observation": "Single assignment action opens the existing Assign vehicle to driver dialog; occupied driver is excluded and no free driver is offered. Closed without mutation."
+      },
+      {
+        "id": "BS03-BROWSER-TRIPS",
+        "status": "PASS",
+        "observation": "Operational row opens existing Manage driver trip dialog. Canonical LPG custody blockers keep End trip/Change vehicle disabled. Closed without mutation."
+      }
+    ],
+    "canonicalEvidence": "docs/branch-setup-design-20261203/evidence/canonical-state.json",
+    "screenshots": [
+      "docs/branch-setup-design-20261203/evidence/desktop.jpg",
+      "docs/branch-setup-design-20261203/evidence/dark.jpg",
+      "docs/branch-setup-design-20261203/evidence/mobile.jpg"
+    ],
+    "cleanup": "Temporary viewport reset, theme restored to light."
+  },
+  "webBuild": {
+    "result": "PASS",
+    "exitCode": 0,
+    "evidence": "docs/branch-setup-design-20261203/evidence/web-build.txt"
+  },
+  "webTypes": {
+    "result": "PASS",
+    "exitCode": 0,
+    "evidence": "docs/branch-setup-design-20261203/evidence/web-types.txt"
+  },
+  "preservationEvidence": "docs/branch-setup-design-20261203/evidence/preservation.json",
+  "cleanup": {
+    "ownedLocalPreview": "STOPPED",
+    "ownedDisposablePostgres": "STOPPED",
+    "postgresEvidence": "docs/branch-setup-design-20261203/evidence/postgres-stop.txt"
+  },
+  "remaining": "Existing-demo web rollout and original production/provider/physical/assistive/business acceptance remain. No new native app/source/build, schema, real assignment, payment or stock changes.",
+  "productionDecision": "NO-GO retained",
+  "overlap": "Initial component attempts and successful6/10-case reruns overlap the final35 targeted denominator; final matrix rerun overlaps44source cases. No full-suite or whole-project coverage claim.",
+  "matrixValidation": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "docs/branch-setup-design-20261203/evidence/traceability-final.txt"
+  }
+}

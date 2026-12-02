@@ -1,0 +1,54 @@
+{
+  "mode": "candidate",
+  "base": "https://easygas-client-demo-3q250n4p5-onaopemipos-projects.vercel.app",
+  "status": "PASS",
+  "businessWrites": 0,
+  "checks": [
+    {
+      "id": "PPAY-H-READY",
+      "detail": "Existing isolated demo ready; original production NO-GO retained.",
+      "status": "PASS"
+    },
+    {
+      "id": "PPAY-H-PREPARATION",
+      "detail": "Owner/branch-manager read one shared preparation result, no customer-cylinder inspection action, current address confirmation and independent driver readiness; unassigned visit fails closed.",
+      "status": "PASS"
+    },
+    {
+      "id": "PPAY-H-PRIVATE",
+      "detail": "Published capability routes deny missing/bad secrets, GET and client identity override; five non-admin roles denied all payment-link mutations (404 when no phone target exists); owner malformed request reaches strict400 validation without writes; direct action checked when target is an unpaid phone order.",
+      "status": "PASS"
+    },
+    {
+      "id": "PPAY-H-SECURITY",
+      "detail": "Five non-admin roles and anonymous callers denied; client fee override and malformed create rejected before business writes.",
+      "status": "PASS"
+    },
+    {
+      "id": "PPAY-H-PRESERVATION",
+      "detail": "Orders, inventory, ledger, fleet and policies match the prepublication snapshot; no hosted extra order/payment/stock mutation.",
+      "status": "PASS"
+    }
+  ],
+  "paymentTarget": {
+    "existingPhoneTarget": false,
+    "roleDenials": {
+      "finance:order.phone.payment.create": 404,
+      "finance:order.phone.payment.send": 404,
+      "finance:order.phone.payment.revoke": 404,
+      "driver:order.phone.payment.create": 403,
+      "driver:order.phone.payment.send": 403,
+      "driver:order.phone.payment.revoke": 403,
+      "technician:order.phone.payment.create": 403,
+      "technician:order.phone.payment.send": 403,
+      "technician:order.phone.payment.revoke": 403,
+      "customer:order.phone.payment.create": 404,
+      "customer:order.phone.payment.send": 404,
+      "customer:order.phone.payment.revoke": 404,
+      "commercial:order.phone.payment.create": 404,
+      "commercial:order.phone.payment.send": 404,
+      "commercial:order.phone.payment.revoke": 404
+    }
+  },
+  "finishedAt": "2026-11-24T22:20:03.532Z"
+}

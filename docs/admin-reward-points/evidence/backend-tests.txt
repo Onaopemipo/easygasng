@@ -1,0 +1,18 @@
+✔ RADD-E2E: Admin selects public customer and initial branch, adds immediately, sees balance/history, with no approval, setting change or wallet mutation (1220.772709ms)
+✔ RADD-REPLAY: duplicate/lost-response retries credit once; changed payload, another actor, another operation and revoked permission cannot reuse the key (981.339875ms)
+✔ RADD-GUARDS: direct credit denies every non-Admin role, missing verification/key, negative/zero/fraction/overflow, spoofed IDs, invalid customer/branch and extra bypass fields (942.224083ms)
+EasyGas incident diagnostic {
+  reference: '92fccaf1-c44e-43b4-9965-4d9eaf57a56f',
+  action: 'rewards.add',
+  sqlState: 'P0001'
+}
+✔ RADD-ATOMIC: ledger failure rolls back branch, points, audit and operation result; same key succeeds after repair (824.283916ms)
+✔ RADD-CONCURRENCY: concurrent duplicate requests credit once and separate additions retain both amounts without requiring a settings version (824.951833ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5561.030417

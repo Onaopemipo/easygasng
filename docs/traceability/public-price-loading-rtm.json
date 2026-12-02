@@ -1,0 +1,378 @@
+{
+  "phase": "Public price loading —28 November2026",
+  "requirements": [
+    {
+      "id": "PLOAD-01",
+      "priority": "P1",
+      "requirement": "Show gas price and flat fee in the initial homepage HTML, retaining one loading state only if no snapshot exists",
+      "implementationFiles": [
+        "apps/web/app/page.tsx",
+        "apps/web/components/site.tsx",
+        "apps/web/components/gas-order.tsx"
+      ],
+      "authoritativeData": [
+        "settings gas.price_per_kg/delivery.fee/gas.quantity_policy by branch",
+        "Server priceVersion/feeVersion/policyVersion and fetchedAt"
+      ],
+      "securityControls": "Public canonical settings only; private session/cart hydration remains separate; unavailable prices never invented.",
+      "testIds": [
+        "PRICE-SSR",
+        "PRICE-UI",
+        "PRICE-LOADER",
+        "PRICE-HOME"
+      ],
+      "acceptanceGate": "PLOAD-G1",
+      "status": "VERIFIED_COMPLETE",
+      "evidence": [
+        "docs/public-price-loading/evidence/tests.txt",
+        "docs/public-price-loading/evidence/web-types.txt",
+        "docs/public-price-loading/evidence/build.txt",
+        "docs/public-price-loading/evidence/before-ssr.json",
+        "docs/public-price-loading/evidence/candidate-ssr.json",
+        "docs/public-price-loading/evidence/stable-verification.json",
+        "docs/public-price-loading/evidence/deployment.json",
+        "docs/public-price-loading/evidence/source-verification.json",
+        "docs/public-price-loading/evidence/home.jpg",
+        "docs/public-price-loading/evidence/return-home-dom.txt",
+        "docs/public-price-loading/evidence/reload-dom.txt",
+        "docs/public-price-loading/evidence/browser-errors.json",
+        "docs/public-price-loading/evidence/root-tests.txt",
+        "docs/public-price-loading/evidence/root-types.txt"
+      ],
+      "reason": "19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed.",
+      "outstandingWork": "None in approved price-loading scope. Ordinary route-level page loading remains distinct from the removed repeated price spinners; no whole-app/mobile/production readiness claim.",
+      "negativeTests": [
+        "Other-branch price response rejected",
+        "Older version cannot replace newer cache",
+        "Cache excludes user/token/quote fields",
+        "Failed refresh retains figures and retry works",
+        "Old quote rejected by canonical checkout without stock reservation"
+      ],
+      "scope": "Public price loading —28 November2026",
+      "uiReference": "Public price loading —28 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        {
+          "path": "/",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Initial response plus actual browser navigation/reload price card"
+        },
+        {
+          "path": "/gas-order",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Shared full gas form price card server-rendered; bounded price rendering only"
+        },
+        {
+          "path": "/api/catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Canonical public catalogue SQL and payload test"
+        },
+        {
+          "path": "/api/gas.catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Hosted canonical branch price/fee snapshot GET"
+        },
+        {
+          "path": "/api/checkout",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Real stale-version handler denial/stock preservation and hosted unauthenticated401; no hosted purchase"
+        }
+      ],
+      "dataSource": [
+        "settings gas.price_per_kg/delivery.fee/gas.quantity_policy by branch",
+        "Server priceVersion/feeVersion/policyVersion and fetchedAt"
+      ],
+      "securityControl": "Public canonical settings only; private session/cart hydration remains separate; unavailable prices never invented.",
+      "testFiles": [
+        "tests/public-price-loading.test.ts",
+        "tests/public-price-loading-ui.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; 19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed."
+    },
+    {
+      "id": "PLOAD-02",
+      "priority": "P1",
+      "requirement": "Reuse branch-scoped public pricing and deduplicate refreshes without hiding already loaded figures",
+      "implementationFiles": [
+        "packages/business-rules/src/public-gas-cache.ts",
+        "apps/web/components/public-gas-cache.ts",
+        "apps/web/components/gas-order.tsx"
+      ],
+      "authoritativeData": [
+        "settings gas.price_per_kg/delivery.fee/gas.quantity_policy by branch",
+        "Server priceVersion/feeVersion/policyVersion and fetchedAt"
+      ],
+      "securityControls": "60-second freshness, monotonically versioned settings, branch isolation, bounded request, no user/session cache; authoritative quote/checkout remains.",
+      "testIds": [
+        "PRICE-CACHE",
+        "PRICE-BRANCH",
+        "PRICE-RETRY",
+        "PRICE-UI-RETRY"
+      ],
+      "acceptanceGate": "PLOAD-G2",
+      "status": "VERIFIED_COMPLETE",
+      "evidence": [
+        "docs/public-price-loading/evidence/tests.txt",
+        "docs/public-price-loading/evidence/web-types.txt",
+        "docs/public-price-loading/evidence/build.txt",
+        "docs/public-price-loading/evidence/before-ssr.json",
+        "docs/public-price-loading/evidence/candidate-ssr.json",
+        "docs/public-price-loading/evidence/stable-verification.json",
+        "docs/public-price-loading/evidence/deployment.json",
+        "docs/public-price-loading/evidence/source-verification.json",
+        "docs/public-price-loading/evidence/home.jpg",
+        "docs/public-price-loading/evidence/return-home-dom.txt",
+        "docs/public-price-loading/evidence/reload-dom.txt",
+        "docs/public-price-loading/evidence/browser-errors.json",
+        "docs/public-price-loading/evidence/root-tests.txt",
+        "docs/public-price-loading/evidence/root-types.txt"
+      ],
+      "reason": "19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed.",
+      "outstandingWork": "None in approved price-loading scope. Ordinary route-level page loading remains distinct from the removed repeated price spinners; no whole-app/mobile/production readiness claim.",
+      "negativeTests": [
+        "Other-branch price response rejected",
+        "Older version cannot replace newer cache",
+        "Cache excludes user/token/quote fields",
+        "Failed refresh retains figures and retry works",
+        "Old quote rejected by canonical checkout without stock reservation"
+      ],
+      "scope": "Public price loading —28 November2026",
+      "uiReference": "Public price loading —28 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        {
+          "path": "/",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Initial response plus actual browser navigation/reload price card"
+        },
+        {
+          "path": "/gas-order",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Shared full gas form price card server-rendered; bounded price rendering only"
+        },
+        {
+          "path": "/api/catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Canonical public catalogue SQL and payload test"
+        },
+        {
+          "path": "/api/gas.catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Hosted canonical branch price/fee snapshot GET"
+        },
+        {
+          "path": "/api/checkout",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Real stale-version handler denial/stock preservation and hosted unauthenticated401; no hosted purchase"
+        }
+      ],
+      "dataSource": [
+        "settings gas.price_per_kg/delivery.fee/gas.quantity_policy by branch",
+        "Server priceVersion/feeVersion/policyVersion and fetchedAt"
+      ],
+      "securityControl": "60-second freshness, monotonically versioned settings, branch isolation, bounded request, no user/session cache; authoritative quote/checkout remains.",
+      "testFiles": [
+        "tests/public-price-loading.test.ts",
+        "tests/public-price-loading-ui.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; 19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed."
+    },
+    {
+      "id": "PLOAD-03",
+      "priority": "P1",
+      "requirement": "Load canonical prices early and once per public catalogue read, verify rollout and preserve checkout safety",
+      "implementationFiles": [
+        "apps/web/lib/gas-delivery.ts",
+        "apps/web/lib/service.ts"
+      ],
+      "authoritativeData": [
+        "settings gas.price_per_kg/delivery.fee/gas.quantity_policy by branch",
+        "Server priceVersion/feeVersion/policyVersion and fetchedAt"
+      ],
+      "securityControls": "Gas price/fee/policy from one scoped SQL snapshot; existing backend payment/version/coverage controls remain. No setting mutation or migration.",
+      "testIds": [
+        "PRICE-API",
+        "PRICE-DEPLOY",
+        "PRICE-CHECKOUT"
+      ],
+      "acceptanceGate": "PLOAD-G3",
+      "status": "VERIFIED_COMPLETE",
+      "evidence": [
+        "docs/public-price-loading/evidence/tests.txt",
+        "docs/public-price-loading/evidence/web-types.txt",
+        "docs/public-price-loading/evidence/build.txt",
+        "docs/public-price-loading/evidence/before-ssr.json",
+        "docs/public-price-loading/evidence/candidate-ssr.json",
+        "docs/public-price-loading/evidence/stable-verification.json",
+        "docs/public-price-loading/evidence/deployment.json",
+        "docs/public-price-loading/evidence/source-verification.json",
+        "docs/public-price-loading/evidence/home.jpg",
+        "docs/public-price-loading/evidence/return-home-dom.txt",
+        "docs/public-price-loading/evidence/reload-dom.txt",
+        "docs/public-price-loading/evidence/browser-errors.json",
+        "docs/public-price-loading/evidence/root-tests.txt",
+        "docs/public-price-loading/evidence/root-types.txt",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
+      ],
+      "reason": "19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed.",
+      "outstandingWork": "None in approved price-loading scope. Ordinary route-level page loading remains distinct from the removed repeated price spinners; no whole-app/mobile/production readiness claim.",
+      "negativeTests": [
+        "Other-branch price response rejected",
+        "Older version cannot replace newer cache",
+        "Cache excludes user/token/quote fields",
+        "Failed refresh retains figures and retry works",
+        "Old quote rejected by canonical checkout without stock reservation"
+      ],
+      "scope": "Public price loading —28 November2026",
+      "uiReference": "Public price loading —28 November2026 — existing recorded UI/API acceptance",
+      "route": [
+        {
+          "path": "/",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Initial response plus actual browser navigation/reload price card"
+        },
+        {
+          "path": "/gas-order",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Shared full gas form price card server-rendered; bounded price rendering only"
+        },
+        {
+          "path": "/api/catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Canonical public catalogue SQL and payload test"
+        },
+        {
+          "path": "/api/gas.catalogue",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Hosted canonical branch price/fee snapshot GET"
+        },
+        {
+          "path": "/api/checkout",
+          "status": "VERIFIED_COMPLETE",
+          "scope": "Real stale-version handler denial/stock preservation and hosted unauthenticated401; no hosted purchase"
+        }
+      ],
+      "dataSource": [
+        "settings gas.price_per_kg/delivery.fee/gas.quantity_policy by branch",
+        "Server priceVersion/feeVersion/policyVersion and fetchedAt"
+      ],
+      "securityControl": "Gas price/fee/policy from one scoped SQL snapshot; existing backend payment/version/coverage controls remain. No setting mutation or migration.",
+      "testFiles": [
+        "tests/public-price-loading.test.ts",
+        "tests/public-price-loading-ui.test.ts"
+      ],
+      "testResult": "PASS — historical executed evidence retained; 19 scoped tests, web types/build, exact510-file hosted source verification and actual browser initial/navigation/reload price checks passed."
+    }
+  ],
+  "coverage": {
+    "requirements": 3,
+    "verified": 3,
+    "gates": 3,
+    "gatesPassed": 3,
+    "excluded": 0,
+    "implemented": 3,
+    "criticalRequirements": 2,
+    "criticalVerified": 2,
+    "routes": 5,
+    "routesWithExecutedEvidence": 5
+  },
+  "productionDecision": "Existing production NO-GO and unrelated holds preserved",
+  "changeLog": [
+    "Approved scope: early single loading state for gas price/flat fee; same-branch continuity and canonical checkout verification retained.",
+    "cf0031a published to existing demo only;510 source hashes match. Actual initial HTML now includes both figures (previously absent). Navigation and reload retain the pair; browser errors0.19 targeted checks pass; root18-case mirror/type checks pass before additional test-only assertions. No settings/order/payment mutation, migration or new native binary.",
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "status": "VERIFIED_COMPLETE",
+      "scope": "Initial response plus actual browser navigation/reload price card"
+    },
+    {
+      "path": "/gas-order",
+      "status": "VERIFIED_COMPLETE",
+      "scope": "Shared full gas form price card server-rendered; bounded price rendering only"
+    },
+    {
+      "path": "/api/catalogue",
+      "status": "VERIFIED_COMPLETE",
+      "scope": "Canonical public catalogue SQL and payload test"
+    },
+    {
+      "path": "/api/gas.catalogue",
+      "status": "VERIFIED_COMPLETE",
+      "scope": "Hosted canonical branch price/fee snapshot GET"
+    },
+    {
+      "path": "/api/checkout",
+      "status": "VERIFIED_COMPLETE",
+      "scope": "Real stale-version handler denial/stock preservation and hosted unauthenticated401; no hosted purchase"
+    }
+  ],
+  "gates": [
+    {
+      "id": "PLOAD-G1",
+      "requirement": "PLOAD-01",
+      "status": "PASSED",
+      "evidence": [
+        "docs/public-price-loading/evidence/tests.txt",
+        "docs/public-price-loading/evidence/web-types.txt",
+        "docs/public-price-loading/evidence/build.txt",
+        "docs/public-price-loading/evidence/before-ssr.json",
+        "docs/public-price-loading/evidence/candidate-ssr.json",
+        "docs/public-price-loading/evidence/stable-verification.json",
+        "docs/public-price-loading/evidence/deployment.json",
+        "docs/public-price-loading/evidence/source-verification.json",
+        "docs/public-price-loading/evidence/home.jpg",
+        "docs/public-price-loading/evidence/return-home-dom.txt",
+        "docs/public-price-loading/evidence/reload-dom.txt",
+        "docs/public-price-loading/evidence/browser-errors.json",
+        "docs/public-price-loading/evidence/root-tests.txt",
+        "docs/public-price-loading/evidence/root-types.txt"
+      ]
+    },
+    {
+      "id": "PLOAD-G2",
+      "requirement": "PLOAD-02",
+      "status": "PASSED",
+      "evidence": [
+        "docs/public-price-loading/evidence/tests.txt",
+        "docs/public-price-loading/evidence/web-types.txt",
+        "docs/public-price-loading/evidence/build.txt",
+        "docs/public-price-loading/evidence/before-ssr.json",
+        "docs/public-price-loading/evidence/candidate-ssr.json",
+        "docs/public-price-loading/evidence/stable-verification.json",
+        "docs/public-price-loading/evidence/deployment.json",
+        "docs/public-price-loading/evidence/source-verification.json",
+        "docs/public-price-loading/evidence/home.jpg",
+        "docs/public-price-loading/evidence/return-home-dom.txt",
+        "docs/public-price-loading/evidence/reload-dom.txt",
+        "docs/public-price-loading/evidence/browser-errors.json",
+        "docs/public-price-loading/evidence/root-tests.txt",
+        "docs/public-price-loading/evidence/root-types.txt"
+      ]
+    },
+    {
+      "id": "PLOAD-G3",
+      "requirement": "PLOAD-03",
+      "status": "PASSED",
+      "evidence": [
+        "docs/public-price-loading/evidence/tests.txt",
+        "docs/public-price-loading/evidence/web-types.txt",
+        "docs/public-price-loading/evidence/build.txt",
+        "docs/public-price-loading/evidence/before-ssr.json",
+        "docs/public-price-loading/evidence/candidate-ssr.json",
+        "docs/public-price-loading/evidence/stable-verification.json",
+        "docs/public-price-loading/evidence/deployment.json",
+        "docs/public-price-loading/evidence/source-verification.json",
+        "docs/public-price-loading/evidence/home.jpg",
+        "docs/public-price-loading/evidence/return-home-dom.txt",
+        "docs/public-price-loading/evidence/reload-dom.txt",
+        "docs/public-price-loading/evidence/browser-errors.json",
+        "docs/public-price-loading/evidence/root-tests.txt",
+        "docs/public-price-loading/evidence/root-types.txt"
+      ]
+    }
+  ]
+}

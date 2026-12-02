@@ -1,0 +1,118 @@
+(node:37099) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ RADD-E2E: Admin selects public customer and initial branch, adds immediately, sees balance/history, with no approval, setting change or wallet mutation (1180.218084ms)
+✔ RADD-REPLAY: duplicate/lost-response retries credit once; changed payload, another actor, another operation and revoked permission cannot reuse the key (912.526084ms)
+✔ RADD-GUARDS: direct credit denies every non-Admin role, missing verification/key, negative/zero/fraction/overflow, spoofed IDs, invalid customer/branch and extra bypass fields (860.736166ms)
+EasyGas incident diagnostic {
+  reference: 'a3375710-eb0f-4405-a3b6-4adae015bb76',
+  action: 'rewards.add',
+  sqlState: 'P0001'
+}
+✔ RADD-ATOMIC: ledger failure rolls back branch, points, audit and operation result; same key succeeds after repair (908.312ms)
+✔ RADD-CONCURRENCY: concurrent duplicate requests credit once and separate additions retain both amounts without requiring a settings version (816.596458ms)
+(node:37124) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ DAY-PG concurrent different-key refill requests debit physical stock once and same-key retries replay (739.3935ms)
+(node:37130) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ DAY01 full paid refill → actual scale stock debit → consented current photo → delivery → office net-weight close (1194.238125ms)
+✔ DAY02 unassigned orders stay in the queue; assignments attach once; arriving new orders/midday gas and cancellation conserve stock (928.022042ms)
+✔ DAY03 wrong driver/branch, non-Admin variance, stale version, bad/mismatching weights, duplicate day and bypass trip end are denied (864.112292ms)
+✔ DAY04 daily same-visit phone extra remains fee-free, unassigned until verified payment and reserves daily gas once (1062.156958ms)
+✔ DAY05 revoked privileges, foreign driver/branch, premature photo, unfinished supply, disabled operations and multiple cylinders (893.976708ms)
+✔ DAY06 existing trip handover requires real reconciliation, then reuses the vehicle without rewriting earlier metered history (1031.531583ms)
+✔ DAY07 startup reports actual vehicle capacity, prioritises assigned orders and leaves the unassigned queue untouched (847.435ms)
+✔ DAY08 existing assigned order joins the active day, repairs premature queue reservations, preserves real weights and completes without a meter load (975.997834ms)
+(node:37145) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ DOC-STATE-UNPAID: invoice status never becomes a payment verification badge (12.950542ms)
+✔ DOC-STATE-FALSE-PAID-FLAG: invoice status never becomes a payment verification badge (0.138333ms)
+✔ DOC-STATE-PARTIAL: invoice status never becomes a payment verification badge (0.103417ms)
+✔ DOC-STATE-PAID: invoice status never becomes a payment verification badge (0.105ms)
+✔ DOC-STATE-ZERO-DUE-UNPAID: invoice status never becomes a payment verification badge (0.1165ms)
+✔ DOC-STATE-VOID: invoice status never becomes a payment verification badge (0.104333ms)
+✔ DOC-STATE-UNKNOWN-BALANCE: invoice status never becomes a payment verification badge (0.09625ms)
+✔ DOC-STATE-OVERDUE: invoice status never becomes a payment verification badge (0.105791ms)
+✔ DOC-STATE-ADJUSTED: invoice status never becomes a payment verification badge (0.125542ms)
+✔ DOC-STATE-CREDIT-BALANCE: invoice status never becomes a payment verification badge (0.146375ms)
+✔ DOC-MONEY-0: integer minor units retain exact cents (0.055125ms)
+✔ DOC-MONEY-1: integer minor units retain exact cents (0.042416ms)
+✔ DOC-MONEY-99: integer minor units retain exact cents (0.03775ms)
+✔ DOC-MONEY-100: integer minor units retain exact cents (0.03575ms)
+✔ DOC-MONEY-700508: integer minor units retain exact cents (0.027916ms)
+✔ DOC-MONEY-1000000000000: integer minor units retain exact cents (0.045333ms)
+✔ DOC-AMOUNT-REJECT-0: invalid amount cannot render as an authoritative total (0.09775ms)
+✔ DOC-AMOUNT-REJECT-1: invalid amount cannot render as an authoritative total (0.036958ms)
+✔ DOC-AMOUNT-REJECT-2: invalid amount cannot render as an authoritative total (0.028917ms)
+✔ DOC-AMOUNT-REJECT-3: invalid amount cannot render as an authoritative total (0.026708ms)
+✔ DOC-AMOUNT-REJECT-4: invalid amount cannot render as an authoritative total (0.0405ms)
+✔ DOC-AMOUNT-REJECT-5: invalid amount cannot render as an authoritative total (0.042375ms)
+✔ DOC-AMOUNT-REJECT-6: invalid amount cannot render as an authoritative total (0.023ms)
+✔ DOC-AMOUNT-REJECT-7: invalid amount cannot render as an authoritative total (0.022292ms)
+✔ DOC-AMOUNT-REJECT-8: invalid amount cannot render as an authoritative total (0.027209ms)
+✔ DOC-RECEIPT-DENY-posting: receipt refuses absent or mismatched verified evidence (0.054042ms)
+✔ DOC-RECEIPT-DENY-ledger: receipt refuses absent or mismatched verified evidence (0.027042ms)
+✔ DOC-RECEIPT-DENY-state: receipt refuses absent or mismatched verified evidence (0.031ms)
+✔ DOC-RECEIPT-DENY-environment: receipt refuses absent or mismatched verified evidence (0.024833ms)
+✔ DOC-RECEIPT-DENY-gross: receipt refuses absent or mismatched verified evidence (0.034708ms)
+✔ DOC-RECEIPT-DENY-principal: receipt refuses absent or mismatched verified evidence (0.059042ms)
+✔ DOC-RECEIPT-DENY-due: receipt refuses absent or mismatched verified evidence (0.038583ms)
+✔ DOC-RECEIPT-DENY-paid: receipt refuses absent or mismatched verified evidence (0.029709ms)
+✔ DOC-RECEIPT: verified collection is distinct from settlement and wallet liability (0.1575ms)
+✔ DOC-NOTE-credit: adjustment retains original reference and never confirms refund (0.145667ms)
+✔ DOC-NOTE-debit: adjustment retains original reference and never confirms refund (0.074375ms)
+✔ DOC-NOTE-void: adjustment retains original reference and never confirms refund (0.057917ms)
+✔ DOC-NOTE-DENY: pending adjustments cannot become approved documents (0.041583ms)
+✔ DOC-LEGAL-OMIT: absent RC, TIN, email and website never copy mockup values (3.952916ms)
+✔ DOC-ESCAPE: customer, references and identity remain inert text (0.643292ms)
+✔ DOC-SNAPSHOT: rendering never mutates issued items or identifiers (1.019791ms)
+✔ DOC-DATE: issue date is rendered in Africa/Lagos and invalid date is honest (0.07075ms)
+✔ DOC-LIMIT: document line count is bounded before rendering (0.189208ms)
+✔ DOC-PRIVATE-DIAGNOSTIC: optional configuration and approval metadata do not leak into the customer document model (0.097875ms)
+(node:37146) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ LAG-OPERATOR: exact guarded operator SQL commits six backfills only, preserves all other business tables and rejects an unexpected target count (2003.496541ms)
+(node:37148) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ LAG-MIGRATE: missing branches across all user roles are filled once, explicit assignments and identity/ledger history stay unchanged, with per-user audit (1258.414625ms)
+✔ LAG-REGISTER: public sign-up persists Lagos, cannot choose an unauthorised role/branch, and is rejected safely if the default branch is inactive (827.512917ms)
+✔ LAG-CREATE: backend customer creation defaults Lagos, preserves an explicit active branch, and retains Manager branch isolation (895.5465ms)
+✔ LAG-EDIT: Admin edits customer branch with audit; Manager cannot move branches, staff identities cannot be changed through customer editing, histories are retained (806.386209ms)
+✔ LAG-GUARD: inactive Lagos stops backfill/default migration without changing missing accounts or emitting false audit records (805.897167ms)
+✔ LAG-REWARD: a newly registered customer is already in Lagos and Admin can add points directly without initial-branch setup (888.983792ms)
+✔ LAG-CHOICE: form defaults choose Lagos over alphabetical order and preserve explicit existing assignments/authorised single-branch scope (0.164125ms)
+✔ LAG-STAFF: new staff invitation defaults Lagos while explicit backend branch choice and access approvals remain intact (861.39225ms)
+(node:37170) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ OWNER-AUTO01: owner submissions auto-apply once with immutable authority proof; staff remain independently reviewed (1230.568125ms)
+✔ OWNER-AUTO02: old pending requests are actionable only by their verified owner; drafts stay inactive until submission (915.192834ms)
+✔ OWNER-AUTO03: scheduling, current authority, stale versions, expiry, self privileges and live-payment blockers survive auto approval (897.195875ms)
+✔ OWNER-AUTO04: approved scope change allows one Admin checklist approval without fabricating operational qualifications (859.871291ms)
+✔ OWNER-AUTO05: governed inventory request binds immutable operation before automatic application and never posts twice (854.30375ms)
+✔ OWNER-AUTO06: owner rollback uses the same audited policy and preserves historical versions (860.796208ms)
+✔ OWNER-AUTO07: verified owners can confirm delivery coverage; staff requests and blank boundaries still block ordering (922.959ms)
+✔ OWNER-AUTO08: an existing owner coverage request can be approved by its requester without approving other pending requests (855.445ms)
+✔ OWNER-AUTO-UI: owner apply action and status-specific guidance replace unconditional independent-review messaging (1.748125ms)
+(node:37185) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ RSEL-SEARCH: names/public IDs resolve to minimal records, duplicate names remain distinct; scoped permissions and literal search are enforced (1271.359708ms)
+✔ RSEL-E2E: search, branchless draft, edit, submit with one Admin approval atomically assign branch and credit once without changing wallet (957.076917ms)
+✔ RSEL-DENIAL: invalid, spoofed, inactive/staff, branch mismatch and unauthorised initial assignment fail before a request is saved (1034.498917ms)
+✔ RSEL-STALE: branch or customer status changed after proposal prevents partial branch/points activation (917.627375ms)
+✔ RSEL-ROLLBACK: ledger failure rolls back initial branch assignment and audit along with points (904.3615ms)
+(node:37199) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ staff invitations are manageable without granting privileges, renew invalidates old links and accepted accounts appear in staff management (1305.499542ms)
+✔ staff edits, suspension, reinstatement and invitation revocation enforce authority, branch and session safeguards (991.543958ms)
+✔ staff management invitation actions run with restricted runtime grants and business-wide administrators retain access to previous branch invitations (997.970417ms)
+✔ STAFF-INV-01/02: selected privileges are reviewed, never applied before independent approval, and enforced after activation (997.973667ms)
+✔ STAFF-INV-02: inviting owners cannot attach protected grants to driver roles or provide arbitrary privileges (882.0665ms)
+✔ DRIVER-AVAIL-01: invited drivers default to available only on approved activation and keep later choices (978.140541ms)
+ℹ tests 87
+ℹ suites 0
+ℹ pass 87
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43453.148042

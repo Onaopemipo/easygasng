@@ -7,16 +7,19 @@ import {
   gasReportExcel,
   gasReportHtml,
 } from "../../../packages/business-rules/src/gas-report-export";
-import OrderCylinderInspection from "./order-cylinder-inspection";
 import { ActionForm } from "./workflows";
 export default function GasDeliveryAdmin({
   user,
+  active = true,
+  scope,
   settings,
   onEdit,
   refresh,
   onRefresh,
 }: {
   user: any;
+  active?: boolean;
+  scope?: string;
   settings: any[];
   onEdit: (s: any) => void;
   refresh: number;
@@ -24,29 +27,21 @@ export default function GasDeliveryAdmin({
 }) {
   const [locations, setLocations] = useState<any[]>([]),
     [stock, setStock] = useState<any[]>([]),
-    [inspections, setInspections] = useState<any[]>([]),
     [report, setReport] = useState<any>(null),
     [error, setError] = useState(""),
     [add, setAdd] = useState(false),
     [tick, setTick] = useState(0);
   useEffect(() => {
-    if (
-      ["owner", "manager", "finance"].includes(
-        user.role,
-      )
-    )
+    if (!active) return;
+    if (["owner", "manager", "finance"].includes(user.role))
       api("delivery.locations.manage")
-        .then(setLocations)
-        .catch((e) => setError(e.message));
-    if (["owner", "finance"].includes(user.role))
-      api("gas.inspections")
-        .then(setInspections)
+        .then(rows=>setLocations(scope?rows.filter((r:any)=>r.branch_id===scope):rows))
         .catch((e) => setError(e.message));
     if (["owner", "manager", "finance"].includes(user.role))
       api("gas.stock")
-        .then(setStock)
+        .then(rows=>setStock(scope?rows.filter((r:any)=>r.branch_id===scope):rows))
         .catch((e) => setError(e.message));
-  }, [refresh, tick, user.role]);
+  }, [active, scope, refresh, tick, user.role]);
   return (
     <section className="surface">
       <h2>Gas pricing & delivery</h2>
@@ -104,20 +99,11 @@ export default function GasDeliveryAdmin({
             onDone={() => setTick((t) => t + 1)}
           />
         )}
-        {["owner", "finance"].includes(user.role) && (
-          <section>
-            <h3>Gas filling inspections</h3>
-            {inspections.map((g) => (
-              <div className="surface" key={g.id}>
-                <p>
-                  {g.reference} · {Number(g.grams) / 1000} kg gas ·{" "}
-                  {Number(g.capacity_grams) / 1000} kg cylinder
-                </p>
-                <OrderCylinderInspection line={g} onDone={()=>setTick(t=>t+1)}/>
-              </div>
-            ))}
-          </section>
-        )}
+        <p>
+          Doorstep refills use the vehicle tank. Customer cylinders do not need
+          registration or a business inspection record. Drivers record the
+          supplied quantity and upload refill evidence.
+        </p>
         <h3>Delivery Locations</h3>
         {["owner", "manager"].includes(user.role) && (
           <button className="button secondary" onClick={() => setAdd(!add)}>

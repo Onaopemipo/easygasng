@@ -7,7 +7,9 @@ import {
 } from "./app-dialog";
 import { sensitiveActionRequest } from "./sensitive-action-request";
 import { friendlyMessage } from "../../../packages/business-rules/src/friendly-message";
-import React, { createContext, useContext, useEffect, useRef } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState, useId } from "react";
+import { createPortal } from "react-dom";
+import { lockDialogScroll, registerDialog, isTopDialog } from "./dialog-lifecycle";
 import {
   Flame,
   CookingPot,
@@ -181,6 +183,11 @@ export function Modal({
   className?: string;
   busy?: boolean;
 }) {
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  const titleId = useId();
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  useEffect(() => { setHost(document.body); }, []);
   const busyRef = useRef(busy);
   busyRef.current = busy;
   const dialog = useRef<HTMLElement>(null);
@@ -191,7 +198,8 @@ export function Modal({
       closing.current ||
       busyRef.current ||
       dialog.current?.querySelector('[data-submit-pending="true"]') ||
-      appDialogActive()
+      appDialogActive() ||
+      !isTopDialog(dialog.current)
     )
       return;
     closing.current = true;
@@ -212,13 +220,14 @@ export function Modal({
       return;
     }
     closing.current = false;
-    onClose();
+    onCloseRef.current();
   }
   useEffect(() => {
+    if (!host || !dialog.current) return;
     lifecycle.current = new AbortController();
+    const unregister = registerDialog(dialog.current);
+    const releaseScroll = lockDialogScroll();
     const previous = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const targets = () =>
       Array.from(
         dialog.current?.querySelectorAll<HTMLElement>(
@@ -231,7 +240,7 @@ export function Modal({
       );
     targets()[0]?.focus();
     const key = (event: KeyboardEvent) => {
-      if (appDialogActive()) return;
+      if (appDialogActive() || !isTopDialog(dialog.current)) return;
       if (event.key === "Escape") {
         event.preventDefault();
         close();
@@ -253,11 +262,13 @@ export function Modal({
     return () => {
       lifecycle.current?.abort();
       document.removeEventListener("keydown", key);
-      document.body.style.overflow = previousOverflow;
+      unregister();
+      releaseScroll();
       previous?.focus();
     };
-  }, []);
-  return (
+  }, [host]);
+  if (!host) return null;
+  return createPortal(
     <div
       className={className ? `modal-backdrop ${className}` : "modal-backdrop"}
       onClick={close}
@@ -268,10 +279,13 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        aria-labelledby={titleId}
+        aria-busy={busy || undefined}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="section-heading">
-          <h2>{title}</h2>
+          <h2 id={titleId}>{title}</h2>
           <button
             className="icon-button"
             aria-label="Close dialog"
@@ -285,7 +299,8 @@ export function Modal({
           {children}
         </ModalCloseContext.Provider>
       </section>
-    </div>
+    </div>,
+    host,
   );
 }
 export async function api(

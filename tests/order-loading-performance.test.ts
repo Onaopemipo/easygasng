@@ -60,8 +60,11 @@ function measured(db: DB, delay = 0) {
     stats,
   };
 }
-const json = (v: any) => JSON.parse(JSON.stringify(v));
+// Historical unlinked contracts omit only the new empty visit metadata. Nonempty links remain compared.
+const json = (v: any) => JSON.parse(JSON.stringify(v,(key,value)=>(key==='visit_link'&&value===null)||(key==='extra_orders'&&Array.isArray(value)&&value.length===0)?undefined:value));
 
+function legacyContract(value:any):any{if(Array.isArray(value))return value.map(legacyContract);if(value&&typeof value==='object'&&!(value instanceof Date)){const order='customer_id' in value&&'reference' in value;return Object.fromEntries(Object.entries(value).filter(([k])=>!order||!['daily_run','legacy_lpg'].includes(k)).map(([k,v])=>[k,legacyContract(v)]));}return value;}
+function assertDailyFields(rows:any[],role:string){for(const row of rows){if(['owner','dispatcher','inventory','driver'].includes(role)){assert.equal(row.daily_run,null);assert.equal(typeof row.legacy_lpg,'boolean');}else{assert.equal('daily_run' in row,false);assert.equal('legacy_lpg' in row,false);}}}
 test("LOAD-ORDERS: full published contracts match for owner, branch staff, driver and customers while list query count stays bounded", async () => {
   const f = await fixture();
   try {
@@ -108,8 +111,9 @@ test("LOAD-ORDERS: full published contracts match for owner, branch staff, drive
         fresh.db,
       );
       const newMs = Math.round(performance.now() - newStart);
+      assertDailyFields(actual,role);
       assert.deepEqual(
-        json(actual),
+        json(legacyContract(actual)),
         json(expected),
         role + " complete response",
       );
@@ -188,7 +192,8 @@ test("LOAD-ORDERS: full published contracts match for owner, branch staff, drive
     );
     const new100Ms = Math.round(performance.now() - newStart);
     assert.equal(new100.length, 100);
-    assert.deepEqual(json(new100), json(old100));
+    assert.deepEqual(json(legacyContract(new100)), json(old100));
+    assertDailyFields(new100,"owner");
     assert.ok(fullNew.stats.queries <= 14);
     timings.push({
       role: "owner-latest100",
@@ -303,8 +308,14 @@ test("LOAD-CUSTODY: fleet and manifest batches retain published data, serials, c
             {},
             fresh.db,
           );
+          if(action === "fleet.summary") {
+            assert.equal(actual.canManageVehicles, ["owner", "dispatcher"].includes(role));
+            for(const vehicle of actual.vehicles)assert.match(vehicle.editToken,/^[a-f0-9]{64}$/);
+          }
+          const compared = action === "fleet.summary" ? {...actual, vehicles:actual.vehicles.map(({editToken,...v}:any)=>v)} : actual;
+          if(action === "fleet.summary")delete compared.canManageVehicles;
           assert.deepEqual(
-            json(actual),
+            json(legacyContract(compared)),
             json(expected),
             role + " " + action + " complete contract",
           );
@@ -353,7 +364,7 @@ test("LOAD-CUSTODY: fleet and manifest batches retain published data, serials, c
       );
       const actual = await dispatch("orders", f.actors[role].token, {}, f.db);
       assert.deepEqual(
-        json(actual),
+        json(legacyContract(actual)),
         json(expected),
         role + " rich order contract",
       );

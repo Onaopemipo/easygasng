@@ -1,3 +1,9 @@
+import { Button, Copy } from "./CustomerUI";
+import { FieldOfflineBoundary, FieldOfflineNotes } from "./FieldOffline";
+import { fieldOfflineStore } from "./field-offline-native";
+import type { OfflineBook } from "./field-offline-store";
+import { signOutMobileSession } from "../../packages/business-rules/src/mobile-sign-out";
+import {readCheckoutDraft} from "./CustomerCheckoutDraft";
 import {
   withAuthDeadline,
   isAuthenticationAction,
@@ -143,6 +149,10 @@ type Item = { productId: string; quantity: number };
 export default function App() {
   const { dark, colors, preference, setPreference } = useTheme();
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const [offlineBook, setOfflineBook] = useState<OfflineBook | null>(null);
+  const [offlineOpen, setOfflineOpen] = useState(false);
+  const [offlineBusy, setOfflineBusy] = useState(false);
+  const offlineReconnectBusy = useRef(false);
   const [entryLink, setEntryLink] = useState<NativeEntry | null>(null);
   const [intro, setIntro] = useState({ revision: 0, preview: false });
   const technicianShell = Constants.expoConfig?.extra?.technicianOnly === true;
@@ -206,6 +216,8 @@ export default function App() {
   const serviceBack = useRef<(() => boolean) | null>(null);
   const pendingServiceSignIn = useRef<string | null>(null);
   const checkoutGuestDraft = useRef<any>(null);
+  const [repeatDraft, setRepeatDraft] = useState<any>(null);
+  useEffect(()=>{if (!["gas-order","checkout"].includes(screen)) setRepeatDraft(null);},[screen]);
   const [initialServiceId, setInitialServiceId] = useState<
     string | undefined
   >();
@@ -349,6 +361,7 @@ export default function App() {
   }
   function clearPrivateState(keepGuestCheckout = false) {
     if (!keepGuestCheckout) checkoutGuestDraft.current = null;
+    setRepeatDraft(null);
     setEntryLink(null);
     setNativeScope({});
     setOwnerScope({ branchId: "", period: "month" });
@@ -432,6 +445,10 @@ export default function App() {
       ? await withAuthDeadline(send, requestSignal)
       : await send(requestSignal);
     if (!response.ok) {
+      if ([401,403].includes(response.status) && session && action === "me") {
+        await fieldOfflineStore.forget(origin,session).catch(()=>{});
+        setOfflineBook(null);setOfflineOpen(false);
+      }
       if (
         response.status === 401 &&
         session &&
@@ -759,10 +776,11 @@ export default function App() {
     }
   }
   const authSubmitting = useRef(false);
+  const signingOut = useRef(false);
   const authController = useRef<AbortController | null>(null);
   useEffect(() => () => authController.current?.abort(), [screen, register]);
   async function login() {
-    if (authSubmitting.current) return;
+    if (authSubmitting.current || signingOut.current) return;
     if (passwordChangeRequired && newPassword.length < PASSWORD_MIN_LENGTH) {
       setLoginError(
         `Use at least ${PASSWORD_MIN_LENGTH} characters for your new password.`,
@@ -832,18 +850,41 @@ export default function App() {
     }
   }
   async function logout() {
-    await stopDriverLocation();
-    pendingLink.current = null;
-    try {
-      await api("logout", {});
-    } finally {
-      await SecureStore.deleteItemAsync("easygas.session");
-      setToken(null);
-      setUser(null);
-      clearPrivateState();
-      setScreen("home");
-    }
+    const endingSession = sessionRef.current;
+    if (!endingSession || signingOut.current) return;
+    setOfflineBook(null);setOfflineOpen(false);
+    void fieldOfflineStore.forget(origin,endingSession).catch(()=>{});
+    signingOut.current = true;
+    setAuthBusy(true);
+    await signOutMobileSession({
+      endLocalSession: () => {
+        authController.current?.abort();
+        sessionRef.current = null;
+        accountRef.current = null;
+        pendingLink.current = null;
+        pendingServiceSignIn.current = null;
+        setToken(null);
+        setUser(null);
+        clearPrivateState();
+        setNewPassword("");
+        setPasswordChangeRequired(false);
+        setScreen("home");
+      },
+      deleteStoredSession: () => SecureStore.deleteItemAsync("easygas.session"),
+      emptyStoredSession: () => SecureStore.setItemAsync("easygas.session", ""),
+      storageSettled: (cleared) => {
+        signingOut.current = false;
+        setAuthBusy(false);
+        if (!cleared) {
+          setScreen("login");
+          setLoginError("Saved sign-in could not be removed. Device storage must be available to finish signing out safely.");
+        }
+      },
+      stopLocation: stopDriverLocation,
+      revokeSession: (signal) => api("logout", {}, endingSession, signal),
+    });
   }
+
   function add(p: any) {
     if (p.category === "Gas refills") {
       setScreen("gas-order");
@@ -937,23 +978,37 @@ export default function App() {
       setLoading(false);
     }
   }
+  useEffect(() => {
+    let current = true;
+    setOfflineBook(null);setOfflineOpen(false);
+    if(hydrated && !user && token) fieldOfflineStore.load(origin,token).then(book=>{if(current)setOfflineBook(book);}).catch(()=>{});
+    return ()=>{current=false;};
+  },[hydrated,user?.id,token]);
+  async function reconnectOffline() {
+    if(!token || offlineReconnectBusy.current)return;
+    offlineReconnectBusy.current=true;setOfflineBusy(true);
+    try {const me=await api("me",undefined,token);setUser(me.user);setOfflineBook(null);setOfflineOpen(false);setError("");}
+    finally{offlineReconnectBusy.current=false;setOfflineBusy(false);}
+  }
+  if(!user && offlineOpen && offlineBook && token) return <FieldOfflineNotes book={offlineBook} origin={origin} token={token} onReconnect={reconnectOffline} onClose={()=>setOfflineOpen(false)}/>;
+  const offlineEntry = offlineBook && !user ? <View style={{padding:16,gap:8}}><Copy>Connection unavailable. Your saved field notes are read only.</Copy><Button label="Open saved field notes" secondary onPress={()=>setOfflineOpen(true)}/><Button label="Sign out of saved session" secondary onPress={()=>logout().catch(e=>setError(e.message))}/><Button label={offlineBusy?"Checking connection…":"Retry verified sign-in"} secondary disabled={offlineBusy} onPress={()=>reconnectOffline().catch(e=>setError(e.message))}/></View> : null;
   const products = catalogue?.products ?? [],
     driver = user?.role === "driver";
   const visibleOrders = ordersScope === (orderFilter ?? "") ? orders : null;
+  if(!user && offlineEntry) return <ScreenCanvas topBackgroundColor={colors.background} style={{flex:1,backgroundColor:colors.background}}><ScrollView contentContainerStyle={{padding:22,gap:12}}>{offlineEntry}<Copy>{error}</Copy></ScrollView></ScreenCanvas>;
   if (user?.role === "technician")
     return (
-      <TechnicianWorkspace
-        key={user.id}
+      <FieldOfflineBoundary key={user.id+":"+user.role+":"+user.branchId} user={user} api={api} origin={origin} token={token}>{(fieldApi,offlineTools) => <TechnicianWorkspace offlineTools={offlineTools}
         user={user}
-        api={api}
+        api={fieldApi}
         origin={origin}
         token={token}
         logout={logout}
-      />
+      />}</FieldOfflineBoundary>
     );
   if (technicianShell)
     return (
-      <TechnicianSignIn
+      <View style={{flex:1}}>{offlineEntry}<TechnicianSignIn
         identifier={identifier}
         password={password}
         setIdentifier={setIdentifier}
@@ -968,22 +1023,21 @@ export default function App() {
         passwordChangeRequired={passwordChangeRequired}
         newPassword={newPassword}
         setNewPassword={setNewPassword}
-      />
+      /></View>
     );
   if (user?.role === "driver")
     return (
-      <DriverWorkspace
-        key={user.id}
+      <FieldOfflineBoundary key={user.id+":"+user.role+":"+user.branchId} user={user} api={api} origin={origin} token={token}>{(fieldApi,offlineTools) => <DriverWorkspace offlineTools={offlineTools}
         user={user}
-        api={api}
+        api={fieldApi}
         origin={origin}
         token={token}
         logout={logout}
-      />
+      />}</FieldOfflineBoundary>
     );
   if (driverShell)
     return (
-      <DriverSignIn
+      <View style={{flex:1}}>{offlineEntry}<DriverSignIn
         identifier={identifier}
         password={password}
         setIdentifier={setIdentifier}
@@ -1002,7 +1056,7 @@ export default function App() {
         passwordChangeRequired={passwordChangeRequired}
         newPassword={newPassword}
         setNewPassword={setNewPassword}
-      />
+      /></View>
     );
   const customerView = !user || ["customer", "commercial"].includes(user.role);
   const authScreen =
@@ -1213,7 +1267,7 @@ export default function App() {
                   />
                 ) : screen === "gas-order" ? (
                   <GasOrder
-                    key={user?.id ?? "guest"}
+                    key={(user?.id ?? "guest") + (repeatDraft?.intentId ?? "")}
                     viewServices={() => setScreen("services")}
                     backRef={serviceBack}
                     onSignIn={(draft: any) => {
@@ -1221,21 +1275,22 @@ export default function App() {
                       pendingLink.current = { screen: "gas-order" };
                       setScreen("login");
                     }}
-                    initialDraft={checkoutGuestDraft.current}
+                    initialDraft={repeatDraft ?? checkoutGuestDraft.current}
                     onLinkedRequests={() => setScreen("combined-checkout")}
                     onStageChange={() =>
                       scrollRef.current?.scrollTo({ y: 0, animated: false })
                     }
                     onPlaced={(orderId) => {
-                      setCart([]);
+                      if (!repeatDraft) setCart([]);
                       setOrderFilter(orderId);
                     }}
                     api={api}
                     catalogue={catalogue}
                     user={user}
-                    cart={cart}
+                    cart={repeatDraft?.items ?? cart}
                     done={(orderId) => {
-                      setCart([]);
+                      if (!repeatDraft) setCart([]);
+                      setRepeatDraft(null);
                       if (orderId) setOrderFilter(orderId);
                       setScreen("orders");
                     }}
@@ -1246,7 +1301,7 @@ export default function App() {
                     orderGas={() => setScreen("gas-order")}
                     api={api}
                     user={user}
-                    cart={cart}
+                    cart={repeatDraft?.items ?? cart}
                     catalogue={catalogue}
                     done={(orderId) => {
                       if (orderId) {
@@ -1557,7 +1612,7 @@ export default function App() {
                   />
                 ) : screen === "cart" ? (
                   <NextCart
-                    cart={cart}
+                    cart={repeatDraft?.items ?? cart}
                     products={products}
                     setCart={setCart}
                     art={art}
@@ -1569,12 +1624,12 @@ export default function App() {
                   />
                 ) : screen === "checkout" ? (
                   <GasOrder
-                    key={user?.id + ":cart"}
+                    key={user?.id + ":cart" + (repeatDraft?.intentId ?? "")}
                     api={api}
                     user={user}
                     catalogue={catalogue}
-                    cart={cart}
-                    gasEnabled={cart.some(
+                    cart={repeatDraft?.items ?? cart}
+                    gasEnabled={repeatDraft ? repeatDraft.gasEnabled : cart.some(
                       (item) =>
                         catalogue.products.find(
                           (p: any) => p.id === item.productId,
@@ -1587,18 +1642,19 @@ export default function App() {
                       pendingLink.current = { screen: "checkout" };
                       setScreen("login");
                     }}
-                    initialDraft={checkoutGuestDraft.current}
+                    initialDraft={repeatDraft ?? checkoutGuestDraft.current}
                     onLinkedRequests={() => setScreen("combined-checkout")}
                     onStageChange={() =>
                       scrollRef.current?.scrollTo({ y: 0, animated: false })
                     }
                     viewServices={() => setScreen("services")}
                     onPlaced={(id) => {
-                      setCart([]);
+                      if (!repeatDraft) setCart([]);
                       setOrderFilter(id);
                     }}
                     done={(orderId) => {
-                      setCart([]);
+                      if (!repeatDraft) setCart([]);
+                      setRepeatDraft(null);
                       if (orderId) setOrderFilter(orderId);
                       setScreen("orders");
                     }}
@@ -1619,6 +1675,7 @@ export default function App() {
                     orders={visibleOrders ?? []}
                     user={user}
                     selectedId={orderFilter}
+                    onRepeat={async(draft:any)=>{const prior=await readCheckoutDraft(user.id);if(prior?.pending || prior?.draft) throw Error("A checkout is already saved. Finish or clear your current checkout before ordering again.");setRepeatDraft({...draft,intentId:randomUUID()}); setOrderFilter(null); setScreen(draft.gasEnabled?"gas-order":"checkout");}}
                     onSelect={setOrderFilter}
                     api={api}
                     origin={origin}

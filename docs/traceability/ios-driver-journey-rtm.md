@@ -1,0 +1,14 @@
+# iOS driver journey acceptance matrix
+
+Current source/simulator scope: **5/6 verified;1/6 partial**, zero exclusions. Physical-camera/new signed-build acceptance stays in the denominator. Original production **NO-GO**, import and retain-all holds remain.
+
+| ID | Requirement | Status | Evidence / outstanding |
+| --- | --- | --- | --- |
+| IOSDRV-01 | Accept current driver assignment and progress through departure and arrival | VERIFIED_COMPLETE | PASS —69 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass. No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates. |
+| IOSDRV-02 | Record full metered refill with current trip custody and explicit physical attestation | VERIFIED_COMPLETE | PASS —69 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass. No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates. |
+| IOSDRV-03 | Capture consented photo and upload encrypted proof; permission, cancellation and retry handling | VERIFIED_COMPLETE | PASS —69 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass. No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates. |
+| IOSDRV-04 | Complete paid refill without customer code; reject missing supply or current-attempt proof | VERIFIED_COMPLETE | PASS —69 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass. No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates. |
+| IOSDRV-05 | Camera capability configured in shared iOS app, preserving permission and role controls | VERIFIED_COMPLETE | PASS —69 focused checks, real full iOS XCTest journey and2 saved-evidence checks; native types pass. No remaining bounded source/simulator work. Physical camera and new signed-build acceptance remain in IOSDRV-06 and original release gates. |
+| IOSDRV-06 | Retain and complete physical iPhone camera and newly installed signed-build acceptance after the source repairs, without treating gallery simulation as physical capture. | PARTIAL | PARTIAL — source camera capability and simulator journey verified; physical camera and new signed-build runtime untested. Authorised new signed build and physical iPhone camera permission/capture/retake/upload checks; TestFlight0.1.0(5) remains unchanged. |
+
+[Machine mappings](ios-driver-journey-rtm.json) retain implementation, authoritative sources, security controls, negative tests and acceptance gates. [Execution report](../ios-driver-journey/README.md). Existing SEAM-09 is updated with this native acceptance continuation.

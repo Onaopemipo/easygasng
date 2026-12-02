@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { View, Image, Switch } from "react-native";
 import Constants from "expo-constants";
 import * as ImagePicker from "expo-image-picker";
@@ -11,21 +11,29 @@ export default function DriverProof({
   userId,
   order,
   galleryApproved,
+  proofVerified = false,
   onQueued,
+  autoUpload = false,
 }: {
   userId: string;
   order: any;
   galleryApproved: boolean;
-  onQueued: () => void;
+  proofVerified?: boolean;
+  onQueued: () => void | Promise<void>;
+  autoUpload?: boolean;
 }) {
   const { colors } = useTheme();
+  const capturing = useRef(false);
   const [consent, setConsent] = useState(false),
     [alt, setAlt] = useState(""),
     [preview, setPreview] = useState(""),
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false);
   async function capture(camera: boolean) {
+    if (capturing.current) return;
+    capturing.current = true;
     setBusy(true);
+    setMessage("");
     try {
       if (!consent || alt.trim().length < 3)
         throw new Error(
@@ -58,7 +66,7 @@ export default function DriverProof({
       const image = result.assets[0];
       try {
         if (!image.base64 || image.base64.length > 5300000)
-          throw new Error("Choose a valid photo under4MB.");
+          throw new Error("Choose a valid photo under 4 MB.");
         await captureFieldEvent(userId, "order:" + order.id, 1, "photo", {
           orderId: order.id,
           attemptId: order.attempt.id,
@@ -74,9 +82,11 @@ export default function DriverProof({
             image.base64,
         );
         setMessage(
-          "Pending Sync: proof encrypted on this device. Synchronise before confirming delivery.",
+          autoUpload ? "Pending Sync: photo saved securely; upload will be retried if needed." : "Pending Sync: proof encrypted on this device. Synchronise before confirming delivery.",
         );
-        onQueued();
+        if(autoUpload)setMessage("Uploading encrypted refill photo…");
+        await onQueued();
+        if(autoUpload)setMessage("Pending Sync: photo saved securely. If not confirmed yet, reconnect to retry upload.");
       } finally {
         if (
           FileSystem.cacheDirectory &&
@@ -89,6 +99,7 @@ export default function DriverProof({
     } catch (error: any) {
       setMessage(error.message);
     } finally {
+      capturing.current = false;
       setBusy(false);
     }
   }
@@ -152,7 +163,9 @@ export default function DriverProof({
           accessibilityRole="alert"
           style={{ color: colors.text }}
         >
-          {message}
+          {proofVerified && message.startsWith("Pending Sync:")
+            ? "Proof photo verified by the server. Ready to complete delivery."
+            : message}
         </Text>
       )}
     </Card>

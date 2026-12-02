@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const mobile = fileURLToPath(new URL("../apps/mobile/", import.meta.url));
@@ -14,7 +14,16 @@ const review = JSON.parse(readFileSync(new URL("../docs/security/mobile-glob-rev
 const copies = Object.entries(lock.packages).filter(([path]) => path.endsWith("/picomatch"));
 
 test("MOBILE-DEP-01: every installed glob consumer uses the integrity-pinned reviewed security patch", () => {
-  assert.ok(copies.length >= 5, "Expo, Metro, Jest and codegen need audited glob matchers");
+  assert.ok(copies.length > 0, "At least one audited matcher must be installed");
+  const consumers=Object.entries(lock.packages).filter(([,entry]:any)=>entry.dependencies?.picomatch);
+  assert.ok(consumers.length>=5,"Expo, Metro, Jest and file discovery consumers must remain covered");
+  for(const [consumer] of consumers){
+    const resolved=require.resolve("picomatch/package.json",{paths:[join(mobile,consumer)]});
+    const installed=JSON.parse(readFileSync(resolved,"utf8"));
+    assert.equal(installed.name,review.name,consumer+" resolved matcher");
+    assert.equal(installed.version,review.version,consumer+" resolved matcher version");
+    assert.ok(copies.some(([path])=>join(mobile,path)===dirname(resolved)),consumer+" resolves an integrity-checked copy");
+  }
   const manifest = JSON.parse(readFileSync(join(mobile, "package.json"), "utf8"));
   assert.equal(manifest.overrides.picomatch, `npm:${review.name}@${review.version}`);
   for (const [path, entry] of copies) {

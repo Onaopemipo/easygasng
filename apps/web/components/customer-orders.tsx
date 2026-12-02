@@ -1,4 +1,6 @@
 "use client";
+import {refundMethodNotice,refundMethodConsent} from "../../../packages/business-rules/src/refund-method";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import React, {
   useEffect,
   useRef,
@@ -33,6 +35,7 @@ import {
   type useTrackingOrders,
 } from "./order-tracking";
 import {
+  customerOrderStage,
   orderMatches,
   orderSummary,
   refundLineLabel,
@@ -76,8 +79,7 @@ function OrdersDialog({
   onClose: () => void;
 }) {
   useEffect(() => {
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScroll = lockDialogScroll();
     // A successful mutation can remove its focused submit button.
     const recoverFocus = (event: KeyboardEvent) => {
       if (event.key !== "Tab" || appDialogActive()) return;
@@ -98,7 +100,7 @@ function OrdersDialog({
     document.addEventListener("keydown", recoverFocus, true);
     return () => {
       document.removeEventListener("keydown", recoverFocus, true);
-      document.body.style.overflow = overflow;
+      releaseScroll();
     };
   }, []);
   return (
@@ -198,8 +200,7 @@ function RefundRequest({ order }: { order: any }) {
         {order.reference} · {money(order.total_kobo)}
       </p>
       <p>
-        Approved refunds are issued as purchase credit. Amounts are calculated
-        from your confirmed order.
+        {refundMethodNotice} Amounts are calculated from your confirmed order.
       </p>
       <fieldset disabled={busy}>
         <legend>What would you like refunded?</legend>
@@ -267,7 +268,7 @@ function RefundRequest({ order }: { order: any }) {
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
         />
-        I accept purchase credit if independently approved.
+        {refundMethodConsent}
       </label>
       <p className="co-muted co-small">
         Delivery fees are included only in a full remaining-order request. A
@@ -309,6 +310,16 @@ export function CustomerOrders({
     [reveal, setReveal] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  async function repeatOrder(order: any) {
+    if (busy) return;
+    setBusy(true); setError("");
+    try {
+      const draft = await api("account.repeat-order", {orderId:order.id});
+      if (sessionStorage.getItem("easygas.gasDraft")) throw new Error("A checkout is already saved. Finish or clear it before ordering again.");
+      sessionStorage.setItem("easygas.gasDraft",JSON.stringify(draft));
+      window.location.assign("/gas-order");
+    } catch(e:any) {setError(e.message);} finally {setBusy(false);}
+  }
   const cancelKeys = useRef<Record<string, string>>({});
   const opened = useRef(false),
     trigger = useRef<HTMLElement | null>(null);
@@ -630,7 +641,7 @@ export function CustomerOrders({
                   <p>{orderSummary(selected)}</p>
                 </div>
                 <span className={`co-badge ${selected.status}`}>
-                  {trackingLabels[selected.status] ?? selected.status}
+                  {customerOrderStage(selected)}
                 </span>
               </div>
               <div
@@ -742,6 +753,7 @@ export function CustomerOrders({
                     >
                       Get help or change delivery
                     </Link>
+                    {terminal(selected) && <button className="button" disabled={busy} onClick={()=>repeatOrder(selected)}>Order again</button>}
                     {selected.status === "delivered" &&
                       selected.payment_status === "verified" && (
                         <>

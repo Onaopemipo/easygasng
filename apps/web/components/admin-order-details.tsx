@@ -1,4 +1,9 @@
 "use client";
+import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
+
+import { isDoorstepRefillOrder } from "../../../packages/business-rules/src/refill-workflow";
+import ConfirmDeliveryAddress from "./confirm-delivery-address";
+import PhoneOrderPaymentActions from "./phone-order-payment-actions";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "./workspace-link";
 import { Check } from "lucide-react";
@@ -11,7 +16,9 @@ import { ActionForm } from "./workflows";
 import { OrderOperations, OrderCommunication } from "./order-operations";
 import OrderInvoice from "./order-invoice";
 import OrderAdditions from "./order-additions";
+import SameVisitOrder from "./same-visit-order";
 import OrderCylinderInspection from "./order-cylinder-inspection";
+import DailyDelivery from "./daily-delivery";
 import { orderTransitions } from "../../../packages/business-rules/src/forecast";
 import { deliveryFailureReasons } from "../../../packages/business-rules/src/order-tracking";
 import {
@@ -32,6 +39,21 @@ export type OrderAction = { id: string; label: string };
 /** Presentation choices only. Every write still passes the original server controls. */
 export function orderDetailActions(order: any, user: any): OrderAction[] {
   const rows: OrderAction[] = [];
+  if (
+    order.gas_lines?.length &&
+    !order.items?.length &&
+    !order.daily_run &&
+    !order.legacy_lpg &&
+    ["owner", "manager"].includes(user.role) &&
+    ["assigned", "out_for_delivery"].includes(order.status)
+  )
+    rows.push({ id: "daily-setup", label: "Set up daily delivery" });
+  if (
+    ["owner", "manager"].includes(user.role) &&
+    ["assigned", "out_for_delivery"].includes(order.status) &&
+    !order.visit_link
+  )
+    rows.push({ id: "extra-visit", label: "Extra order for this visit" });
   if (
     ["owner", "manager"].includes(user.role) &&
     (orderTransitions[order.status] ?? []).some((s) => s !== "delivered")
@@ -56,12 +78,6 @@ export function orderDetailActions(order: any, user: any): OrderAction[] {
     if (order.gas_lines?.length)
       rows.push({ id: "coverage", label: "Confirm address coverage" });
   }
-  if (["owner", "finance"].includes(user.role) && early.includes(order.status))
-    for (const line of order.gas_lines ?? [])
-      rows.push({
-        id: "inspection:" + line.id,
-        label: `Inspect ${Number(line.grams) / 1000} kg cylinder`,
-      });
   if (
     ["owner", "manager"].includes(user.role) &&
     order.customer_provisional === true
@@ -70,6 +86,13 @@ export function orderDetailActions(order: any, user: any): OrderAction[] {
       { id: "consent", label: "Record messaging consent" },
       { id: "invite", label: "Send account completion link" },
     );
+  if (
+    ["owner", "manager"].includes(user.role) &&
+    order.order_source === "PHONE_ASSISTED" &&
+    order.payment_status !== "verified" &&
+    !["delivered", "cancelled", "delivery_failed"].includes(order.status)
+  )
+    rows.unshift({ id: "phone-payment", label: "Send payment link" });
   return rows;
 }
 const text = (v: any) => String(v ?? "Not recorded").replaceAll("_", " ");
@@ -138,27 +161,72 @@ export default function AdminOrderDetails({
   drivers = [],
   onClose,
   onChanged,
+  initialAction = "",
 }: {
   order: any;
   user: any;
   drivers?: any[];
   onClose: () => void;
-  onChanged: () => void;
+  onChanged: (options?: { keepOpen?: boolean }) => void;
+  initialAction?: string;
 }) {
   const [tab, setTab] = useState("overview"),
-    [view, setView] = useState(""),
-    [dirty, setDirty] = useState(false);
+    [view, setView] = useState(
+      ["meter-calibration", "lpg-load"].includes(initialAction)
+        ? "daily-setup"
+        : initialAction,
+    ),
+    [dirty, setDirty] = useState(false),
+    [notice, setNotice] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
+  const actionBody = useRef<HTMLDivElement>(null);
+  const [lpgPending, setLpgPending] = useState(false);
+  const [extraOrder, setExtraOrder] = useState<any>(null);
   const actions = orderDetailActions(order, user);
   const next = (orderTransitions[order.status] ?? []).find(
     (s) => s !== "delivered" && s !== "cancelled",
   );
   const primary =
+    actions.find((a) => a.id === "phone-payment") ??
+    actions.find((a) => a.id === "daily-setup") ??
     actions.find((a) => a.id === "complete") ??
     (next ? actions.find((a) => a.id === "transition") : undefined);
+  const awaitingDriver = Boolean(
+    order.daily_run &&
+      ((order.status === "assigned" && order.attempt?.state !== "picked_up") ||
+        (order.status === "out_for_delivery" && !order.daily_run.photo_ready)),
+  );
+  const waitingLabel =
+    order.status === "assigned"
+      ? "Awaiting driver start"
+      : Number(order.daily_run?.supplied_grams) > 0
+        ? "Awaiting refill photo"
+        : "Awaiting driver refill";
   const action = actions.find((a) => a.id === view);
   const title = view === "invoice" ? "Order invoice" : action?.label;
-  async function back() {
+  function statusUpdated(status: string) {
+    setDirty(false);
+    setView("");
+    setTab("overview");
+    setNotice(
+      status === "assigned"
+        ? "Driver assigned. You can continue with this order."
+        : status === "out_for_delivery"
+          ? "Delivery started. You can continue with this order."
+          : status === "delivered"
+            ? "Delivery completed."
+            : status === "cancelled"
+              ? "Order cancelled."
+              : `Order status updated to ${text(status)}.`,
+    );
+    onChanged({ keepOpen: true });
+  }
+  async function back(nextView = "") {
+    if (
+      lpgPending ||
+      actionBody.current?.querySelector('[data-submit-pending="true"]')
+    )
+      return;
     if (
       dirty &&
       !(await confirmAction(
@@ -173,27 +241,96 @@ export default function AdminOrderDetails({
     )
       return;
     setDirty(false);
-    setView("");
+    setView(
+      ["meter-calibration", "lpg-load"].includes(nextView)
+        ? "daily-setup"
+        : nextView,
+    );
   }
   useEffect(() => {
     if (view) heading.current?.focus();
   }, [view]);
+  if (extraOrder)
+    return (
+      <AdminOrderDetails
+        order={extraOrder}
+        user={user}
+        drivers={drivers}
+        onClose={() => {
+          setExtraOrder(null);
+          onChanged();
+        }}
+        onChanged={(options) => {
+          void api("orders?id=" + encodeURIComponent(extraOrder.id)).then(
+            (rows) => {
+              if (rows[0]) setExtraOrder(rows[0]);
+            },
+          );
+          onChanged(options);
+        }}
+      />
+    );
   return (
     <Modal
       title={order.reference}
       className="admin-order-dialog"
       onClose={onClose}
+      busy={lpgPending}
     >
       <div className="aord-status">
         <span className={`status ${order.status}`}>{text(order.status)}</span>
         <span className="aord-total">{money(order.total_kobo)}</span>
+        <button
+          type="button"
+          className="button secondary"
+          disabled={lpgPending}
+          onClick={async () => {
+            if (lpgPending) return;
+            const lpg = view === "daily-setup";
+            if (
+              lpg &&
+              dirty &&
+              !(await confirmAction(
+                "Discard the unsaved LPG details and refresh this order?",
+                {
+                  title: "Discard unsaved changes?",
+                  confirmLabel: "Discard and refresh",
+                  destructive: true,
+                },
+              ))
+            )
+              return;
+            if (lpg) setDirty(false);
+            onChanged({ keepOpen: true });
+          }}
+        >
+          Refresh order
+        </button>
       </div>
+      {notice && <Notice message={notice} />}
+      {order.visit_link && (
+        <div className="assignment-preparation">
+          <strong>Extra order for {order.visit_link.parent_reference}</strong>
+          <p>
+            Same customer visit · no additional delivery fee · original driver
+            and trip retained.
+          </p>
+        </div>
+      )}
+      {order.extra_orders?.length > 0 && (
+        <p>
+          {order.extra_orders.length} linked extra order(s):{" "}
+          {order.extra_orders.map((o: any) => o.reference).join(", ")}
+        </p>
+      )}
       {order.operational_review &&
+        view !== "transition" &&
         !["delivered", "cancelled"].includes(order.status) && (
           <Notice type="error" message={order.operational_review} />
         )}
       {view ? (
         <div
+          ref={actionBody}
           className="aord-action-view"
           data-unsaved={dirty ? "true" : undefined}
           onChangeCapture={() => setDirty(true)}
@@ -201,6 +338,7 @@ export default function AdminOrderDetails({
           <button
             className="text-link aord-back"
             type="button"
+            disabled={lpgPending}
             onClick={() => void back()}
           >
             ← Back to order
@@ -212,11 +350,29 @@ export default function AdminOrderDetails({
             <OrderStatusAction
               order={order}
               drivers={drivers}
-              onDone={onChanged}
+              onResolveOrder={(action) => void back(action)}
+              lpgActions={actions.filter((a) => a.id === "daily-setup")}
+              onDone={statusUpdated}
+            />
+          )}
+          {view === "daily-setup" && !order.legacy_lpg && (
+            <DailyDelivery
+              user={user}
+              branch={order.branch_id}
+              order={order}
+              onChange={() => {
+                setDirty(false);
+                setView("");
+                setTab("overview");
+                onChanged({ keepOpen: true });
+              }}
             />
           )}
           {view === "complete" && (
-            <DeliveryCompletion order={order} onDone={onChanged} />
+            <DeliveryCompletion
+              order={order}
+              onDone={() => statusUpdated("delivered")}
+            />
           )}
           {view === "additions" && (
             <OrderAdditions
@@ -226,23 +382,25 @@ export default function AdminOrderDetails({
               onChanged={onChanged}
             />
           )}
+          {view === "extra-visit" && (
+            <SameVisitOrder
+              order={order}
+              onCreated={async (id) => {
+                const rows = await api("orders?id=" + encodeURIComponent(id));
+                if (!rows[0])
+                  throw new Error("Extra order unavailable. Refresh Orders.");
+                setDirty(false);
+                setExtraOrder(rows[0]);
+              }}
+            />
+          )}
           {view === "coverage" && (
-            <ActionForm
-              action="delivery.coverage.confirm"
-              title="Confirm actual address coverage"
-              fields={[
-                {
-                  name: "orderId",
-                  label: "Order",
-                  type: "hidden",
-                  value: order.id,
-                },
-                {
-                  name: "reason",
-                  label: "Verified address, boundary and operational evidence",
-                },
-              ]}
-              onDone={onChanged}
+            <ConfirmDeliveryAddress
+              order={order}
+              onDone={() => {
+                setDirty(false);
+                onChanged({ keepOpen: true });
+              }}
             />
           )}
           {view.startsWith("inspection:") && (
@@ -259,6 +417,12 @@ export default function AdminOrderDetails({
               kind={view}
               contextual
               onDone={() => setDirty(false)}
+            />
+          )}
+          {view === "phone-payment" && (
+            <PhoneOrderPaymentActions
+              orderId={order.id}
+              onSaved={() => setDirty(false)}
             />
           )}
           {view === "invoice" && (
@@ -283,7 +447,33 @@ export default function AdminOrderDetails({
             ]}
           />
           <div className="aord-tab-content">
-            {tab === "overview" && <OrderOverview order={order} />}
+            {tab === "overview" && (
+              <>
+                <OrderOverview order={order} />
+                {order.daily_run && (
+                  <Notice
+                    message={`Daily vehicle gas is reserved for this order. ${order.status === "assigned" ? "The driver accepts and starts delivery in their app. Refresh this order to see their progress." : order.daily_run.photo_ready ? "Scale refill and current photo are recorded. Delivery can be completed." : Number(order.daily_run.supplied_grams) > 0 ? "Scale refill recorded; waiting for the driver to upload the refill photo." : "The driver records before/after scale weights at the customer, then uploads the refill photo."}`}
+                  />
+                )}
+                {!order.daily_run &&
+                  !order.legacy_lpg &&
+                  !order.items?.length &&
+                  order.gas_lines?.length > 0 &&
+                  ["owner", "manager"].includes(user.role) &&
+                  !["delivered", "cancelled"].includes(order.status) && (
+                    <DailyDelivery
+                      user={user}
+                      branch={order.branch_id}
+                      order={order}
+                      onChange={() => onChanged({ keepOpen: true })}
+                    />
+                  )}
+
+                {order.legacy_lpg && !order.daily_run && (
+                  <Notice message="This order has an earlier recorded LPG handover. Review its existing custody under Dispatch → LPG custody; do not issue another load for daily delivery." />
+                )}
+              </>
+            )}
             {tab === "items" && (
               <section>
                 <h3>Order items</h3>
@@ -292,7 +482,7 @@ export default function AdminOrderDetails({
                     ...(order.gas_lines ?? []).map((g: any) => ({
                       id: g.id,
                       name: `Gas refill · ${Number(g.grams) / 1000} kg`,
-                      detail: `${Number(g.capacity_grams) / 1000} kg cylinder · ${money(g.unit_price_kobo)}/kg · Inspection ${g.inspected_at ? "recorded" : "required before dispatch"}`,
+                      detail: `${Number(g.capacity_grams) / 1000} kg cylinder · ${money(g.unit_price_kobo)}/kg · Supplied at the customer’s address from the vehicle tank`,
                       amount: g.subtotal_kobo,
                     })),
                     ...(order.items ?? []).map((i: any) => ({
@@ -350,9 +540,26 @@ export default function AdminOrderDetails({
           </div>
           {actions.length > 0 && (
             <footer className="aord-footer">
+              {actions.some((a) => a.id === "extra-visit") && (
+                <button
+                  type="button"
+                  className="button secondary"
+                  onClick={() => setView("extra-visit")}
+                >
+                  Extra order for this visit
+                </button>
+              )}
               {primary && (
-                <button className="button" onClick={() => setView(primary.id)}>
-                  {primary.id === "transition" ? labels[next!] : primary.label}
+                <button
+                  className="button"
+                  disabled={awaitingDriver}
+                  onClick={() => setView(primary.id)}
+                >
+                  {awaitingDriver
+                    ? waitingLabel
+                    : primary.id === "transition"
+                      ? labels[next!]
+                      : primary.label}
                 </button>
               )}
               <select
@@ -440,10 +647,14 @@ export function OrderStatusAction({
   order,
   drivers,
   onDone,
+  onResolveOrder,
+  lpgActions = [],
 }: {
   order: any;
   drivers: any[];
-  onDone: () => void;
+  onDone: (status: string) => void;
+  onResolveOrder?: (action: string) => void;
+  lpgActions?: OrderAction[];
 }) {
   const allowed = (orderTransitions[order.status] ?? []).filter(
     (s) => s !== "delivered",
@@ -484,7 +695,7 @@ export function OrderStatusAction({
                 ? candidates.data!.version
                 : Number(order.tracking_version),
             status,
-            note: String(f.get("note")),
+            note: String(f.get("note") ?? ""),
             ...(status === "assigned"
               ? { driverId: String(f.get("driverId")) }
               : {}),
@@ -492,7 +703,7 @@ export function OrderStatusAction({
               ? { failureReason: String(f.get("failureReason")) }
               : {}),
           });
-          onDone();
+          onDone(status);
         } catch (e: any) {
           setError(e.message);
           if (status === "assigned") {
@@ -526,6 +737,7 @@ export function OrderStatusAction({
         <>
           <input type="hidden" name="driverId" value={selectedDriver} />
           <DriverAssignmentChoices
+            onResolveOrder={onResolveOrder}
             data={candidates.data}
             loading={candidates.loading}
             error={candidates.error}
@@ -551,15 +763,63 @@ export function OrderStatusAction({
           </select>
         </label>
       )}
+      {status === "out_for_delivery" && lpgActions.length > 0 && (
+        <section className="stack" aria-label="Resolve vehicle gas readiness">
+          <p>
+            Set up the delivery day or assign today’s driver with gas reserved, without
+            closing this order.
+          </p>
+          <div className="aord-footer">
+            {lpgActions.map((a) => (
+              <button
+                type="button"
+                className="button secondary"
+                key={a.id}
+                disabled={busy}
+                onClick={() => onResolveOrder?.(a.id)}
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       <label>
-        <FieldCaption required>Operational note</FieldCaption>
-        <FormInput name="note" required minLength={5} maxLength={500} />
+        <FieldCaption
+          required={operationNoteRequired("order.transition", "note", {
+            status,
+          })}
+        >
+          {["cancelled", "delivery_failed"].includes(status)
+            ? "Reason and next-step details"
+            : "Operational note"}
+        </FieldCaption>
+        <FormInput
+          name="note"
+          required={operationNoteRequired("order.transition", "note", {
+            status,
+          })}
+          minLength={
+            operationNoteRequired("order.transition", "note", { status })
+              ? 5
+              : undefined
+          }
+          maxLength={500}
+        />
       </label>
       {error && <Notice type="error" message={error} />}
+      {order.daily_run &&
+        status === "out_for_delivery" &&
+        order.attempt?.state !== "picked_up" && (
+          <Notice message="The driver accepts and starts delivery in their app. Refresh this order after they start." />
+        )}
       <button
         className="button"
         disabled={
           busy ||
+          (order.daily_run &&
+            status === "out_for_delivery" &&
+            order.attempt?.state !== "picked_up") ||
           (status === "assigned" && (candidates.loading || !driverReady))
         }
       >
@@ -575,6 +835,7 @@ function DeliveryCompletion({
   order: any;
   onDone: () => void;
 }) {
+  const refill = isDoorstepRefillOrder(order);
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   return (
@@ -590,7 +851,7 @@ function DeliveryCompletion({
             operationKey: crypto.randomUUID(),
             version: order.tracking_version,
             handover: d.handover === "on",
-            code: d.code,
+            ...(refill ? {} : { code: d.code }),
             collectedKobo: ["wallet", "card"].includes(order.payment_method)
               ? 0
               : Math.round(Number(d.amount) * 100),
@@ -605,8 +866,10 @@ function DeliveryCompletion({
     >
       <h3>Confirm delivery</h3>
       <p>
-        Ask for the customer's code after handing over every item. Cash
-        collection remains unverified until an independent finance officer
+        {refill
+          ? "Confirm the full ordered gas quantity was supplied at the customer's address and the driver uploaded a current-visit refill photo."
+          : "Ask for the customer's code after handing over every item."}{" "}
+        Cash collection remains unverified until an independent finance officer
         reconciles it.
       </p>
       <Link className="button secondary" href="/admin/deliveries">
@@ -615,21 +878,26 @@ function DeliveryCompletion({
       <label>
         <FormInput type="checkbox" name="handover" required />
         <FieldCaption required={true}>
-          I checked all quantities and cylinder serials and handed over every
-          item.
+          {refill
+            ? "I confirmed the full ordered gas quantity was supplied and current-visit photo evidence was recorded."
+            : "I checked all quantities and cylinder serials and handed over every item."}
         </FieldCaption>
       </label>
-      <label>
-        <FieldCaption required={true}>Customer confirmation code</FieldCaption>
-        <FormInput
-          name="code"
-          inputMode="numeric"
-          pattern="[0-9]{6}"
-          maxLength={6}
-          required
-          autoComplete="off"
-        />
-      </label>
+      {!refill && (
+        <label>
+          <FieldCaption required={true}>
+            Customer confirmation code
+          </FieldCaption>
+          <FormInput
+            name="code"
+            inputMode="numeric"
+            pattern="[0-9]{6}"
+            maxLength={6}
+            required
+            autoComplete="off"
+          />
+        </label>
+      )}
       <label>
         {["wallet", "card"].includes(order.payment_method) ? (
           "Prepaid order — collect no cash"

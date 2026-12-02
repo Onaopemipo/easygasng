@@ -195,7 +195,7 @@ test("ADD-04: stale prices, insufficient stock, paid orders and forged financial
     await f.db.close?.();
   }
 });
-test("ADD-05: gas additions use configured pricing and reservations and require fresh inspection before dispatch", async () => {
+test("ADD-05: gas additions use configured pricing and reservations and require current address confirmation before dispatch", async () => {
   const f = await fixture();
   try {
     await f.db.query(
@@ -241,7 +241,7 @@ test("ADD-05: gas additions use configured pricing and reservations and require 
     for (const s of ["accepted", "preparing"]) await f.transition(o, s);
     await assert.rejects(
       () => f.transition(o, "assigned"),
-      /inspection|coverage|cylinder|review/i,
+      /address|coverage|review/i,
     );
   } finally {
     await f.db.close?.();

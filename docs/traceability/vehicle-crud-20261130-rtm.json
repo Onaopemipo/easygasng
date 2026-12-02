@@ -1,0 +1,298 @@
+{
+  "phase": "Vehicle CRUD \u2014 30 November 2026",
+  "date": "2026-11-30",
+  "productionDecision": "Existing production NO-GO/import/retain-all/provider/hosting/physical/signed/offline holds preserved",
+  "requirements": [
+    {
+      "id": "VEH30-01",
+      "requirement": "Create, read and update vehicles through focused forms and record details",
+      "priority": "P1",
+      "scope": "Bounded vehicle management web/API continuation",
+      "uiReference": "User vehicle list screenshot",
+      "route": [
+        "/admin/vehicles",
+        "/admin/deliveries"
+      ],
+      "dataSource": "driver_vehicles, driver_trips, daily_delivery_runs, audit_events, staff_privilege_overrides, bulk_lpg_loads, vehicle_product_loads",
+      "securityControl": "Explicit privilege, server branch scope, recent verification, operation identity, locked vehicle and stale edit token; audited soft deletion",
+      "implementationFiles": [
+        "apps/web/app/saas-ui.css",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/service.ts",
+        "packages/business-rules/src/admin-navigation.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/lib/vehicle-management.ts"
+      ],
+      "testFiles": [
+        "tests/vehicle-crud.test.ts",
+        "tests/vehicle-crud-postgres.test.ts",
+        "tests/fleet-verification-components.test.ts",
+        "tests/vehicle-crud-source.test.ts",
+        "tests/vehicle-crud-tamper.test.ts"
+      ],
+      "testIds": [
+        "VEH30-CRUD",
+        "VEH30-CONTROLS",
+        "VEH30-LIVE-VEHICLES",
+        "VEH30-LIVE-MODAL"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/vehicle-crud-20261130/focused-tests.txt",
+        "docs/vehicle-crud-20261130/regression-tests.txt",
+        "docs/vehicle-crud-20261130/isolated-source-tests.txt",
+        "docs/vehicle-crud-20261130/local-browser.json",
+        "docs/vehicle-crud-20261130/live-browser.json",
+        "docs/vehicle-crud-20261130/candidate-hosted.json",
+        "docs/vehicle-crud-20261130/stable-hosted.json",
+        "docs/vehicle-crud-20261130/deployed-source.json"
+      ],
+      "acceptanceGate": "VEH30-01-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "testResult": "PASS \u20141497/1497 regression,0fail/0skip;34focused checks;4isolated tamper negatives;5local browser and5live browser cases;candidate/stable7each;535/535 exact remote source hashes;types/build pass.",
+      "outstandingWork": "None in this bounded vehicle requirement; historical production/native/provider/hosting/import/retain-all holds unchanged."
+    },
+    {
+      "id": "VEH30-02",
+      "requirement": "Admin or explicit Manage vehicles privilege, authenticated branch scope and reauthentication",
+      "priority": "P0",
+      "scope": "Bounded vehicle management web/API continuation",
+      "uiReference": "User vehicle list screenshot",
+      "route": [
+        "/admin/vehicles",
+        "/admin/deliveries"
+      ],
+      "dataSource": "driver_vehicles, driver_trips, daily_delivery_runs, audit_events, staff_privilege_overrides, bulk_lpg_loads, vehicle_product_loads",
+      "securityControl": "Explicit privilege, server branch scope, recent verification, operation identity, locked vehicle and stale edit token; audited soft deletion",
+      "implementationFiles": [
+        "apps/web/app/saas-ui.css",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/service.ts",
+        "packages/business-rules/src/admin-navigation.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/lib/vehicle-management.ts"
+      ],
+      "testFiles": [
+        "tests/vehicle-crud.test.ts",
+        "tests/vehicle-crud-postgres.test.ts",
+        "tests/fleet-verification-components.test.ts",
+        "tests/vehicle-crud-source.test.ts",
+        "tests/vehicle-crud-tamper.test.ts"
+      ],
+      "testIds": [
+        "VEH30-AUTH",
+        "VEH30-NEGATIVE",
+        "VEH30-BROWSER-PRIVILEGE"
+      ],
+      "negativeTests": [
+        "VEH30-AUTH"
+      ],
+      "evidence": [
+        "docs/vehicle-crud-20261130/focused-tests.txt",
+        "docs/vehicle-crud-20261130/regression-tests.txt",
+        "docs/vehicle-crud-20261130/isolated-source-tests.txt",
+        "docs/vehicle-crud-20261130/local-browser.json",
+        "docs/vehicle-crud-20261130/live-browser.json",
+        "docs/vehicle-crud-20261130/candidate-hosted.json",
+        "docs/vehicle-crud-20261130/stable-hosted.json",
+        "docs/vehicle-crud-20261130/deployed-source.json"
+      ],
+      "acceptanceGate": "VEH30-02-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "testResult": "PASS \u20141497/1497 regression,0fail/0skip;34focused checks;4isolated tamper negatives;5local browser and5live browser cases;candidate/stable7each;535/535 exact remote source hashes;types/build pass.",
+      "outstandingWork": "None in this bounded vehicle requirement; historical production/native/provider/hosting/import/retain-all holds unchanged."
+    },
+    {
+      "id": "VEH30-03",
+      "requirement": "Delete from active use with restore, preserving history and protecting open trips, days and custody",
+      "priority": "P0",
+      "scope": "Bounded vehicle management web/API continuation",
+      "uiReference": "User vehicle list screenshot",
+      "route": [
+        "/admin/vehicles",
+        "/admin/deliveries"
+      ],
+      "dataSource": "driver_vehicles, driver_trips, daily_delivery_runs, audit_events, staff_privilege_overrides, bulk_lpg_loads, vehicle_product_loads",
+      "securityControl": "Explicit privilege, server branch scope, recent verification, operation identity, locked vehicle and stale edit token; audited soft deletion",
+      "implementationFiles": [
+        "apps/web/app/saas-ui.css",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/service.ts",
+        "packages/business-rules/src/admin-navigation.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/lib/vehicle-management.ts"
+      ],
+      "testFiles": [
+        "tests/vehicle-crud.test.ts",
+        "tests/vehicle-crud-postgres.test.ts",
+        "tests/fleet-verification-components.test.ts",
+        "tests/vehicle-crud-source.test.ts",
+        "tests/vehicle-crud-tamper.test.ts"
+      ],
+      "testIds": [
+        "VEH30-INUSE",
+        "VEH30-CUSTODY",
+        "VEH30-PG",
+        "VEH30-HOST-RESTORE"
+      ],
+      "negativeTests": [
+        "VEH30-INUSE",
+        "VEH30-NEGATIVE"
+      ],
+      "evidence": [
+        "docs/vehicle-crud-20261130/focused-tests.txt",
+        "docs/vehicle-crud-20261130/regression-tests.txt",
+        "docs/vehicle-crud-20261130/isolated-source-tests.txt",
+        "docs/vehicle-crud-20261130/local-browser.json",
+        "docs/vehicle-crud-20261130/live-browser.json",
+        "docs/vehicle-crud-20261130/candidate-hosted.json",
+        "docs/vehicle-crud-20261130/stable-hosted.json",
+        "docs/vehicle-crud-20261130/deployed-source.json"
+      ],
+      "acceptanceGate": "VEH30-03-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "testResult": "PASS \u20141497/1497 regression,0fail/0skip;34focused checks;4isolated tamper negatives;5local browser and5live browser cases;candidate/stable7each;535/535 exact remote source hashes;types/build pass.",
+      "outstandingWork": "None in this bounded vehicle requirement; historical production/native/provider/hosting/import/retain-all holds unchanged."
+    },
+    {
+      "id": "VEH30-04",
+      "requirement": "Verify and publish to the existing demo with workspace preservation",
+      "priority": "P1",
+      "scope": "Bounded vehicle management web/API continuation",
+      "uiReference": "User vehicle list screenshot",
+      "route": [
+        "/admin/vehicles",
+        "/admin/deliveries"
+      ],
+      "dataSource": "driver_vehicles, driver_trips, daily_delivery_runs, audit_events, staff_privilege_overrides, bulk_lpg_loads, vehicle_product_loads",
+      "securityControl": "Explicit privilege, server branch scope, recent verification, operation identity, locked vehicle and stale edit token; audited soft deletion",
+      "implementationFiles": [
+        "apps/web/app/saas-ui.css",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/service.ts",
+        "packages/business-rules/src/admin-navigation.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/lib/vehicle-management.ts"
+      ],
+      "testFiles": [
+        "tests/vehicle-crud.test.ts",
+        "tests/vehicle-crud-postgres.test.ts",
+        "tests/fleet-verification-components.test.ts",
+        "tests/vehicle-crud-source.test.ts",
+        "tests/vehicle-crud-tamper.test.ts"
+      ],
+      "testIds": [
+        "VEH30-SOURCE",
+        "VEH30-TAMPER",
+        "VEH30-HOST-PRESERVE",
+        "VEH30-LIVE-FLEET",
+        "VEH30-WORKSPACE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/vehicle-crud-20261130/focused-tests.txt",
+        "docs/vehicle-crud-20261130/regression-tests.txt",
+        "docs/vehicle-crud-20261130/isolated-source-tests.txt",
+        "docs/vehicle-crud-20261130/local-browser.json",
+        "docs/vehicle-crud-20261130/live-browser.json",
+        "docs/vehicle-crud-20261130/candidate-hosted.json",
+        "docs/vehicle-crud-20261130/stable-hosted.json",
+        "docs/vehicle-crud-20261130/deployed-source.json",
+        "docs/vehicle-crud-20261130/workspace-preservation.json",
+        "docs/vehicle-crud-20261130/workspace-tests.txt"
+      ],
+      "acceptanceGate": "VEH30-04-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Final exact-source existing-demo acceptance, 19 merged-workspace checks/types and guarded workspace preservation all pass.",
+      "testResult": "PASS \u20141497/1497 regression,0fail/0skip;34focused checks;4isolated tamper negatives;5local browser and5live browser cases;candidate/stable7each;535/535 exact remote source hashes;types/build pass.",
+      "outstandingWork": "None within this bounded vehicle CRUD phase. Historical production/native/provider/hosting/import/retain-all holds remain unchanged."
+    }
+  ],
+  "gates": [
+    {
+      "id": "VEH30-01-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "VEH30-01"
+      ],
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "evidence": "Mapped executed evidence in the requirement."
+    },
+    {
+      "id": "VEH30-02-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "VEH30-02"
+      ],
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "evidence": "Mapped executed evidence in the requirement."
+    },
+    {
+      "id": "VEH30-03-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "VEH30-03"
+      ],
+      "reason": "Executed canonical CRUD, permission/branch/stale/reauth negatives, PostgreSQL races, actual Admin/privileged browser acceptance and existing-demo release checks pass.",
+      "evidence": "Mapped executed evidence in the requirement."
+    },
+    {
+      "id": "VEH30-04-G",
+      "status": "PASSED",
+      "requirementIds": [
+        "VEH30-04"
+      ],
+      "reason": "Final exact-source existing-demo acceptance, 19 merged-workspace checks/types and guarded workspace preservation all pass.",
+      "evidence": "Mapped executed evidence in the requirement."
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-11-30",
+      "change": "Registered four approved requirements. Delete is recoverable archive to retain all existing vehicle/trip/gas history; no schema or native binary change."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "Added /admin/vehicles as a read-scoped sidebar entry for owner, manager and finance; management remains owner or explicit vehicles.manage grant. Updated existing route/prototype denominators and preserved all historical sensitive guard IDs, adding SVERIFY-SITE-083. Batched edit revisions preserve the six-query fleet budget."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "Published reviewed7ac31ae to existing demo dpl_Gf7jne3RDGMDCDqm127WaAgMacEq.535remote files match; candidate/stable7each pass. Created only two marked synthetic vehicles, both left inactive; all pre-existing vehicles unchanged. Empty temporary project from failed archive preparation was removed and absence verified. Runtime flags, schema and native binary unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "Final root integration:19/19 checks and web types pass;8206original inputs accounted for,8183unchanged outsidephase,branch/index unchanged;no root staging."
+    },
+    {
+      "date": "2026-12-03",
+      "change": "VC03 continuation improves discovery and restore controls without replacing any VEH30 requirement, permission, canonical endpoint, custody/in-use protection or history. New local browser lifecycle and capacity acceptance recorded in docs/traceability/vehicle-capacity-20261203-rtm.json. Original published evidence and statuses retained."
+    }
+  ],
+  "coverage": {
+    "requirements": 4,
+    "implemented": 4,
+    "verified": 4,
+    "criticalRequirements": 2,
+    "criticalVerified": 2,
+    "routes": 2,
+    "routesVerified": 2,
+    "gates": 4,
+    "gatesPassed": 4,
+    "excluded": 0
+  }
+}

@@ -3015,6 +3015,38 @@
         "docs/product-ui/evidence/build.txt"
       ],
       "acceptanceGate": "PRODUCT-UI-G02"
+    },
+    {
+      "id": "PRODUCT-ADMIN-VEHICLES",
+      "requirement": "Vehicles uses scoped readable records and focused management modals",
+      "priority": "P1",
+      "scope": "Web vehicle CRUD continuation after original product audit",
+      "uiReference": "User Vehicles management request \u2014 30 November 2026",
+      "route": "/admin/vehicles",
+      "dataSource": "Canonical driver_vehicles and append-only audit history",
+      "securityControl": "Read permission, explicit management grant, branch scope, recent verification, locked active-trip/custody and stale-edit guards",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded new route accepted on the published demo at desktop and390px; wider historical product-state gates remain unchanged.",
+      "testResult": "PASS \u2014actual live Vehicles/details/edit modal and Fleet/history access;19merged-workspace checks and complete1497-case regression.",
+      "outstandingWork": "None for the bounded vehicle route. Original whole-product visual/native gates remain.",
+      "implementationFiles": [
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/lib/vehicle-management.ts"
+      ],
+      "testFiles": [
+        "tests/vehicle-crud.test.ts"
+      ],
+      "testIds": [
+        "VEH30-CRUD"
+      ],
+      "negativeTests": [
+        "VEH30-AUTH"
+      ],
+      "evidence": [
+        "docs/vehicle-crud-20261130/workspace-tests.txt",
+        "docs/vehicle-crud-20261130/live-browser.json"
+      ],
+      "acceptanceGate": "PRODUCT-UI-G02"
     }
   ],
   "gates": [
@@ -3040,5 +3072,11 @@
     "Every indexed route remains in the denominator; source audit and shared CSS do not establish full visual acceptance.",
     "User-authorised push/deploy: shared web source5470003 deployed Ready to the existing client demo; original per-state/native acceptance denominators and production NO-GO unchanged.",
     "11November Audit History pagination added under existing PRODUCT-ADMIN-AUDIT; no route or original denominator removed."
+  ],
+  "changeLog": [
+    {
+      "date": "2026-11-30",
+      "change": "Added PRODUCT-ADMIN-VEHICLES to the route audit denominator; original prototype/native requirements and production NO-GO preserved."
+    }
   ]
 }

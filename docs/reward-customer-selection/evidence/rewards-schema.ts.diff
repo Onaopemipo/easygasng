@@ -1,0 +1,14 @@
+--- published/apps/web/lib/rewards-schema.ts
++++ apps/web/lib/rewards-schema.ts
+@@ -77,6 +77,11 @@
+ export const rewardsAdjustment = z
+   .object({
+     customerId: z.string().uuid(),
++    customerPublicId: z
++      .string()
++      .regex(/^EGC-[A-F0-9]{32}$/)
++      .optional(),
++    assignBranchId: z.string().min(1).max(100).optional(),
+     points: z
+       .number()
+       .int()

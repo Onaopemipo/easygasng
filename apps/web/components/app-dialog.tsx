@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import { FieldCaption } from "./field-caption";
 import { FormInput } from "./password-input";
 import { usePathname } from "next/navigation";
@@ -157,8 +158,7 @@ function Dialog({
   useEffect(() => {
     const previous =
       o.returnFocus ?? (document.activeElement as HTMLElement | null);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScroll = lockDialogScroll();
     const targets = () =>
       Array.from(
         panel.current?.querySelectorAll<HTMLElement>(
@@ -191,7 +191,7 @@ function Dialog({
     };
     document.addEventListener("keydown", key, true);
     return () => {
-      document.body.style.overflow = overflow;
+      releaseScroll();
       document.removeEventListener("keydown", key, true);
       if (previous?.isConnected) {
         const target = previous.matches(":disabled")

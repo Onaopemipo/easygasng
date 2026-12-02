@@ -1,3 +1,4 @@
+import {reviewedSaasPolishSourceHash} from "./reviewed-saas-polish-source.mjs";
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
@@ -14,5 +15,5 @@ export async function reviewedWebLogoSourceHash(file, incoming) {
   assert.equal(incoming, review.baseline[file], file + ' historical logo baseline');
   const original = execFileSync('git', ['show', review.baseCommit + ':' + file], {maxBuffer:32*1024*1024});
   assert.equal(createHash('sha256').update(original).digest('hex'), incoming, file + ' committed source retained');
-  return reviewedAssignmentSourceHash(file, review.files[file]);
+  return reviewedSaasPolishSourceHash(file, await reviewedAssignmentSourceHash(file, review.files[file]));
 }

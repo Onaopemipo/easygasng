@@ -62,7 +62,9 @@
         "apps/web/lib/service.ts",
         "apps/web/lib/order-additions.ts",
         "apps/web/lib/order-tracking.ts",
-        "apps/web/lib/delivery.ts"
+        "apps/web/lib/delivery.ts",
+        "apps/web/components/assisted-order.tsx",
+        "packages/business-rules/src/refill-workflow.ts"
       ],
       "dataSource": "Existing orderTransitions, canonical order.additions eligibility, original order.transition/delivery.complete/coverage/cylinder APIs. Frontend action choices do not grant authority.",
       "securityControl": "Only relevant fields/actions mount; contextual form replaces parent content. Back and Close retain explicit discard guard; original operation/version/inspection/handover requirements remain.",
@@ -72,7 +74,13 @@
         "tests/order-additions.test.ts",
         "tests/order-additions-postgres.test.ts",
         "tests/driver-lpg-workflow.test.ts",
-        "tests/driver-lpg-http.test.ts"
+        "tests/driver-lpg-http.test.ts",
+        "tests/admin-address-modal.test.ts",
+        "scripts/lib/reviewed-seamless-source.mjs",
+        "tests/seamless-journey.test.ts",
+        "tests/phone-order-payments.test.ts",
+        "tests/phone-order-payment-components.test.ts",
+        "scripts/preview-order-workflow.ts"
       ],
       "testIds": [
         "AORD-ACTIONS",
@@ -82,7 +90,18 @@
         "ADD-04",
         "ADD-06",
         "ADD-PG",
-        "DLPG-04"
+        "DLPG-04",
+        "AORD-ADDRESS-STAY",
+        "AORD-ADDRESS-RETRY",
+        "AORD-ADDRESS-LATE",
+        "AORD-ASSIGN-STAY",
+        "AORD-ASSIGN-RETRY",
+        "AORD-STATUS-JOURNEY",
+        "AORD-STATUS-EXCEPTIONS",
+        "AORD-STATUS-DENIED",
+        "AORD-CANONICAL-JOURNEY",
+        "AORD-REFILL-FORM",
+        "AORD-PRODUCT-FORM"
       ],
       "negativeTests": [],
       "evidence": [
@@ -93,13 +112,60 @@
         "docs/admin-order-modal/evidence/browser-checks.json",
         "docs/admin-order-modal/evidence/control-preservation.json",
         "docs/admin-order-modal/evidence/build.txt",
-        "docs/admin-order-modal/evidence/types.txt"
+        "docs/admin-order-modal/evidence/types.txt",
+        "docs/admin-order-modal/evidence/address-confirmation/component-tests.txt",
+        "docs/admin-order-modal/evidence/address-confirmation/source-tests.txt",
+        "docs/admin-order-modal/evidence/address-confirmation/types.txt",
+        "docs/admin-order-modal/evidence/address-confirmation/reviewed-source.json",
+        "docs/admin-order-modal/evidence/address-confirmation/release.json",
+        "docs/admin-order-modal/evidence/address-confirmation/stable-status.json",
+        "docs/admin-order-modal/evidence/driver-assignment/regression.txt",
+        "docs/admin-order-modal/evidence/driver-assignment/types.txt",
+        "docs/admin-order-modal/evidence/driver-assignment/reviewed-source.json",
+        "docs/admin-order-modal/evidence/driver-assignment/release.json",
+        "docs/admin-order-modal/evidence/driver-assignment/candidate-status.json",
+        "docs/admin-order-modal/evidence/driver-assignment/stable-status.json",
+        "docs/admin-order-modal/evidence/driver-assignment/README.md",
+        "docs/admin-order-modal/evidence/status-workflow/regression.txt",
+        "docs/admin-order-modal/evidence/status-workflow/types.txt",
+        "docs/admin-order-modal/evidence/status-workflow/reviewed-source.json",
+        "docs/admin-order-modal/evidence/status-workflow/release.json",
+        "docs/admin-order-modal/evidence/status-workflow/candidate-status.json",
+        "docs/admin-order-modal/evidence/status-workflow/stable-status.json",
+        "docs/admin-order-modal/evidence/status-workflow/README.md",
+        "docs/admin-order-modal/evidence/full-workflow/regression.txt",
+        "docs/admin-order-modal/evidence/full-workflow/types.txt",
+        "docs/admin-order-modal/evidence/full-workflow/reviewed-source.json",
+        "docs/admin-order-modal/evidence/full-workflow/release.json",
+        "docs/admin-order-modal/evidence/full-workflow/browser-result.json",
+        "docs/admin-order-modal/evidence/full-workflow/delivered-modal.jpg",
+        "docs/admin-order-modal/evidence/full-workflow/candidate-status.json",
+        "docs/admin-order-modal/evidence/full-workflow/stable-status.json",
+        "docs/admin-order-modal/evidence/full-workflow/README.md"
       ],
       "acceptanceGate": "AORD-G02",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Implemented and verified through62 distinct executed regression checks, actual synthetic desktop/phone interactions, successful web build/types and preservation evidence; original scoped controls and prior decisions retained.",
-      "testResult": "PASS \u201450 main regressions plus12 separate operations/communication checks,0 failures/skips;1 saved-browser-evidence validator,7 actual observations/9 interactions, production build and types.",
-      "outstandingWork": "No remaining bounded local implementation or authorised demo rollout work; hosted rollout verified under OSREL-01\u201303. Physical/Firefox/Safari/formal-accessibility/native/provider and broader production acceptance remain in prior matrices; production NO-GO, actual-import hold and retain-all preserved."
+      "reason": "Full canonical phone creation-to-completion journey and local real-browser workflow verified. Fixed direct creation handoff/retry and stale creation panel, in-modal refresh after external payment/driver evidence, and gas-only refill completion requiring photo/meter/handover rather than a code.52 final focused regressions and types pass; browser Delivered/explicit Close and exact three-file Ready demo rollout verified.",
+      "testResult": "PASS \u201452 component/canonical-service/payment/security/source-history tests,0 failures/skips; types; real local browser reached Delivered with one open modal and explicit Close zero; exact480 hosted paths/hashes,3 reviewed UI changes and477 retained; stable Ready demo/API.",
+      "outstandingWork": "None for bounded creation-to-delivery software/modal audit and demo fix. Live-provider, independent physical/native/accessibility/browser coverage and original commercial production/import/retain-all holds remain in their original matrices.",
+      "previousVerifiedBefore20261125": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Implemented and verified through62 distinct executed regression checks, actual synthetic desktop/phone interactions, successful web build/types and preservation evidence; original scoped controls and prior decisions retained."
+      },
+      "continuationScope": "25 November full phone-order creation/private-payment/Dispatch/refill completion software audit on disposable canonical data and browser, with narrowly reviewed UI fixes on the existing synthetic demo. No hosted business write, backend/database/native change or new binary.",
+      "previousVerifiedAddressConfirmation20261125": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "25 November confirmation fix: real Orders parent/confirmation integration keeps the same modal mounted, displays success, refreshes scoped order data, retains retry/input and prevents a late refresh from reopening a closed modal. Eight component/order and nine source-history checks plus types pass; exact two-file demo rollout Ready and stable API ready."
+      },
+      "previousVerifiedDriverAssignment20261125": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Driver-assignment continuation verified: the real Orders parent, details and assignment components keep one dialog, refresh authoritative driver/status, clear the completed form and open the fresh next delivery action. Failed/unready assignment stays open without false success; retry and the previous address-confirmation/Close behaviour pass.19 focused regressions and types pass; exact one-file demo rollout Ready."
+      },
+      "previousVerifiedStatusWorkflow20261125": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "All-status continuation verified in real Orders/details/status/assignment/completion components: accept, prepare, assign, depart and complete within one modal with fresh versions/driver/status and next actions. Cancellation/failure keep review/recovery actions; denied departures/completions retain the form without false success.22 focused regressions, types and exact one-file Ready demo rollout pass."
+      },
+      "continuationDataSource": "Actual scoped Orders/AssistedOrder/PhoneOrderPaymentActions/driver-readiness/completion components; real service.ts, phoneOrderHttp and PGlite canonical order/payment/trip/load/dispense/photo state. Synthetic provider/physical evidence explicitly isolated; exact current Vercel uploaded source readback."
     },
     {
       "id": "AORD-03",
@@ -239,7 +305,8 @@
     {
       "id": "AORD-G02",
       "description": "Status- and role-aware actions in one focused dialog view",
-      "status": "PASS"
+      "status": "PASS",
+      "reason": "Full canonical phone creation-to-completion journey and local real-browser workflow verified. Fixed direct creation handoff/retry and stale creation panel, in-modal refresh after external payment/driver evidence, and gas-only refill completion requiring photo/meter/handover rather than a code.52 final focused regressions and types pass; browser Delivered/explicit Close and exact three-file Ready demo rollout verified."
     },
     {
       "id": "AORD-G03",
@@ -272,6 +339,42 @@
     {
       "date": "2026-11-19",
       "change": "Subsequent explicit user request authorises client-demo rollout under OSREL-01\u201303. Both changes deployed fromf63bcf2, Ready53xp97, actual hosted desktop/phone and data-preservation checks pass. Original bounded local-phase IDs, evidence and scope retained; production NO-GO/import/retain-all unchanged."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Reopened AORD-02 for address-confirmation modal continuity; all stable IDs, previous acceptance evidence and original production NO-GO retained."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "AORD-02 fixed and verified: explicit keep-open address callback, scoped refresh guarded against closed/different selections, success/retry/duplicate-submit and Back/Close integration checks. Eight component/order plus nine source checks/types pass; exact480 source files, only two UI files changed and478 retained, demo Ready stable alias/API. Historical source proofs and original holds retained; no new binary or business mutation."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Extended AORD-02: successful driver assignment should keep the same order dialog open and show refreshed next actions. Address-confirmation fix/history and original acceptance holds preserved."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Completed driver-assignment continuity under AORD-02. Same dialog returns to refreshed overview with success notice and next delivery action.19 component/order/history checks and types pass; exact480 hosted files verified, only details UI changes,479 retained. Ready stable demo/API confirmed. Address-fix history, four stable requirements/gates and original NO-GO/import/retain-all/native/provider/physical holds retained; no business mutation or new mobile binary."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Extended AORD-02 to every successful order status update and delivery completion. Prior address/assignment proofs, stable IDs/denominators and original acceptance holds retained."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Completed AORD-02 all-status continuity, including completion and terminal states.22 focused component/order/history regressions/types pass; full placed-to-delivered sequence uses fresh versions in one modal; denied departure/completion retains form. Exact480 uploaded source hashes,1 UI file changed/479 retained, Ready stable demo/API verified. Historical address/assignment evidence, all4 requirements/gates and original holds preserved. No new mobile binary or hosted order mutation."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Registered full creation-to-completion audit under stable AORD-02 with canonical in-memory DB and browser verification. Preserve historical modal fixes, requirement denominators and all original production/import/retain-all/provider/native/physical holds."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Completed full canonical phone-order creation/payment/coverage/preparation/assignment/pickup/departure/arrival/metered supply/photo/completion/reconciliation/trip-end audit and local browser actions to Delivered/Close. Fixed creation handoff/retry/stale panel, in-modal Refresh, and refill-only code-free photo-based completion; product codes retained.52 final regressions/types pass, exact480 hosted files with3 UI changes/477 retained and Ready stable/API verified. Browser automation recovery and synthetic physical/provider limits recorded. Four IDs/gates and original holds retained; no hosted order write/new binary."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "OMLPG-01\u201304 add scoped calibration renewal and measured LPG load directly inside the existing order modal. Prior IDs, verified historical evidence, production NO-GO and actual hosted physical-data gaps remain unchanged. See order-modal-lpg-rtm.json."
     }
   ],
   "coverage": {
@@ -301,5 +404,33 @@
     "status": "VERIFIED_COMPLETE",
     "date": "2026-11-19",
     "origin": "https://easygas-client-demo.vercel.app"
+  },
+  "scopeChanges": [
+    "25 November: keep the existing Orders modal open after address confirmation, refresh scoped order data and preserve explicit Back/Close; apply this bounded fix to the existing synthetic demo, with no backend/native/database change."
+  ],
+  "addressConfirmation20261125": {
+    "status": "VERIFIED_COMPLETE",
+    "deployment": "dpl_Gzq7nMuvhBZMLVX3i6uEPNoqqZFT",
+    "source": "docs/admin-order-modal/evidence/address-confirmation/reviewed-source.json",
+    "release": "docs/admin-order-modal/evidence/address-confirmation/release.json"
+  },
+  "driverAssignment20261125": {
+    "status": "VERIFIED_COMPLETE",
+    "deployment": "dpl_7wo4JG6khVnyk9ZY2uPjayqA1YU2",
+    "source": "docs/admin-order-modal/evidence/driver-assignment/reviewed-source.json",
+    "release": "docs/admin-order-modal/evidence/driver-assignment/release.json"
+  },
+  "statusWorkflow20261125": {
+    "status": "VERIFIED_COMPLETE",
+    "deployment": "dpl_HvuVyCG9iapsm6yYUrjeKUsxGJEi",
+    "source": "docs/admin-order-modal/evidence/status-workflow/reviewed-source.json",
+    "release": "docs/admin-order-modal/evidence/status-workflow/release.json"
+  },
+  "fullWorkflow20261125": {
+    "status": "VERIFIED_COMPLETE",
+    "deployment": "dpl_9hGzvKHisojtSAH5o65RsuvuMP4K",
+    "source": "docs/admin-order-modal/evidence/full-workflow/reviewed-source.json",
+    "release": "docs/admin-order-modal/evidence/full-workflow/release.json",
+    "browser": "docs/admin-order-modal/evidence/full-workflow/browser-result.json"
   }
 }

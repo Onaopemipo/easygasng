@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import {clearSearchSelection} from "./search-selection";
+import { useEffect, useState, useRef } from "react";
 import Link from "./workspace-link";
 import {
   Plus,
@@ -25,9 +26,11 @@ import { accountRoles, staffRoleDetails, staffRoleLabel, staffRoles } from "../.
 export default function StaffManagement({
   user,
   refresh = 0,
+  searchTarget,
 }: {
   user: any;
   refresh?: number;
+  searchTarget?: string;
 }) {
   const [data, setData] = useState<any>(null),
     [error, setError] = useState(""),
@@ -46,6 +49,7 @@ export default function StaffManagement({
     close = () => {
       setModal("");
       setTarget(null);
+      clearSearchSelection("staffId");
     };
   useEffect(() => {
     let live = true;
@@ -63,6 +67,14 @@ export default function StaffManagement({
       live = false;
     };
   }, [version, refresh]);
+  const openedSearchTarget=useRef("");
+  useEffect(()=>{
+    if(!searchTarget){openedSearchTarget.current="";return;}
+    if(!data||openedSearchTarget.current===searchTarget)return;
+    openedSearchTarget.current=searchTarget;
+    const person=data.people.find((p:any)=>p.id===searchTarget);
+    if(person){setTarget(person);setModal("profile");}else setMessage("This staff record is unavailable in your authorised scope.");
+  },[searchTarget,data]);
   const owner = user.role === "owner",
     canInvite = ["owner"].includes(user.role),
     canAccess = ["owner", "manager"].includes(user.role);
@@ -572,6 +584,7 @@ export default function StaffManagement({
           title={
             (
               {
+                profile: "Staff details",
                 invite: "Add New Staff",
                 lookup: "Add Existing Account",
                 edit: "Edit Staff Profile",
@@ -586,7 +599,7 @@ export default function StaffManagement({
           }
           onClose={close}
         >
-          {modal === "verify" ? (
+          {modal === "profile" ? <dl className="master-search-profile"><dt>Name</dt><dd>{target?.name}</dd><dt>Email</dt><dd>{target?.email}</dd><dt>Role</dt><dd>{roleName(target?.role)}</dd><dt>Branch</dt><dd>{branchName(target?.branch_id)}</dd><dt>Status</dt><dd>{target?.active?"Active":"Suspended"}</dd></dl> : modal === "verify" ? (
             <ServiceForm
               title="Confirm your password"
               fields={[

@@ -1,0 +1,16 @@
+# Driver vehicle gas readiness traceability —25 November2026
+
+[Machine-readable matrix](driver-load-readiness-rtm.json) · [Diagnosis and verification](../driver-load-readiness/README.md) · [Admin/driver instructions](../user-manual/dispatch-setup.md#accepted-order-waiting-for-vehicle-gas-readiness)
+
+| ID | Approved requirement | Implementation / authoritative source | Controls and executed evidence | Gate / status | Outstanding work |
+| --- | --- | --- | --- | --- | --- |
+| DLREADY-01 | Separate assignment acceptance from gas readiness | DriverWorkspace, DriverLoadReadiness, driver-load-readiness rules; scoped order/response/bulk.summary | Canonical acceptance succeeds without load; departure rejected until independent issue and receipt; native guidance/UI and25 overlapping regressions pass | G-01 PASS / VERIFIED_COMPLETE | Signed-device gates retained separately |
+| DLREADY-02 | Fail closed for wrong/stale/held custody or failed reads | Same current order/trip/branch/driver/quantity scope;15-second read deadline | DLREADY-SCOPE, LATE, TIMEOUT pass; canonical server departure remains authoritative | G-02 PASS / VERIFIED_COMPLETE | Existing physical/release scope unchanged |
+| DLREADY-03 | Direct LPG navigation and actual-data setup manual | DriverWorkspace, BulkLPG, dispatch-setup/seamless-ordering manuals; existing meter/load forms | DLREADY-UI/CANONICAL pass; iOS26.5 Expo Go missing-load card and direct LPG navigation observed; hosted diagnosis read-only | G-03 PASS / VERIFIED_COMPLETE | No further bounded guidance work |
+| DLREADY-04 | Resolve actual reported order with measured data | Existing web meter/load forms and native independent receipt; actual business measurements | Read-only: assigned/accepted, payment verified, active trip, zero current load, expired meter. Fixture pass is not physical custody evidence | G-04 PARTIAL / PARTIAL | User enters genuine calibration/load details; driver verifies receipt, refreshes readiness and departs |
+
+Coverage: implementation4/4 (existing configuration path plus new guidance); verification3/4; critical2/2; gates3/4; routes mapped3/3, actual UI observations2/3. No exclusions. The partial hosted operational requirement remains in every relevant denominator. Full physical operation is not complete.
+
+Evidence: [focused5 tests](../driver-load-readiness/evidence/readiness-tests.txt), [overlapping25 regressions](../driver-load-readiness/evidence/regression.txt), [native types](../driver-load-readiness/evidence/native-types.txt), [hosted read-only diagnosis](../driver-load-readiness/evidence/hosted-readback.json), [actual iOS LPG observation](../driver-load-readiness/evidence/ios-load-guidance.txt), [matrix validation](../driver-load-readiness/evidence/traceability.txt). Exact files, named tests and negative cases are mapped in JSON.
+
+Scope continuation: DLOAD-01/02, IOSDRV-01–06 and SEAM-09 retain their IDs and original evidence. New source hashes explicitly continue the prior baseline; historical full-journey results are not claimed as a new runtime run. No hosted business writes, fabricated load/calibration, new mobile binary or TestFlight upload. Original production NO-GO, actual-import hold, retain-all, provider/physical/signed-native gates and unrelated work remain.

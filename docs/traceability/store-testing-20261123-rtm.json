@@ -6,7 +6,9 @@
     "User explicitly authorised new Android/iOS test binaries and test-store uploads, superseding earlier no-new-mobile-binary instruction only within this phase.",
     "User first selected live backend, then approved existing website backend after discovery showed only hosted synthetic demo API is configured.",
     "User requested a new iOS-only build and TestFlight upload after approving native Mobile Next redesign and Android/provider repairs. Android build2 historical acceptance retained; no new Android build authorised in this continuation.",
-    "24 November: user explicitly authorised a new iOS-only latest-source build and TestFlight upload, superseding the previous no-new-binary constraint for iOS only. Reuse approved testing API and existing internal testers; preserve Android history and all unrelated acceptance holds."
+    "24 November: user explicitly authorised a new iOS-only latest-source build and TestFlight upload, superseding the previous no-new-binary constraint for iOS only. Reuse approved testing API and existing internal testers; preserve Android history and all unrelated acceptance holds.",
+    "25 November: user authorised a new iOS-only latest-source build and TestFlight upload, including current uncommitted ordering/driver changes. Preserve Android and earlier iOS evidence, existing internal tester access and commercial production NO-GO.",
+    "29 November: user authorised new iOS-only signed build/TestFlight upload containing all current daily-scale, assignment, photo/sync and sign-out/map/ordering fixes; preserve existing app/API/internal testers, Android history and all unrelated production holds."
   ],
   "requirements": [
     {
@@ -24,7 +26,10 @@
         "apps/mobile/app.config.js",
         "apps/mobile/app.json",
         "apps/mobile/assets/app-icon.png",
-        "docs/ios-testflight-refresh-20261124/README.md"
+        "docs/ios-testflight-refresh-20261124/README.md",
+        "docs/ios-testflight-refresh-20261125/README.md",
+        "scripts/verify-ios-refresh-20261125.py",
+        "docs/ios-testflight-refresh-20261129/README.md"
       ],
       "dataSource": "Authenticated Expo project/build/submission records, Play Console/App Store Connect, actual artifact metadata and approved API status",
       "securityControl": "Existing role/branch/recent-password/business/safety controls retained; HTTPS only, matching signing identities, no signing secrets/OTP in source, no public production rollout.",
@@ -33,13 +38,22 @@
         "tests/customer-traceability.test.ts",
         "scripts/verify-ios-icon-20261124.mjs",
         "scripts/verify-ios-refresh-20261123.py",
-        "docs/ios-testflight-refresh-20261124/store-acceptance.md"
+        "docs/ios-testflight-refresh-20261124/store-acceptance.md",
+        "scripts/verify-ios-refresh-20261125.py",
+        "scripts/verify-ios-refresh-20261129.py",
+        "tests/ios-release-native-dependencies.test.ts",
+        "scripts/verify-ios-features-20261129.py"
       ],
       "testIds": [
         "PR-07",
         "IOS24-U01",
         "IOS24-U02",
-        "IOS24-U03"
+        "IOS24-U03",
+        "IOS25-01",
+        "IOS25-02",
+        "IOS25-03",
+        "IOS25-04",
+        "IOS25-05"
       ],
       "negativeTests": [
         "Production configuration rejects insecure/local API origins and unconfirmed identifiers"
@@ -65,16 +79,67 @@
         "docs/ios-testflight-refresh-20261124/submission.json",
         "docs/ios-testflight-refresh-20261124/store-acceptance.md",
         "docs/ios-testflight-refresh-20261124/store-acceptance.txt",
-        "docs/ios-testflight-refresh-20261124/WHAT-TO-TEST.md"
+        "docs/ios-testflight-refresh-20261124/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261125/README.md",
+        "docs/ios-testflight-refresh-20261125/preflight.json",
+        "docs/ios-testflight-refresh-20261125/preflight-validation.txt",
+        "docs/ios-testflight-refresh-20261125/native-types.txt",
+        "docs/ios-testflight-refresh-20261125/native-export.txt",
+        "docs/ios-testflight-refresh-20261125/source-verification.txt",
+        "docs/ios-testflight-refresh-20261125/artifact-verification.json",
+        "docs/ios-testflight-refresh-20261125/artifact-verification.txt",
+        "docs/ios-testflight-refresh-20261125/icon-verification.json",
+        "docs/ios-testflight-refresh-20261125/icon-verification.txt",
+        "docs/ios-testflight-refresh-20261125/bundle-features.json",
+        "docs/ios-testflight-refresh-20261125/submission.json",
+        "docs/ios-testflight-refresh-20261125/apple-status.json",
+        "docs/ios-testflight-refresh-20261125/store-acceptance.md",
+        "docs/ios-testflight-refresh-20261125/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261125/final-validation.txt",
+        "docs/ios-testflight-refresh-20261125/traceability-validation.txt",
+        "docs/ios-testflight-refresh-20261129/preflight.json",
+        "docs/ios-testflight-refresh-20261129/preflight-tests.txt",
+        "docs/ios-testflight-refresh-20261129/native-types.txt",
+        "docs/ios-testflight-refresh-20261129/native-export.txt",
+        "docs/ios-testflight-refresh-20261129/source-verification.txt",
+        "docs/ios-testflight-refresh-20261129/preflight-validation.txt",
+        "docs/ios-testflight-refresh-20261129/api-status.json",
+        "docs/ios-testflight-refresh-20261129/dependency-review.json",
+        "docs/ios-testflight-refresh-20261129/expo-doctor.txt",
+        "docs/ios-testflight-refresh-20261129/build6-held-doctor.txt",
+        "docs/ios-testflight-refresh-20261129/README.md",
+        "docs/ios-testflight-refresh-20261129/build.json",
+        "docs/ios-testflight-refresh-20261129/source-changes.json",
+        "docs/ios-testflight-refresh-20261129/workspace-preservation.json",
+        "docs/ios-testflight-refresh-20261129/artifact-verification.json",
+        "docs/ios-testflight-refresh-20261129/artifact-verification.txt",
+        "docs/ios-testflight-refresh-20261129/icon-verification.json",
+        "docs/ios-testflight-refresh-20261129/icon-verification.txt",
+        "docs/ios-testflight-refresh-20261129/bundle-features.json",
+        "docs/ios-testflight-refresh-20261129/bundle-features.txt",
+        "docs/ios-testflight-refresh-20261129/submission.json",
+        "docs/ios-testflight-refresh-20261129/apple-status.json",
+        "docs/ios-testflight-refresh-20261129/store-acceptance.md",
+        "docs/ios-testflight-refresh-20261129/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261129/final-validation.txt",
+        "docs/ios-testflight-refresh-20261129/traceability-validation.txt"
       ],
       "acceptanceGate": "STORE23-G01",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Current native/shared source manifest matches packaging a2ef477; approved API/project/identity and 11 preflight checks plus native types pass. Application CI 1,273 web and 3 native dependency checks passed.",
-      "testResult": "PASS \u2014 Current native/shared source manifest matches packaging a2ef477; approved API/project/identity and 11 preflight checks plus native types pass. Application CI 1,273 web and 3 native dependency checks passed.",
-      "outstandingWork": "None for bounded iOS internal distribution. Installed-device/launcher/provider/lifecycle/physical/accessibility and full production acceptance remain in existing matrices.",
+      "reason": "197 inspected upload hashes,30 release/security/component checks, native types/export and source guards pass after explicit asset peer/constants deduplication and invalid config-field repair. Doctor18/20 retains two SDK/static-analysis diagnostics in denominator. Cryptography unchanged under reviewed dependency delta.",
+      "testResult": "PASS",
+      "outstandingWork": "None for bounded frozen source/configuration; signed artifact, TestFlight processing and wider physical/provider gates remain separate.",
       "previousVerifiedIosBuild3": {
         "status": "VERIFIED_COMPLETE",
         "reason": "Current iOS refresh preflight verified: approved HTTPS demo API/project guard, exact app/team identity, source b062123 with1219/1219CI. Earlier build2 artifact evidence retained."
+      },
+      "previousVerifiedIosBuild4": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Current native/shared source manifest matches packaging a2ef477; approved API/project/identity and 11 preflight checks plus native types pass. Application CI 1,273 web and 3 native dependency checks passed."
+      },
+      "previousVerifiedIosBuild5": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Frozen current native/shared source including uncommitted changes matches all 186 inspected EAS archive hashes; exact packaging commit and approved HTTPS API/project/identity verified. Ten release/dependency/traceability checks, native types, iOS export and source checks pass. Prior encryption/dependency hashes match build4."
       }
     },
     {
@@ -132,7 +197,10 @@
         "apps/mobile/app.json",
         "apps/mobile/assets/app-icon.png",
         "apps/mobile/app.config.js",
-        "docs/ios-testflight-refresh-20261124/README.md"
+        "docs/ios-testflight-refresh-20261124/README.md",
+        "docs/ios-testflight-refresh-20261125/README.md",
+        "scripts/verify-ios-refresh-20261125.py",
+        "docs/ios-testflight-refresh-20261129/README.md"
       ],
       "dataSource": "Authenticated Expo project/build/submission records, Play Console/App Store Connect, actual artifact metadata and approved API status",
       "securityControl": "Existing role/branch/recent-password/business/safety controls retained; HTTPS only, matching signing identities, no signing secrets/OTP in source, no public production rollout.",
@@ -142,7 +210,11 @@
         "scripts/verify-store-artifacts-20261123.py",
         "scripts/verify-ios-refresh-20261123.py",
         "scripts/verify-ios-icon-20261124.mjs",
-        "docs/ios-testflight-refresh-20261124/store-acceptance.md"
+        "docs/ios-testflight-refresh-20261124/store-acceptance.md",
+        "scripts/verify-ios-refresh-20261125.py",
+        "scripts/verify-ios-refresh-20261129.py",
+        "scripts/verify-ios-features-20261129.py",
+        "tests/ios-release-native-dependencies.test.ts"
       ],
       "testIds": [
         "STORE23-I01",
@@ -156,7 +228,9 @@
         "IOS23-A06",
         "IOS23-A07",
         "IOS23-A08",
-        "IOS24-ICON"
+        "IOS24-ICON",
+        "IOS25-06",
+        "IOS25-07"
       ],
       "negativeTests": [
         "Production configuration rejects insecure/local API origins and unconfirmed identifiers"
@@ -182,13 +256,53 @@
         "docs/ios-testflight-refresh-20261124/submission.json",
         "docs/ios-testflight-refresh-20261124/store-acceptance.md",
         "docs/ios-testflight-refresh-20261124/store-acceptance.txt",
-        "docs/ios-testflight-refresh-20261124/WHAT-TO-TEST.md"
+        "docs/ios-testflight-refresh-20261124/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261125/README.md",
+        "docs/ios-testflight-refresh-20261125/preflight.json",
+        "docs/ios-testflight-refresh-20261125/preflight-validation.txt",
+        "docs/ios-testflight-refresh-20261125/native-types.txt",
+        "docs/ios-testflight-refresh-20261125/native-export.txt",
+        "docs/ios-testflight-refresh-20261125/source-verification.txt",
+        "docs/ios-testflight-refresh-20261125/artifact-verification.json",
+        "docs/ios-testflight-refresh-20261125/artifact-verification.txt",
+        "docs/ios-testflight-refresh-20261125/icon-verification.json",
+        "docs/ios-testflight-refresh-20261125/icon-verification.txt",
+        "docs/ios-testflight-refresh-20261125/bundle-features.json",
+        "docs/ios-testflight-refresh-20261125/submission.json",
+        "docs/ios-testflight-refresh-20261125/apple-status.json",
+        "docs/ios-testflight-refresh-20261125/store-acceptance.md",
+        "docs/ios-testflight-refresh-20261125/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261125/final-validation.txt",
+        "docs/ios-testflight-refresh-20261125/traceability-validation.txt",
+        "docs/ios-testflight-refresh-20261129/preflight.json",
+        "docs/ios-testflight-refresh-20261129/preflight-tests.txt",
+        "docs/ios-testflight-refresh-20261129/native-types.txt",
+        "docs/ios-testflight-refresh-20261129/native-export.txt",
+        "docs/ios-testflight-refresh-20261129/source-verification.txt",
+        "docs/ios-testflight-refresh-20261129/preflight-validation.txt",
+        "docs/ios-testflight-refresh-20261129/api-status.json",
+        "docs/ios-testflight-refresh-20261129/artifact-verification.json",
+        "docs/ios-testflight-refresh-20261129/artifact-verification.txt",
+        "docs/ios-testflight-refresh-20261129/icon-verification.json",
+        "docs/ios-testflight-refresh-20261129/icon-verification.txt",
+        "docs/ios-testflight-refresh-20261129/bundle-features.json",
+        "docs/ios-testflight-refresh-20261129/bundle-features.txt",
+        "docs/ios-testflight-refresh-20261129/README.md",
+        "docs/ios-testflight-refresh-20261129/build.json",
+        "docs/ios-testflight-refresh-20261129/source-changes.json",
+        "docs/ios-testflight-refresh-20261129/workspace-preservation.json",
+        "docs/ios-testflight-refresh-20261129/submission.json",
+        "docs/ios-testflight-refresh-20261129/apple-status.json",
+        "docs/ios-testflight-refresh-20261129/store-acceptance.md",
+        "docs/ios-testflight-refresh-20261129/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261129/final-validation.txt",
+        "docs/ios-testflight-refresh-20261129/traceability-validation.txt"
       ],
       "acceptanceGate": "STORE23-G03",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Exact signed iOS 0.1.0 (4) archive passes eight signing/team/bundle/device/API/orientation/scheme/architecture checks; packaged iPhone/iPad icons match approved artwork.",
-      "testResult": "PASS \u2014 Exact signed iOS 0.1.0 (4) archive passes eight signing/team/bundle/device/API/orientation/scheme/architecture checks; packaged iPhone/iPad icons match approved artwork.",
-      "outstandingWork": "None for bounded iOS internal distribution. Installed-device/launcher/provider/lifecycle/physical/accessibility and full production acceptance remain in existing matrices.",
+      "reason": "Exact signed iOS0.1.0(7), frozen sourcee432f7f, passed all8 signature/team/device/API/orientation checks, approved packaged icon comparison and seven workflow feature markers plus consented camera/photo permissions. Simulator QA adapter absent.",
+      "testResult": "PASS",
+      "outstandingWork": "None for signed archive verification; installed/physical/offline/provider/production acceptance remains in original matrices.",
       "previousVerifiedBuild2": {
         "status": "VERIFIED_COMPLETE",
         "reason": "PASS \u2014 actual device IPA codesign/team/App Store profile/iPhone+iPad/version/API verified"
@@ -196,6 +310,14 @@
       "previousVerifiedIosBuild3": {
         "status": "VERIFIED_COMPLETE",
         "reason": "PASS \u2014 new iOS0.1.0 build3 FINISHED; exact device IPA passes8 signature/team/bundle/App Store profile/version/iPhone+iPad/API/orientation/URL-scheme/architecture checks."
+      },
+      "previousVerifiedIosBuild4": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Exact signed iOS 0.1.0 (4) archive passes eight signing/team/bundle/device/API/orientation/scheme/architecture checks; packaged iPhone/iPad icons match approved artwork."
+      },
+      "previousVerifiedIosBuild5": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Exact signed iOS 0.1.0 (5) IPA matches build/packaging source; eight signing/team/bundle/device/API/orientation/scheme/architecture checks and packaged iPhone/iPad icon verification pass. Latest feature strings present in signed bundle."
       }
     },
     {
@@ -252,7 +374,10 @@
         "apps/mobile/eas.json",
         "apps/mobile/assets/app-icon.png",
         "apps/mobile/app.config.js",
-        "docs/ios-testflight-refresh-20261124/README.md"
+        "docs/ios-testflight-refresh-20261124/README.md",
+        "docs/ios-testflight-refresh-20261125/README.md",
+        "scripts/verify-ios-refresh-20261125.py",
+        "docs/ios-testflight-refresh-20261129/README.md"
       ],
       "dataSource": "Authenticated Expo project/build/submission records, Play Console/App Store Connect, actual artifact metadata and approved API status",
       "securityControl": "Existing role/branch/recent-password/business/safety controls retained; HTTPS only, matching signing identities, no signing secrets/OTP in source, no public production rollout.",
@@ -263,7 +388,11 @@
         "docs/ios-testflight-refresh-20261123/store-acceptance.md",
         "scripts/verify-ios-icon-20261124.mjs",
         "scripts/verify-ios-refresh-20261123.py",
-        "docs/ios-testflight-refresh-20261124/store-acceptance.md"
+        "docs/ios-testflight-refresh-20261124/store-acceptance.md",
+        "scripts/verify-ios-refresh-20261125.py",
+        "scripts/verify-ios-refresh-20261129.py",
+        "scripts/verify-ios-features-20261129.py",
+        "tests/ios-release-native-dependencies.test.ts"
       ],
       "testIds": [
         "STORE23-U02",
@@ -272,7 +401,9 @@
         "IOS23-U03",
         "IOS24-U01",
         "IOS24-U02",
-        "IOS24-U03"
+        "IOS24-U03",
+        "IOS25-08",
+        "IOS25-09"
       ],
       "negativeTests": [
         "Production configuration rejects insecure/local API origins and unconfirmed identifiers"
@@ -304,13 +435,53 @@
         "docs/ios-testflight-refresh-20261124/submission.json",
         "docs/ios-testflight-refresh-20261124/store-acceptance.md",
         "docs/ios-testflight-refresh-20261124/store-acceptance.txt",
-        "docs/ios-testflight-refresh-20261124/WHAT-TO-TEST.md"
+        "docs/ios-testflight-refresh-20261124/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261125/README.md",
+        "docs/ios-testflight-refresh-20261125/preflight.json",
+        "docs/ios-testflight-refresh-20261125/preflight-validation.txt",
+        "docs/ios-testflight-refresh-20261125/native-types.txt",
+        "docs/ios-testflight-refresh-20261125/native-export.txt",
+        "docs/ios-testflight-refresh-20261125/source-verification.txt",
+        "docs/ios-testflight-refresh-20261125/artifact-verification.json",
+        "docs/ios-testflight-refresh-20261125/artifact-verification.txt",
+        "docs/ios-testflight-refresh-20261125/icon-verification.json",
+        "docs/ios-testflight-refresh-20261125/icon-verification.txt",
+        "docs/ios-testflight-refresh-20261125/bundle-features.json",
+        "docs/ios-testflight-refresh-20261125/submission.json",
+        "docs/ios-testflight-refresh-20261125/apple-status.json",
+        "docs/ios-testflight-refresh-20261125/store-acceptance.md",
+        "docs/ios-testflight-refresh-20261125/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261125/final-validation.txt",
+        "docs/ios-testflight-refresh-20261125/traceability-validation.txt",
+        "docs/ios-testflight-refresh-20261129/preflight.json",
+        "docs/ios-testflight-refresh-20261129/preflight-tests.txt",
+        "docs/ios-testflight-refresh-20261129/native-types.txt",
+        "docs/ios-testflight-refresh-20261129/native-export.txt",
+        "docs/ios-testflight-refresh-20261129/source-verification.txt",
+        "docs/ios-testflight-refresh-20261129/preflight-validation.txt",
+        "docs/ios-testflight-refresh-20261129/api-status.json",
+        "docs/ios-testflight-refresh-20261129/README.md",
+        "docs/ios-testflight-refresh-20261129/build.json",
+        "docs/ios-testflight-refresh-20261129/source-changes.json",
+        "docs/ios-testflight-refresh-20261129/workspace-preservation.json",
+        "docs/ios-testflight-refresh-20261129/artifact-verification.json",
+        "docs/ios-testflight-refresh-20261129/artifact-verification.txt",
+        "docs/ios-testflight-refresh-20261129/icon-verification.json",
+        "docs/ios-testflight-refresh-20261129/icon-verification.txt",
+        "docs/ios-testflight-refresh-20261129/bundle-features.json",
+        "docs/ios-testflight-refresh-20261129/bundle-features.txt",
+        "docs/ios-testflight-refresh-20261129/submission.json",
+        "docs/ios-testflight-refresh-20261129/apple-status.json",
+        "docs/ios-testflight-refresh-20261129/store-acceptance.md",
+        "docs/ios-testflight-refresh-20261129/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261129/final-validation.txt",
+        "docs/ios-testflight-refresh-20261129/traceability-validation.txt"
       ],
       "acceptanceGate": "STORE23-G05",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Exact EAS submission finished; Apple build4 VALID / IN_BETA_TESTING in the same internal group with unchanged two tester IDs and saved notes. Prior approved encryption classification retained after unchanged-source comparison.",
-      "testResult": "PASS \u2014 Exact EAS submission finished; Apple build4 VALID / IN_BETA_TESTING in the same internal group with unchanged two tester IDs and saved notes. Prior approved encryption classification retained after unchanged-source comparison.",
-      "outstandingWork": "None for bounded iOS internal distribution. Installed-device/launcher/provider/lifecycle/physical/accessibility and full production acceptance remain in existing matrices.",
+      "reason": "Exact build7 EAS submission FINISHED; authenticated Apple VALID/IN_BETA_TESTING, same existing internal group and two tester IDs, saved/read-back notes. Prior approved encryption retained after focused crypto/dependency review.",
+      "testResult": "PASS",
+      "outstandingWork": "None for bounded internal distribution; installed physical camera, scale, GPS/background/offline and wider provider/production acceptance remain in original matrices.",
       "previousVerifiedBuild2": {
         "status": "VERIFIED_COMPLETE",
         "reason": "PASS \u2014 exact Apple build2 processed, user-approved encryption/no-France declaration saved; same two AfriMarket internal testers added, group build status Testing, What to Test Saved."
@@ -318,6 +489,14 @@
       "previousVerifiedIosBuild3": {
         "status": "VERIFIED_COMPLETE",
         "reason": "PASS \u2014 exact iOS 0.1.0 (3) submission finished, Apple processed/compliance cleared, What to Test Saved and existing two-tester internal group shows Testing; no Android change or broader acceptance inferred."
+      },
+      "previousVerifiedIosBuild4": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Exact EAS submission finished; Apple build4 VALID / IN_BETA_TESTING in the same internal group with unchanged two tester IDs and saved notes. Prior approved encryption classification retained after unchanged-source comparison."
+      },
+      "previousVerifiedIosBuild5": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Exact EAS submission FINISHED; Apple build5 VALID/IN_BETA_TESTING in the existing EasyGas Internal QA group, same two tester IDs and saved notes. Previously approved encryption classification retained after unchanged-source comparison."
       }
     },
     {
@@ -335,7 +514,10 @@
         "docs/store-testing-20261123/WHAT-TO-TEST.md",
         "apps/mobile/assets/app-icon.png",
         "apps/mobile/app.config.js",
-        "docs/ios-testflight-refresh-20261124/README.md"
+        "docs/ios-testflight-refresh-20261124/README.md",
+        "docs/ios-testflight-refresh-20261125/README.md",
+        "scripts/verify-ios-refresh-20261125.py",
+        "docs/ios-testflight-refresh-20261129/README.md"
       ],
       "dataSource": "Authenticated Expo project/build/submission records, Play Console/App Store Connect, actual artifact metadata and approved API status",
       "securityControl": "Existing role/branch/recent-password/business/safety controls retained; HTTPS only, matching signing identities, no signing secrets/OTP in source, no public production rollout.",
@@ -347,7 +529,11 @@
         "docs/ios-testflight-refresh-20261123/store-acceptance.md",
         "scripts/verify-ios-icon-20261124.mjs",
         "scripts/verify-ios-refresh-20261123.py",
-        "docs/ios-testflight-refresh-20261124/store-acceptance.md"
+        "docs/ios-testflight-refresh-20261124/store-acceptance.md",
+        "scripts/verify-ios-refresh-20261125.py",
+        "scripts/verify-ios-refresh-20261129.py",
+        "scripts/verify-ios-features-20261129.py",
+        "tests/ios-release-native-dependencies.test.ts"
       ],
       "testIds": [
         "STORE23-A01",
@@ -359,7 +545,17 @@
         "IOS23-U03",
         "IOS24-U01",
         "IOS24-U02",
-        "IOS24-U03"
+        "IOS24-U03",
+        "IOS25-01",
+        "IOS25-02",
+        "IOS25-03",
+        "IOS25-04",
+        "IOS25-05",
+        "IOS25-06",
+        "IOS25-07",
+        "IOS25-08",
+        "IOS25-09",
+        "IOS25-10"
       ],
       "negativeTests": [
         "Production configuration rejects insecure/local API origins and unconfirmed identifiers"
@@ -391,13 +587,53 @@
         "docs/ios-testflight-refresh-20261124/submission.json",
         "docs/ios-testflight-refresh-20261124/store-acceptance.md",
         "docs/ios-testflight-refresh-20261124/store-acceptance.txt",
-        "docs/ios-testflight-refresh-20261124/WHAT-TO-TEST.md"
+        "docs/ios-testflight-refresh-20261124/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261125/README.md",
+        "docs/ios-testflight-refresh-20261125/preflight.json",
+        "docs/ios-testflight-refresh-20261125/preflight-validation.txt",
+        "docs/ios-testflight-refresh-20261125/native-types.txt",
+        "docs/ios-testflight-refresh-20261125/native-export.txt",
+        "docs/ios-testflight-refresh-20261125/source-verification.txt",
+        "docs/ios-testflight-refresh-20261125/artifact-verification.json",
+        "docs/ios-testflight-refresh-20261125/artifact-verification.txt",
+        "docs/ios-testflight-refresh-20261125/icon-verification.json",
+        "docs/ios-testflight-refresh-20261125/icon-verification.txt",
+        "docs/ios-testflight-refresh-20261125/bundle-features.json",
+        "docs/ios-testflight-refresh-20261125/submission.json",
+        "docs/ios-testflight-refresh-20261125/apple-status.json",
+        "docs/ios-testflight-refresh-20261125/store-acceptance.md",
+        "docs/ios-testflight-refresh-20261125/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261125/final-validation.txt",
+        "docs/ios-testflight-refresh-20261125/traceability-validation.txt",
+        "docs/ios-testflight-refresh-20261129/preflight.json",
+        "docs/ios-testflight-refresh-20261129/preflight-tests.txt",
+        "docs/ios-testflight-refresh-20261129/native-types.txt",
+        "docs/ios-testflight-refresh-20261129/native-export.txt",
+        "docs/ios-testflight-refresh-20261129/source-verification.txt",
+        "docs/ios-testflight-refresh-20261129/preflight-validation.txt",
+        "docs/ios-testflight-refresh-20261129/api-status.json",
+        "docs/ios-testflight-refresh-20261129/README.md",
+        "docs/ios-testflight-refresh-20261129/build.json",
+        "docs/ios-testflight-refresh-20261129/source-changes.json",
+        "docs/ios-testflight-refresh-20261129/workspace-preservation.json",
+        "docs/ios-testflight-refresh-20261129/artifact-verification.json",
+        "docs/ios-testflight-refresh-20261129/artifact-verification.txt",
+        "docs/ios-testflight-refresh-20261129/icon-verification.json",
+        "docs/ios-testflight-refresh-20261129/icon-verification.txt",
+        "docs/ios-testflight-refresh-20261129/bundle-features.json",
+        "docs/ios-testflight-refresh-20261129/bundle-features.txt",
+        "docs/ios-testflight-refresh-20261129/submission.json",
+        "docs/ios-testflight-refresh-20261129/apple-status.json",
+        "docs/ios-testflight-refresh-20261129/store-acceptance.md",
+        "docs/ios-testflight-refresh-20261129/WHAT-TO-TEST.md",
+        "docs/ios-testflight-refresh-20261129/final-validation.txt",
+        "docs/ios-testflight-refresh-20261129/traceability-validation.txt"
       ],
       "acceptanceGate": "STORE23-G06",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Actual source/artifact hashes, API readback, existing group membership, saved test notes and explicit installed/production boundaries recorded. No Android/public rollout or original acceptance hold removed.",
-      "testResult": "PASS \u2014 Actual source/artifact hashes, API readback, existing group membership, saved test notes and explicit installed/production boundaries recorded. No Android/public rollout or original acceptance hold removed.",
-      "outstandingWork": "None for bounded iOS internal distribution. Installed-device/launcher/provider/lifecycle/physical/accessibility and full production acceptance remain in existing matrices.",
+      "reason": "Current197-file source manifest, exact signed artifact, build/submission/Apple IDs, tester-group readback, saved notes and dated acceptance limits retained. Six stable distribution requirements/gates verified without closing wider physical/offline/provider/production holds.",
+      "testResult": "PASS",
+      "outstandingWork": "None for bounded internal distribution; installed physical camera, scale, GPS/background/offline and wider provider/production acceptance remain in original matrices.",
       "previousVerifiedBuild2": {
         "status": "VERIFIED_COMPLETE",
         "reason": "PASS \u2014 immutable source/artifact hashes, signing/version/API readback, actual store processing/testing status and explicit acceptance limits recorded. Prior production NO-GO and all unrelated holds preserved."
@@ -405,6 +641,14 @@
       "previousVerifiedIosBuild3": {
         "status": "VERIFIED_COMPLETE",
         "reason": "PASS \u2014 exact iOS 0.1.0 (3) submission finished, Apple processed/compliance cleared, What to Test Saved and existing two-tester internal group shows Testing; no Android change or broader acceptance inferred."
+      },
+      "previousVerifiedIosBuild4": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Actual source/artifact hashes, API readback, existing group membership, saved test notes and explicit installed/production boundaries recorded. No Android/public rollout or original acceptance hold removed."
+      },
+      "previousVerifiedIosBuild5": {
+        "status": "VERIFIED_COMPLETE",
+        "reason": "Current source/artifact hashes, exact EAS/Apple IDs, tester-group readback and notes recorded in dated report and manual. All six stable requirements/gates and historical evidence retained; no Android/public rollout or original acceptance hold removed."
       }
     }
   ],
@@ -413,7 +657,7 @@
       "id": "STORE23-G01",
       "description": "Verify source, approved API and build configuration",
       "status": "PASS",
-      "reason": "Current native/shared source manifest matches packaging a2ef477; approved API/project/identity and 11 preflight checks plus native types pass. Application CI 1,273 web and 3 native dependency checks passed."
+      "reason": "197 inspected upload hashes,30 release/security/component checks, native types/export and source guards pass after explicit asset peer/constants deduplication and invalid config-field repair. Doctor18/20 retains two SDK/static-analysis diagnostics in denominator. Cryptography unchanged under reviewed dependency delta."
     },
     {
       "id": "STORE23-G02",
@@ -425,7 +669,7 @@
       "id": "STORE23-G03",
       "description": "Produce a signed device iOS archive for TestFlight",
       "status": "PASS",
-      "reason": "Exact signed iOS 0.1.0 (4) archive passes eight signing/team/bundle/device/API/orientation/scheme/architecture checks; packaged iPhone/iPad icons match approved artwork."
+      "reason": "Exact signed iOS0.1.0(7), frozen sourcee432f7f, passed all8 signature/team/device/API/orientation checks, approved packaged icon comparison and seven workflow feature markers plus consented camera/photo permissions. Simulator QA adapter absent."
     },
     {
       "id": "STORE23-G04",
@@ -437,13 +681,13 @@
       "id": "STORE23-G05",
       "description": "Upload iOS build and verify TestFlight processing",
       "status": "PASS",
-      "reason": "Exact EAS submission finished; Apple build4 VALID / IN_BETA_TESTING in the same internal group with unchanged two tester IDs and saved notes. Prior approved encryption classification retained after unchanged-source comparison."
+      "reason": "Exact build7 EAS submission FINISHED; authenticated Apple VALID/IN_BETA_TESTING, same existing internal group and two tester IDs, saved/read-back notes. Prior approved encryption retained after focused crypto/dependency review."
     },
     {
       "id": "STORE23-G06",
       "description": "Record artifact and hosted testing evidence while preserving original release holds",
       "status": "PASS",
-      "reason": "Actual source/artifact hashes, API readback, existing group membership, saved test notes and explicit installed/production boundaries recorded. No Android/public rollout or original acceptance hold removed."
+      "reason": "Current197-file source manifest, exact signed artifact, build/submission/Apple IDs, tester-group readback, saved notes and dated acceptance limits retained. Six stable distribution requirements/gates verified without closing wider physical/offline/provider/production holds."
     }
   ],
   "coverage": {
@@ -494,6 +738,26 @@
     {
       "date": "2026-11-24",
       "change": "Completed latest-source iOS-only build4: 11 preflight checks/native types, eight signed IPA checks, packaged icon comparison and three authenticated store acceptance checks pass. Apple VALID/IN_BETA_TESTING, exact existing group and same two tester IDs; notes saved. Browser session expired; existing EAS-resolved Apple API credentials completed bounded actions without new login/key/access grant. Android/build3 history and all original production/native/physical/provider/import/retain-all holds retained. Six stable requirements/gates pass, zero exclusions."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "25 November: user authorised a new iOS-only latest-source build and TestFlight upload, including current uncommitted ordering/driver changes. Preserve Android and earlier iOS evidence, existing internal tester access and commercial production NO-GO. R01/R03/R05/R06 reopened; all six IDs/gates retained."
+    },
+    {
+      "date": "2026-11-25",
+      "change": "Completed iOS-only build5 from exact frozen current source including uncommitted changes. Ten release/dependency checks/native types/iOS export/source checks, eight signed IPA checks, packaged icons and authenticated Apple checks pass. Exact build VALID/IN_BETA_TESTING in unchanged two-tester group; notes saved. Six stable distribution requirements/gates pass; Android/build2/3/4 history and original NO-GO/physical/provider/import/retain-all holds preserved."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "29 November: user authorised new iOS-only signed build/TestFlight upload containing all current daily-scale, assignment, photo/sync and sign-out/map/ordering fixes; preserve existing app/API/internal testers, Android history and all unrelated production holds. Reopened the same four iOS requirements/gates; retain all six stable IDs."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Build6 finished but was not submitted after cloud diagnostics. Existing asset58.0.21 declared directly, constants unified58.0.16 and invalid config field removed; local-only network safeguards retained.30 checks pass, doctor18/20 with two retained diagnostics; cryptographic implementation/dependencies unchanged."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Completed corrected iOS-only build7, exact197-file manifest/sourcee432f7f.30tests/types/export,8signed IPA checks, packaged icon/feature/permission and authenticated Apple acceptance pass. Same2 internal testers and saved notes. Build6 held/not submitted; Doctor18/20 keeps both diagnostics counted. Six stable distribution requirements/gates pass,0excluded; historical Android/iOS/production/native/provider/import/retain-all holds retained."
     }
   ],
   "iosRefresh20261123": {
@@ -521,5 +785,57 @@
     "internalTesters": 2,
     "testNotes": "Saved"
   },
-  "lastUpdated": "2026-11-24"
+  "lastUpdated": "2026-11-29",
+  "iosRefresh20261125": {
+    "status": "TESTFLIGHT_INTERNAL_TESTING",
+    "androidChanged": false,
+    "evidence": "docs/ios-testflight-refresh-20261125/preflight.json",
+    "buildId": "d607c741-82dc-4da1-9683-0c3388b9ded6",
+    "buildNumber": "5",
+    "packagingCommit": "82857386ea7fcee529814818c9f01e4c97f6ded6",
+    "applicationSourceManifestSha256": "f7914eca44383c8782a195d9d3b01e97fb7b3a6d7ec5bab6e4d0f5b978b36918",
+    "submissionId": "1b8682cb-6c6f-40e9-81e4-96b39900dc6f",
+    "appleBuildId": "9b544835-6cc7-4474-b73e-29760f4d4bbc",
+    "internalTesters": 2,
+    "testNotes": "Saved"
+  },
+  "distributionCoverage": {
+    "implementation": {
+      "mapped": 6,
+      "applicable": 6
+    },
+    "verification": {
+      "verified": 6,
+      "applicable": 6
+    },
+    "critical": {
+      "verified": 0,
+      "applicable": 0,
+      "reason": "This bounded distribution matrix uses P1 requirements; critical application/security acceptance remains in original matrices."
+    },
+    "routes": {
+      "verified": 2,
+      "applicable": 2,
+      "scope": "Historical Android2 internal release retained; new iOS7 internally testing. Device/production acceptance remains separately tracked."
+    },
+    "gates": {
+      "passed": 6,
+      "applicable": 6
+    },
+    "excluded": 0
+  },
+  "iosRefresh20261129": {
+    "status": "TESTFLIGHT_INTERNAL_TESTING",
+    "androidChanged": false,
+    "evidence": "docs/ios-testflight-refresh-20261129/preflight.json",
+    "buildId": "c37164f0-7dd0-4975-81fc-29026f637504",
+    "buildNumber": "7",
+    "packagingCommit": "e432f7fc308d0eecec5fc003f6dd3d029ec8cf92",
+    "supersededBuildNumber": "6",
+    "submissionId": "83be4051-2199-49a9-9ebc-8a7492643708",
+    "appleBuildId": "e0ce15e3-25f9-41f8-b0bf-f06612140643",
+    "internalTesters": 2,
+    "testNotes": "Saved",
+    "applicationSourceManifestSha256": "bd86d031e62aa8157e0c9e7c9c644c09fa0303e55b916b7973c618aa0c124cff"
+  }
 }

@@ -1,3 +1,4 @@
+import {refundMethodNotice,refundMethodConsent} from "../../packages/business-rules/src/refund-method";
 import { selectedRefundLines } from "../../packages/business-rules/src/native-order-authority";
 import { friendlyMessage } from "../../packages/business-rules/src/friendly-message";
 import { EasyGasLoader } from "./EasyGasLoader";
@@ -197,7 +198,7 @@ export function NativeEasyRewards({
             <Copy>
               {data.policy
                 ? `Approved policy version ${data.policy.version}. Eligible categories: ${data.policy.eligibleCategories.join(", ")}.`
-                : "No EasyRewards policy has been independently approved."}
+                : "No EasyRewards policy has been approved."}
             </Copy>
             <Copy>
               No active expiry or tiers. Pending awards appear in your balance
@@ -528,8 +529,7 @@ export function NativePartialRefund({
     <View style={[card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <Text accessibilityRole="header">Refund selected quantities</Text>
       <Text>
-        If approved, refund is purchase credit. This does not record a physical
-        cylinder return.
+        {refundMethodNotice} This does not record a physical cylinder return.
       </Text>
       {loading && <EasyGasLoader label="Loading refundable quantities" />}
       {!loading && error && lines.length === 0 && (
@@ -589,8 +589,7 @@ export function NativePartialRefund({
         }}
       >
         <Text>
-          {accepted ? "✓ " : ""}I agree to receive an approved refund as
-          purchase credit
+          {accepted ? "✓ " : ""}{refundMethodConsent}
         </Text>
       </Pressable>
       {Object.values(quantities).some((value) => value.trim() !== "") &&
@@ -629,7 +628,7 @@ export function NativePartialRefund({
         <Text>
           {busy
             ? "Submitting refund request…"
-            : "Request selected refund as purchase credit"}
+            : "Request selected refund"}
         </Text>
       </Pressable>
       {error && lines.length > 0 && (

@@ -79,7 +79,35 @@
       "negativeTests": [
         "encrypted PostgreSQL backup restores to an isolated empty target and rejects overwrite, tampering and wrong keys"
       ],
-      "acceptanceGate": "PR-G01"
+      "acceptanceGate": "PR-G01",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-06"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "scripts/worker.ts",
+            "apps/web/lib/postgres-backup.ts",
+            "scripts/postgres-backup.ts",
+            "database/migrations/087_payment_recovery.sql",
+            "apps/web/lib/release-checks.ts"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/operational-recovery-tests.txt",
+            "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+            "docs/completion-local-20261202/evidence/restore-comparison.json"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "No remaining work for the bounded disposable-local rehearsal. Actual off-site/PITR/retention/RPO-RTO/grants/host supervision/alerts and commercial restore drill remain E2E-09/PR gates."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        }
+      ]
     },
     {
       "id": "PR-R03",
@@ -143,7 +171,35 @@
       "negativeTests": [
         "encrypted PostgreSQL backup restores to an isolated empty target and rejects overwrite, tampering and wrong keys"
       ],
-      "acceptanceGate": "PR-G01"
+      "acceptanceGate": "PR-G01",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-06"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "scripts/worker.ts",
+            "apps/web/lib/postgres-backup.ts",
+            "scripts/postgres-backup.ts",
+            "database/migrations/087_payment_recovery.sql",
+            "apps/web/lib/release-checks.ts"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/operational-recovery-tests.txt",
+            "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+            "docs/completion-local-20261202/evidence/restore-comparison.json"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "No remaining work for the bounded disposable-local rehearsal. Actual off-site/PITR/retention/RPO-RTO/grants/host supervision/alerts and commercial restore drill remain E2E-09/PR gates."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        }
+      ]
     },
     {
       "id": "PR-R05",
@@ -247,7 +303,35 @@
       "negativeTests": [
         "encrypted PostgreSQL backup restores to an isolated empty target and rejects overwrite, tampering and wrong keys"
       ],
-      "acceptanceGate": "PR-G01"
+      "acceptanceGate": "PR-G01",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-06"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "scripts/worker.ts",
+            "apps/web/lib/postgres-backup.ts",
+            "scripts/postgres-backup.ts",
+            "database/migrations/087_payment_recovery.sql",
+            "apps/web/lib/release-checks.ts"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/operational-recovery-tests.txt",
+            "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+            "docs/completion-local-20261202/evidence/restore-comparison.json"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "No remaining work for the bounded disposable-local rehearsal. Actual off-site/PITR/retention/RPO-RTO/grants/host supervision/alerts and commercial restore drill remain E2E-09/PR gates."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        }
+      ]
     },
     {
       "id": "PR-R08",
@@ -298,7 +382,75 @@
       "negativeTests": [
         "release configuration fails closed for missing origin, insecure TLS, QA builds and unreviewed revisions"
       ],
-      "acceptanceGate": "PR-G03"
+      "acceptanceGate": "PR-G03",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-05"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "packages/business-rules/src/refund-method.ts",
+            "apps/mobile/CustomerOrderRefunds.tsx",
+            "apps/mobile/EasyRewards.tsx",
+            "apps/mobile/Services.tsx",
+            "apps/mobile/OrderVisit.tsx",
+            "apps/mobile/field-queue.ts",
+            "apps/mobile/driver-location.ts"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/native-source-regressions.txt",
+            "docs/completion-local-20261202/evidence/native-source-typecheck.txt",
+            "docs/completion-local-20261202/evidence/native-scope-final.txt"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "Approved offline access/cache-retention and draft-disposition policy, full native offline job snapshot/read/review UX and complete recovery/lifecycle/physical phone/background/process-death/storage/camera acceptance. New iOS/Android builds remain explicitly deferred; source types are not installed-app acceptance."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        },
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
     },
     {
       "id": "PR-R09",
@@ -334,7 +486,42 @@
       "negativeTests": [
         "release configuration fails closed for missing origin, insecure TLS, QA builds and unreviewed revisions"
       ],
-      "acceptanceGate": "PR-G02"
+      "acceptanceGate": "PR-G02",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-06",
+            "LOCAL02-08"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "scripts/worker.ts",
+            "apps/web/lib/postgres-backup.ts",
+            "scripts/postgres-backup.ts",
+            "database/migrations/087_payment_recovery.sql",
+            "apps/web/lib/release-checks.ts",
+            "docs/completion-local-20261202/README.md",
+            "docs/traceability/production-end-to-end-rtm.json",
+            "docs/traceability/paystack-rtm.json",
+            "docs/traceability/production-release-rtm.json"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/operational-recovery-tests.txt",
+            "docs/completion-local-20261202/evidence/postgres-recovery-final.txt",
+            "docs/completion-local-20261202/evidence/restore-comparison.json",
+            "docs/completion-local-20261202/evidence/refund-pagination-final.txt"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "No remaining work for the bounded disposable-local rehearsal. Actual off-site/PITR/retention/RPO-RTO/grants/host supervision/alerts and commercial restore drill remain E2E-09/PR gates.",
+            "Authorize/provision commercial host and trusted providers, approve policies/operating data, perform independent safety/finance/security/restore/physical-device acceptance and explicitly authorize release. Historical import remains held; retained-all records preserved."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        }
+      ]
     },
     {
       "id": "PR-R10",
@@ -364,7 +551,71 @@
       "negativeTests": [
         "unapproved example economics and self approval cannot issue or redeem"
       ],
-      "acceptanceGate": "PR-G02"
+      "acceptanceGate": "PR-G02",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-07"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "docs/user-manual/local-completion-20261202.md",
+            "docs/completion-local-20261202/README.md",
+            "docs/completion-local-20261202/source-changes.json",
+            "scripts/lib/reviewed-local-completion-source.mjs",
+            "scripts/lib/reviewed-authentication-source.mjs"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/native-scope-final.txt"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "No remaining work for this bounded handover. Full customer training/business acceptance, final production-revision CI/release sign-off and earlier feature gates remain open."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        },
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
     },
     {
       "id": "PR-R11",
@@ -440,7 +691,32 @@
       "negativeTests": [
         "unapproved example economics and self approval cannot issue or redeem"
       ],
-      "acceptanceGate": "PR-G04"
+      "acceptanceGate": "PR-G04",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-08"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "docs/completion-local-20261202/README.md",
+            "docs/traceability/production-end-to-end-rtm.json",
+            "docs/traceability/paystack-rtm.json",
+            "docs/traceability/production-release-rtm.json"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/refund-pagination-final.txt"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "Authorize/provision commercial host and trusted providers, approve policies/operating data, perform independent safety/finance/security/restore/physical-device acceptance and explicitly authorize release. Historical import remains held; retained-all records preserved."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        }
+      ]
     },
     {
       "id": "PR-R13",
@@ -471,7 +747,32 @@
       "negativeTests": [
         "release configuration fails closed for missing origin, insecure TLS, QA builds and unreviewed revisions"
       ],
-      "acceptanceGate": "PR-G04"
+      "acceptanceGate": "PR-G04",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-08"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "docs/completion-local-20261202/README.md",
+            "docs/traceability/production-end-to-end-rtm.json",
+            "docs/traceability/paystack-rtm.json",
+            "docs/traceability/production-release-rtm.json"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/refund-pagination-final.txt"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "Authorize/provision commercial host and trusted providers, approve policies/operating data, perform independent safety/finance/security/restore/physical-device acceptance and explicitly authorize release. Historical import remains held; retained-all records preserved."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        }
+      ]
     },
     {
       "id": "PR-R14",
@@ -500,7 +801,82 @@
       "negativeTests": [
         "release configuration fails closed for missing origin, insecure TLS, QA builds and unreviewed revisions"
       ],
-      "acceptanceGate": "PR-G04"
+      "acceptanceGate": "PR-G04",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-05",
+            "LOCAL02-08"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "packages/business-rules/src/refund-method.ts",
+            "apps/mobile/CustomerOrderRefunds.tsx",
+            "apps/mobile/EasyRewards.tsx",
+            "apps/mobile/Services.tsx",
+            "apps/mobile/OrderVisit.tsx",
+            "apps/mobile/field-queue.ts",
+            "apps/mobile/driver-location.ts",
+            "docs/completion-local-20261202/README.md",
+            "docs/traceability/production-end-to-end-rtm.json",
+            "docs/traceability/paystack-rtm.json",
+            "docs/traceability/production-release-rtm.json"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/native-source-regressions.txt",
+            "docs/completion-local-20261202/evidence/native-source-typecheck.txt",
+            "docs/completion-local-20261202/evidence/native-scope-final.txt",
+            "docs/completion-local-20261202/evidence/refund-pagination-final.txt"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "Approved offline access/cache-retention and draft-disposition policy, full native offline job snapshot/read/review UX and complete recovery/lifecycle/physical phone/background/process-death/storage/camera acceptance. New iOS/Android builds remain explicitly deferred; source types are not installed-app acceptance.",
+            "Authorize/provision commercial host and trusted providers, approve policies/operating data, perform independent safety/finance/security/restore/physical-device acceptance and explicitly authorize release. Historical import remains held; retained-all records preserved."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        },
+        {
+          "phase": "offline-local-20261202",
+          "date": "2026-12-02",
+          "matrix": "docs/traceability/offline-local-20261202-rtm.json",
+          "requirementIds": [
+            "OFF02-01",
+            "OFF02-02",
+            "OFF02-03",
+            "OFF02-04",
+            "OFF02-05",
+            "OFF02-06"
+          ],
+          "implementationFiles": [
+            "packages/business-rules/src/field-offline.ts",
+            "apps/mobile/field-offline-store.ts",
+            "apps/mobile/field-offline-native.ts",
+            "apps/web/lib/service.ts",
+            "apps/web/lib/technician-mobile.ts",
+            "apps/mobile/App.tsx",
+            "apps/mobile/FieldOffline.tsx",
+            "apps/mobile/DriverWorkspace.tsx",
+            "apps/mobile/TechnicianWorkspace.tsx",
+            "apps/mobile/field-queue.ts",
+            "packages/business-rules/src/technician-recovery.ts",
+            "apps/web/lib/payments/reporting.ts",
+            "apps/web/lib/scheduling.ts",
+            "tests/local-final-acceptance.test.ts",
+            "docs/user-manual/offline-field-notes.md",
+            "docs/offline-local-20261202/README.md"
+          ],
+          "evidence": [
+            "docs/offline-local-20261202/evidence/focused-final.txt",
+            "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+          ],
+          "development": "Native offline read/cache/review/recovery source UX and additional local finance/campaign lifecycle checks now implemented/tested. Original full scope/status/gates retained.",
+          "remaining": "Actual provider/financial-policy/hosting/business/physical-device/release acceptance; no new native app build.",
+          "executionEvidence": "docs/offline-local-20261202/evidence/final-acceptance.json"
+        }
+      ]
     }
   ],
   "gates": [
@@ -545,6 +921,16 @@
     {
       "date": "2026-11-23",
       "change": "STORE23-R01\u201306 accepted for signed demo beta distribution: Google Active and Apple Testing with owner-approved compliance and AfriMarket tester membership. PR-R08 remains PARTIAL for physical/lifecycle/full production acceptance."
+    },
+    {
+      "phase": "completion-local-20261202",
+      "date": "2026-12-02",
+      "change": "Local-first recovery/finance/messaging continuation mapped in row.continuations and LOCAL02 matrix. All original requirement/scenario/gate denominators, statuses and historical evidence remain; no new native build, hosted rollout/live activation/import/erasure or production GO."
+    },
+    {
+      "phase": "offline-local-20261202",
+      "date": "2026-12-02",
+      "change": "Explicit user authorization implemented local native offline read/cache/review UX without app builds and extended local finance/campaign acceptance. Supersedes source-UX engineering gap only; all prior IDs/scenarios/statuses/gates and NO-GO/import/retain-all holds remain."
     }
   ]
 }

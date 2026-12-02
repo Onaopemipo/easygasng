@@ -9458,14 +9458,8 @@ body label > input[type="checkbox"] {
 }
 .sc-footer .button, .sc-account-search .button { margin-top: 0; }
 
-/* Keep the always-visible demo notice clear of the settings actions. */
-body:has(.client-demo-notice) .settings-change-dialog { --sc-demo-space: 64px; padding-bottom: 84px; }
-@media (max-width: 600px) {
- body:has(.client-demo-notice) .settings-change-dialog { --sc-demo-space: 96px; padding-bottom: 108px; }
-}
-@media (max-width: 360px) {
- body:has(.client-demo-notice) .settings-change-dialog { --sc-demo-space: 112px; padding-bottom: 124px; }
-}
+
+
 
 
 /* Payment policy: human units, compact sections and optional advanced rules. */
@@ -9747,13 +9741,8 @@ body:has(.client-demo-notice) .settings-change-dialog { --sc-demo-space: 64px; p
   .dispatch-centre .dc-workspace-tabs button { flex: 0 0 auto; }
   .delivery-operation-tabs { display: grid; grid-template-columns: 1fr 1fr; }
 }
-body:has(.client-demo-notice) .fleet-dialog { align-items: flex-start; padding-top: 16px; padding-bottom: 80px; }
-body:has(.client-demo-notice) .fleet-dialog .modal { max-height: calc(100dvh - 104px); }
 .fleet-dialog .product-form > label[data-field-type="checkbox"] { min-height: 44px; align-content: center; }
-@media (max-width: 700px) {
-  body:has(.client-demo-notice) .fleet-dialog { padding-bottom: 120px; }
-  body:has(.client-demo-notice) .fleet-dialog .modal { max-height: calc(100dvh - 152px); }
-}
+
 /* Keep wide record tables inside their own scroller at narrow breakpoints. */
 .workspace-shell:has(.fleet-workspace) .admin-main { overflow-x: clip; }
 

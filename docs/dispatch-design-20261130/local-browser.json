@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "DSP30-BROWSER-PAGE",
+      "status": "PASS",
+      "detail": "Next page shows 6–10 of 11 orders with at most five rows."
+    },
+    {
+      "id": "DSP30-BROWSER-SEARCH",
+      "status": "PASS",
+      "detail": "Public order reference narrows the queue to one row and resets pagination."
+    },
+    {
+      "id": "DSP30-BROWSER-DETAILS",
+      "status": "PASS",
+      "detail": "Order reference opens the correct centered record modal with Overview/Items/Payment/History; no legacy load form."
+    },
+    {
+      "id": "DSP30-BROWSER-ASSIGN",
+      "status": "PASS",
+      "detail": "Explicit office assignment from the compact queue reserved 6kg once and updated available gas from 102kg to 96kg."
+    },
+    {
+      "id": "DSP30-BROWSER-ADD",
+      "status": "PASS",
+      "detail": "Wrong password kept 2kg in the modal and cleared password; retry saved exactly one synthetic addition and raised gas to 102kg."
+    },
+    {
+      "id": "DSP30-BROWSER-BREAKDOWN",
+      "status": "PASS",
+      "detail": "Gas breakdown is a focused modal with opening, added, supplied, expected, reserved and available weights."
+    },
+    {
+      "id": "DSP30-BROWSER-DISCARD",
+      "status": "PASS",
+      "detail": "Cancel asks before discarding changes; Keep editing retained 3kg, Discard closed without saving."
+    },
+    {
+      "id": "DSP30-BROWSER-CLOSE",
+      "status": "PASS",
+      "detail": "Closing modal recorded 102kg remaining with zero difference and carried forward the unfilled assigned order; Today showed the closed-day summary."
+    },
+    {
+      "id": "DSP30-BROWSER-START",
+      "status": "PASS",
+      "detail": "Start day modal preselected the sole driver and vehicle, saved 102kg and odometer 10.1, then returned to the active daily overview."
+    },
+    {
+      "id": "DSP30-BROWSER-FLEET",
+      "status": "PASS",
+      "detail": "Fleet/history is a separate view with existing paged trips; Today queue is absent."
+    },
+    {
+      "id": "DSP30-BROWSER-SETUP",
+      "status": "PASS",
+      "detail": "Branch setup opens separately; existing trip and vehicle actions remain available without extending Today."
+    },
+    {
+      "id": "DSP30-BROWSER-TRACKING",
+      "status": "PASS",
+      "detail": "Tracking opens its existing filtered/paginated order overview and delivery map separately from Today."
+    },
+    {
+      "id": "DSP30-BROWSER-MOBILE",
+      "status": "PASS",
+      "detail": "390px view has no page overflow or inline forms; queue stays at five rows and centered Add gas dialog remains within viewport.",
+      "metrics": {
+        "page": {
+          "formsOnPage": 0,
+          "pageWidth": 390,
+          "queueRows": 5,
+          "viewport": 390
+        },
+        "modal": {
+          "height": 510.28125,
+          "viewportHeight": 844,
+          "viewportWidth": 390,
+          "width": 366,
+          "x": 12,
+          "y": 166.859375
+        }
+      }
+    }
+  ],
+  "environment": "Disposable loopback fixture only; no hosted business data changed",
+  "screenshots": [
+    "local-today.jpg",
+    "local-mobile.jpg",
+    "local-mobile-modal.jpg"
+  ]
+}

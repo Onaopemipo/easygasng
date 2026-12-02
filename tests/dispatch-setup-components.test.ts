@@ -21,18 +21,18 @@ const { Setup, Checklist, Choices } = createRequire(import.meta.url)(path.join(t
 const data = { branches: [{ id: "lagos", name: "Synthetic Lagos", active: true }], branch: { id: "lagos", name: "Synthetic Lagos", active: true }, checkedAt: "2026-11-24T01:00:00Z", canRegisterVehicle: true, canReviewDrivers: true, canReviewRelease: true, counts: { drivers: 2, availableDrivers: 1, driversOnTrips: 0, vehicles: 0, approvedVehicles: 0 }, checks: { branchActive: true, driversAvailable: true, vehiclesApproved: false, activeTrips: false, deliveryEnabled: false, deliveryCapacity: false, deliveryWindows: false, coverageConfigured: false, assignmentEnabled: false } };
 const text = (tree: any) => JSON.stringify(tree.toJSON());
 
-test("DS-ACTIONS: actual checklist shows missing prerequisites, scoped links, owner-only registration and direct fleet action", async () => {
+test("DS-ACTIONS: actual checklist shows missing prerequisites, scoped links, registration permissions and direct fleet action", async () => {
   let tree: any, fleet = 0;
   try {
     await act(async () => { tree = create(React.createElement(Checklist, { data, loading: false, error: "", onRefresh() {}, onBranch() {}, onFleet() { fleet++; } })); });
     assert.match(text(tree), /2\/4 setup steps ready/);
     assert.match(text(tree), /Home → Start trip/); assert.match(text(tree), /Setup cannot enable it/);
     assert.ok(tree.root.findAllByType("a").some((a: any) => a.props.href === "/admin/settings?scope=lagos&category=Delivery%20%26%20Dispatch"));
-    const register = tree.root.findAllByType("button").find((b: any) => b.children.join("") === "Register / review vehicles");
+    const register = tree.root.findAllByType("button").find((b: any) => b.children.some((child: any) => child === "Register / review vehicles"));
     await act(async () => register.props.onClick()); assert.equal(fleet, 1);
     await act(async () => tree.update(React.createElement(Checklist, { data: { ...data, canRegisterVehicle: false, canReviewDrivers: false, canReviewRelease: false }, loading: false, error: "", onRefresh() {}, onBranch() {}, onFleet() {} })));
     assert.doesNotMatch(text(tree), /Register \/ review vehicles|Manage drivers & availability|operational release controls/);
-    assert.match(text(tree), /Only the business owner can register a vehicle/);
+    assert.match(text(tree), /Ask an Admin or a user with Manage vehicles permission/);
   } finally { if (tree) await act(async () => tree.unmount()); }
 });
 

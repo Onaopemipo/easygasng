@@ -1,0 +1,343 @@
+{
+  "phase": "Reward customer selection — 27 November 2026",
+  "requirements": [
+    {
+      "id": "RSEL-01",
+      "requirement": "Search active customers by name or public customer ID and explicitly select the intended account",
+      "priority": "P0",
+      "critical": true,
+      "scope": "Rewards customer selection and initial branch assignment only; existing branch transfers excluded",
+      "uiReference": "User request 27 November 2026",
+      "route": [
+        "/admin/settings",
+        "/api/rewards.customers"
+      ],
+      "acceptanceGate": "RSEL-G01",
+      "implementationFiles": [
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/setting-summary.tsx",
+        "apps/web/components/rewards-customer-fields.tsx",
+        "apps/web/lib/rewards-adjustment.ts",
+        "apps/web/lib/rewards-schema.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/governance.ts",
+        "apps/web/lib/approval-workflow.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "packages/business-rules/src/staff-privileges.ts"
+      ],
+      "dataSource": "users, branches, settings, change_requests, reward_entries, reward_entry_details, audit_events",
+      "securityControl": "Existing approval policy and branch authority retained; no live customer points or branch mutation for testing",
+      "testFiles": [
+        "tests/reward-customer-selection.test.ts",
+        "tests/reward-customer-selection-ui.test.ts",
+        "tests/reward-customer-selection-evidence.test.ts"
+      ],
+      "evidence": [
+        "docs/reward-customer-selection/evidence/backend-tests.txt",
+        "docs/reward-customer-selection/evidence/ui-tests.txt",
+        "docs/reward-customer-selection/evidence/regression.txt",
+        "docs/reward-customer-selection/evidence/web-types.txt",
+        "docs/reward-customer-selection/evidence/web-build.txt",
+        "docs/reward-customer-selection/evidence/candidate-hosted.json",
+        "docs/reward-customer-selection/evidence/stable-hosted.json",
+        "docs/reward-customer-selection/evidence/release-source.json",
+        "docs/reward-customer-selection/evidence/browser-result.json",
+        "docs/reward-customer-selection/evidence/visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Name and public ID search, duplicate-name disambiguation, explicit selection and readable review pass in real components and the published browser using GY. Server minimal-field role/branch filters and malformed/literal search cases pass.",
+      "outstandingWork": "No outstanding bounded software/demo work. Prior production NO-GO/provider/physical/native/import/retain-all gates remain in their original matrices.",
+      "negativeTests": [
+        "RSEL-SEARCH",
+        "RSEL-DENIAL",
+        "RSEL-STALE",
+        "RSEL-ROLLBACK"
+      ],
+      "testResult": "PASS: 57/57 focused regressions; 5 backend + 2 component cases included; types/build; 4 candidate + 4 stable hosted groups; 6 browser checks. Final matrix/release assertions execute separately.",
+      "testIds": [
+        "RSEL-SEARCH",
+        "RSEL-DENIAL",
+        "RSEL-STALE",
+        "RSEL-ROLLBACK"
+      ],
+      "negativeTestDescriptions": [
+        "inactive/staff accounts excluded",
+        "manager/driver/customer roles denied",
+        "Finance cannot enumerate branchless/other-branch customers",
+        "literal wildcard/injection query cannot widen results"
+      ]
+    },
+    {
+      "id": "RSEL-02",
+      "requirement": "Choose an active branch in the same adjustment flow; assign an unassigned customer atomically with approved points",
+      "priority": "P0",
+      "critical": true,
+      "scope": "Rewards customer selection and initial branch assignment only; existing branch transfers excluded",
+      "uiReference": "User request 27 November 2026",
+      "route": [
+        "/admin/settings",
+        "/api/rewards.customers"
+      ],
+      "acceptanceGate": "RSEL-G02",
+      "implementationFiles": [
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/setting-summary.tsx",
+        "apps/web/components/rewards-customer-fields.tsx",
+        "apps/web/lib/rewards-adjustment.ts",
+        "apps/web/lib/rewards-schema.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/governance.ts",
+        "apps/web/lib/approval-workflow.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "packages/business-rules/src/staff-privileges.ts"
+      ],
+      "dataSource": "users, branches, settings, change_requests, reward_entries, reward_entry_details, audit_events",
+      "securityControl": "Existing approval policy and branch authority retained; no live customer points or branch mutation for testing",
+      "testFiles": [
+        "tests/reward-customer-selection.test.ts",
+        "tests/reward-customer-selection-ui.test.ts",
+        "tests/reward-customer-selection-evidence.test.ts"
+      ],
+      "evidence": [
+        "docs/reward-customer-selection/evidence/backend-tests.txt",
+        "docs/reward-customer-selection/evidence/ui-tests.txt",
+        "docs/reward-customer-selection/evidence/regression.txt",
+        "docs/reward-customer-selection/evidence/web-types.txt",
+        "docs/reward-customer-selection/evidence/web-build.txt",
+        "docs/reward-customer-selection/evidence/candidate-hosted.json",
+        "docs/reward-customer-selection/evidence/stable-hosted.json",
+        "docs/reward-customer-selection/evidence/release-source.json",
+        "docs/reward-customer-selection/evidence/browser-result.json",
+        "docs/reward-customer-selection/evidence/visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Owner initial branch choice and points credit apply atomically only after independent approvals; isolated synthetic draft/edit/submit/approve/credit and legacy existing-branch correction pass. Existing branch transfer, stale identity and ledger-failure rollback are tested negatively. GY remains unchanged during hosted review.",
+      "outstandingWork": "No outstanding bounded software/demo work. Prior production NO-GO/provider/physical/native/import/retain-all gates remain in their original matrices.",
+      "negativeTests": [
+        "RSEL-SEARCH",
+        "RSEL-DENIAL",
+        "RSEL-STALE",
+        "RSEL-ROLLBACK"
+      ],
+      "testResult": "PASS: 57/57 focused regressions; 5 backend + 2 component cases included; types/build; 4 candidate + 4 stable hosted groups; 6 browser checks. Final matrix/release assertions execute separately.",
+      "testIds": [
+        "RSEL-SEARCH",
+        "RSEL-DENIAL",
+        "RSEL-STALE",
+        "RSEL-ROLLBACK"
+      ],
+      "negativeTestDescriptions": [
+        "existing branch cannot be overwritten here",
+        "initial assignment requires Owner and matching branch",
+        "stale identity fails activation",
+        "ledger failure rolls back branch assignment"
+      ]
+    },
+    {
+      "id": "RSEL-03",
+      "requirement": "Preserve governed approvals, role/branch scoping, concurrency and exactly-once ledger controls",
+      "priority": "P0",
+      "critical": true,
+      "scope": "Rewards customer selection and initial branch assignment only; existing branch transfers excluded",
+      "uiReference": "User request 27 November 2026",
+      "route": [
+        "/admin/settings",
+        "/api/rewards.customers"
+      ],
+      "acceptanceGate": "RSEL-G03",
+      "implementationFiles": [
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/setting-summary.tsx",
+        "apps/web/components/rewards-customer-fields.tsx",
+        "apps/web/lib/rewards-adjustment.ts",
+        "apps/web/lib/rewards-schema.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/governance.ts",
+        "apps/web/lib/approval-workflow.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "packages/business-rules/src/staff-privileges.ts"
+      ],
+      "dataSource": "users, branches, settings, change_requests, reward_entries, reward_entry_details, audit_events",
+      "securityControl": "Existing approval policy and branch authority retained; no live customer points or branch mutation for testing",
+      "testFiles": [
+        "tests/reward-customer-selection.test.ts",
+        "tests/reward-customer-selection-ui.test.ts",
+        "tests/reward-customer-selection-evidence.test.ts"
+      ],
+      "evidence": [
+        "docs/reward-customer-selection/evidence/backend-tests.txt",
+        "docs/reward-customer-selection/evidence/ui-tests.txt",
+        "docs/reward-customer-selection/evidence/regression.txt",
+        "docs/reward-customer-selection/evidence/web-types.txt",
+        "docs/reward-customer-selection/evidence/web-build.txt",
+        "docs/reward-customer-selection/evidence/candidate-hosted.json",
+        "docs/reward-customer-selection/evidence/stable-hosted.json",
+        "docs/reward-customer-selection/evidence/release-source.json",
+        "docs/reward-customer-selection/evidence/browser-result.json",
+        "docs/reward-customer-selection/evidence/visual-review.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Original Owner/Finance independent decisions, verification, protected staff privilege, active identity/branch, row locking and unique immutable adjustment reference are retained. Unauthenticated/unauthorised, public-reference spoof, scope mismatch, stale branch/status, self-approval and replay/rollback checks pass.",
+      "outstandingWork": "No outstanding bounded software/demo work. Prior production NO-GO/provider/physical/native/import/retain-all gates remain in their original matrices.",
+      "negativeTests": [
+        "RSEL-SEARCH",
+        "RSEL-DENIAL",
+        "RSEL-STALE",
+        "RSEL-ROLLBACK"
+      ],
+      "testResult": "PASS: 57/57 focused regressions; 5 backend + 2 component cases included; types/build; 4 candidate + 4 stable hosted groups; 6 browser checks. Final matrix/release assertions execute separately.",
+      "testIds": [
+        "RSEL-SEARCH",
+        "RSEL-DENIAL",
+        "RSEL-STALE",
+        "RSEL-ROLLBACK"
+      ],
+      "negativeTestDescriptions": [
+        "self approval denied",
+        "replay never credits twice",
+        "spoofed public ID and zero points denied",
+        "unauthenticated requests and mutation HTTP method denied"
+      ]
+    },
+    {
+      "id": "RSEL-04",
+      "requirement": "Verify the complete form and backend journey, document the flow and publish the bounded demo change",
+      "priority": "P1",
+      "critical": false,
+      "scope": "Rewards customer selection and initial branch assignment only; existing branch transfers excluded",
+      "uiReference": "User request 27 November 2026",
+      "route": [
+        "/admin/settings",
+        "/api/rewards.customers"
+      ],
+      "acceptanceGate": "RSEL-G04",
+      "implementationFiles": [
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/setting-summary.tsx",
+        "apps/web/components/rewards-customer-fields.tsx",
+        "apps/web/lib/rewards-adjustment.ts",
+        "apps/web/lib/rewards-schema.ts",
+        "apps/web/lib/rewards-customers.ts",
+        "apps/web/lib/governance.ts",
+        "apps/web/lib/approval-workflow.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "scripts/verify-reward-customer-selection-hosted.mjs",
+        "scripts/verify-reward-customer-selection-browser.mjs",
+        "docs/user-manual/customer-reward-points.md",
+        "docs/user-manual/owner-settings-complete.md"
+      ],
+      "dataSource": "users, branches, settings, change_requests, reward_entries, reward_entry_details, audit_events",
+      "securityControl": "Existing approval policy and branch authority retained; no live customer points or branch mutation for testing",
+      "testFiles": [
+        "tests/reward-customer-selection.test.ts",
+        "tests/reward-customer-selection-ui.test.ts",
+        "tests/reward-customer-selection-evidence.test.ts"
+      ],
+      "evidence": [
+        "docs/reward-customer-selection/evidence/backend-tests.txt",
+        "docs/reward-customer-selection/evidence/ui-tests.txt",
+        "docs/reward-customer-selection/evidence/regression.txt",
+        "docs/reward-customer-selection/evidence/web-types.txt",
+        "docs/reward-customer-selection/evidence/web-build.txt",
+        "docs/reward-customer-selection/evidence/candidate-hosted.json",
+        "docs/reward-customer-selection/evidence/stable-hosted.json",
+        "docs/reward-customer-selection/evidence/release-source.json",
+        "docs/reward-customer-selection/evidence/browser-result.json",
+        "docs/reward-customer-selection/evidence/visual-review.json",
+        "docs/reward-customer-selection/evidence/stable-identity.json"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Final 486-file bounded source is published and every remote source SHA matches the archive; 475 baseline files unchanged. Final web types/build, 57 focused regressions, hosted four-group candidate/stable checks and actual desktop/390px review pass. Guide and matrix updated; no mobile binary, schema/env or GY balance/profile mutation.",
+      "outstandingWork": "No outstanding bounded software/demo work. Prior production NO-GO/provider/physical/native/import/retain-all gates remain in their original matrices.",
+      "negativeTests": [],
+      "testResult": "PASS: 57/57 focused regressions; 5 backend + 2 component cases included; types/build; 4 candidate + 4 stable hosted groups; 6 browser checks. Final matrix/release assertions execute separately. PASS: final 2/2 matrix and release assertions.",
+      "testIds": []
+    }
+  ],
+  "gates": [
+    {
+      "id": "RSEL-G01",
+      "status": "PASS",
+      "reason": "Name and public ID search, duplicate-name disambiguation, explicit selection and readable review pass in real components and the published browser using GY. Server minimal-field role/branch filters and malformed/literal search cases pass."
+    },
+    {
+      "id": "RSEL-G02",
+      "status": "PASS",
+      "reason": "Owner initial branch choice and points credit apply atomically only after independent approvals; isolated synthetic draft/edit/submit/approve/credit and legacy existing-branch correction pass. Existing branch transfer, stale identity and ledger-failure rollback are tested negatively. GY remains unchanged during hosted review."
+    },
+    {
+      "id": "RSEL-G03",
+      "status": "PASS",
+      "reason": "Original Owner/Finance independent decisions, verification, protected staff privilege, active identity/branch, row locking and unique immutable adjustment reference are retained. Unauthenticated/unauthorised, public-reference spoof, scope mismatch, stale branch/status, self-approval and replay/rollback checks pass."
+    },
+    {
+      "id": "RSEL-G04",
+      "status": "PASS",
+      "reason": "Final 486-file bounded source is published and every remote source SHA matches the archive; 475 baseline files unchanged. Final web types/build, 57 focused regressions, hosted four-group candidate/stable checks and actual desktop/390px review pass. Guide and matrix updated; no mobile binary, schema/env or GY balance/profile mutation."
+    }
+  ],
+  "productionDecision": "Existing production NO-GO, provider/native/physical/import/retain-all holds remain.",
+  "changeLog": [
+    {
+      "date": "2026-11-27",
+      "change": "Add searchable customer selection and initial branch assignment in the points flow. Preserve established customer branches; branch transfer is not requested."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "Implemented searchable customer identity and governed atomic initial branch assignment. Preserved legacy UUID API requests for existing branch customers. New requests start without previous customer or points values. No initial branch/credit is posted before full approval."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "First hosted iteration passed automated checks; visual review identified stretched points field. Repaired full-width picker and selected card, blank deliberate points entry and explicit nonzero review check; rebuilt and reran final evidence. Previous iteration retained under evidence/iteration-1; existing production and unrelated holds retained."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "Explicit approved successor RADD-01–04: positive Admin additions now use rewards.add with direct confirmation and atomic initial branch/points. Original Finance/reversal/legacy proposal source and evidence retained; original4requirement denominator and prior holds unchanged. See admin-reward-points-rtm.json."
+    },
+    {
+      "date": "2026-11-27",
+      "change": "Approved Lagos default successor LAG-01–04 fills missing branches and allows audited Admin customer branch updates. Historical release evidence remains immutable; current source bytes may resolve only through the verified bounded LAG successor. Reward points, positive Admin direct-add policy and staff/reversal approvals are unchanged."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "implemented": 4,
+    "verified": 4,
+    "unverified": 0,
+    "excluded": 0,
+    "criticalTotal": 3,
+    "criticalVerified": 3,
+    "totalGates": 4,
+    "verifiedGates": 4,
+    "routesMapped": 2,
+    "totalRoutes": 2,
+    "browserRoutesVerified": 1,
+    "apiRoutesVerified": 1,
+    "focusedRegressionCases": 57,
+    "focusedRegressionPassed": 57,
+    "focusedRegressionSkipped": 0
+  },
+  "release": {
+    "deploymentId": "dpl_EVSPwu24SrTF5qKMvV9LudVHANis",
+    "demoUrl": "https://easygas-client-demo.vercel.app",
+    "sourceFiles": 486,
+    "changedExisting": 9,
+    "added": 2,
+    "unchanged": 475
+  },
+  "validationEvidence": "docs/reward-customer-selection/evidence/traceability-tests.txt",
+  "currentAdminAdditionPolicy": "docs/traceability/admin-reward-points-rtm.json",
+  "currentDefaultBranchPolicy": "docs/traceability/lagos-default-rtm.json"
+}

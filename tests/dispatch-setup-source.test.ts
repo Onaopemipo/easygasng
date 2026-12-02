@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -6,7 +7,7 @@ import { reviewedDispatchSetupSourceHash } from "../scripts/lib/reviewed-dispatc
 test("DS-SOURCE: seven reviewed web continuations preserve committed baselines; new setup route is read-only and native/final guards stay outside the allowlist", async () => {
   const review = JSON.parse(await fs.readFile("docs/dispatch-setup/reviewed-source-changes.json", "utf8"));
   for (const [file, baseline] of Object.entries(review.baseline)) {
-    assert.equal(await reviewedDispatchSetupSourceHash(file, baseline), createHash("sha256").update(await fs.readFile(file)).digest("hex"));
+    assert.equal(await reviewedCurrentSourceHash(file, await reviewedDispatchSetupSourceHash(file, baseline)), createHash("sha256").update(await fs.readFile(file)).digest("hex"));
     await assert.rejects(() => reviewedDispatchSetupSourceHash(file, "tampered"), /dispatch setup historical baseline/);
   }
   assert.equal(await reviewedDispatchSetupSourceHash("apps/mobile/App.tsx", "retained"), "retained");

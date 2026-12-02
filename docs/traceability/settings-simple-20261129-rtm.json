@@ -1,0 +1,269 @@
+{
+  "phase": "Outstanding regressions and simple one-vehicle Settings",
+  "date": "2026-11-29",
+  "productionDecision": "Original production NO-GO, retain-all/import and unrelated device/provider holds retained",
+  "requirements": [
+    {
+      "id": "SIMPLE29-01",
+      "requirement": "Investigate and repair all retained failures; preserve meaningful legacy, security, and source-integrity assertions.",
+      "priority": "P1",
+      "scope": "One-vehicle Lagos gas business; original features remain accessible and governed",
+      "uiReference": "User asks to fix outstanding tests and simplify Settings end to end",
+      "route": [
+        "/admin/settings",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical settings/current versions/change_requests/approval_decisions/audit_events; selected authorised branches, delivery_locations and gas_stock; no configuration fabricated.",
+      "securityControl": "Preserve server branch/role/version/verification and audit controls",
+      "implementationFiles": [
+        "apps/web/lib/order-records.ts",
+        "scripts/lib/reviewed-current-source.mjs",
+        "tests/helpers/traceability-evidence.ts"
+      ],
+      "testFiles": [
+        "tests/order-loading-performance.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/reviewed-current-source.test.ts",
+        "tests/bulk-lpg-postgres.test.ts"
+      ],
+      "evidence": [
+        "docs/settings-simple-20261129/final-source-controls.txt",
+        "docs/settings-simple-20261129/matrix-recheck.txt",
+        "docs/settings-simple-20261129/regression-register.json",
+        "docs/settings-simple-20261129/full-suite-final.txt"
+      ],
+      "testIds": [
+        "SIMPLE29-SOURCE",
+        "RTM-01–07"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "SIMPLE29-01-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "All38 inherited failures reconciled to passing executed cases; clean suite1456/1456 and separate source-integrity case pass,0skips/exclusions.",
+      "testResult": "PASS — All38 inherited failures reconciled to passing executed cases; clean suite1456/1456 and separate source-integrity case pass,0skips/exclusions.",
+      "outstandingWork": "None for bounded local Settings implementation. Broader physical/provider/multi-branch release holds remain in original matrices."
+    },
+    {
+      "id": "SIMPLE29-02",
+      "requirement": "Make gas price, delivery, payment and one-vehicle team setup the default Settings view; retain optional/advanced features without extra daily steps.",
+      "priority": "P1",
+      "scope": "One-vehicle Lagos gas business; original features remain accessible and governed",
+      "uiReference": "User asks to fix outstanding tests and simplify Settings end to end",
+      "route": [
+        "/admin/settings",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical settings/current versions/change_requests/approval_decisions/audit_events; selected authorised branches, delivery_locations and gas_stock; no configuration fabricated.",
+      "securityControl": "Preserve server branch/role/version/verification and audit controls",
+      "implementationFiles": [
+        "apps/web/components/admin.tsx",
+        "packages/business-rules/src/simple-gas-settings.ts",
+        "apps/web/app/simple-settings.css"
+      ],
+      "testFiles": [
+        "tests/simple-gas-settings.test.ts"
+      ],
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ],
+      "testIds": [
+        "SIMPLE29-VIEW"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "SIMPLE29-02-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual default view, all-settings/search access and phone width verified.",
+      "testResult": "PASS — Actual default view, all-settings/search access and phone width verified.",
+      "outstandingWork": "None for bounded local Settings implementation. Broader physical/provider/multi-branch release holds remain in original matrices."
+    },
+    {
+      "id": "SIMPLE29-03",
+      "requirement": "Use clear naira, kilograms and percent fields with exact backend conversions and truthful rewards guidance.",
+      "priority": "P1",
+      "scope": "One-vehicle Lagos gas business; original features remain accessible and governed",
+      "uiReference": "User asks to fix outstanding tests and simplify Settings end to end",
+      "route": [
+        "/admin/settings",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical settings/current versions/change_requests/approval_decisions/audit_events; selected authorised branches, delivery_locations and gas_stock; no configuration fabricated.",
+      "securityControl": "Preserve server branch/role/version/verification and audit controls",
+      "implementationFiles": [
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/setting-unit-input.tsx",
+        "packages/business-rules/src/settings-units.ts"
+      ],
+      "testFiles": [
+        "tests/simple-gas-settings.test.ts",
+        "tests/simple-gas-settings-components.test.ts"
+      ],
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ],
+      "testIds": [
+        "SIMPLE29-UNITS",
+        "SIMPLE29-FIELD"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "SIMPLE29-03-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Exact integer conversion and raw-invalid-input preservation passed, including an actual Admin price save/readback.",
+      "testResult": "PASS — Exact integer conversion and raw-invalid-input preservation passed, including an actual Admin price save/readback.",
+      "outstandingWork": "None for bounded local Settings implementation. Broader physical/provider/multi-branch release holds remain in original matrices."
+    },
+    {
+      "id": "SIMPLE29-04",
+      "requirement": "Use selected branch and server authority consistently; Admin confirms once with audit, no colleague approval introduced.",
+      "priority": "P0",
+      "scope": "One-vehicle Lagos gas business; original features remain accessible and governed",
+      "uiReference": "User asks to fix outstanding tests and simplify Settings end to end",
+      "route": [
+        "/admin/settings",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical settings/current versions/change_requests/approval_decisions/audit_events; selected authorised branches, delivery_locations and gas_stock; no configuration fabricated.",
+      "securityControl": "Preserve server branch/role/version/verification and audit controls",
+      "implementationFiles": [
+        "apps/web/lib/settings-setup.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/app/api/[action]/route.ts",
+        "apps/web/components/admin.tsx"
+      ],
+      "testFiles": [
+        "tests/simple-gas-settings.test.ts",
+        "tests/admin-reward-points.test.ts"
+      ],
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "testIds": [
+        "SIMPLE29-AUTHORITY"
+      ],
+      "negativeTests": [
+        "SIMPLE29-AUTHORITY"
+      ],
+      "acceptanceGate": "SIMPLE29-04-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Read-only scoped setup, wrong-role/branch/revoked denials, stale price and one Admin activation/audit verified.",
+      "testResult": "PASS — Read-only scoped setup, wrong-role/branch/revoked denials, stale price and one Admin activation/audit verified.",
+      "outstandingWork": "None for bounded local Settings implementation. Broader physical/provider/multi-branch release holds remain in original matrices."
+    },
+    {
+      "id": "SIMPLE29-05",
+      "requirement": "Provide an authoritative gas-business setup checklist and load additional stock/fleet/service tools only when opened.",
+      "priority": "P1",
+      "scope": "One-vehicle Lagos gas business; original features remain accessible and governed",
+      "uiReference": "User asks to fix outstanding tests and simplify Settings end to end",
+      "route": [
+        "/admin/settings",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical settings/current versions/change_requests/approval_decisions/audit_events; selected authorised branches, delivery_locations and gas_stock; no configuration fabricated.",
+      "securityControl": "Preserve server branch/role/version/verification and audit controls",
+      "implementationFiles": [
+        "apps/web/components/simple-settings-setup.tsx",
+        "apps/web/components/gas-delivery-admin.tsx",
+        "apps/web/lib/settings-setup.ts"
+      ],
+      "testFiles": [
+        "tests/simple-gas-settings.test.ts"
+      ],
+      "evidence": [
+        "docs/settings-simple-20261129/settings-final-tests.txt",
+        "docs/settings-simple-20261129/browser.json"
+      ],
+      "testIds": [
+        "SIMPLE29-AUTHORITY"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "SIMPLE29-05-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Checklist uses actual scoped records. Browser confirms zero collapsed-tool reads and first-open data loading.",
+      "testResult": "PASS — Checklist uses actual scoped records. Browser confirms zero collapsed-tool reads and first-open data loading.",
+      "outstandingWork": "None for bounded local Settings implementation. Broader physical/provider/multi-branch release holds remain in original matrices."
+    },
+    {
+      "id": "SIMPLE29-06",
+      "requirement": "Execute regression, PostgreSQL, responsive/browser, type/build and hosted acceptance; retain unreached original production/device gates.",
+      "priority": "P1",
+      "scope": "One-vehicle Lagos gas business; original features remain accessible and governed",
+      "uiReference": "User asks to fix outstanding tests and simplify Settings end to end",
+      "route": [
+        "/admin/settings",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical settings/current versions/change_requests/approval_decisions/audit_events; selected authorised branches, delivery_locations and gas_stock; no configuration fabricated.",
+      "securityControl": "Preserve server branch/role/version/verification and audit controls",
+      "implementationFiles": [
+        "docs/settings-simple-20261129/README.md",
+        "docs/settings-simple-20261129/regression-register.json",
+        "docs/traceability/settings-simple-20261129-rtm.json"
+      ],
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "evidence": [
+        "docs/settings-simple-20261129/traceability-validation.txt",
+        "docs/settings-simple-20261129/build.txt",
+        "docs/settings-simple-20261129/typechecks.json",
+        "docs/settings-simple-20261129/full-suite-final.txt",
+        "docs/settings-simple-20261129/final-source-controls.txt",
+        "docs/settings-simple-20261129/candidate-hosted.json",
+        "docs/settings-simple-20261129/stable-hosted.json",
+        "docs/settings-simple-20261129/deployed-source.json",
+        "docs/settings-simple-20261129/release.json"
+      ],
+      "testIds": [
+        "RTM-01–07"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "SIMPLE29-06-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Clean1456-case retained suite plus isolated source-integrity case pass; types/build and six checks each on candidate/stable pass,528/528 source hashes match. Existing business settings unchanged and original holds retained.",
+      "testResult": "PASS — Clean1456-case retained suite plus isolated source-integrity case pass; types/build and six checks each on candidate/stable pass,528/528 source hashes match. Existing business settings unchanged and original holds retained.",
+      "outstandingWork": "None for bounded local Settings implementation. Broader physical/provider/multi-branch release holds remain in original matrices."
+    }
+  ],
+  "gates": [
+    {
+      "id": "SIMPLE29-01-G",
+      "status": "PASS"
+    },
+    {
+      "id": "SIMPLE29-02-G",
+      "status": "PASS"
+    },
+    {
+      "id": "SIMPLE29-03-G",
+      "status": "PASS"
+    },
+    {
+      "id": "SIMPLE29-04-G",
+      "status": "PASS"
+    },
+    {
+      "id": "SIMPLE29-05-G",
+      "status": "PASS"
+    },
+    {
+      "id": "SIMPLE29-06-G",
+      "status": "PASS"
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "verified": 6,
+    "partial": 0,
+    "excluded": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-11-29",
+      "change": "Keep all 38 original failure titles and 34 original skips. Investigate current workspace continuations and retain broader features under explicit optional/advanced scope."
+    }
+  ]
+}

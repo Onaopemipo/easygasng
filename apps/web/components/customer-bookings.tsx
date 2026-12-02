@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "./workspace-link";
 import { useSearchParams } from "next/navigation";
@@ -195,10 +196,9 @@ export default function CustomerBookings({ user }: { user: any }) {
   }, [identity]);
   useEffect(() => {
     if (!detail && !choose && !service) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScroll = lockDialogScroll();
     return () => {
-      document.body.style.overflow = previous;
+      releaseScroll();
     };
   }, [Boolean(detail), choose, Boolean(service)]);
   const reload = () => {

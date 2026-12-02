@@ -1,0 +1,118 @@
+{
+  "phase": "Driver load summary presentation",
+  "requirements": [
+    {
+      "id": "DLOAD-01",
+      "requirement": "Show human-readable gas, product and allocated serial quantities without raw JSON, internal IDs or gas capacity metadata.",
+      "priority": "P1",
+      "scope": "Driver native order details and pickup presentation only",
+      "uiReference": "User screenshot showing raw pickup JSON and implementation wording",
+      "route": [
+        "Expo Go driver order detail"
+      ],
+      "dataSource": "Existing order.manifest and order.items; immutable original pickup request remains authoritative",
+      "securityControl": "Presentation only; no order, payment, pickup, destination or dispatch authorisation changed",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual React summary and pickup JSX/API tests pass; exact source continuation, native types and current iOS JavaScript export verified.",
+      "implementationFiles": [
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/mobile/DriverPickupSummary.tsx",
+        "scripts/lib/reviewed-driver-load-source.mjs",
+        "docs/driver-load-summary/reviewed-source-changes.json"
+      ],
+      "testFiles": [
+        "tests/driver-load-summary.test.ts",
+        "tests/pickup-confirmation-input.test.ts",
+        "tests/assignment-acceptance-components.test.ts"
+      ],
+      "testIds": [
+        "DLOAD-RENDER",
+        "DLOAD-DATA",
+        "DLOAD-WIRING",
+        "DLOAD-SOURCE"
+      ],
+      "negativeTests": [
+        "DLOAD-DATA"
+      ],
+      "evidence": [
+        "docs/driver-load-summary/evidence/acceptance.txt",
+        "docs/driver-load-summary/evidence/source-regression.txt",
+        "docs/driver-load-summary/evidence/mobile-types.txt",
+        "docs/driver-load-summary/evidence/ios-bundle.txt"
+      ],
+      "testResult": "PASS9 targeted cases and15 source/native regressions; mobile types and current iOS JavaScript export pass. Counts overlap.",
+      "acceptanceGate": "DLOAD-01-G",
+      "outstandingWork": "No outstanding implementation work in bounded native presentation repair. Physical-device/signed-binary visual acceptance and original commercial/provider/import/native holds remain outside this verification."
+    },
+    {
+      "id": "DLOAD-02",
+      "requirement": "Use concise driver-facing load instructions and gas-ready confirmation while retaining existing pickup evidence and server gates.",
+      "priority": "P1",
+      "scope": "Driver native order details and pickup presentation only",
+      "uiReference": "User screenshot showing raw pickup JSON and implementation wording",
+      "route": [
+        "Expo Go driver order detail"
+      ],
+      "dataSource": "Existing order.manifest and order.items; immutable original pickup request remains authoritative",
+      "securityControl": "Presentation only; no order, payment, pickup, destination or dispatch authorisation changed",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual React summary and pickup JSX/API tests pass; exact source continuation, native types and current iOS JavaScript export verified.",
+      "implementationFiles": [
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/mobile/DriverPickupSummary.tsx",
+        "scripts/lib/reviewed-driver-load-source.mjs",
+        "docs/driver-load-summary/reviewed-source-changes.json"
+      ],
+      "testFiles": [
+        "tests/driver-load-summary.test.ts",
+        "tests/pickup-confirmation-input.test.ts",
+        "tests/assignment-acceptance-components.test.ts"
+      ],
+      "testIds": [
+        "DLOAD-WIRING",
+        "PICKUP-INPUT",
+        "PICKUP-GUARD"
+      ],
+      "negativeTests": [
+        "PICKUP-GUARD",
+        "PICKUP-INPUT"
+      ],
+      "evidence": [
+        "docs/driver-load-summary/evidence/acceptance.txt",
+        "docs/driver-load-summary/evidence/source-regression.txt",
+        "docs/driver-load-summary/evidence/mobile-types.txt",
+        "docs/driver-load-summary/evidence/ios-bundle.txt"
+      ],
+      "testResult": "PASS9 targeted cases and15 source/native regressions; mobile types and current iOS JavaScript export pass. Counts overlap.",
+      "acceptanceGate": "DLOAD-02-G",
+      "outstandingWork": "No outstanding implementation work in bounded native presentation repair. Physical-device/signed-binary visual acceptance and original commercial/provider/import/native holds remain outside this verification."
+    }
+  ],
+  "gates": [
+    {
+      "id": "DLOAD-01-G",
+      "status": "VERIFIED_COMPLETE"
+    },
+    {
+      "id": "DLOAD-02-G",
+      "status": "VERIFIED_COMPLETE"
+    }
+  ],
+  "coverage": {
+    "total": 2,
+    "implemented": 2,
+    "verified": 2,
+    "excluded": 0,
+    "totalGates": 2,
+    "verifiedGates": 2,
+    "routesTotal": 1,
+    "routesCovered": 1
+  },
+  "holds": "Original production/provider/import/physical/signed-native holds preserved; no new binary.",
+  "changeLog": [
+    {
+      "date": "2026-11-25",
+      "change": "User screenshot revealed internal JSON and engineering copy. Replace display only; retain original manifest payload, pickup note/acceptance separation and confirmed-destination guard. Preserve prior phase proofs through exact native source continuation."
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "phase": "Daily driver location repair",
+  "date": "2026-11-29",
+  "productionDecision": "Original production NO-GO/import/retain-all/provider/physical/signed-installed/offline holds preserved",
+  "relatedRequirementIds": [
+    "GPS-R01",
+    "GPS-R02",
+    "GPS-R03",
+    "GPS-R04",
+    "LRT-002"
+  ],
+  "requirements": [
+    {
+      "id": "DAYGPS29-01",
+      "requirement": "Driver explicitly enables location for the existing daily trip, using current ownership/branch/session/version and audited idempotency.",
+      "priority": "P0",
+      "scope": "Current daily workflow including iOS simulator foreground capture and authorised office observations; real physical/background/provider holds remain separate.",
+      "uiReference": "User: Fix all three issues and make driver tracking work end to end in the daily workflow. Retest in iOS and confirm office visibility without GPS screen open.",
+      "route": [
+        "/api/driver.location",
+        "/api/trip.location.enable",
+        "/api/trip.sync",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical driver_trips, daily_delivery_runs, trip_events, audit_events and existing encrypted field queue; simulated OS GPS only for local QA. No fabricated hosted driver location.",
+      "securityControl": "Explicit consent and OS permission, live actor/branch/ownership/version/release controls, immutable observation time, local lease bound, encrypted queue, no credential in lease.",
+      "implementationFiles": [
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/driver-workspace.ts",
+        "apps/web/lib/service.ts"
+      ],
+      "testFiles": [
+        "tests/daily-driver-location.test.ts",
+        "tests/daily-driver-location-postgres.test.ts"
+      ],
+      "testIds": [
+        "DAYGPS-CONSENT",
+        "DAYGPS-SECURITY",
+        "DAYGPS-PG"
+      ],
+      "negativeTests": [
+        "DAYGPS-SECURITY"
+      ],
+      "evidence": [
+        "docs/daily-driver-location-fix-20261129/final-focused-tests.txt",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json",
+        "docs/daily-driver-location-fix-20261129/full-suite-final.txt",
+        "docs/daily-driver-location-fix-20261129/source-controls.txt",
+        "docs/daily-driver-location-fix-20261129/bootstrap-gate-test.txt",
+        "docs/daily-driver-location-fix-20261129/candidate-hosted.json",
+        "docs/daily-driver-location-fix-20261129/stable-hosted.json",
+        "docs/daily-driver-location-fix-20261129/remote-source-proof.json",
+        "docs/daily-driver-location-fix-20261129/release.json"
+      ],
+      "acceptanceGate": "DAYGPS29-01-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Current daily trip opt-in, replay and one audit verified with role/branch/version/consent negatives and real PostgreSQL concurrency; deployed handler checks pass.",
+      "testResult": "PASS \u2014 23 focused checks; 1471 retained suite checks with zero failures/skips; isolated source tamper control; 5 actual iOS/office cases; candidate/stable5 each.",
+      "outstandingWork": "None within bounded repair/simulator-foreground scope. Physical/signed-installed background, locked-screen, battery and offline acceptance remain in original GPS-R01/R04 and LRT-002; TestFlight7 unchanged."
+    },
+    {
+      "id": "DAYGPS29-02",
+      "requirement": "Recording and sync remain mounted across driver pages; logout, withdrawal, closure and expiry stop capture.",
+      "priority": "P0",
+      "scope": "Current daily workflow including iOS simulator foreground capture and authorised office observations; real physical/background/provider holds remain separate.",
+      "uiReference": "User: Fix all three issues and make driver tracking work end to end in the daily workflow. Retest in iOS and confirm office visibility without GPS screen open.",
+      "route": [
+        "/api/driver.location",
+        "/api/trip.location.enable",
+        "/api/trip.sync",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical driver_trips, daily_delivery_runs, trip_events, audit_events and existing encrypted field queue; simulated OS GPS only for local QA. No fabricated hosted driver location.",
+      "securityControl": "Explicit consent and OS permission, live actor/branch/ownership/version/release controls, immutable observation time, local lease bound, encrypted queue, no credential in lease.",
+      "implementationFiles": [
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/mobile/DriverTripTracking.tsx",
+        "apps/mobile/driver-location.ts"
+      ],
+      "testFiles": [
+        "tests/driver-location-ui-audit-20261129.test.ts",
+        "tests/driver-location-callback-audit-20261129.test.ts"
+      ],
+      "testIds": [
+        "DTRACK29-UI-REPRO",
+        "DTRACK29-CALLBACK"
+      ],
+      "negativeTests": [
+        "DTRACK29-CALLBACK"
+      ],
+      "evidence": [
+        "docs/daily-driver-location-fix-20261129/final-focused-tests.txt",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json",
+        "docs/daily-driver-location-fix-20261129/full-suite-final.txt",
+        "docs/daily-driver-location-fix-20261129/source-controls.txt",
+        "docs/daily-driver-location-fix-20261129/bootstrap-gate-test.txt",
+        "docs/daily-driver-location-fix-20261129/candidate-hosted.json",
+        "docs/daily-driver-location-fix-20261129/stable-hosted.json",
+        "docs/daily-driver-location-fix-20261129/remote-source-proof.json",
+        "docs/daily-driver-location-fix-20261129/release.json"
+      ],
+      "acceptanceGate": "DAYGPS29-02-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual iOS captures and automatically uploads after leaving GPS controls. Renderer tests retain single mounted recorder and bootstrap gate; callback tests verify stop/expiry/permission controls.",
+      "testResult": "PASS \u2014 23 focused checks; 1471 retained suite checks with zero failures/skips; isolated source tamper control; 5 actual iOS/office cases; candidate/stable5 each.",
+      "outstandingWork": "None within bounded repair/simulator-foreground scope. Physical/signed-installed background, locked-screen, battery and offline acceptance remain in original GPS-R01/R04 and LRT-002; TestFlight7 unchanged."
+    },
+    {
+      "id": "DAYGPS29-03",
+      "requirement": "Native shared React hooks resolve against native dependencies; Expo Go honestly supports foreground capture without claiming unsupported background tracking.",
+      "priority": "P1",
+      "scope": "Current daily workflow including iOS simulator foreground capture and authorised office observations; real physical/background/provider holds remain separate.",
+      "uiReference": "User: Fix all three issues and make driver tracking work end to end in the daily workflow. Retest in iOS and confirm office visibility without GPS screen open.",
+      "route": [
+        "/api/driver.location",
+        "/api/trip.location.enable",
+        "/api/trip.sync",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical driver_trips, daily_delivery_runs, trip_events, audit_events and existing encrypted field queue; simulated OS GPS only for local QA. No fabricated hosted driver location.",
+      "securityControl": "Explicit consent and OS permission, live actor/branch/ownership/version/release controls, immutable observation time, local lease bound, encrypted queue, no credential in lease.",
+      "implementationFiles": [
+        "apps/mobile/metro.config.cjs",
+        "apps/mobile/driver-location.ts"
+      ],
+      "testFiles": [
+        "tests/driver-location-callback-audit-20261129.test.ts"
+      ],
+      "testIds": [
+        "DTRACK29-CALLBACK",
+        "DAYGPS-IOS-START"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/daily-driver-location-fix-20261129/final-focused-tests.txt",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json",
+        "docs/daily-driver-location-fix-20261129/full-suite-final.txt",
+        "docs/daily-driver-location-fix-20261129/source-controls.txt",
+        "docs/daily-driver-location-fix-20261129/bootstrap-gate-test.txt",
+        "docs/daily-driver-location-fix-20261129/candidate-hosted.json",
+        "docs/daily-driver-location-fix-20261129/stable-hosted.json",
+        "docs/daily-driver-location-fix-20261129/remote-source-proof.json",
+        "docs/daily-driver-location-fix-20261129/release.json"
+      ],
+      "acceptanceGate": "DAYGPS29-03-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Normal Expo Go App starts successfully, uses native React dependencies and truthfully reports foreground-only permission; native types and Hermes export pass.",
+      "testResult": "PASS \u2014 23 focused checks; 1471 retained suite checks with zero failures/skips; isolated source tamper control; 5 actual iOS/office cases; candidate/stable5 each.",
+      "outstandingWork": "None within bounded repair/simulator-foreground scope. Physical/signed-installed background, locked-screen, battery and offline acceptance remain in original GPS-R01/R04 and LRT-002; TestFlight7 unchanged."
+    },
+    {
+      "id": "DAYGPS29-04",
+      "requirement": "Actual iOS app sends simulated observations to office after navigating away from GPS controls; record device/runtime limits honestly.",
+      "priority": "P1",
+      "scope": "Current daily workflow including iOS simulator foreground capture and authorised office observations; real physical/background/provider holds remain separate.",
+      "uiReference": "User: Fix all three issues and make driver tracking work end to end in the daily workflow. Retest in iOS and confirm office visibility without GPS screen open.",
+      "route": [
+        "/api/driver.location",
+        "/api/trip.location.enable",
+        "/api/trip.sync",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical driver_trips, daily_delivery_runs, trip_events, audit_events and existing encrypted field queue; simulated OS GPS only for local QA. No fabricated hosted driver location.",
+      "securityControl": "Explicit consent and OS permission, live actor/branch/ownership/version/release controls, immutable observation time, local lease bound, encrypted queue, no credential in lease.",
+      "implementationFiles": [
+        "scripts/preview-daily-driver-location-20261129.ts"
+      ],
+      "testFiles": [
+        "tests/daily-driver-location.test.ts",
+        "tests/driver-location-ui-audit-20261129.test.ts"
+      ],
+      "testIds": [
+        "DAYGPS-IOS-CONSENT",
+        "DAYGPS-IOS-NAV",
+        "DAYGPS-IOS-OFFICE",
+        "DAYGPS-IOS-STOP"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/daily-driver-location-fix-20261129/final-focused-tests.txt",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json",
+        "docs/daily-driver-location-fix-20261129/full-suite-final.txt",
+        "docs/daily-driver-location-fix-20261129/source-controls.txt",
+        "docs/daily-driver-location-fix-20261129/bootstrap-gate-test.txt",
+        "docs/daily-driver-location-fix-20261129/candidate-hosted.json",
+        "docs/daily-driver-location-fix-20261129/stable-hosted.json",
+        "docs/daily-driver-location-fix-20261129/remote-source-proof.json",
+        "docs/daily-driver-location-fix-20261129/release.json"
+      ],
+      "acceptanceGate": "DAYGPS29-04-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual iOS normal sign-in/consent/navigation/office display/withdrawal/sign-out pass with two simulated OS observations and office history. This is simulator foreground acceptance.",
+      "testResult": "PASS \u2014 23 focused checks; 1471 retained suite checks with zero failures/skips; isolated source tamper control; 5 actual iOS/office cases; candidate/stable5 each.",
+      "outstandingWork": "None within bounded repair/simulator-foreground scope. Physical/signed-installed background, locked-screen, battery and offline acceptance remain in original GPS-R01/R04 and LRT-002; TestFlight7 unchanged."
+    },
+    {
+      "id": "DAYGPS29-05",
+      "requirement": "Verify security, PostgreSQL, retained regressions and reviewed existing-demo release while preserving original source history, unrelated work and production holds.",
+      "priority": "P1",
+      "scope": "Current daily workflow including iOS simulator foreground capture and authorised office observations; real physical/background/provider holds remain separate.",
+      "uiReference": "User: Fix all three issues and make driver tracking work end to end in the daily workflow. Retest in iOS and confirm office visibility without GPS screen open.",
+      "route": [
+        "/api/driver.location",
+        "/api/trip.location.enable",
+        "/api/trip.sync",
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical driver_trips, daily_delivery_runs, trip_events, audit_events and existing encrypted field queue; simulated OS GPS only for local QA. No fabricated hosted driver location.",
+      "securityControl": "Explicit consent and OS permission, live actor/branch/ownership/version/release controls, immutable observation time, local lease bound, encrypted queue, no credential in lease.",
+      "implementationFiles": [
+        "scripts/lib/reviewed-current-source.mjs",
+        "scripts/lib/reviewed-daily-gps-source.mjs"
+      ],
+      "testFiles": [
+        "tests/daily-driver-location-source.test.ts",
+        "tests/reviewed-current-source.test.ts",
+        "scripts/verify-daily-gps-hosted-20261129.mjs"
+      ],
+      "testIds": [
+        "DAYGPS-SOURCE",
+        "DAYGPS-HOST-AUTH",
+        "DAYGPS-HOST-READ",
+        "DAYGPS-HOST-HANDLER",
+        "DAYGPS-HOST-CONSENT",
+        "DAYGPS-HOST-SCOPE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/daily-driver-location-fix-20261129/final-focused-tests.txt",
+        "docs/daily-driver-location-fix-20261129/ios-office-acceptance.json",
+        "docs/daily-driver-location-fix-20261129/full-suite-final.txt",
+        "docs/daily-driver-location-fix-20261129/source-controls.txt",
+        "docs/daily-driver-location-fix-20261129/bootstrap-gate-test.txt",
+        "docs/daily-driver-location-fix-20261129/candidate-hosted.json",
+        "docs/daily-driver-location-fix-20261129/stable-hosted.json",
+        "docs/daily-driver-location-fix-20261129/remote-source-proof.json",
+        "docs/daily-driver-location-fix-20261129/release.json",
+        "docs/daily-driver-location-fix-20261129/workspace-preservation.json",
+        "docs/daily-driver-location-fix-20261129/workspace-integration-tests.txt",
+        "docs/daily-driver-location-fix-20261129/workspace-web-types.txt",
+        "docs/daily-driver-location-fix-20261129/workspace-native-types.txt"
+      ],
+      "acceptanceGate": "DAYGPS29-05-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Retained 1471-case suite, isolated tamper control, PostgreSQL, types/build/export and candidate/stable checks pass. All531 uploaded hashes match reviewed source; original holds and history retained.",
+      "testResult": "PASS \u2014 23 focused checks; 1471 retained suite checks with zero failures/skips; isolated source tamper control; 5 actual iOS/office cases; candidate/stable5 each.",
+      "outstandingWork": "None within bounded repair/simulator-foreground scope. Physical/signed-installed background, locked-screen, battery and offline acceptance remain in original GPS-R01/R04 and LRT-002; TestFlight7 unchanged."
+    }
+  ],
+  "gates": [
+    {
+      "id": "DAYGPS29-01-G",
+      "status": "PASS",
+      "reason": "Bounded implementation/security/simulator-foreground/demo release evidence passed; original physical/native holds retained."
+    },
+    {
+      "id": "DAYGPS29-02-G",
+      "status": "PASS",
+      "reason": "Bounded implementation/security/simulator-foreground/demo release evidence passed; original physical/native holds retained."
+    },
+    {
+      "id": "DAYGPS29-03-G",
+      "status": "PASS",
+      "reason": "Bounded implementation/security/simulator-foreground/demo release evidence passed; original physical/native holds retained."
+    },
+    {
+      "id": "DAYGPS29-04-G",
+      "status": "PASS",
+      "reason": "Bounded implementation/security/simulator-foreground/demo release evidence passed; original physical/native holds retained."
+    },
+    {
+      "id": "DAYGPS29-05-G",
+      "status": "PASS",
+      "reason": "Bounded implementation/security/simulator-foreground/demo release evidence passed; original physical/native holds retained."
+    }
+  ],
+  "coverage": {
+    "total": 5,
+    "implemented": 5,
+    "verified": 5,
+    "criticalTotal": 2,
+    "criticalVerified": 2,
+    "routes": 4,
+    "routesCovered": 4,
+    "gates": 5,
+    "gatesPassed": 5,
+    "excluded": 0,
+    "note": "Repair/simulator foreground only; original GPS4 and LRT26 scenario/24 gate denominators retained separately."
+  },
+  "changeLog": [
+    {
+      "date": "2026-11-29",
+      "change": "Record five bounded approved repair/acceptance requirements alongside all original GPS/LRT requirements and physical/native holds."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "All five bounded repair requirements/gates verified by actual iOS simulator/office observations, full retained suite and existing demo release. Original GPS-R01 remains PARTIAL, GPS-R04 BLOCKED and LRT-002 PARTIAL for physical/signed background/offline acceptance. No requirement dropped."
+    }
+  ]
+}

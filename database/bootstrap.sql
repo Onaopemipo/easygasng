@@ -71,11 +71,11 @@ INSERT INTO setting_definitions(key,label,category,description,owner_role,risk,v
 INSERT INTO settings(key,scope,value) VALUES ('payment.cod','lagos','false');
 INSERT INTO setting_definitions(key,label,category,description,owner_role,risk,value_type,propose_roles,approve_roles,view_roles,minimum,maximum,required_roles,additional_verification) VALUES ('payment.integration','Payment integration enabled','Integrations','Protective disable is immediate. Enabling requires a verified provider adapter.','owner',4,'boolean','["owner","finance"]','["owner","finance"]','["owner","finance"]',NULL,NULL,'["owner","finance"]',true);
 INSERT INTO settings(key,scope,value) VALUES ('payment.integration','lagos','false');
-INSERT INTO setting_definitions(key,label,category,description,owner_role,risk,value_type,propose_roles,approve_roles,view_roles,minimum,maximum,required_roles,additional_verification) VALUES ('payment.settlement','Settlement account','Payments & Wallet','Bank metadata only. Two independent approvers and recent password verification are required.','owner',4,'bank','["owner","finance"]','["owner","finance"]','["owner","finance"]',NULL,NULL,'["owner","finance"]',true);
+INSERT INTO setting_definitions(key,label,category,description,owner_role,risk,value_type,propose_roles,approve_roles,view_roles,minimum,maximum,required_roles,additional_verification) VALUES ('payment.settlement','Settlement account','Payments & Wallet','Bank metadata only. One Admin approval is final; identity verification and evidence checks apply. Other staff use the review policy.','owner',4,'bank','["owner","finance"]','["owner","finance"]','["owner","finance"]',NULL,NULL,'["owner","finance"]',true);
 INSERT INTO settings(key,scope,value) VALUES ('payment.settlement','lagos','{"bank":"","account":"","name":""}');
 INSERT INTO setting_definitions(key,label,category,description,owner_role,risk,value_type,propose_roles,approve_roles,view_roles,minimum,maximum,required_roles,additional_verification) VALUES ('wallet.maximum','Maximum purchase credit funding','Payments & Wallet','Funding remains unavailable until a verified payment integration is connected.','finance',3,'money','["owner","finance"]','["owner"]','["owner","finance"]',10000,100000000,'[]',false);
 INSERT INTO settings(key,scope,value) VALUES ('wallet.maximum','lagos','50000000');
-INSERT INTO setting_definitions(key,label,category,description,owner_role,risk,value_type,propose_roles,approve_roles,view_roles,minimum,maximum,required_roles,additional_verification) VALUES ('security.permissions','Staff permission change','Staff & Permissions','Role and branch changes require two independent owner/finance approvals. No self-promotion.','owner',4,'access','["owner","manager"]','["owner","finance"]','["owner","manager","finance"]',NULL,NULL,'["owner","finance"]',true);
+INSERT INTO setting_definitions(key,label,category,description,owner_role,risk,value_type,propose_roles,approve_roles,view_roles,minimum,maximum,required_roles,additional_verification) VALUES ('security.permissions','Staff permission change','Staff & Permissions','Role and branch changes need one Admin approval. Other staff use the review policy. No self-promotion.','owner',4,'access','["owner","manager"]','["owner","finance"]','["owner","manager","finance"]',NULL,NULL,'["owner","finance"]',true);
 INSERT INTO settings(key,scope,value) VALUES ('security.permissions','lagos','{"userId":"","role":"customer","branchId":"lagos"}');
 INSERT INTO setting_definitions(key,label,category,description,owner_role,risk,value_type,propose_roles,approve_roles,view_roles,minimum,maximum,required_roles,additional_verification) VALUES ('security.policy','Approval policy','Security & Privacy','Restricted policies cannot be downgraded through client input. Policy is locked in this release.','owner',4,'policy','[]','["owner","finance"]','["owner"]',NULL,NULL,'["owner","finance"]',true);
 INSERT INTO settings(key,scope,value) VALUES ('security.policy','lagos','{"dualApproval":true}');
@@ -1754,4 +1754,212 @@ ALTER TABLE service_slots DROP CONSTRAINT service_slots_service_id_branch_id_sta
 CREATE UNIQUE INDEX service_slots_reserved_start ON service_slots(service_id,branch_id,starts_at) WHERE NOT request_only;
 
 INSERT INTO schema_migrations(version) VALUES ('081');
+-- Fee waiver evidence for a separate order on an existing active customer visit.
+CREATE TABLE order_visit_links (
+ order_id text PRIMARY KEY REFERENCES orders(id),
+ parent_order_id text NOT NULL REFERENCES orders(id),
+ driver_id text NOT NULL REFERENCES users(id),
+ trip_id text NOT NULL REFERENCES driver_trips(id),
+ actor_id text NOT NULL REFERENCES users(id),
+ reason text NOT NULL CHECK(length(trim(reason))>=10),
+ request_key text NOT NULL,
+ request_hash text NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ UNIQUE(actor_id,request_key), CHECK(order_id<>parent_order_id)
+);
+CREATE INDEX order_visit_parent ON order_visit_links(parent_order_id);
+CREATE FUNCTION preserve_order_visit_link() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN RAISE EXCEPTION 'Same-visit fee evidence is immutable'; END $$;
+CREATE TRIGGER order_visit_link_immutable BEFORE UPDATE OR DELETE ON order_visit_links FOR EACH ROW EXECUTE FUNCTION preserve_order_visit_link();
+ALTER TABLE order_visit_links ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='easygas_server') THEN
+ GRANT SELECT,INSERT ON order_visit_links TO easygas_server;
+ CREATE POLICY trusted_server ON order_visit_links TO easygas_server USING(true) WITH CHECK(true);
+END IF; END $$;
+CREATE TABLE order_visit_products (
+ order_id text NOT NULL REFERENCES orders(id), load_id text NOT NULL REFERENCES vehicle_product_loads(id),
+ quantity integer NOT NULL CHECK(quantity>0), state text NOT NULL DEFAULT 'reserved' CHECK(state IN ('reserved','handed','returned','released')),
+ PRIMARY KEY(order_id,load_id)
+);
+ALTER TABLE order_visit_products ENABLE ROW LEVEL SECURITY;
+ALTER TABLE order_visit_products FORCE ROW LEVEL SECURITY;
+ALTER TABLE order_visit_links FORCE ROW LEVEL SECURITY;
+REVOKE ALL ON order_visit_products,order_visit_links FROM PUBLIC;
+DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='easygas_server') THEN
+ GRANT SELECT,INSERT,UPDATE ON order_visit_products TO easygas_server;
+ CREATE POLICY trusted_server ON order_visit_products TO easygas_server USING(true) WITH CHECK(true);
+END IF; END $$;
+CREATE FUNCTION preserve_order_visit_product() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+ IF TG_OP='DELETE' OR OLD.state<>'reserved' OR (NEW.order_id,NEW.load_id,NEW.quantity) IS DISTINCT FROM (OLD.order_id,OLD.load_id,OLD.quantity) THEN RAISE EXCEPTION 'Same-visit product allocation history is immutable'; END IF;
+ RETURN NEW;END $$;
+CREATE TRIGGER order_visit_product_immutable BEFORE UPDATE OR DELETE ON order_visit_products FOR EACH ROW EXECUTE FUNCTION preserve_order_visit_product();
+
+INSERT INTO schema_migrations(version) VALUES ('082');
+-- Additive phone-order capability. No account, order, stock or financial data is invented.
+CREATE TABLE phone_order_payment_links (
+ id text PRIMARY KEY, order_id text NOT NULL REFERENCES orders(id),
+ customer_id text NOT NULL REFERENCES users(id), created_by text NOT NULL REFERENCES users(id),
+ token_hash text NOT NULL UNIQUE, sealed_token text NOT NULL,
+ order_fingerprint text NOT NULL, profile_hash text, profile_completed_at timestamptz,
+ expires_at timestamptz NOT NULL, revoked_at timestamptz, created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX phone_order_payment_links_order ON phone_order_payment_links(order_id,created_at DESC);
+ALTER TABLE phone_order_payment_links ENABLE ROW LEVEL SECURITY;
+ALTER TABLE phone_order_payment_links FORCE ROW LEVEL SECURITY;
+DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='easygas_server') THEN
+ GRANT SELECT,INSERT,UPDATE ON phone_order_payment_links TO easygas_server;
+ -- Profile completion may update the pending order destination; no amount/ledger grant is added.
+ GRANT UPDATE(address,payment_method) ON orders TO easygas_server;
+ CREATE POLICY server_only ON phone_order_payment_links TO easygas_server USING(true) WITH CHECK(true);
+END IF; END $$;
+
+INSERT INTO schema_migrations(version) VALUES ('083');
+-- Default new accounts and fill existing missing assignments; explicit branches are retained.
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM branches WHERE id='lagos' AND active=true) THEN
+    RAISE EXCEPTION 'An active Lagos branch is required before applying the default user branch';
+  END IF;
+END $$;
+ALTER TABLE users ALTER COLUMN branch_id SET DEFAULT 'lagos';
+WITH assigned AS (
+  UPDATE users SET branch_id='lagos' WHERE branch_id IS NULL
+  RETURNING id,public_customer_id,role
+)
+INSERT INTO audit_events(id,actor_id,action,target,outcome,detail)
+SELECT gen_random_uuid()::text,NULL,'users.branch.defaulted',id,'success',
+  jsonb_build_object('branch','lagos','previousBranchId',NULL,'branchId','lagos',
+    'userRole',role,'customerPublicId',public_customer_id,'databaseRole',current_user,
+    'source','migration084','reason','Admin requested Lagos as the default user branch')
+FROM assigned;
+
+INSERT INTO schema_migrations(version) VALUES ('084');
+-- User-approved scope change: Admin is a final business approver, including own requests.
+-- No history rewritten. Existing immutable-note and evidence guards remain installed.
+DO $$
+DECLARE c record;
+BEGIN
+ FOR c IN SELECT conrelid::regclass AS tab, conname FROM pg_constraint
+ WHERE contype='c' AND conrelid IN ('invoice_notes'::regclass,'product_compatibility'::regclass,'recommendation_rules'::regclass)
+ AND (pg_get_constraintdef(oid) LIKE '%approved_by <> requested_by%'
+   OR pg_get_constraintdef(oid) LIKE '%proposed_by <> reviewed_by%'
+   OR pg_get_constraintdef(oid) LIKE '%created_by <> reviewed_by%')
+ LOOP EXECUTE format('ALTER TABLE %s DROP CONSTRAINT %I',c.tab,c.conname); END LOOP;
+END $$;
+CREATE OR REPLACE FUNCTION admin_final_review_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE maker text; reviewer text;
+BEGIN
+ IF TG_TABLE_NAME='invoice_notes' THEN maker:=NEW.requested_by; reviewer:=NEW.approved_by;
+ ELSIF TG_TABLE_NAME='product_compatibility' THEN maker:=NEW.proposed_by; reviewer:=NEW.reviewed_by;
+ ELSE maker:=NEW.created_by; reviewer:=NEW.reviewed_by; END IF;
+ IF reviewer=maker AND NOT EXISTS(SELECT 1 FROM users WHERE id=reviewer AND active=true AND role='owner') THEN
+  RAISE EXCEPTION 'Only an active Admin can approve their own request';
+ END IF;
+ RETURN NEW;
+END $$;
+CREATE TRIGGER invoice_notes_admin_review BEFORE INSERT OR UPDATE ON invoice_notes FOR EACH ROW EXECUTE FUNCTION admin_final_review_guard();
+CREATE TRIGGER product_compatibility_admin_review BEFORE INSERT OR UPDATE ON product_compatibility FOR EACH ROW EXECUTE FUNCTION admin_final_review_guard();
+CREATE TRIGGER recommendation_rules_admin_review BEFORE INSERT OR UPDATE ON recommendation_rules FOR EACH ROW EXECUTE FUNCTION admin_final_review_guard();
+
+INSERT INTO schema_migrations(version) VALUES ('085');
+-- Additive daily scale model. No existing trips, readings or ledger entries are rewritten.
+CREATE TABLE daily_delivery_runs (
+ id text PRIMARY KEY, trip_id text NOT NULL UNIQUE REFERENCES driver_trips(id),
+ branch_id text NOT NULL REFERENCES branches(id), driver_id text NOT NULL REFERENCES users(id), vehicle_id text NOT NULL REFERENCES driver_vehicles(id),
+ opening_grams bigint NOT NULL CHECK(opening_grams>0), added_grams bigint NOT NULL DEFAULT 0 CHECK(added_grams>=0),
+ supplied_grams bigint NOT NULL DEFAULT 0 CHECK(supplied_grams>=0), committed_grams bigint NOT NULL DEFAULT 0 CHECK(committed_grams>=0),
+ state text NOT NULL DEFAULT 'active' CHECK(state IN ('active','closed')), version integer NOT NULL DEFAULT 1,
+ scale_reference text NOT NULL DEFAULT '', opened_by text NOT NULL REFERENCES users(id), opened_at timestamptz NOT NULL DEFAULT now(),
+ closing_grams bigint CHECK(closing_grams>=0), variance_grams bigint, closed_by text REFERENCES users(id), closed_at timestamptz,
+ CHECK(supplied_grams+committed_grams<=opening_grams+added_grams), CHECK(version>0),
+ CHECK((state='active' AND variance_grams IS NULL) OR (state='closed' AND committed_grams=0 AND variance_grams=closing_grams-(opening_grams+added_grams-supplied_grams))),
+ CHECK((state='active' AND closed_at IS NULL AND closing_grams IS NULL AND closed_by IS NULL) OR (state='closed' AND closed_at IS NOT NULL AND closing_grams IS NOT NULL AND closed_by IS NOT NULL))
+);
+CREATE UNIQUE INDEX daily_one_active_branch ON daily_delivery_runs(branch_id) WHERE state='active';
+CREATE TABLE daily_delivery_allocations (
+ id text PRIMARY KEY, run_id text NOT NULL REFERENCES daily_delivery_runs(id), order_id text NOT NULL REFERENCES orders(id),
+ grams bigint NOT NULL CHECK(grams>0), supplied_grams bigint NOT NULL DEFAULT 0,
+ state text NOT NULL DEFAULT 'allocated' CHECK(state IN ('allocated','supplied','fulfilled','released')),
+ created_at timestamptz NOT NULL DEFAULT now(), CHECK(supplied_grams IN (0,grams)), CHECK((state IN ('allocated','released') AND supplied_grams=0) OR (state IN ('supplied','fulfilled') AND supplied_grams=grams))
+);
+CREATE UNIQUE INDEX daily_one_order_allocation ON daily_delivery_allocations(order_id) WHERE state<>'released';
+CREATE TABLE daily_delivery_refills (
+ id text PRIMARY KEY, allocation_id text NOT NULL UNIQUE REFERENCES daily_delivery_allocations(id),
+ order_id text NOT NULL REFERENCES orders(id), attempt_id text NOT NULL REFERENCES delivery_attempts(id),
+ run_id text NOT NULL REFERENCES daily_delivery_runs(id), actor_id text NOT NULL REFERENCES users(id),
+ readings jsonb NOT NULL, supplied_grams bigint NOT NULL CHECK(supplied_grams>0), recorded_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE daily_delivery_weights (
+ id text PRIMARY KEY, run_id text NOT NULL REFERENCES daily_delivery_runs(id), kind text NOT NULL CHECK(kind IN ('opening','addition','closing')),
+ grams bigint NOT NULL CHECK(grams>=0), actor_id text NOT NULL REFERENCES users(id), reason text NOT NULL DEFAULT '', recorded_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TRIGGER daily_refills_immutable BEFORE UPDATE OR DELETE ON daily_delivery_refills FOR EACH ROW EXECUTE FUNCTION prevent_record_mutation();
+CREATE TRIGGER daily_weights_immutable BEFORE UPDATE OR DELETE ON daily_delivery_weights FOR EACH ROW EXECUTE FUNCTION prevent_record_mutation();
+CREATE FUNCTION preserve_daily_run() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+ IF TG_OP='DELETE' OR OLD.state='closed' OR NEW.added_grams<OLD.added_grams OR NEW.supplied_grams<OLD.supplied_grams OR NEW.version<=OLD.version OR (NEW.id,NEW.trip_id,NEW.branch_id,NEW.driver_id,NEW.vehicle_id,NEW.opening_grams,NEW.scale_reference,NEW.opened_by,NEW.opened_at) IS DISTINCT FROM (OLD.id,OLD.trip_id,OLD.branch_id,OLD.driver_id,OLD.vehicle_id,OLD.opening_grams,OLD.scale_reference,OLD.opened_by,OLD.opened_at) THEN RAISE EXCEPTION 'Daily opening and closed reconciliation are immutable'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER daily_run_guard BEFORE UPDATE OR DELETE ON daily_delivery_runs FOR EACH ROW EXECUTE FUNCTION preserve_daily_run();
+CREATE FUNCTION preserve_daily_allocation() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+ IF TG_OP='DELETE' OR OLD.state IN ('released','fulfilled') OR (NEW.id,NEW.run_id,NEW.order_id,NEW.grams,NEW.created_at) IS DISTINCT FROM (OLD.id,OLD.run_id,OLD.order_id,OLD.grams,OLD.created_at) OR NEW.supplied_grams<OLD.supplied_grams THEN RAISE EXCEPTION 'Daily allocation history is immutable'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER daily_allocation_guard BEFORE UPDATE OR DELETE ON daily_delivery_allocations FOR EACH ROW EXECUTE FUNCTION preserve_daily_allocation();
+DO $$ DECLARE t text; BEGIN FOREACH t IN ARRAY ARRAY['daily_delivery_runs','daily_delivery_allocations','daily_delivery_refills','daily_delivery_weights'] LOOP
+ EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY',t); EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY',t);
+ IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='easygas_server') THEN EXECUTE format('CREATE POLICY server_only ON %I TO easygas_server USING(true) WITH CHECK(true)',t);EXECUTE format('GRANT SELECT,INSERT ON %I TO easygas_server',t); END IF;
+ IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='anon') THEN EXECUTE format('REVOKE ALL ON %I FROM anon',t); END IF;
+ IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN EXECUTE format('REVOKE ALL ON %I FROM authenticated',t); END IF;
+ END LOOP;
+ IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='easygas_server') THEN
+ GRANT UPDATE(added_grams,supplied_grams,committed_grams,state,version,closing_grams,variance_grams,closed_by,closed_at) ON daily_delivery_runs TO easygas_server;
+ GRANT UPDATE(supplied_grams,state) ON daily_delivery_allocations TO easygas_server;
+ END IF; END $$;
+
+INSERT INTO schema_migrations(version) VALUES ('086');
+-- Local-first payment recovery. No backfill, provider activation or balance rewrite.
+CREATE TABLE payment_refunds (
+ id text PRIMARY KEY, credit_id text NOT NULL REFERENCES credit_requests(id),
+ posting_id text NOT NULL REFERENCES payment_postings(id), reference text NOT NULL UNIQUE,
+ amount_kobo bigint NOT NULL CHECK(amount_kobo>0), approved_by text NOT NULL REFERENCES users(id),
+ approval_reason text NOT NULL, state text NOT NULL DEFAULT 'approved'
+ CHECK(state IN ('approved','checking','pending','processing','processed','failed','needs_attention','unknown')),
+ provider_id text UNIQUE, lease_until timestamptz, lease_token text, checked_at timestamptz,
+ created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(credit_id,posting_id)
+);
+CREATE INDEX payment_refunds_recovery ON payment_refunds(state,lease_until);
+CREATE FUNCTION preserve_payment_refund() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+ IF NEW.id<>OLD.id OR NEW.credit_id<>OLD.credit_id OR NEW.posting_id<>OLD.posting_id OR NEW.reference<>OLD.reference OR NEW.amount_kobo<>OLD.amount_kobo OR NEW.approved_by<>OLD.approved_by OR NEW.approval_reason<>OLD.approval_reason OR NEW.created_at<>OLD.created_at OR (OLD.state='processed' AND NEW.state<>'processed') OR (OLD.provider_id IS NOT NULL AND NEW.provider_id IS DISTINCT FROM OLD.provider_id) THEN RAISE EXCEPTION 'Refund authority and processed outcome are immutable'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER payment_refund_authority BEFORE UPDATE ON payment_refunds FOR EACH ROW EXECUTE FUNCTION preserve_payment_refund();
+CREATE TRIGGER payment_refund_no_delete BEFORE DELETE ON payment_refunds FOR EACH ROW EXECUTE FUNCTION prevent_record_mutation();
+CREATE TABLE payment_refund_observations (
+ id text PRIMARY KEY,refund_id text NOT NULL REFERENCES payment_refunds(id),state text NOT NULL,source text NOT NULL CHECK(source IN ('provider_verify','transport_unknown')),created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TRIGGER payment_refund_observations_immutable BEFORE UPDATE OR DELETE ON payment_refund_observations FOR EACH ROW EXECUTE FUNCTION prevent_record_mutation();
+CREATE TABLE payment_settlement_reviews (
+ id text PRIMARY KEY,branch_id text NOT NULL REFERENCES branches(id),provider_reference text NOT NULL,
+ bank_reference text NOT NULL,bank_amount_kobo bigint NOT NULL CHECK(bank_amount_kobo>=0),
+ adjustment_kobo bigint NOT NULL,adjustment_reason text NOT NULL,expected_kobo bigint NOT NULL,
+ variance_kobo bigint NOT NULL,state text NOT NULL CHECK(state IN ('matched','discrepancy')),
+ snapshot jsonb NOT NULL,request_key text NOT NULL UNIQUE,request_hash text NOT NULL,
+ reviewed_by text NOT NULL REFERENCES users(id),created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX payment_settlement_provider_once ON payment_settlement_reviews(lower(provider_reference)) WHERE state='matched';
+CREATE UNIQUE INDEX payment_settlement_bank_once ON payment_settlement_reviews(lower(bank_reference)) WHERE state='matched';
+CREATE TABLE payment_settlement_items (
+ posting_id text PRIMARY KEY REFERENCES payment_postings(id),review_id text NOT NULL REFERENCES payment_settlement_reviews(id)
+);
+CREATE TRIGGER payment_settlement_reviews_immutable BEFORE UPDATE OR DELETE ON payment_settlement_reviews FOR EACH ROW EXECUTE FUNCTION prevent_record_mutation();
+CREATE TRIGGER payment_settlement_items_immutable BEFORE UPDATE OR DELETE ON payment_settlement_items FOR EACH ROW EXECUTE FUNCTION prevent_record_mutation();
+DO $$ DECLARE t text; BEGIN
+ FOREACH t IN ARRAY ARRAY['payment_refunds','payment_refund_observations','payment_settlement_reviews','payment_settlement_items'] LOOP
+ EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY',t); EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY',t);
+ IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='easygas_server') THEN
+ EXECUTE format('GRANT SELECT,INSERT ON %I TO easygas_server',t);
+ IF t='payment_refunds' THEN EXECUTE format('GRANT UPDATE ON %I TO easygas_server',t); END IF;
+ EXECUTE format('CREATE POLICY server_only ON %I TO easygas_server USING(true) WITH CHECK(true)',t);
+ END IF; END LOOP;
+END $$;
+-- Support bounded finance windows, keyset cursors and principal reservation checks.
+CREATE INDEX payment_postings_window ON payment_postings(created_at DESC,id DESC);
+CREATE INDEX payment_exceptions_window ON payment_exceptions(created_at DESC,id DESC);
+CREATE INDEX payment_refunds_posting ON payment_refunds(posting_id);
+CREATE INDEX payment_settlement_branch_window ON payment_settlement_reviews(branch_id,created_at DESC,id DESC);
+
+INSERT INTO schema_migrations(version) VALUES ('087');
 COMMIT;

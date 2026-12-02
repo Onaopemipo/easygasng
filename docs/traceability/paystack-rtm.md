@@ -205,3 +205,14 @@ Two clearly labelled sandbox order histories retained; neither authorises real d
 ## Merchant return after verification
 
 PAY-RETURN-R01 adds a merchant return link and automatically continues to the corresponding EasyGas page after the server verifies payment. The native callback retains the app link, and pending verification retains a retry action. [Requirement and controls](paystack-return-rtm.json) · [Executed tests](paystack-return-evidence.txt)
+
+## 2 December 2026 local-first continuation
+
+See [LOCAL02 traceability](completion-local-20261202-rtm.md) and [implementation/evidence](../completion-local-20261202/README.md). Local refund/collections/messaging/recovery capabilities advanced; native source only. Original scope/statuses, all requirement/scenario/gate denominators and historical evidence remain. Full acceptance remains incomplete; production NO-GO/import/retain-all holds persist. No new iOS/Android build or hosted/live activation.
+
+
+## Subsequent offline continuation — 2 December 2026
+
+[OFF02 implementation and execution](../offline-local-20261202/README.md) and [matrix](../traceability/offline-local-20261202-rtm.md) supersede the preceding offline-engineering outstanding item. Encrypted session-bound assignment notes, a read-only cold-start entry, paged draft review, whole-job review holds and receipt-first reconnection are implemented and tested locally. LOCAL02-05/E2E-04 remain partial for actual installed-device storage, background, process-death, camera and lifecycle acceptance. No new native binary was built or installed.
+
+Additional local acceptance exercises505 synthetic in-app recipients across worker batches, consent changes, quiet hours, branch changes, cancellation and deduplication; collections acceptance creates206 actual synthetic payment postings across report pages. Fixtures do not replace official channel/provider, independent business/safety, assistive, representative operational or production-scale acceptance. SMS inbound opt-out still needs an agreed provider contract. Original IDs, denominators, actual-import and retain-all holds, and production NO-GO are preserved. Historical execution records above remain unchanged; current execution evidence is recorded in OFF02.

@@ -463,3 +463,95 @@ Owner Settings audit/manual completed within read-only documentation scope (24 N
 Supplied driver Expo Go sign-in investigation registered: [DLOGIN matrix](driver-preview-login-rtm.json). Exact supplied account works on shared demo; existing Metro preview targets an isolated local fixture with different accounts. Preview configuration repair and actual iOS sign-in verification pending; no credential reset, role change, mobile binary or hosted business mutation. Original NO-GO retained.
 
 Supplied driver Expo Go login repaired: [DLOGIN matrix](driver-preview-login-rtm.md) verifies all3boundedrequirements/gates,0excluded. User-confirmed newer driver account was sent to isolated local API3140; existing preview8086 now targets the matching shared demo API. Actual iOS sign-in opens Lagos Driver workspace;10authregressionspass/0fail/skip. Diagnostic API sessions revoked; user preview left signed in. No credential reset, account/privilege/operational change, new binary, TestFlight update or hosted deploy. Wider original NO-GO/native/provider/physical gates preserved.
+
+
+Default Lagos user branch — 27 November2026: [matrix](lagos-default-rtm.md), [machine-readable matrix](lagos-default-rtm.json) and [manual](../user-manual/default-user-branch.md). Four requirements retained and verified,55/55 regression cases and11 focused cases in the pushed checkout pass. Shared084 fills six missing customer branches with audits and preservation checks; exact490-file candidate/stable rollout passes.4/4 requirements,3/3 critical requirements and4/4 bounded gates verified; previous production NO-GO and unrelated holds remain.
+
+
+## Admin single approval (ASA)
+
+The explicitly approved Admin-only authority change is tracked in [Admin single approval](admin-single-approval-rtm.md). Migration085 was applied to the shared demo with 155 canonical table fingerprints preserved. The verified 493-file demo release, candidate/stable acceptance and single Admin audit proof are recorded in the matrix. Historical broad-suite gaps remain counted. Historical production NO-GO and unrelated holds remain.
+
+
+## Deployed Admin approval workflow audit (HAP)
+
+[Hosted workflow audit](admin-approval-hosted-audit-rtm.md) extends the prior ASA rollout to every approval family. Executed tests, defects, outstanding cases and deployment evidence are tracked explicitly; existing NO-GO and unrelated holds remain.
+
+HAP hosted acceptance completed27 November2026:117/117 retained checks,6/6 requirements and4/4 critical requirements verified. Three disabled handlers were tested separately in removed QA deployments; stable flags and historical NO-GO holds remain. See [the audit matrix](admin-approval-hosted-audit-rtm.md) for source, preservation and cleanup evidence.
+
+Daily scale-based delivery —28 November2026: [matrix](daily-delivery-rtm.md). User-approved daily net gas weights, automatic assignment allocation, portable before/after refill weighing and office reconciliation. Seven requirements retained; historical metered data and production holds preserved.
+
+Daily iOS scale delivery acceptance —28 November2026: [focused matrix](daily-ios-rtm.json) extends DAY-05. Simulator acceptance/scale/photo-retry/completion and removal of normal meter/load shortcuts are recorded; physical camera, signed-device and offline acceptance remain in the original denominator.
+
+Delivery map pin mismatch —28 November2026: [PINAREA matrix](delivery-pin-area-rtm.md). Customer correction and canonical geographic guard; existing operational coverage and production holds preserved.
+
+Delivery map area fix published —28 November2026: [PINAREA matrix](delivery-pin-area-rtm.md) retains4/4 verified requirements/gates, including the existing-demo rollout.24 focused/regression,13 merged-workspace and18 preservation checks pass;507 remote source hashes match21f2a43. Geographic rectangles remain distinct from exact property verification; native signed release and prior production NO-GO remain unchanged.
+
+Mobile sign-out repair —28 November2026: [MSO matrix](mobile-signout-rtm.md). Restore real App wiring in Expo Go and bound session cleanup while preserving encrypted evidence. Existing production holds remain.
+
+Expo Go sign-out repaired —28 November2026: [MSO matrix](mobile-signout-rtm.md) verifies3/3 bounded requirements/gates. Normal App entry and shared demo API restored, actual driver sign-out/server revocation and final-source guest reload observed;12 targeted checks and native types pass. No new signed binary, backend deployment, credential reset or business mutation; prior production holds remain.
+
+Public gas/flat delivery price loading —28 November2026: [PLOAD matrix](public-price-loading-rtm.md). Early server-rendered prices, one fallback loader, branch-scoped continuity and unchanged checkout authority. Previous holds preserved.
+
+Public gas price/flat fee loading verified —28 November2026: [PLOAD matrix](public-price-loading-rtm.md) records3/3 bounded requirements/gates and2/2 critical controls. Both figures are in the first homepage HTML; actual home/navigation/reload checks pass,19 regressions and web types/build pass,510 source hashes match Readycf0031a on the existing demo. Normal page transitions and original production/mobile holds remain separate.
+
+Retained homepage navigation —28 November2026: [HOMEKEEP matrix](home-continuity-rtm.md). Preserve the public Home while a fresh response loads; no identity or protected-page cache, previous production holds retained.
+
+One-step daily assignment: [matrix](daily-assignment-rtm.md). Direct reassignment and atomic daily reservation, preserving all existing daily/production gates.
+
+One-step daily assignment hosted continuation —28 November2026: [DAYASSIGN matrix](daily-assignment-rtm.md) now retains4/4 bounded verified requirements/gates. Actual existing-demo Admin/Driver flow completed with12.5kg, consented photo, customer Delivered and zero-variance QA day closure. [Evidence](../daily-assignment/hosted-evidence/README.md) explicitly records concurrent Lagos reservation drift; no unchanged-database claim, new runtime deployment or signed-native acceptance. Original production NO-GO and two broader Dispatch baseline failures remain.
+
+iOS hosted daily delivery continuation —29 November2026: [DIO matrix](daily-ios-rtm.md) retains5/5 bounded verified requirements/gates. Actual normal sign-in, reassigned acceptance, scale refill, encrypted native photo upload and Delivered passed against existing demo; [report](../daily-delivery/ios-hosted-acceptance.md) records the simulator-only gallery adapter, user-assisted picker and final-copy renderer limits. Navigation/notice/sync feedback repaired; original32orders/stock/Lagos records/settings preserved. No new signed binary/runtime deployment; prior NO-GO and physical/signed/offline holds remain.
+
+iOS latest-fix TestFlight refresh completed29 November2026: [STORE23 matrix](store-testing-20261123-rtm.md) retains6/6 bounded distribution requirements/gates,0excluded. Exact signed0.1.0(7)/sourcee432f7f matches197-file manifest;30 release checks/types/export,8IPA checks, packaged icons/feature permissions and authenticated Apple VALID/IN_BETA_TESTING pass. Same2 existing testers and saved notes. Build6 held/not submitted; Doctor18/20 retains2 diagnostics. [Report](../ios-testflight-refresh-20261129/README.md). Android/history and original physical/signed-installed/offline/provider/production NO-GO/import/retain-all holds preserved.
+
+SaaS usability polish registered29 November2026: [UX29 matrix](saas-polish-20261129-rtm.md) tracks centred dialogs, consistent controls, atomic dashboard loading, refresh/error continuity, app-wide audit and responsive/security acceptance. All7requirements retained; original production NO-GO and build7/device holds remain.
+
+SaaS usability polish published — 29 November 2026: [UX29 matrix](saas-polish-20261129-rtm.md) retains 7 requirements, 5 bounded verified and 2 partial. Centred shared dialogs, consistent controls and coordinated dashboard reveal/refresh pass 26 focused checks, 30 Admin routes, 18 public viewport checks and seven role checks. All 518 uploaded hashes match Ready source f61ae30 on the existing demo; hosted access/browser and unchanged business snapshot checks pass. The 38 inherited failures, 34 skips and physical-native/production holds remain open. [Report](../saas-polish-20261129/README.md).
+
+Delivery-address lookup registered — 29 November 2026: [ADDR29 matrix](delivery-address-20261129-rtm.md). Overseas ordering uses the delivery address; explicit pin confirmation and server coverage checks remain.
+
+Delivery-address lookup published — 29 November 2026: [ADDR29 matrix](delivery-address-20261129-rtm.md) retains 5 requirements, 4 verified and 1 partial for signed/physical native installation. Typed Lagos addresses produce unconfirmed suggestions without device GPS; explicit confirmation, manual fallback and server coverage controls remain. All 522 remote hashes match Ready a800455; six hosted cases, 23 release tests and 23 working-copy tests pass. Existing TestFlight 7 and production NO-GO remain. [Report](../delivery-address-20261129/README.md).
+
+Simple one-vehicle Settings and regression repair registered — 29 November 2026: [SIMPLE29 matrix](settings-simple-20261129-rtm.md). Existing business, security and historical coverage retained.
+
+Simple one-vehicle Settings and regression repair published — 29 November2026: [SIMPLE29 matrix](settings-simple-20261129-rtm.md) retains6/6 bounded requirements,0excluded. Default gas controls, selected-branch checklist, lazy additional tools and exact naira/percent edits passed actual browser/API acceptance. All38 inherited failures are reconciled; clean1,456-case suite plus isolated source-integrity case passed,0failures/0skips. Candidate/stable each passed6checks and all528remote source hashes match e653c3f. [Report](../settings-simple-20261129/README.md). Existing business values, TestFlight7 and production/import/retain-all/provider/physical/offline holds remain; broader multi-branch rollout is deferred.
+
+Smart master search registered — 29 November 2026: [MSR29 matrix](master-search-20261129-rtm.md). Canonical record lookup, exact navigation, keyboard/retry and current role/branch isolation; all five requirements retained. Original production and native/provider/import holds remain.
+
+Smart master search published — 29 November2026: [MSR29 matrix](master-search-20261129-rtm.md) retains5/5 bounded requirements/gates,0exclusions. Ten synthetic browser cases, candidate/stable6checks each, 1464 retained checks plus isolated tamper controls pass;531uploaded source files match6861477. Exact record navigation, public IDs/phones and keyboard/retry are verified. Original production/native/provider/import/retain-all/offline holds remain.
+
+Driver location audit — 29 November2026: [current report](../driver-location-test-20261129/README.md), [existing GPS matrix](offline-driver-location-rtm.md). All4requirements retained:1verified backend contract,1defective daily capture/lifecycle,1unverified office display,1blocked device acceptance. All26focused controls/reproductions pass,0skips; hosted reads find no consent/location for the active daily run. Expo preview startup is blocked. GPS-R01 and LRT-002/G02 are explicitly defective; no product code, hosted business/location data or deployment changed. Original production/device/provider/import/retain-all holds remain.
+
+Daily driver location repair published — 29 November2026: [DAYGPS29 matrix](daily-driver-location-fix-20261129-rtm.md) retains5/5 bounded verified requirements/gates,0excluded. Explicit current-day trip consent, persistent capture across driver pages and native dependency resolution pass actual iOS26.5/Expo Go foreground-to-office acceptance. The1471-case suite, isolated tamper control,23 focused and candidate/stable5 each pass;531 uploaded files match Ready aaf4d19. [Report](../daily-driver-location-fix-20261129/README.md). Original GPS4 requirements/LRT26 scenarios and24 gates remain: physical/signed-installed/background/offline acceptance is still partial/blocked; TestFlight7 and production/import/retain-all/provider holds remain unchanged.
+
+Simple daily fulfilment registered — started29 November 2026, release 30 November 2026: [DF29 matrix](daily-fulfilment-20261129-rtm.md) retains all 6 requirements for Ready for delivery, office-only assignment/reservation, guided web/iOS refill, encrypted automatic photo sync and deduplicated office follow-up. All 6 bounded requirements/gates verified, 0 excluded: 1480 retained tests and isolated tamper control pass, actual web/iOS/office acceptance passes, candidate/stable 6 each and534remote hashes match Ready source `77a2582`. Guarded workspace integration 10/10 plus types preserves 8,075 original inputs and root branch/index. Existing TestFlight 7, source/history and production/native/provider/hosting holds remain.
+
+Delivery queue read and action spacing repair registered — 30 November2026: [DQR30 matrix](delivery-queue-read-20261130-rtm.md). Both requirements/gates retained; existing DF29 and production holds preserved.
+
+Dispatch queue and daily button repair published — 30 November 2026: [DQR30 matrix](delivery-queue-read-20261130-rtm.md) retains2/2 bounded requirements/gates,0excluded. Actual demo open/reload, desktop and390px gap verified;1484regression cases,2isolated source controls and candidate/stable6each pass;534remote source hashes match d875005. DF29-01 and all six prior daily requirements retained. Existing production/native/provider/hosting/import/retain-all holds unchanged.
+
+Dispatch Centre redesign registered — 30 November 2026: [DSP30 matrix](dispatch-design-20261130-rtm.md). Four requirements/gates retained for compact daily workspace, focused modals, paginated queue and preserved security. Existing production/native/provider/import/retain-all holds remain.
+
+Dispatch Centre redesign published — 30 November2026: [DSP30 matrix](dispatch-design-20261130-rtm.md) retains4/4bounded requirements/gates,0excluded. Compact five-row daily queue, separate views, retained live state and centered modal forms pass13local and5published browser cases,2canonical record checks,1489regressions and3tamper negatives; candidate/stable6each pass;534remote hashes match f3947fc. Existing DF29/DQR30 IDs, production/native/provider/hosting/import/retain-all holds remain.
+
+Vehicle CRUD registered — 30 November 2026: [VEH30 matrix](vehicle-crud-20261130-rtm.md). Admin/explicit management grant, safe edit/delete/restore and preserved history; four requirements retained. Prior production holds remain.
+
+Vehicle CRUD published —30November2026: [VEH30 matrix](vehicle-crud-20261130-rtm.md) retains4/4bounded verified requirements/gates,0excluded. Admin and explicitly privileged branch staff can register/read/edit/recoverably delete/restore through focused modals. Open days/trips/custody, stale edits and unauthorized access are blocked.1497regressions,4tamper negatives,34focused checks,5local/5livebrowser cases,candidate/stable7each and535remote source hashes pass.19root checks/types preserve8206inputs,8183outside phase unchanged and originalbranch/index. Existing production/native/provider/hosting/import/retain-all holds remain.
+
+Account page and loader centring registered —1December2026: [AC01 matrix](account-centre-20261201-rtm.md). Three presentation requirements, six account-entry routes retained; existing auth, production and native holds unchanged.
+
+Account page and loader centring published —1December2026: [AC01 matrix](account-centre-20261201-rtm.md) retains3/3bounded verified requirements/gates and6/6routes,0excluded.16local/8live browser cases,73focused regressions,5isolated tamper negatives,candidate/stable9each,14root checks/types and535remote hashes pass;533uploaded files unchanged.8244original inputs accounted for,8240outsidephase unchanged,originalbranch/index preserved. Existing authentication, production/native/provider/hosting/import/retain-all holds remain.
+
+
+Local-first completion continuation registered — 2 December 2026: [matrix](completion-local-20261202-rtm.md). Eight retained scope rows map prior PAY/E2E/PM/PR/DF29 requirements. Office assignment and one vehicle remain; user excludes new iOS/Android builds. Original production/provider/hosting/physical/import/retain-all holds preserved.
+
+Local-first remaining development,2 December2026: [LOCAL02 matrix](completion-local-20261202-rtm.md), [implementation/evidence](../completion-local-20261202/README.md) and [simple operating guide](../user-manual/local-completion-20261202.md). Durable original-provider principal refunds, exact paged collections/manual payout review, signed messaging recovery and local worker/backup rehearsal advance bounded capabilities. All larger matrices/denominators and production NO-GO remain; no new native binaries or hosted/live activation.
+
+Native offline and remaining local continuation,2 December2026: [OFF02 matrix](offline-local-20261202-rtm.md), [implementation/evidence](../offline-local-20261202/README.md), [operating guide](../user-manual/offline-field-notes.md). Saved field notes and draft review/recovery source implemented without new mobile apps. Bounded local gates verified; full physical/provider/policy/hosting/release acceptance and original denominators/NO-GO retained.
+
+Vehicle capacity/Admin management continuation —3December2026: [VC03 matrix](vehicle-capacity-20261203-rtm.md) preserves VEH30/DF29/DSP30 IDs and prior gates. Clear zero-capacity controls, direct Admin access and vehicle actions beside names; new/updated/retired/restored vehicles use existing canonical CRUD. Local acceptance and hosted rollout remain separate; no native build or production GO.
+
+Branch setup SaaS presentation —3December2026: [BS03 matrix](branch-setup-design-20261203-rtm.md), [implementation/evidence](../branch-setup-design-20261203/README.md). One readiness panel, compact checklist rows, a single assignment entry and responsive light/dark presentation retain DS/DSP/VEH/VC03 scope and manual assignment/security. Local acceptance does not imply hosted rollout or production GO.
+
+Push/deploy continuation —3December2026: [PUB03 matrix](push-deploy-20261203-rtm.md), six retained requirements/gates. Existing demo only; no new native builds or provider activation.

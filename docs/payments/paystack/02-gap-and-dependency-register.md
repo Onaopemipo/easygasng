@@ -27,3 +27,9 @@ No credentials are requested in chat. Configure server-only test credentials thr
 | Production-like recovery, worker leases/alerting, native signed/device acceptance |Partial/unexecuted|Staging target/signing identities, configured provider|Retain all existing release gates; exercise actual crash/restore and role/theme journeys|
 
 No task above is silently removed. Missing credentials do not explain unfinished engineering. Production remains NO-GO.
+
+## 2 December 2026 local-first continuation
+
+The tables above retain their historical state. [LOCAL02-01/02/03/06](../../traceability/completion-local-20261202-rtm.md) now map implemented order/service principal refund approval/recovery, paged collections and exact manual payout comparison, signed messaging receipts/opt-out recovery, and actual local PostgreSQL worker/restore rehearsal. These capabilities supersede the corresponding earlier “not implemented” findings only within the stated bounded scope. They do not close the82 scenarios or26 gates.
+
+Original checkout, phone prepayment/profile and same-visit workflows have also advanced in their existing dated phase matrices; their older absence findings are not a current whole-repository verdict. Merchant/provider/fee/liability acceptance, mixed-rail and wallet-funding refund/reversal/chargeback handling, full operational/native/scale/accessibility acceptance and commercial hosting/recovery remain explicitly partial or blocked. No new native binary, hosted rollout, live activation, historical import or destructive retention was performed.

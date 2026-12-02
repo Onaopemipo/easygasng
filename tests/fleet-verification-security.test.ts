@@ -1,3 +1,5 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
+import { reviewedOperationNotesHash } from "../scripts/lib/reviewed-operation-notes-source.mjs";
 import { reviewedFleetUiSourceHash } from "../scripts/lib/reviewed-fleet-ui-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -17,7 +19,7 @@ test("FVERIFY-SOURCE: narrow current proof retains committed historical source a
   );
   const file = "apps/web/components/operations-completion.tsx";
   assert.equal(
-    await reviewedFleetVerificationSourceHash(file, review.baseline[file]),
+    await reviewedCurrentSourceHash(file, await reviewedFleetVerificationSourceHash(file, review.baseline[file])),
     createHash("sha256")
       .update(await readFile(file))
       .digest("hex"),
@@ -41,7 +43,7 @@ test("FVERIFY-SOURCE: narrow current proof retains committed historical source a
   );
   assert.equal(
     await reviewedAssignmentSourceHash(file, original.baseline[file]),
-    await reviewedFleetUiSourceHash(file, review.files[file]),
+    await reviewedOperationNotesHash(file, await reviewedFleetUiSourceHash(file, review.files[file])),
   );
 });
 test("FVERIFY-AUTH: unverified/expired owners and verified nonowners cannot register; normal reauth permits one idempotent registration without raising suitability", async () => {
@@ -116,10 +118,11 @@ test("FLEETUI-SOURCE: scoped web continuation preserves historical hashes and cu
   const { reviewedDispatchSetupSourceHash } = await import("../scripts/lib/reviewed-dispatch-setup-source.mjs");
   const review = JSON.parse(await readFile("docs/dispatch-fleet-redesign/reviewed-source-changes.json", "utf8"));
   for (const [file, baseline] of Object.entries(review.baseline)) {
-    assert.equal(await reviewedDispatchSetupSourceHash(file, await reviewedFleetUiSourceHash(file, baseline)), createHash("sha256").update(await readFile(file)).digest("hex"));
+    assert.equal(await reviewedCurrentSourceHash(file, await reviewedDispatchSetupSourceHash(file, await reviewedFleetUiSourceHash(file, baseline))), createHash("sha256").update(await readFile(file)).digest("hex"));
     await assert.rejects(() => reviewedFleetUiSourceHash(file, "tampered"), /fleet UI historical baseline/);
   }
-  for (const [file, hash] of Object.entries(review.newFiles)) assert.equal(createHash("sha256").update(await readFile(file)).digest("hex"), hash);
+  const { reviewedDispatchLPGAccessHash } = await import("../scripts/lib/reviewed-dispatch-lpg-access-source.mjs");
+  for (const [file, hash] of Object.entries(review.newFiles)) assert.equal(createHash("sha256").update(await readFile(file)).digest("hex"), await reviewedCurrentSourceHash(file, await reviewedDispatchLPGAccessHash(file, hash)));
   assert.equal(await reviewedFleetUiSourceHash("apps/mobile/App.tsx", "unchanged-native"), "unchanged-native");
   assert.equal(await reviewedFleetUiSourceHash("apps/web/lib/driver-operations.ts", "unchanged-server"), "unchanged-server");
 });

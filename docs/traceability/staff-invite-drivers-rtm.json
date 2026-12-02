@@ -66,20 +66,24 @@
         "STAFF-INV-02"
       ],
       "negativeTests": [
-        "await check(\"customer\", 0)",
-        "/no longer valid/",
-        "/independent|own/i",
-        "/cannot be granted|recognised/i",
-        "/permission denied/i"
+        "STAFF-INV-02"
       ],
       "evidence": [
-        "docs/traceability/staff-invite-drivers-evidence.txt"
+        "docs/traceability/staff-invite-drivers-evidence.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "STAFF-INV-G02",
       "status": "VERIFIED_COMPLETE",
       "reason": "Restricted runtime tests verified the proposal, applied privilege and explicit denial after activation, and preserved old invitation and temporary password flows.",
       "testResult": "PASS: Restricted runtime tests verified the proposal, applied privilege and explicit denial after activation, and preserved old invitation and temporary password flows.",
-      "outstandingWork": "Demo backup verified, migration 079 applied, and hosted owner smoke passed. Full hosted invitation delivery and decision flows were not replayed."
+      "outstandingWork": "Demo backup verified, migration 079 applied, and hosted owner smoke passed. Full hosted invitation delivery and decision flows were not replayed.",
+      "negativeTestDescriptions": [
+        "await check(\"customer\", 0)",
+        "/no longer valid/",
+        "/independent|own/i",
+        "/cannot be granted|recognised/i",
+        "/permission denied/i"
+      ]
     },
     {
       "id": "DRIVER-NAV-01",
@@ -102,24 +106,30 @@
       "testFiles": [
         "tests/navigation.test.ts",
         "tests/dispatch-centre-safety.test.ts",
-        "tests/product-ui.test.ts"
+        "tests/product-ui.test.ts",
+        "tests/staff-management.test.ts"
       ],
       "testIds": [
-        "DRIVER-NAV-01"
+        "DRIVER-NAV-01",
+        "STAFF-INV-02"
       ],
       "negativeTests": [
-        "[\"finance\", \"technician\", \"customer\"]",
-        "branchId: \"directory-other\"",
-        "/revoked/i"
+        "STAFF-INV-02"
       ],
       "evidence": [
-        "docs/traceability/driver-management-evidence.txt"
+        "docs/traceability/driver-management-evidence.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "DRIVER-NAV-G01",
       "status": "VERIFIED_COMPLETE",
       "reason": "Local desktop owner and narrow-web manager navigation confirmed placement and access. Finance direct access was denied.",
       "testResult": "PASS: Navigation and branch scope regression plus authenticated Chromium at 1440px and 390px.",
-      "outstandingWork": "Local and hosted navigation verified. Commercial production remains NO-GO."
+      "outstandingWork": "Local and hosted navigation verified. Commercial production remains NO-GO.",
+      "negativeTestDescriptions": [
+        "[\"finance\", \"technician\", \"customer\"]",
+        "branchId: \"directory-other\"",
+        "/revoked/i"
+      ]
     },
     {
       "id": "DRIVER-MGMT-01",
@@ -142,22 +152,27 @@
         "tests/staff-management.test.ts"
       ],
       "testIds": [
-        "DRIVER-MGMT-01"
+        "DRIVER-MGMT-01",
+        "STAFF-INV-02"
       ],
       "negativeTests": [
-        "/another branch/",
-        "/active deliveries/",
-        "/no longer a driver/",
-        "/revoked/i"
+        "STAFF-INV-02"
       ],
       "evidence": [
-        "docs/traceability/driver-management-evidence.txt"
+        "docs/traceability/driver-management-evidence.txt",
+        "docs/settings-simple-20261129/security-regressions.txt"
       ],
       "acceptanceGate": "DRIVER-MGMT-G01",
       "status": "VERIFIED_COMPLETE",
       "reason": "Authenticated Chromium completed manager profile editing and owner suspension, reinstatement and queueing an invitation in isolated data.",
       "testResult": "PASS: Browser controls, fresh verification, branch scope, owner-only account actions, stale driver role, active assignment guard, session revocation, audit and invitation persistence.",
-      "outstandingWork": "Hosted controls verified read-only. Account writes and invitation queueing passed in isolated local data. External email delivery and commercial operation were outside this pass."
+      "outstandingWork": "Hosted controls verified read-only. Account writes and invitation queueing passed in isolated local data. External email delivery and commercial operation were outside this pass.",
+      "negativeTestDescriptions": [
+        "/another branch/",
+        "/active deliveries/",
+        "/no longer a driver/",
+        "/revoked/i"
+      ]
     }
   ],
   "gates": [
@@ -203,5 +218,11 @@
     "critical": "3/3 locally",
     "routes": "3/3 locally",
     "gates": "7/7 in documented local and demo scope, including the historical superseded placement gate"
-  }
+  },
+  "changeLog": [
+    {
+      "date": "2026-11-29",
+      "change": "Keep original negative-test descriptions and requirement states. Link executable negative case IDs and actual successful evidence. Earlier independent-business-approval wording is superseded only by the approved Admin single-approval phase; self-privilege and qualification protections remain."
+    }
+  ]
 }

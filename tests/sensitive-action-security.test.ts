@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -139,12 +140,14 @@ test("SVERIFY-AUDIT: retained guard inventory covers server sites and all browse
   const inventory = JSON.parse(
     await readFile("docs/sensitive-action-verification/inventory.json", "utf8"),
   );
-  assert.equal(inventory.guardSites.length, 79);
-  assert.equal(new Set(inventory.guardSites.map((r: any) => r.file)).size, 36);
+  assert.equal(inventory.guardSites.length, 85);
+  assert.equal(new Set(inventory.guardSites.map((r: any) => r.file)).size, 41);
   const previous = JSON.parse(execFileSync("git", ["show", "7d1928f88281bf96bf8091758c8ae068b2ec07d6:docs/sensitive-action-verification/inventory.json"], { encoding: "utf8" }));
   assert.equal(previous.guardSites.length, 78);
   const identity = ({id,file,function:fn,conditions}:any) => ({id,file,function:fn,conditions});
-  const retained = inventory.guardSites.filter((r:any) => r.file !== "apps/web/lib/dispatch-trip.ts");
+  const originalIds=new Set(previous.guardSites.map((r:any)=>r.id));
+  const retained = inventory.guardSites.filter((r:any) => originalIds.has(r.id));
+  assert.deepEqual(inventory.guardSites.filter((r:any)=>!originalIds.has(r.id)).map((r:any)=>r.id).sort(),["SVERIFY-SITE-079","SVERIFY-SITE-080","SVERIFY-SITE-081","SVERIFY-SITE-082","SVERIFY-SITE-083","SVERIFY-SITE-084","SVERIFY-SITE-085"]);
   assert.deepEqual(retained.map(identity).sort((a:any,b:any)=>a.id.localeCompare(b.id)), previous.guardSites.map(identity).sort((a:any,b:any)=>a.id.localeCompare(b.id)));
   const added = inventory.guardSites.find((r:any) => r.file === "apps/web/lib/dispatch-trip.ts");
   assert.equal(added.id, "SVERIFY-SITE-079");
@@ -161,10 +164,10 @@ test("SVERIFY-AUDIT: retained guard inventory covers server sites and all browse
   );
   for (const file of Object.keys(review.files)) {
     assert.equal(
-      await reviewedSensitiveVerificationSourceHash(
+      await reviewedCurrentSourceHash(file, await reviewedSensitiveVerificationSourceHash(
         file,
         review.baseline[file],
-      ),
+      )),
       createHash("sha256")
         .update(await readFile(file))
         .digest("hex"),

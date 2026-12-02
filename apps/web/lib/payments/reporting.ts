@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { one, type SQL } from "../db";
-import { allow, type Actor } from "../auth";
+import { allow, AppError, type Actor } from "../auth";
 import { audit } from "../governance";
 export async function paystackReport(tx: SQL, user: Actor, input: unknown) {
   allow(user, ["owner", "finance"]);
@@ -9,7 +9,8 @@ export async function paystackReport(tx: SQL, user: Actor, input: unknown) {
       from: z.iso.datetime(),
       to: z.iso.datetime(),
       purpose: z.enum(["invoice", "service", "wallet", "order"]).optional(),
-      limit: z.number().int().min(1).max(200).default(100),
+      after: z.string().uuid().optional(),
+      limit: z.coerce.number().int().min(1).max(200).default(100),
     })
     .strict()
     .refine(
@@ -37,13 +38,15 @@ export async function paystackReport(tx: SQL, user: Actor, input: unknown) {
     FROM payment_postings p JOIN payment_intents i ON i.id=p.intent_id WHERE ${filter}`,
     args,
   );
+  if(d.after && !(await one(tx,`SELECT p.id FROM payment_postings p JOIN payment_intents i ON i.id=p.intent_id WHERE ${filter} AND p.id=$6`,[...args,d.after])))throw new AppError(400,"Choose a valid collections cursor for these filters.");
   const rows = (
     await tx.query(
-      `SELECT p.id,p.provider_reference,i.purpose,i.branch_id,p.base_kobo,p.customer_fee_kobo,p.gross_kobo,p.actual_fee_kobo,p.created_at
-    FROM payment_postings p JOIN payment_intents i ON i.id=p.intent_id WHERE ${filter} ORDER BY p.created_at DESC,p.id DESC LIMIT $6`,
-      [...args, d.limit],
+      `SELECT p.id,p.provider_reference,i.purpose,i.branch_id,p.base_kobo,p.customer_fee_kobo,p.gross_kobo,p.actual_fee_kobo,p.created_at,(SELECT si.review_id FROM payment_settlement_items si WHERE si.posting_id=p.id) AS settlement_review_id
+    FROM payment_postings p JOIN payment_intents i ON i.id=p.intent_id WHERE ${filter} AND ($6::text IS NULL OR (p.created_at,p.id)<(SELECT created_at,id FROM payment_postings WHERE id=$6)) ORDER BY p.created_at DESC,p.id DESC LIMIT $7`,
+      [...args, d.after??null, d.limit+1],
     )
   ).rows;
+  const hasMore=rows.length>d.limit;if(hasMore)rows.pop();
   const exceptions = (
     await tx.query(
       `SELECT e.id,e.category,e.status,e.created_at,a.reference,i.branch_id FROM payment_exceptions e
@@ -78,9 +81,12 @@ export async function paystackReport(tx: SQL, user: Actor, input: unknown) {
     estimatedProviderNetKobo: Number(totals!.unknown_fee_count)
       ? null
       : Number(totals!.gross) - Number(totals!.known_provider_fees),
+    branches: (await tx.query("SELECT id,name FROM branches WHERE ($1::boolean OR id=$2) ORDER BY name",[user.role==="owner",user.branch_id])).rows,
+    hasMore,
+    nextCursor: hasMore?rows.at(-1)!.id:null,
     actualSettlementKobo: null,
     settlementStatus:
-      "Not imported or reconciled; provider net is not bank settlement. Collections are not additional sales revenue.",
+      "Provider net is an estimate. Review documented payouts separately; collections and bank receipts are not additional sales revenue.",
     rows,
     exceptions,
     unmatchedEvents,

@@ -1,0 +1,17 @@
+# Dispatch Centre workspace redesign
+
+The daily page is organised into Today, Tracking, Fleet & history and Branch setup. Today shows a compact vehicle card with available, reserved and supplied gas, plus a searchable queue of five orders per page. Start day, Add gas, Close day, Gas breakdown and follow-up open focused dialogs. Existing fleet, tracking, branch controls and historical records remain reachable in their own views.
+
+The shared Modal retains centring, focus trapping, scroll locking, pending-submission protection and unsaved-change confirmation. Form errors appear within the dialog; a failed password check retains the entered gas weight and clears the password. The compact assignment button still uses the existing office-controlled transactional assignment/reservation API; no assignment occurs from search, tab changes or polling.
+
+Local browser acceptance used an isolated loopback fixture. The actual UI saved a2000g additional load after an incorrect-password retry, explicitly assigned one6kg order with automatic reservation, closed at102000g with zero variance and carried forward the unfilled order, then started the next day at102000g. Read-only checks against canonical local daily records confirmed those weights and order state. Thirteen browser cases include search, pagination, order details, separate views, discard recovery and390px viewport/modal bounds. No hosted business order, stock, delivery or configuration was changed in that journey.
+
+The existing requirements DF29-01 and DQR30-01/02 remain, with this phase recorded as a presentation continuation. Earlier recorded inline-form expectations and renderer substitutes were updated to follow explicitly opened dialogs, icon-labelled refresh controls and sealed source continuations; historical source manifests and negative checks remain intact. An initial regression run is retained separately, alongside the final run and compatibility evidence.
+
+Release verification, final gate status and any outstanding work are recorded in the [four-requirement matrix](../traceability/dispatch-design-20261130-rtm.md). Existing production NO-GO, provider/hosting, import/retain-all, physical/signed/offline/native holds remain separate. This web redesign does not change the signed iOS binary or schema.
+
+Published to the existing client demo: deployment dpl_h5MVbJASbsxjcTWed4r1wkTfyjUA, READY; application source f3947fc. All534remote source hashes match the exact committed archive. The final1489-case suite passed with0failures/0skips;3isolated tamper controls,16final component cases,5source/matrix cases and21workspace cases plus web types/build passed. Candidate and stable each passed6read/security probes. Actual published UI passed5browser cases, including retained search across Tracking/Fleet, focused follow-up and centered Add gas modal with12px actions;390px width has no horizontal overflow.
+
+Requirements/gates:4/4verified,0excluded. No outstanding work within this bounded web redesign. Existing broader production/native/provider/hosting/import/retain-all holds remain. Local QA browser and hosted QA sessions were signed out; viewport reset; disposable preview and PostgreSQL stopped. Root integration preserves the original branch/index and all unrelated inputs.
+
+Screenshots: [published Today](live-today.jpg), [Add gas modal](live-add-gas.jpg), [mobile Today](live-mobile.jpg), [mobile modal](live-mobile-modal.jpg). Evidence mappings and remaining broader scope are in the linked matrix.

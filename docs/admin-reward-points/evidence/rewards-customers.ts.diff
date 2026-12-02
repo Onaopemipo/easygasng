@@ -1,0 +1,11 @@
+--- published/apps/web/lib/rewards-customers.ts
++++ apps/web/lib/rewards-customers.ts
+@@ -71,7 +71,7 @@
+   const d = rewardsAdjustment.parse(value);
+   const target = await one(
+     tx,
+-    `SELECT id,public_customer_id,branch_id,active,role FROM users WHERE id=$1${lock ? " FOR UPDATE" : ""}`,
++    `SELECT id,name,public_customer_id,branch_id,active,role FROM users WHERE id=$1${lock ? " FOR UPDATE" : ""}`,
+     [d.customerId],
+   );
+   if (!target?.active || !["customer", "commercial"].includes(target.role))

@@ -37,19 +37,21 @@ test("ADM-HTTP18: admin reads enforce authentication, read-only HTTP methods and
         .status,
       200,
     );
-    const response = await POST(
-      new NextRequest("http://localhost:3003/api/admin.dashboard", {
-        method: "POST",
-        headers: {
-          authorization: "Bearer " + f.actors.owner.token,
-          "x-easygas-client": "native",
-          "content-type": "application/json",
-        },
-        body: "{}",
-      }),
-      context("admin.dashboard"),
-    );
-    assert.equal(response.status, 405);
+    for (const action of ["admin.dashboard", "admin.search"]) {
+      const response = await POST(
+        new NextRequest("http://localhost:3003/api/" + action, {
+          method: "POST",
+          headers: {
+            authorization: "Bearer " + f.actors.owner.token,
+            "x-easygas-client": "native",
+            "content-type": "application/json",
+          },
+          body: "{}",
+        }),
+        context(action),
+      );
+      assert.equal(response.status, 405);
+    }
     console.log(
       "Admin isolated HTTP search60 request total ms:",
       Math.round(performance.now() - start),

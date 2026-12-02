@@ -56,3 +56,7 @@ Production NO-GO remains. All requirements and gates remain in scope. The JSON c
 8 November scope/evidence update (supersedes only the older missing-draft and purge statements): PM-R03 now includes saved immutable/source-bound draft revisions and report-dispute holds reviewed through existing incidents. PM-R06 now retains expired proof bytes under the user's retain-all instruction; access/consent expiry remains. Destructive erasure was superseded, not silently omitted.24/24 focused checks and2/2 HTTP/PostgreSQL cases pass; synthetic finance/customer browser acceptance recorded. Overall PARTIAL/NO-GO unchanged.
 
 9 November approved continuation: [execution, source/security evidence and remaining acceptance](../production-completion/approved-completion-execution.md). Current JSON evidence maps multi-cylinder and physical-manifest custody, independently governed financial/service exceptions and material recovery. Broad434/434 and targeted13/13 pass; no requirement/scenario/gate removed or production approval inferred.
+
+## 2 December 2026 local-first continuation
+
+See [LOCAL02 traceability](completion-local-20261202-rtm.md) and [implementation/evidence](../completion-local-20261202/README.md). Local refund/collections/messaging/recovery capabilities advanced; native source only. Original scope/statuses, all requirement/scenario/gate denominators and historical evidence remain. Full acceptance remains incomplete; production NO-GO/import/retain-all holds persist. No new iOS/Android build or hosted/live activation.

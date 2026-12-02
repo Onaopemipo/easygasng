@@ -1,0 +1,172 @@
+{
+  "phase": "Delivery queue read and action spacing repair",
+  "date": "2026-11-30",
+  "productionDecision": "Existing production NO-GO/import/retain-all/provider/hosting/physical/signed/offline holds preserved",
+  "requirements": [
+    {
+      "id": "DQR30-01",
+      "requirement": "Load the scoped delivery queue reliably without exposing normal cancellation; recover transient reads and retain secure canonical eligibility",
+      "priority": "P0",
+      "scope": "Bounded repair of the one-vehicle Dispatch Centre; office-controlled assignment retained",
+      "uiReference": "User screenshot: cancelled read and touching Add gas/Close delivery day buttons",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical orders, verified payments, active daily run, driver/trip/vehicle and existing fulfilment readiness",
+      "securityControl": "Role/branch/privilege guards, scoped read cancellation; server revalidates assignment/payment/vehicle; read probes roll back; no automatic assignment",
+      "implementationFiles": [
+        "apps/web/components/daily-ready-queue.tsx",
+        "apps/web/lib/daily-fulfilment.ts",
+        "apps/web/lib/dispatch-centre.ts"
+      ],
+      "testFiles": [
+        "tests/daily-ready-queue-components.test.ts",
+        "tests/delivery-queue-read.test.ts",
+        "tests/delivery-queue-source.test.ts",
+        "tests/delivery-queue-tamper.test.ts",
+        "tests/daily-fulfilment.test.ts",
+        "tests/dispatch-design-components.test.ts"
+      ],
+      "testIds": [
+        "DQR30-READ",
+        "DQR30-SCOPE",
+        "DQR30-CANONICAL",
+        "DQR30-BROWSER-LOAD",
+        "DQR30-HOST-QUEUE"
+      ],
+      "negativeTests": [
+        "DQR30-SCOPE",
+        "DF29-SECURITY",
+        "DQR30-TAMPER"
+      ],
+      "evidence": [
+        "docs/delivery-queue-read-20261130/focused-tests.txt",
+        "docs/delivery-queue-read-20261130/regression-tests.txt",
+        "docs/delivery-queue-read-20261130/isolated-source-tests.txt",
+        "docs/delivery-queue-read-20261130/browser-acceptance.json",
+        "docs/delivery-queue-read-20261130/candidate-hosted.json",
+        "docs/delivery-queue-read-20261130/stable-hosted.json",
+        "docs/delivery-queue-read-20261130/release.json",
+        "docs/delivery-queue-read-20261130/workspace-tests.txt",
+        "docs/delivery-queue-read-20261130/workspace-integration.json",
+        "docs/dispatch-design-20261130/component-tests.txt",
+        "docs/dispatch-design-20261130/live-browser.json"
+      ],
+      "acceptanceGate": "DQR30-01-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified on the deployed demo with actual queue open/reload and desktop/390px responsive action layout. Existing canonical eligibility, office assignment and branch protections retained. Current office presentation is refined by DSP30 without removing this requirement: compact retained queue, explicit modal actions and separate views.",
+      "testResult": "PASS \u2014 1484 regression cases, 2 isolated tamper cases, 6 candidate and 6 stable hosted cases, 3 actual browser cases; types and build passed.",
+      "outstandingWork": "None for this bounded web repair. Existing production, hosting, provider, physical/signed/offline native and historical import/retain-all holds remain unchanged."
+    },
+    {
+      "id": "DQR30-02",
+      "requirement": "Separate Add gas and Close delivery day with a visible responsive gap on Dispatch Centre and order modal",
+      "priority": "P1",
+      "scope": "Bounded repair of the one-vehicle Dispatch Centre; office-controlled assignment retained",
+      "uiReference": "User screenshot: cancelled read and touching Add gas/Close delivery day buttons",
+      "route": [
+        "/admin/deliveries"
+      ],
+      "dataSource": "Canonical orders, verified payments, active daily run, driver/trip/vehicle and existing fulfilment readiness",
+      "securityControl": "Role/branch/privilege guards, scoped read cancellation; server revalidates assignment/payment/vehicle; read probes roll back; no automatic assignment",
+      "implementationFiles": [
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/app/saas-ui.css"
+      ],
+      "testFiles": [
+        "tests/daily-ready-queue-components.test.ts",
+        "tests/delivery-queue-read.test.ts",
+        "tests/delivery-queue-source.test.ts",
+        "tests/delivery-queue-tamper.test.ts",
+        "tests/daily-fulfilment.test.ts",
+        "tests/dispatch-design-components.test.ts"
+      ],
+      "testIds": [
+        "DQR30-BROWSER-DESKTOP",
+        "DQR30-BROWSER-NARROW"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/delivery-queue-read-20261130/focused-tests.txt",
+        "docs/delivery-queue-read-20261130/regression-tests.txt",
+        "docs/delivery-queue-read-20261130/isolated-source-tests.txt",
+        "docs/delivery-queue-read-20261130/browser-acceptance.json",
+        "docs/delivery-queue-read-20261130/candidate-hosted.json",
+        "docs/delivery-queue-read-20261130/stable-hosted.json",
+        "docs/delivery-queue-read-20261130/release.json",
+        "docs/delivery-queue-read-20261130/workspace-tests.txt",
+        "docs/delivery-queue-read-20261130/workspace-integration.json",
+        "docs/dispatch-design-20261130/component-tests.txt",
+        "docs/dispatch-design-20261130/live-browser.json"
+      ],
+      "acceptanceGate": "DQR30-02-G",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified on the deployed demo with actual queue open/reload and desktop/390px responsive action layout. Existing canonical eligibility, office assignment and branch protections retained. Current office presentation is refined by DSP30 without removing this requirement: compact retained queue, explicit modal actions and separate views.",
+      "testResult": "PASS \u2014 1484 regression cases, 2 isolated tamper cases, 6 candidate and 6 stable hosted cases, 3 actual browser cases; types and build passed.",
+      "outstandingWork": "None for this bounded web repair. Existing production, hosting, provider, physical/signed/offline native and historical import/retain-all holds remain unchanged."
+    }
+  ],
+  "gates": [
+    {
+      "id": "DQR30-01-G",
+      "status": "PASS",
+      "requirementIds": [
+        "DQR30-01"
+      ],
+      "evidence": [
+        "docs/delivery-queue-read-20261130/focused-tests.txt",
+        "docs/delivery-queue-read-20261130/regression-tests.txt",
+        "docs/delivery-queue-read-20261130/isolated-source-tests.txt",
+        "docs/delivery-queue-read-20261130/browser-acceptance.json",
+        "docs/delivery-queue-read-20261130/candidate-hosted.json",
+        "docs/delivery-queue-read-20261130/stable-hosted.json",
+        "docs/delivery-queue-read-20261130/release.json"
+      ]
+    },
+    {
+      "id": "DQR30-02-G",
+      "status": "PASS",
+      "requirementIds": [
+        "DQR30-02"
+      ],
+      "evidence": [
+        "docs/delivery-queue-read-20261130/focused-tests.txt",
+        "docs/delivery-queue-read-20261130/regression-tests.txt",
+        "docs/delivery-queue-read-20261130/isolated-source-tests.txt",
+        "docs/delivery-queue-read-20261130/browser-acceptance.json",
+        "docs/delivery-queue-read-20261130/candidate-hosted.json",
+        "docs/delivery-queue-read-20261130/stable-hosted.json",
+        "docs/delivery-queue-read-20261130/release.json"
+      ]
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-11-30",
+      "change": "DQR30-01 follows up DF29-01 queue defect; DQR30-02 fixes daily action layout. Existing DF29 requirements/gates remain retained."
+    },
+    {
+      "date": "2026-11-30",
+      "change": "DSP30 presentation continuation; stable IDs, backend authority, coverage denominators and prior holds retained."
+    }
+  ],
+  "coverage": {
+    "requirements": 2,
+    "implemented": 2,
+    "verified": 2,
+    "criticalRequirements": 1,
+    "criticalVerified": 1,
+    "routes": 1,
+    "routesVerified": 1,
+    "gates": 2,
+    "gatesPassed": 2,
+    "excluded": 0
+  },
+  "workspaceIntegration": {
+    "status": "PASS",
+    "checks": 8,
+    "originalInputs": 8138,
+    "unchangedOutsidePhase": 8128,
+    "rootBranchAndIndexPreserved": true
+  }
+}

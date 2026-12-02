@@ -1,0 +1,42 @@
+✔ ROUTE-PG01: independent connections serialize destination revisions and preserve immutable history (653.711875ms)
+✖ LOCAL02-PG: separate connections serialize refund recovery and payout allocation; a failed final commit rolls back every financial effect (704.367459ms)
+✔ PAY-PG-CONCURRENCY: separate connections post once; aborted posting rolls back wallet, audit and receipt (585.323667ms)
+✔ PPAY-PG: restricted server role honours forced RLS/minimum grants and independent retries initialize, confirm and post a phone payment once (803.250834ms)
+✔ ROLEACC-REFUND-RUNTIME: restricted server creates immutable partial refund atomically, approves once and still cannot rewrite its source (1085.533167ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5968.950541
+
+✖ failing tests:
+
+test at tests/payment-recovery-postgres.test.ts:1:593
+✖ LOCAL02-PG: separate connections serialize refund recovery and payout allocation; a failed final commit rolls back every financial effect (704.367459ms)
+  error: role "nobody_local02" does not exist
+      at /Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/pg/lib/client.js:545:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/payment-recovery-postgres.test.ts:24:378)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 101,
+    severity: 'ERROR',
+    code: '22023',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'guc.c',
+    line: '6947',
+    routine: 'call_string_check_hook'
+  }

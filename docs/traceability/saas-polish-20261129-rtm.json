@@ -1,0 +1,597 @@
+{
+  "phase": "SaaS usability and consistency polish",
+  "date": "2026-11-29",
+  "scope": "Entire-project UI audit and shared UI/loading repairs; screenshots identify web admin priorities. Existing native build7 retained unless a concrete native repair is needed. No business-record/setting mutation authorised or required.",
+  "productionDecision": "Existing production NO-GO, physical/offline/provider/import/retain-all holds preserved",
+  "requirements": [
+    {
+      "id": "UX29-01",
+      "priority": "P1",
+      "requirement": "Centre shared dialogs in the visual viewport; constrain long content with reachable headers/actions and retain form state through updates.",
+      "status": "VERIFIED_COMPLETE",
+      "implementationFiles": [
+        "apps/web/app/easyrewards.css",
+        "apps/web/app/globals.css",
+        "apps/web/app/layout.tsx",
+        "apps/web/app/product-ui.css",
+        "apps/web/app/theme.css",
+        "apps/web/components/admin-navigation.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/app-dialog.tsx",
+        "apps/web/components/customer-account.tsx",
+        "apps/web/components/customer-bookings.tsx",
+        "apps/web/components/customer-notifications.tsx",
+        "apps/web/components/customer-orders.tsx",
+        "apps/web/components/customer-workspace.tsx",
+        "apps/web/components/dispatch-centre.tsx",
+        "apps/web/components/notifications-tray.tsx",
+        "apps/web/components/public-header.tsx",
+        "apps/web/components/service-request.tsx",
+        "apps/web/components/testimonials.tsx",
+        "apps/web/components/ui.tsx",
+        "apps/web/app/saas-ui.css",
+        "apps/web/components/dialog-lifecycle.ts"
+      ],
+      "dataSource": "Existing shared components, dashboard and finance authoritative APIs; actual browser state",
+      "securityControl": "No new privileges or finance calculation; preserve role/branch/session, recent verification, unsaved changes and pending mutations",
+      "testFiles": [
+        "tests/saas-polish.test.ts",
+        "tests/saas-polish-ui.test.ts",
+        "tests/admin-order-modal.test.ts",
+        "tests/helpers/client-order-renderer.ts",
+        "scripts/verify-saas-polish-browser-20261129.mjs",
+        "scripts/verify-saas-workspaces-20261129.mjs",
+        "scripts/verify-saas-public-20261129.mjs",
+        "scripts/verify-saas-hosted-browser-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/saas-polish-20261129/focused-acceptance.txt",
+        "docs/saas-polish-20261129/browser/report.json",
+        "docs/saas-polish-20261129/browser/workspace-audit.json",
+        "docs/saas-polish-20261129/browser/public-customer-audit.json",
+        "docs/saas-polish-20261129/reviewed-source-changes.json",
+        "docs/saas-polish-20261129/unchanged-authority.json",
+        "docs/saas-polish-20261129/hosted-after.json",
+        "docs/saas-polish-20261129/browser/hosted-report.json",
+        "docs/saas-polish-20261129/workspace-focused-acceptance.txt"
+      ],
+      "acceptanceGate": "UX29-G01",
+      "reason": "Executed focused26/26 and actual browser controls/dialog/refresh/branch/revocation evidence pass; unchanged business and native authority.",
+      "outstandingWork": "None for this bounded UI requirement. Broader regressions and physical acceptance remain in UX29-05/06 and prior matrices.",
+      "scope": "Entire-project UI audit and shared UI/loading repairs; screenshots identify web admin priorities. Existing native build7 retained unless a concrete native repair is needed. No business-record/setting mutation authorised or required.",
+      "uiReference": "Three user-supplied Admin order/table/dashboard screenshots; shared customer/staff/public surfaces",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "/admin/settings",
+        "/admin/deliveries",
+        "/orders",
+        "shared web workspaces and native source inventory"
+      ],
+      "testIds": [
+        "UX29-DATA",
+        "UX29-ACCESS",
+        "UX29-FAILURE",
+        "UX29-REVOKED",
+        "UX29-DIALOG",
+        "UX29-DIALOG-STACK",
+        "UX29-SOURCE"
+      ],
+      "negativeTests": [
+        "UX29-ACCESS",
+        "UX29-REVOKED"
+      ],
+      "testResult": "PASS focused26/26 and actual browser evidence; whole-project exploratory run retains38 inherited failures plus34 skips"
+    },
+    {
+      "id": "UX29-02",
+      "priority": "P1",
+      "requirement": "Apply consistent modern buttons, table actions, focus, disabled and busy states across public/customer/admin/field web surfaces.",
+      "status": "VERIFIED_COMPLETE",
+      "implementationFiles": [
+        "apps/web/app/saas-ui.css",
+        "apps/web/app/theme.css",
+        "apps/web/components/admin.tsx"
+      ],
+      "dataSource": "Existing shared components, dashboard and finance authoritative APIs; actual browser state",
+      "securityControl": "No new privileges or finance calculation; preserve role/branch/session, recent verification, unsaved changes and pending mutations",
+      "testFiles": [
+        "tests/saas-polish.test.ts",
+        "tests/saas-polish-ui.test.ts",
+        "tests/admin-order-modal.test.ts",
+        "tests/helpers/client-order-renderer.ts",
+        "scripts/verify-saas-polish-browser-20261129.mjs",
+        "scripts/verify-saas-workspaces-20261129.mjs",
+        "scripts/verify-saas-public-20261129.mjs",
+        "scripts/verify-saas-hosted-browser-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/saas-polish-20261129/focused-acceptance.txt",
+        "docs/saas-polish-20261129/browser/report.json",
+        "docs/saas-polish-20261129/browser/workspace-audit.json",
+        "docs/saas-polish-20261129/browser/public-customer-audit.json",
+        "docs/saas-polish-20261129/reviewed-source-changes.json",
+        "docs/saas-polish-20261129/unchanged-authority.json",
+        "docs/saas-polish-20261129/hosted-after.json",
+        "docs/saas-polish-20261129/browser/hosted-report.json",
+        "docs/saas-polish-20261129/workspace-focused-acceptance.txt"
+      ],
+      "acceptanceGate": "UX29-G02",
+      "reason": "Executed focused26/26 and actual browser controls/dialog/refresh/branch/revocation evidence pass; unchanged business and native authority.",
+      "outstandingWork": "None for this bounded UI requirement. Broader regressions and physical acceptance remain in UX29-05/06 and prior matrices.",
+      "scope": "Entire-project UI audit and shared UI/loading repairs; screenshots identify web admin priorities. Existing native build7 retained unless a concrete native repair is needed. No business-record/setting mutation authorised or required.",
+      "uiReference": "Three user-supplied Admin order/table/dashboard screenshots; shared customer/staff/public surfaces",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "/admin/settings",
+        "/admin/deliveries",
+        "/orders",
+        "shared web workspaces and native source inventory"
+      ],
+      "testIds": [
+        "UX29-DATA",
+        "UX29-ACCESS",
+        "UX29-FAILURE",
+        "UX29-REVOKED",
+        "UX29-DIALOG",
+        "UX29-DIALOG-STACK",
+        "UX29-SOURCE"
+      ],
+      "negativeTests": [
+        "UX29-ACCESS",
+        "UX29-REVOKED"
+      ],
+      "testResult": "PASS focused26/26 and actual browser evidence; whole-project exploratory run retains38 inherited failures plus34 skips"
+    },
+    {
+      "id": "UX29-03",
+      "priority": "P1",
+      "requirement": "Reveal dashboard financial metrics together with the initial snapshot; no sequential card spinners.",
+      "status": "VERIFIED_COMPLETE",
+      "implementationFiles": [
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/admin-overview-snapshot.ts"
+      ],
+      "dataSource": "Existing shared components, dashboard and finance authoritative APIs; actual browser state",
+      "securityControl": "No new privileges or finance calculation; preserve role/branch/session, recent verification, unsaved changes and pending mutations",
+      "testFiles": [
+        "tests/saas-polish.test.ts",
+        "tests/saas-polish-ui.test.ts",
+        "tests/admin-order-modal.test.ts",
+        "tests/helpers/client-order-renderer.ts",
+        "scripts/verify-saas-polish-browser-20261129.mjs",
+        "scripts/verify-saas-workspaces-20261129.mjs",
+        "scripts/verify-saas-public-20261129.mjs",
+        "scripts/verify-saas-hosted-browser-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/saas-polish-20261129/focused-acceptance.txt",
+        "docs/saas-polish-20261129/browser/report.json",
+        "docs/saas-polish-20261129/browser/workspace-audit.json",
+        "docs/saas-polish-20261129/browser/public-customer-audit.json",
+        "docs/saas-polish-20261129/reviewed-source-changes.json",
+        "docs/saas-polish-20261129/unchanged-authority.json",
+        "docs/saas-polish-20261129/hosted-after.json",
+        "docs/saas-polish-20261129/browser/hosted-report.json",
+        "docs/saas-polish-20261129/workspace-focused-acceptance.txt"
+      ],
+      "acceptanceGate": "UX29-G03",
+      "reason": "Executed focused26/26 and actual browser controls/dialog/refresh/branch/revocation evidence pass; unchanged business and native authority.",
+      "outstandingWork": "None for this bounded UI requirement. Broader regressions and physical acceptance remain in UX29-05/06 and prior matrices.",
+      "scope": "Entire-project UI audit and shared UI/loading repairs; screenshots identify web admin priorities. Existing native build7 retained unless a concrete native repair is needed. No business-record/setting mutation authorised or required.",
+      "uiReference": "Three user-supplied Admin order/table/dashboard screenshots; shared customer/staff/public surfaces",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "/admin/settings",
+        "/admin/deliveries",
+        "/orders",
+        "shared web workspaces and native source inventory"
+      ],
+      "testIds": [
+        "UX29-DATA",
+        "UX29-ACCESS",
+        "UX29-FAILURE",
+        "UX29-REVOKED",
+        "UX29-DIALOG",
+        "UX29-DIALOG-STACK",
+        "UX29-SOURCE"
+      ],
+      "negativeTests": [
+        "UX29-ACCESS",
+        "UX29-REVOKED"
+      ],
+      "testResult": "PASS focused26/26 and actual browser evidence; whole-project exploratory run retains38 inherited failures plus34 skips"
+    },
+    {
+      "id": "UX29-04",
+      "priority": "P1",
+      "requirement": "Keep existing scoped dashboard content visible during refresh; bounded failures, retry and stale-state messaging without fabricated zero figures.",
+      "status": "VERIFIED_COMPLETE",
+      "implementationFiles": [
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/admin-overview-snapshot.ts"
+      ],
+      "dataSource": "Existing shared components, dashboard and finance authoritative APIs; actual browser state",
+      "securityControl": "No new privileges or finance calculation; preserve role/branch/session, recent verification, unsaved changes and pending mutations",
+      "testFiles": [
+        "tests/saas-polish.test.ts",
+        "tests/saas-polish-ui.test.ts",
+        "tests/admin-order-modal.test.ts",
+        "tests/helpers/client-order-renderer.ts",
+        "scripts/verify-saas-polish-browser-20261129.mjs",
+        "scripts/verify-saas-workspaces-20261129.mjs",
+        "scripts/verify-saas-public-20261129.mjs",
+        "scripts/verify-saas-hosted-browser-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/saas-polish-20261129/focused-acceptance.txt",
+        "docs/saas-polish-20261129/browser/report.json",
+        "docs/saas-polish-20261129/browser/workspace-audit.json",
+        "docs/saas-polish-20261129/browser/public-customer-audit.json",
+        "docs/saas-polish-20261129/reviewed-source-changes.json",
+        "docs/saas-polish-20261129/unchanged-authority.json",
+        "docs/saas-polish-20261129/hosted-after.json",
+        "docs/saas-polish-20261129/browser/hosted-report.json",
+        "docs/saas-polish-20261129/workspace-focused-acceptance.txt"
+      ],
+      "acceptanceGate": "UX29-G04",
+      "reason": "Executed focused26/26 and actual browser controls/dialog/refresh/branch/revocation evidence pass; unchanged business and native authority.",
+      "outstandingWork": "None for this bounded UI requirement. Broader regressions and physical acceptance remain in UX29-05/06 and prior matrices.",
+      "scope": "Entire-project UI audit and shared UI/loading repairs; screenshots identify web admin priorities. Existing native build7 retained unless a concrete native repair is needed. No business-record/setting mutation authorised or required.",
+      "uiReference": "Three user-supplied Admin order/table/dashboard screenshots; shared customer/staff/public surfaces",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "/admin/settings",
+        "/admin/deliveries",
+        "/orders",
+        "shared web workspaces and native source inventory"
+      ],
+      "testIds": [
+        "UX29-DATA",
+        "UX29-ACCESS",
+        "UX29-FAILURE",
+        "UX29-REVOKED",
+        "UX29-DIALOG",
+        "UX29-DIALOG-STACK",
+        "UX29-SOURCE"
+      ],
+      "negativeTests": [
+        "UX29-ACCESS",
+        "UX29-REVOKED"
+      ],
+      "testResult": "PASS focused26/26 and actual browser evidence; whole-project exploratory run retains38 inherited failures plus34 skips"
+    },
+    {
+      "id": "UX29-05",
+      "priority": "P1",
+      "requirement": "Audit project-wide web and native UI/loading patterns, record affected surfaces and resolve shared inconsistencies while preserving working workflows.",
+      "status": "PARTIAL",
+      "implementationFiles": [
+        "scripts/audit-saas-surfaces-20261129.mjs",
+        "docs/saas-polish-20261129/surface-inventory.json"
+      ],
+      "dataSource": "Existing shared components, dashboard and finance authoritative APIs; actual browser state",
+      "securityControl": "No new privileges or finance calculation; preserve role/branch/session, recent verification, unsaved changes and pending mutations",
+      "testFiles": [
+        "tests/saas-polish.test.ts",
+        "tests/saas-polish-ui.test.ts",
+        "tests/admin-order-modal.test.ts",
+        "tests/helpers/client-order-renderer.ts",
+        "scripts/verify-saas-polish-browser-20261129.mjs",
+        "scripts/verify-saas-workspaces-20261129.mjs",
+        "scripts/verify-saas-public-20261129.mjs",
+        "scripts/verify-saas-hosted-browser-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/saas-polish-20261129/focused-acceptance.txt",
+        "docs/saas-polish-20261129/browser/report.json",
+        "docs/saas-polish-20261129/browser/workspace-audit.json",
+        "docs/saas-polish-20261129/browser/public-customer-audit.json",
+        "docs/saas-polish-20261129/reviewed-source-changes.json",
+        "docs/saas-polish-20261129/unchanged-authority.json",
+        "docs/saas-polish-20261129/hosted-after.json",
+        "docs/saas-polish-20261129/browser/hosted-report.json",
+        "docs/saas-polish-20261129/workspace-focused-acceptance.txt"
+      ],
+      "acceptanceGate": "UX29-G05",
+      "reason": "Source inventory192 and full web route/public/role checks complete; native source/types reviewed without fresh physical visual acceptance.",
+      "outstandingWork": "Fresh physical native visual/background/offline acceptance remains unexecuted; original gates retained.",
+      "scope": "Entire-project UI audit and shared UI/loading repairs; screenshots identify web admin priorities. Existing native build7 retained unless a concrete native repair is needed. No business-record/setting mutation authorised or required.",
+      "uiReference": "Three user-supplied Admin order/table/dashboard screenshots; shared customer/staff/public surfaces",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "/admin/settings",
+        "/admin/deliveries",
+        "/orders",
+        "shared web workspaces and native source inventory"
+      ],
+      "testIds": [
+        "UX29-DATA",
+        "UX29-ACCESS",
+        "UX29-FAILURE",
+        "UX29-REVOKED",
+        "UX29-DIALOG",
+        "UX29-DIALOG-STACK",
+        "UX29-SOURCE"
+      ],
+      "negativeTests": [
+        "UX29-ACCESS",
+        "UX29-REVOKED"
+      ],
+      "testResult": "PASS focused26/26 and actual browser evidence; whole-project exploratory run retains38 inherited failures plus34 skips"
+    },
+    {
+      "id": "UX29-06",
+      "priority": "P1",
+      "requirement": "Verify responsive layouts, dark theme, keyboard/focus/scroll accessibility, branch/role/session isolation and financial contracts.",
+      "status": "PARTIAL",
+      "implementationFiles": [
+        "apps/web/components/dialog-lifecycle.ts",
+        "apps/web/components/customer-orders.tsx",
+        "apps/web/components/admin-overview-snapshot.ts"
+      ],
+      "dataSource": "Existing shared components, dashboard and finance authoritative APIs; actual browser state",
+      "securityControl": "No new privileges or finance calculation; preserve role/branch/session, recent verification, unsaved changes and pending mutations",
+      "testFiles": [
+        "tests/saas-polish.test.ts",
+        "tests/saas-polish-ui.test.ts",
+        "tests/admin-order-modal.test.ts",
+        "tests/helpers/client-order-renderer.ts",
+        "scripts/verify-saas-polish-browser-20261129.mjs",
+        "scripts/verify-saas-workspaces-20261129.mjs",
+        "scripts/verify-saas-public-20261129.mjs",
+        "scripts/verify-saas-hosted-browser-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/saas-polish-20261129/focused-acceptance.txt",
+        "docs/saas-polish-20261129/browser/report.json",
+        "docs/saas-polish-20261129/browser/workspace-audit.json",
+        "docs/saas-polish-20261129/browser/public-customer-audit.json",
+        "docs/saas-polish-20261129/reviewed-source-changes.json",
+        "docs/saas-polish-20261129/unchanged-authority.json",
+        "docs/saas-polish-20261129/hosted-after.json",
+        "docs/saas-polish-20261129/browser/hosted-report.json",
+        "docs/saas-polish-20261129/workspace-focused-acceptance.txt"
+      ],
+      "acceptanceGate": "UX29-G06",
+      "reason": "Responsive/contrast/focus, protected-state negatives and436 unchanged authority/native paths pass.38 inherited regression failures and34 conditional skips remain open.",
+      "outstandingWork": "Reconcile/repair the retained inherited proof/legacy contract fixtures and execute conditional PostgreSQL/physical/native gates separately; no assertion that the entire app is defect-free.",
+      "scope": "Entire-project UI audit and shared UI/loading repairs; screenshots identify web admin priorities. Existing native build7 retained unless a concrete native repair is needed. No business-record/setting mutation authorised or required.",
+      "uiReference": "Three user-supplied Admin order/table/dashboard screenshots; shared customer/staff/public surfaces",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "/admin/settings",
+        "/admin/deliveries",
+        "/orders",
+        "shared web workspaces and native source inventory"
+      ],
+      "testIds": [
+        "UX29-DATA",
+        "UX29-ACCESS",
+        "UX29-FAILURE",
+        "UX29-REVOKED",
+        "UX29-DIALOG",
+        "UX29-DIALOG-STACK",
+        "UX29-SOURCE"
+      ],
+      "negativeTests": [
+        "UX29-ACCESS",
+        "UX29-REVOKED"
+      ],
+      "testResult": "PASS focused26/26 and actual browser evidence; whole-project exploratory run retains38 inherited failures plus34 skips"
+    },
+    {
+      "id": "UX29-07",
+      "priority": "P1",
+      "requirement": "Deliver reviewable source, executed tests/browser evidence and stable traceability; retain historical production and signed-device holds.",
+      "status": "VERIFIED_COMPLETE",
+      "implementationFiles": [
+        "docs/traceability/saas-polish-20261129-rtm.json",
+        "docs/saas-polish-20261129/reviewed-source-changes.json"
+      ],
+      "dataSource": "Existing shared components, dashboard and finance authoritative APIs; actual browser state",
+      "securityControl": "No new privileges or finance calculation; preserve role/branch/session, recent verification, unsaved changes and pending mutations",
+      "testFiles": [
+        "tests/saas-polish.test.ts",
+        "tests/saas-polish-ui.test.ts",
+        "tests/admin-order-modal.test.ts",
+        "tests/helpers/client-order-renderer.ts",
+        "scripts/verify-saas-polish-browser-20261129.mjs",
+        "scripts/verify-saas-workspaces-20261129.mjs",
+        "scripts/verify-saas-public-20261129.mjs",
+        "scripts/verify-saas-hosted-browser-20261129.mjs",
+        "scripts/validate-saas-traceability-20261129.mjs"
+      ],
+      "evidence": [
+        "docs/saas-polish-20261129/focused-acceptance.txt",
+        "docs/saas-polish-20261129/browser/report.json",
+        "docs/saas-polish-20261129/browser/workspace-audit.json",
+        "docs/saas-polish-20261129/browser/public-customer-audit.json",
+        "docs/saas-polish-20261129/reviewed-source-changes.json",
+        "docs/saas-polish-20261129/unchanged-authority.json",
+        "docs/saas-polish-20261129/hosted-after.json",
+        "docs/saas-polish-20261129/browser/hosted-report.json",
+        "docs/saas-polish-20261129/workspace-focused-acceptance.txt",
+        "docs/saas-polish-20261129/release.json",
+        "docs/saas-polish-20261129/candidate-verification.json",
+        "docs/saas-polish-20261129/deployment-input.json",
+        "docs/saas-polish-20261129/workspace-preservation.json"
+      ],
+      "acceptanceGate": "UX29-G07",
+      "reason": "Source f61ae30 pushed; all 518 remote source hashes match. Existing demo Ready and hosted API/browser, access and business snapshot checks pass. Working-copy checks pass with unrelated work preserved.",
+      "outstandingWork": "None for bounded delivery; broader acceptance gaps remain in UX29-05/06 and existing matrices.",
+      "scope": "Entire-project UI audit and shared UI/loading repairs; screenshots identify web admin priorities. Existing native build7 retained unless a concrete native repair is needed. No business-record/setting mutation authorised or required.",
+      "uiReference": "Three user-supplied Admin order/table/dashboard screenshots; shared customer/staff/public surfaces",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "/admin/settings",
+        "/admin/deliveries",
+        "/orders",
+        "shared web workspaces and native source inventory"
+      ],
+      "testIds": [
+        "UX29-DATA",
+        "UX29-ACCESS",
+        "UX29-FAILURE",
+        "UX29-REVOKED",
+        "UX29-DIALOG",
+        "UX29-DIALOG-STACK",
+        "UX29-SOURCE"
+      ],
+      "negativeTests": [
+        "UX29-ACCESS",
+        "UX29-REVOKED"
+      ],
+      "testResult": "PASS focused26/26 and actual browser evidence; whole-project exploratory run retains38 inherited failures plus34 skips"
+    }
+  ],
+  "gates": [
+    {
+      "id": "UX29-G01",
+      "status": "PASS",
+      "description": "Centre shared dialogs in the visual viewport; constrain long content with reachable headers/actions and retain form state through updates.",
+      "reason": "Executed focused26/26 and actual browser controls/dialog/refresh/branch/revocation evidence pass; unchanged business and native authority."
+    },
+    {
+      "id": "UX29-G02",
+      "status": "PASS",
+      "description": "Apply consistent modern buttons, table actions, focus, disabled and busy states across public/customer/admin/field web surfaces.",
+      "reason": "Executed focused26/26 and actual browser controls/dialog/refresh/branch/revocation evidence pass; unchanged business and native authority."
+    },
+    {
+      "id": "UX29-G03",
+      "status": "PASS",
+      "description": "Reveal dashboard financial metrics together with the initial snapshot; no sequential card spinners.",
+      "reason": "Executed focused26/26 and actual browser controls/dialog/refresh/branch/revocation evidence pass; unchanged business and native authority."
+    },
+    {
+      "id": "UX29-G04",
+      "status": "PASS",
+      "description": "Keep existing scoped dashboard content visible during refresh; bounded failures, retry and stale-state messaging without fabricated zero figures.",
+      "reason": "Executed focused26/26 and actual browser controls/dialog/refresh/branch/revocation evidence pass; unchanged business and native authority."
+    },
+    {
+      "id": "UX29-G05",
+      "status": "PARTIAL",
+      "description": "Audit project-wide web and native UI/loading patterns, record affected surfaces and resolve shared inconsistencies while preserving working workflows.",
+      "reason": "Source inventory192 and full web route/public/role checks complete; native source/types reviewed without fresh physical visual acceptance."
+    },
+    {
+      "id": "UX29-G06",
+      "status": "PARTIAL",
+      "description": "Verify responsive layouts, dark theme, keyboard/focus/scroll accessibility, branch/role/session isolation and financial contracts.",
+      "reason": "Responsive/contrast/focus, protected-state negatives and436 unchanged authority/native paths pass.38 inherited regression failures and34 conditional skips remain open."
+    },
+    {
+      "id": "UX29-G07",
+      "status": "PASS",
+      "description": "Deliver reviewable source, executed tests/browser evidence and stable traceability; retain historical production and signed-device holds.",
+      "reason": "Source f61ae30 pushed; all 518 remote source hashes match. Existing demo Ready and hosted API/browser, access and business snapshot checks pass. Working-copy checks pass with unrelated work preserved."
+    }
+  ],
+  "coverage": {
+    "total": 7,
+    "verified": 5,
+    "partial": 2,
+    "blocked": 0,
+    "notImplemented": 0,
+    "excluded": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-11-29",
+      "change": "Registered user-requested whole-project audit/polish; retain all7requirements and prior app/security/production scope."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Browser audit expanded the shared scroll-lock repair to10 customer/staff/public wrappers and retired Settings/Fleet/Rewards per-dialog placement exceptions. Keep192source files,30Admin routes,18public viewport checks,7roles and all broad/native gaps in coverage; no backend/native changes."
+    },
+    {
+      "date": "2026-11-29",
+      "change": "Published reviewed UI source f61ae30 to existing demo with all 518 remote input hashes verified; hosted access/visual checks and no-business-write snapshots pass. Retain all seven requirements, inherited failures/skips and physical-native gates. Preserve authentication overlay and two extra root tests; final focused count 26."
+    }
+  ],
+  "auditCoverage": {
+    "sourceInventory": {
+      "total": 192,
+      "web": 118,
+      "native": 74,
+      "excluded": 0,
+      "meaning": "AST inventory, shared primitive review; not192 rendered/device scenarios"
+    },
+    "webAdminRoutes": {
+      "tested": 30,
+      "total": 30
+    },
+    "publicViewports": {
+      "tested": 18,
+      "total": 18
+    },
+    "roles": {
+      "tested": 7,
+      "total": 7
+    },
+    "nativeAcceptance": {
+      "sourceUnchanged": true,
+      "typecheck": "PASS",
+      "freshPhysicalVisual": "NOT_RUN",
+      "reason": "No native code changed; TestFlight7 and original physical/offline holds retained"
+    },
+    "broadExploratoryTests": {
+      "total": 1333,
+      "passed": 1260,
+      "failed": 39,
+      "skipped": 34,
+      "excluded": 0,
+      "followup": "All38 pre-existing failure titles reproduced on unchanged2841620; one new WLOGO source-history failure repaired and focused check passed. Historical issues and skips remain open."
+    },
+    "hostedRelease": {
+      "status": "PASS",
+      "roles": 7,
+      "businessWrites": 0,
+      "sourceCommit": "f61ae30",
+      "uploadedHashesMatched": 518
+    }
+  },
+  "baselineFailures": {
+    "evidence": [
+      "docs/saas-polish-20261129/broad-regression.txt",
+      "docs/saas-polish-20261129/baseline-failures.txt",
+      "docs/saas-polish-20261129/baseline-remaining.txt",
+      "docs/saas-polish-20261129/baseline-comparison.json"
+    ],
+    "status": "OPEN_INHERITED",
+    "count": 38
+  },
+  "implementationCoverage": {
+    "mapped": 7,
+    "applicable": 7
+  },
+  "verificationCoverage": {
+    "verified": 5,
+    "applicable": 7
+  },
+  "criticalCoverage": {
+    "verified": 0,
+    "applicable": 0,
+    "reason": "P1 UI requirements; critical original business/security gates remain in their original matrices"
+  },
+  "routeCoverage": {
+    "testedAdmin": 30,
+    "applicableAdmin": 30,
+    "publicViewportChecks": 18,
+    "applicablePublicViewportChecks": 18,
+    "freshPhysicalNative": "NOT_RUN"
+  },
+  "gateCoverage": {
+    "passed": 5,
+    "applicable": 7
+  }
+}

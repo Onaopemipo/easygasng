@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../../scripts/lib/reviewed-current-source.mjs";
 import {reviewedNativeEdgeSourceHash} from '../../scripts/lib/reviewed-native-edge-source.mjs';
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -10,7 +11,7 @@ export async function reviewedNativeHash(
   file: string,
   prior: string,
 ): Promise<string> {
-  if (!file.startsWith("apps/mobile/")) return reviewedAssignmentSourceHash(file, prior);
+  if (!file.startsWith("apps/mobile/")) return reviewedCurrentSourceHash(file,await reviewedAssignmentSourceHash(file, prior));
   for (const phase of [
     "mobile-transparent-logo",
     "mobile-orders-text-fix",
@@ -39,5 +40,5 @@ export async function reviewedNativeHash(
     );
     prior = review.files[file];
   }
-  return reviewedNativeEdgeSourceHash(file, prior);
+  return reviewedCurrentSourceHash(file,await reviewedNativeEdgeSourceHash(file, prior));
 }

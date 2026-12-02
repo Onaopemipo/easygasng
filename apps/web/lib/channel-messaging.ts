@@ -252,6 +252,23 @@ export function providerAdapters(
     out.whatsapp = {
       async send(m) {
         if (!m.template) throw new Error("Approved WhatsApp template required");
+        if (
+          m.purpose === "otp" &&
+          (!/^\d{6}$/.test(m.body) || m.template !== env.META_OTP_TEMPLATE)
+        )
+          throw new Error(
+            "Use the approved authentication template and the original six-digit code",
+          );
+        const components: any[] = [
+          { type: "body", parameters: [{ type: "text", text: m.body }] },
+        ];
+        if (m.purpose === "otp")
+          components.push({
+            type: "button",
+            sub_type: "url",
+            index: "0",
+            parameters: [{ type: "text", text: m.body }],
+          });
         const r = await send(
           `https://graph.facebook.com/${version}/${phone}/messages`,
           {
@@ -269,12 +286,7 @@ export function providerAdapters(
               template: {
                 name: m.template,
                 language: { code: env.META_TEMPLATE_LANGUAGE ?? "en" },
-                components: [
-                  {
-                    type: "body",
-                    parameters: [{ type: "text", text: m.body }],
-                  },
-                ],
+                components,
               },
             }),
           },
@@ -345,6 +357,20 @@ export async function deliverChannels(
         !c?.enabled ||
         c.version !== row.consent_version ||
         (row.expires_at && new Date(row.expires_at).getTime() <= Date.now())
+      ) {
+        await tx.query(
+          "UPDATE message_outbox SET status='cancelled' WHERE id=$1",
+          [row.id],
+        );
+        return { skip: true };
+      }
+      if (
+        row.dedupe_key.startsWith("phone-order-payment:") &&
+        !(await one(
+          tx,
+          "SELECT l.id FROM phone_order_payment_links l JOIN orders o ON o.id=l.order_id WHERE l.id=$1 AND l.customer_id=$2 AND l.revoked_at IS NULL AND l.expires_at>now() AND o.status NOT IN ('cancelled','delivered','delivery_failed') AND o.payment_status<>'verified'",
+          [row.dedupe_key.split(":")[1], row.user_id],
+        ))
       ) {
         await tx.query(
           "UPDATE message_outbox SET status='cancelled' WHERE id=$1",
@@ -503,7 +529,7 @@ export async function recordMetaWebhook(tx: SQL, body: any) {
         );
         if (!inserted.rows.length) continue;
         await tx.query(
-          "UPDATE message_outbox SET delivery_status=$1 WHERE channel='whatsapp' AND provider_message_id=$2 AND (delivery_status IS NULL OR delivery_status='accepted' OR delivery_status='sent' OR (delivery_status='delivered' AND $1='read'))",
+          "UPDATE message_outbox SET delivery_status=$1 WHERE channel='whatsapp' AND provider_message_id=$2 AND (delivery_status IS NULL OR delivery_status='accepted' OR delivery_status='sent' OR (delivery_status='delivered' AND $1='read') OR (delivery_status='failed' AND $1 IN ('delivered','read')))",
           [status.status, status.id],
         );
         count++;
@@ -511,9 +537,19 @@ export async function recordMetaWebhook(tx: SQL, body: any) {
       for (const m of value.messages ?? []) {
         if (
           m.type === "text" &&
+          typeof m.id === "string" &&
+          m.id.length > 0 &&
+          m.id.length <= 200 &&
           /^stop$/i.test(m.text?.body?.trim() ?? "") &&
           /^234[789][01][0-9]{8}$/.test(m.from ?? "")
         ) {
+          // Consume the opaque provider event once, including unknown recipients.
+          // A delayed replay must not revoke a subsequent explicit opt-in.
+          const received = await tx.query(
+            "INSERT INTO channel_receipts(id,channel,provider_event_id,provider_message_id,status) VALUES($1,'whatsapp',$2,$3,'opted_out') ON CONFLICT(channel,provider_event_id) DO NOTHING RETURNING id",
+            [id(), `inbound:${m.id}`, m.id],
+          );
+          if (!received.rows.length) continue;
           const uid = await one(
             tx,
             "SELECT id FROM users WHERE contact_phone=$1 AND phone_verified_at IS NOT NULL",

@@ -1,0 +1,29 @@
+# LPG setup in the order modal — 25 November 2026
+
+The existing order modal now exposes **Renew meter calibration** and **Issue LPG load** for an assigned gas order. Actions appear directly in Overview and within the Start delivery form, with the original order dialog retained. Calibration renewal automatically advances to the order's load form. Order, driver, vehicle/trip and the sole current meter are preselected from authoritative scoped reads; multiple real meters require an explicit choice. IDs/current certificate/version remain hidden and bound to the request. Only actual new certificate evidence, measured loaded mass and observed cumulative meter reading are entered.
+
+Successful load issue refreshes the same modal and explains the separate independent driver receipt. Driver receipt is not inferred from an admin action. Current allocation/load state is shown without offering a duplicate physical load. An existing trip load without this order's allocation directs staff to existing stock/allocation/same-visit controls; no fictional second load is created.
+
+## Implementation and controls
+
+- `bulk.summary?orderId=…` uses the existing authenticated GET action, validates order ownership/branch, and returns only that order's current trip, vehicle meters, unallocated order and current-trip loads. General `bulk.summary` behavior is retained. Anonymous/customer/foreign branch/other-driver and malformed inputs fail closed.
+- Existing `bulk.meter.recalibrate` and `bulk.load.issue/recover` remain canonical. Optional order context binds order ID, current tracking version and trip to the write. Calibration locks the current order/trip before the vehicle/meter, consistent with load issuance. Stale assignment/context cannot renew the wrong vehicle's meter or load a stale order.
+- Existing recent verification, independently verified metering/loading qualifications, active suitable branch vehicle, measured capacity/reservations, current calibration, strict operation identity and independent driver receipt remain. Existing meter custody must reconcile before its certificate can be replaced.
+- During a pending save, Back, Refresh order/readiness, meter changes and dismissal are blocked. A failed save retains its inputs and logical operation key for retry. Explicit refresh/discard and previous modal protections remain. Late scoped reads cannot expose the old order's meter after navigation.
+- No customer cylinder registration is introduced. Genuine calibration certificates and actual measurements are not fabricated or prefilled. The user will enter actual hosted details, as previously selected.
+
+## Executed evidence
+
+[Six targeted tests](evidence/targeted-tests.txt) cover real shared forms/modal connected to canonical disposable PGlite services, scoped actual GET handler/role/branch/identity/method denials, pending/double-submit/retry and explicit edited-draft discard behavior, stale reads/context and retained qualification/calibration/custody guards. The full in-modal sequence renews an expired fixture certificate, advances to the preselected loading form, issues exactly one measured load, retains one order modal and refreshes after the independent driver confirms receipt.
+
+[51 focused regressions](evidence/regression.txt), zero failures/skips, include those six cases and existing admin address/status/modal, bulk metering/HTTP, driver readiness, optional notes, historical source and seven-role sensitive-action controls. Counts overlap. Web types and production build pass. Prior evidence/source hashes are preserved through [explicit source continuation](reviewed-source.json), including the ONOTE source guard. Sensitive guard IDs/functions/conditions remain; line references are refreshed.
+
+## Acceptance and release scope
+
+Published to [the existing Vercel demo](https://easygas-client-demo.vercel.app/admin/orders) as `dpl_Dipvay3ZGtCfmWJVvFCDbZhL9i2n`. [All 483 uploaded source files](evidence/release-source.json) match the isolated reviewed archive: four existing files changed and one component added. The workspace's unrelated authentication redesign remains unpublished. Candidate and stable each pass readiness, scoped current-order context, nonexistent-record/role/input guards and exact order/booking/inventory/ledger/fleet/custody state preservation. Probe sessions were revoked.
+
+[Actual browser verification](evidence/browser-result.json) observed both direct Overview actions on EG-2026-75ADFA5D, its assigned vehicle/meter and expired calibration; renewal evidence fields and the fixed-context load form remain inside that order. The real expired meter still prevents loading. No certificate or measurements were entered, no physical write was submitted, and the verification session signed out. [Overview screenshot](evidence/live-overview.jpg), [renewal](evidence/live-calibration.jpg), [load](evidence/live-load.jpg). Reload an already-open demo page once to get the new controls.
+
+[19 additional journey regressions](evidence/journey-regression.txt) cover delivery/pickup/reconciliation/trip end; [two source/release checks](evidence/evidence-validation.txt) verify retained source baselines and final release/browser artifacts. Counts overlap with the 51-case regression set where applicable. Positive custody writes use disposable synthetic fixtures only. No database migration, environment override or mobile source/binary is required. The [manual](../user-manual/dispatch-setup.md#accepted-order-waiting-for-vehicle-gas-readiness) now describes the modal-first sequence.
+
+[Requirements matrix](../traceability/order-modal-lpg-rtm.md) retains separate software, guarded-context and published UI gates. The prior reported order remains dependent on the user's genuine calibration/loading details and driver receipt in DLREADY-04. Original production NO-GO, signed-device/physical/provider acceptance, actual-import hold, retain-all and unrelated gaps remain.

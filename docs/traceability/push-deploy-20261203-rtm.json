@@ -1,0 +1,236 @@
+{
+  "phase": "Publish all reviewed EasyGas changes",
+  "date": "2026-12-03",
+  "productionDecision": "NO-GO retained; existing synthetic client demo only",
+  "requirements": [
+    {
+      "id": "PUB03-01",
+      "requirement": "Publish reviewed changes and preserve original work",
+      "priority": "P1",
+      "scope": "Existing client demo only; no production GO, provider activation or native build",
+      "uiReference": "User push and deploy all changes,3December2026",
+      "route": [
+        "/admin/deliveries",
+        "/admin/vehicles",
+        "/login",
+        "/api/me"
+      ],
+      "implementationFiles": [
+        "release-schema-check.ts",
+        "database/migrations/087_payment_recovery.sql",
+        ".github/workflows/release-validation.yml"
+      ],
+      "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
+      "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [],
+      "testResult": "NOT_RUN: release in progress",
+      "acceptanceGate": "PUB03-G01",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Registered before release mutation; evidence to follow.",
+      "outstandingWork": "Execute and verify this gate."
+    },
+    {
+      "id": "PUB03-02",
+      "requirement": "Run complete local regression without native builds",
+      "priority": "P1",
+      "scope": "Existing client demo only; no production GO, provider activation or native build",
+      "uiReference": "User push and deploy all changes,3December2026",
+      "route": [
+        "/admin/deliveries",
+        "/admin/vehicles",
+        "/login",
+        "/api/me"
+      ],
+      "implementationFiles": [
+        "release-schema-check.ts",
+        "database/migrations/087_payment_recovery.sql",
+        ".github/workflows/release-validation.yml"
+      ],
+      "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
+      "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [],
+      "testResult": "NOT_RUN: release in progress",
+      "acceptanceGate": "PUB03-G02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Registered before release mutation; evidence to follow.",
+      "outstandingWork": "Execute and verify this gate."
+    },
+    {
+      "id": "PUB03-03",
+      "requirement": "Back up demo and apply only reviewed missing schema",
+      "priority": "P1",
+      "scope": "Existing client demo only; no production GO, provider activation or native build",
+      "uiReference": "User push and deploy all changes,3December2026",
+      "route": [
+        "/admin/deliveries",
+        "/admin/vehicles",
+        "/login",
+        "/api/me"
+      ],
+      "implementationFiles": [
+        "release-schema-check.ts",
+        "database/migrations/087_payment_recovery.sql",
+        ".github/workflows/release-validation.yml"
+      ],
+      "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
+      "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [],
+      "testResult": "NOT_RUN: release in progress",
+      "acceptanceGate": "PUB03-G03",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Registered before release mutation; evidence to follow.",
+      "outstandingWork": "Execute and verify this gate."
+    },
+    {
+      "id": "PUB03-04",
+      "requirement": "Push source and verify CI without native exports",
+      "priority": "P1",
+      "scope": "Existing client demo only; no production GO, provider activation or native build",
+      "uiReference": "User push and deploy all changes,3December2026",
+      "route": [
+        "/admin/deliveries",
+        "/admin/vehicles",
+        "/login",
+        "/api/me"
+      ],
+      "implementationFiles": [
+        "release-schema-check.ts",
+        "database/migrations/087_payment_recovery.sql",
+        ".github/workflows/release-validation.yml"
+      ],
+      "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
+      "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [],
+      "testResult": "NOT_RUN: release in progress",
+      "acceptanceGate": "PUB03-G04",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Registered before release mutation; evidence to follow.",
+      "outstandingWork": "Execute and verify this gate."
+    },
+    {
+      "id": "PUB03-05",
+      "requirement": "Verify unaliased existing-project candidate",
+      "priority": "P1",
+      "scope": "Existing client demo only; no production GO, provider activation or native build",
+      "uiReference": "User push and deploy all changes,3December2026",
+      "route": [
+        "/admin/deliveries",
+        "/admin/vehicles",
+        "/login",
+        "/api/me"
+      ],
+      "implementationFiles": [
+        "release-schema-check.ts",
+        "database/migrations/087_payment_recovery.sql",
+        ".github/workflows/release-validation.yml"
+      ],
+      "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
+      "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [],
+      "testResult": "NOT_RUN: release in progress",
+      "acceptanceGate": "PUB03-G05",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Registered before release mutation; evidence to follow.",
+      "outstandingWork": "Execute and verify this gate."
+    },
+    {
+      "id": "PUB03-06",
+      "requirement": "Promote stable and preserve business data and original holds",
+      "priority": "P1",
+      "scope": "Existing client demo only; no production GO, provider activation or native build",
+      "uiReference": "User push and deploy all changes,3December2026",
+      "route": [
+        "/admin/deliveries",
+        "/admin/vehicles",
+        "/login",
+        "/api/me"
+      ],
+      "implementationFiles": [
+        "release-schema-check.ts",
+        "database/migrations/087_payment_recovery.sql",
+        ".github/workflows/release-validation.yml"
+      ],
+      "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
+      "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [],
+      "testResult": "NOT_RUN: release in progress",
+      "acceptanceGate": "PUB03-G06",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Registered before release mutation; evidence to follow.",
+      "outstandingWork": "Execute and verify this gate."
+    }
+  ],
+  "gates": [
+    {
+      "id": "PUB03-G01",
+      "description": "Publish reviewed changes and preserve original work",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PUB03-G02",
+      "description": "Run complete local regression without native builds",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PUB03-G03",
+      "description": "Back up demo and apply only reviewed missing schema",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PUB03-G04",
+      "description": "Push source and verify CI without native exports",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PUB03-G05",
+      "description": "Verify unaliased existing-project candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PUB03-G06",
+      "description": "Promote stable and preserve business data and original holds",
+      "status": "NOT_RUN"
+    }
+  ],
+  "coverage": {
+    "requirements": 6,
+    "verified": 0,
+    "excluded": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-03",
+      "change": "User authorized push/deployment; no native builds or provider activation."
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { settlementAction } from "./payments/settlements";
 import { orderRevenueSql } from "./order-financial-basis";
 import { paystackReport } from "./payments/reporting";
 import { z } from "zod";
@@ -10,6 +11,8 @@ export async function financialReports(
   user: Actor,
   input: unknown,
 ): Promise<any> {
+  const settlement = await settlementAction(tx,action,user,input);
+  if(settlement!==undefined)return settlement;
   if (action === "finance.paystack") return paystackReport(tx, user, input);
   if (!["finance.summary", "finance.ledger"].includes(action)) return undefined;
   allow(user, ["owner", "finance"]);

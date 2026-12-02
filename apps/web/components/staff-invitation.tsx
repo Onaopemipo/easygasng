@@ -1,4 +1,5 @@
 "use client";
+import { DEFAULT_USER_BRANCH_ID } from "../../../packages/business-rules/src/user-branch";
 
 import { FieldCaption } from "./field-caption";
 import { useRef, useState, type FormEvent } from "react";
@@ -28,7 +29,8 @@ export default function StaffInvitation({
 }) {
   const [role, setRole] = useState<StaffRole | "">(fixedRole ?? "");
   const [branchId, setBranch] = useState(
-    branches.find((b) => b.value === defaultBranch)?.value ??
+    branches.find((b) => b.value === DEFAULT_USER_BRANCH_ID)?.value ??
+      branches.find((b) => b.value === defaultBranch)?.value ??
       (branches.length === 1 ? branches[0].value : ""),
   );
   const [changes, setChanges] = useState<Record<string, Effect>>({});
@@ -192,12 +194,12 @@ export default function StaffInvitation({
       )}
       <p className="muted">
         The recipient must accept the invitation and replace their temporary
-        password. Staff access requires two independent approvals.
+        password. Staff access needs one Admin approval after the invitation is accepted.
       </p>
       {error && <Notice type="error" message={error} />}
       {verify && (
         <label>
-          <FieldCaption required={true}>Verify your password{" "}</FieldCaption>
+          <FieldCaption required={true}>Verify your password </FieldCaption>
           <FormInput
             name="verifyPassword"
             type="password"

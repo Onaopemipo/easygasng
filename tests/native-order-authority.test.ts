@@ -223,7 +223,7 @@ test("MORD-PARTIAL: loading, failure retry, empty and invalid selection cannot s
   };
   const tree = await mount(Partial, { api, orderId: order.id });
   assert.match(content(tree), /Offline refund lookup/);
-  let submit = button(tree, "Request selected refund as purchase credit");
+  let submit = button(tree, "Request selected refund");
   assert.equal(submit.props.disabled, true);
   await act(async () => submit.props.onPress());
   assert.equal(writes, 0);
@@ -238,12 +238,12 @@ test("MORD-PARTIAL: loading, failure retry, empty and invalid selection cannot s
   );
   await fill(tree, "Refund quantity product:hose", "3");
   assert.equal(
-    button(tree, "Request selected refund as purchase credit").props.disabled,
+    button(tree, "Request selected refund").props.disabled,
     true,
   );
   await fill(tree, "Refund quantity product:hose", "1");
   assert.equal(
-    button(tree, "Request selected refund as purchase credit").props.disabled,
+    button(tree, "Request selected refund").props.disabled,
     true,
   );
   const consent = tree.root
@@ -251,7 +251,7 @@ test("MORD-PARTIAL: loading, failure retry, empty and invalid selection cannot s
     .find((n: any) => n.props.accessibilityRole === "checkbox");
   await act(async () => consent.props.onPress());
   assert.equal(
-    button(tree, "Request selected refund as purchase credit").props.disabled,
+    button(tree, "Request selected refund").props.disabled,
     false,
   );
   await dispose(tree);
@@ -261,7 +261,7 @@ test("MORD-PARTIAL: loading, failure retry, empty and invalid selection cannot s
   });
   assert.match(content(empty), /No quantities are available/);
   assert.equal(
-    button(empty, "Request selected refund as purchase credit").props.disabled,
+    button(empty, "Request selected refund").props.disabled,
     true,
   );
   await dispose(empty);
@@ -290,11 +290,11 @@ test("MORD-IDEMPOTENCY: failed submission retries same key, concurrent taps subm
       .props.onPress(),
   );
   await act(async () =>
-    button(tree, "Request selected refund as purchase credit").props.onPress(),
+    button(tree, "Request selected refund").props.onPress(),
   );
   assert.match(content(tree), /Uncertain network result/);
   fail = false;
-  const submit = button(tree, "Request selected refund as purchase credit");
+  const submit = button(tree, "Request selected refund");
   let first: any;
   await act(async () => {
     first = submit.props.onPress();
@@ -310,7 +310,7 @@ test("MORD-IDEMPOTENCY: failed submission retries same key, concurrent taps subm
   });
   assert.match(content(tree), /awaiting independent finance review/);
   assert.equal(
-    button(tree, "Request selected refund as purchase credit").props.disabled,
+    button(tree, "Request selected refund").props.disabled,
     true,
   );
   await dispose(tree);
@@ -325,7 +325,7 @@ test("MORD-LIFECYCLE: late reads from a previous order cannot populate a differe
   const tree = await mount(Partial, { api, orderId: "old-order" });
   assert.match(content(tree), /Loading refundable quantities/);
   assert.equal(
-    button(tree, "Request selected refund as purchase credit").props.disabled,
+    button(tree, "Request selected refund").props.disabled,
     true,
   );
   await act(async () =>

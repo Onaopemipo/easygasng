@@ -1,3 +1,7 @@
+import { canManageVehicles, vehicleEditToken, vehicleManagement } from "./vehicle-management";
+import { attachDailyOrder, dailyAllocation } from "./daily-delivery";
+import { operationNoteSchema } from "./operation-notes";
+import { assignmentResponseReason } from "./assignment-response";
 import { vehiclePayload } from "./vehicle-manifest-schema";
 import {
   confirmDispatchDestination,
@@ -63,47 +67,12 @@ export async function driverOperations(
     });
   }
   if (action === "fleet.vehicle.create") {
-    allow(user, ["owner"]);
+    if (!canManageVehicles(user)) throw new AppError(403, "Vehicle management requires administrator access or the Manage vehicles privilege.", "FORBIDDEN");
     recentVerification(user);
-    const d = z
-      .object({
-        branchId: z.string(),
-        label: z.string().trim().min(3).max(100),
-        capacityGrams: z.number().int().positive().max(10000000),
-        lpgSuitable: z.boolean(),
-        estimatedLitresPer100km: z.number().positive().max(100).optional(),
-        physicalCapacityGrams: z
-          .number()
-          .int()
-          .positive()
-          .max(10000000)
-          .optional(),
-      })
-      .strict()
-      .parse(input);
-    allow(user, ["owner"], d.branchId);
-    if (
-      !(await one(tx, "SELECT id FROM branches WHERE id=$1 AND active=true", [
-        d.branchId,
-      ]))
-    )
-      throw new AppError(400, "Choose an active branch.");
-    const vid = id();
-    await tx.query(
-      "INSERT INTO driver_vehicles(id,branch_id,label,capacity_grams,lpg_suitable,estimated_litres_per_100km,physical_capacity_grams) VALUES($1,$2,$3,$4,$5,$6,$7)",
-      [
-        vid,
-        d.branchId,
-        d.label,
-        d.capacityGrams,
-        d.lpgSuitable,
-        d.estimatedLitresPer100km ?? null,
-        d.physicalCapacityGrams ?? null,
-      ],
-    );
-    await audit(tx, user, action, vid);
-    return { id: vid };
+    return vehicleManagement(tx,user,action,input);
   }
+  if (["fleet.vehicle.update", "fleet.vehicle.delete"].includes(action))
+    return vehicleManagement(tx,user,action,input);
   if (action === "trip.start") {
     allow(user, ["driver"]);
     const d = z
@@ -161,10 +130,15 @@ export async function driverOperations(
     allow(user, ["owner", "manager", "finance", "driver"]);
     const vehicles = (
       await tx.query(
-        "SELECT * FROM driver_vehicles WHERE ($1::boolean OR branch_id=$2)",
+        "SELECT v.*,(SELECT a.id FROM audit_events a WHERE a.target=v.id AND a.action IN ('fleet.vehicle.create','fleet.vehicle.update','fleet.vehicle.delete') ORDER BY a.created_at DESC,a.id DESC LIMIT 1) AS management_revision FROM driver_vehicles v WHERE ($1::boolean OR v.branch_id=$2)",
         [user.role === "owner", user.branch_id],
       )
     ).rows;
+    for (const v of vehicles) {
+      const revision = v.management_revision;
+      delete v.management_revision;
+      v.editToken = await vehicleEditToken(tx,v,revision ?? null);
+    }
     const trips = (
       await tx.query(
         "SELECT t.*,v.label,v.estimated_litres_per_100km FROM driver_trips t JOIN driver_vehicles v ON v.id=t.vehicle_id WHERE ($1::boolean OR t.branch_id=$2) AND ($3::boolean OR t.driver_id=$4) ORDER BY t.started_at DESC LIMIT 100",
@@ -176,10 +150,14 @@ export async function driverOperations(
         ],
       )
     ).rows;
-    const events = trips.length ? (await tx.query(
-      "SELECT * FROM trip_events WHERE trip_id=ANY($1::text[]) ORDER BY sequence",
-      [trips.map(t => t.id)],
-    )).rows : [];
+    const events = trips.length
+      ? (
+          await tx.query(
+            "SELECT * FROM trip_events WHERE trip_id=ANY($1::text[]) ORDER BY sequence",
+            [trips.map((t) => t.id)],
+          )
+        ).rows
+      : [];
     const eventsByTrip = new Map<string, any[]>();
     for (const event of events) {
       const list = eventsByTrip.get(event.trip_id) ?? [];
@@ -225,6 +203,7 @@ export async function driverOperations(
     }
     return {
       vehicles,
+      canManageVehicles: canManageVehicles(user),
       trips,
       branches: (
         await tx.query(
@@ -263,7 +242,11 @@ export async function driverOperations(
       o.area = o.address?.zone ?? o.address?.area ?? "Unresolved address";
       o.recommendations = drivers
         .filter(
-          (d) => d.branch_id === o.branch_id && d.driver_available && d.trip_id && d.lpg_suitable,
+          (d) =>
+            d.branch_id === o.branch_id &&
+            d.driver_available &&
+            d.trip_id &&
+            d.lpg_suitable,
         )
         .map((d) => {
           const load = orders
@@ -292,6 +275,113 @@ export async function driverOperations(
     }
     return { orders, drivers, autoAssignmentEnabled: false };
   }
+  if (action === "dispatch.assignToday") {
+    allow(user, ["owner", "manager"]);
+    const d = z
+      .object({
+        orderId: uid,
+        runId: uid,
+        version: z.number().int().nonnegative(),
+      })
+      .strict()
+      .parse(input);
+    const o = await one(tx, "SELECT * FROM orders WHERE id=$1 FOR UPDATE", [
+      d.orderId,
+    ]);
+    if (!o) throw new AppError(404, "Order not found.");
+    allow(user, ["owner", "manager"], o.branch_id);
+    if (
+      Number(o.tracking_version) !== d.version ||
+      !["placed", "accepted", "preparing", "assigned"].includes(o.status)
+    )
+      throw new AppError(
+        409,
+        "This order changed or delivery has started. Refresh before assigning.",
+      );
+    const run = await one(
+      tx,
+      "SELECT * FROM daily_delivery_runs WHERE branch_id=$1 AND state='active' FOR UPDATE",
+      [o.branch_id],
+    );
+    if (!run || run.id !== d.runId)
+      throw new AppError(
+        409,
+        "Today’s delivery day changed. Refresh the order before assigning.",
+      );
+    if (
+      (await one(
+        tx,
+        "SELECT order_id FROM order_items WHERE order_id=$1 LIMIT 1",
+        [o.id],
+      )) ||
+      (await one(
+        tx,
+        "SELECT order_id FROM bulk_lpg_allocations WHERE order_id=$1 AND state IN ('allocated','dispensed')",
+        [o.id],
+      ))
+    )
+      throw new AppError(
+        409,
+        "Use the existing product or LPG handover workflow for this order.",
+      );
+    const reason =
+      "Office assigned today’s delivery driver and reserved the order gas";
+    if (o.status === "assigned" && o.driver_id === run.driver_id) {
+      const prior = await one(
+        tx,
+        "SELECT * FROM delivery_attempts WHERE order_id=$1 ORDER BY assignment_version DESC LIMIT 1 FOR UPDATE",
+        [o.id],
+      );
+      if (!prior || prior.state !== "assigned" || prior.picked_up_at)
+        throw new AppError(
+          409,
+          "This delivery has already started. Refresh the order.",
+        );
+      await attachDailyOrder(tx, user, o);
+      await fulfilmentReady(tx, o);
+      await tx.query(
+        "INSERT INTO order_events(id,order_id,status,actor_id,note) VALUES($1,$2,'assigned',$3,$4)",
+        [id(), o.id, user.id, reason],
+      );
+    } else {
+      await driverOperations(
+        tx,
+        user,
+        o.status === "assigned" ? "dispatch.reassign" : "dispatch.assign",
+        {
+          orderId: o.id,
+          driverId: run.driver_id,
+          version: d.version,
+          reason,
+          ...(o.status !== "assigned" ? { prepare: true } : {}),
+        },
+      );
+    }
+    const allocation = await dailyAllocation(tx, o.id);
+    if (
+      !allocation ||
+      allocation.run_id !== run.id ||
+      allocation.driver_id !== run.driver_id ||
+      allocation.state !== "allocated"
+    )
+      throw new AppError(
+        409,
+        "Gas could not be reserved on today’s vehicle. Refresh the order and try again.",
+      );
+    await audit(tx, user, action, o.id, "success", {
+      previousDriver: o.driver_id,
+      driverId: run.driver_id,
+      runId: run.id,
+      grams: Number(allocation.grams),
+    });
+    return {
+      ok: true,
+      driverId: run.driver_id,
+      runId: run.id,
+      message:
+        "Assigned to today’s driver and gas reserved. The driver can accept and start delivery.",
+    };
+  }
   if (["dispatch.assign", "dispatch.reassign"].includes(action)) {
     allow(user, ["owner", "manager"]);
     const d = z
@@ -299,8 +389,9 @@ export async function driverOperations(
         orderId: uid,
         driverId: uid,
         version: z.number().int().nonnegative(),
-        reason: z.string().min(10).max(500),
+        reason: operationNoteSchema(action, input as any, "reason", 500, 10),
         routeEstimateId: uid.optional(),
+        prepare: z.boolean().optional(),
       })
       .strict()
       .parse(input);
@@ -316,7 +407,11 @@ export async function driverOperations(
     );
     if (!driver || driver.branch_id !== o.branch_id)
       throw new AppError(409, "Driver branch is ineligible.");
-    if (!driver.driver_available) throw new AppError(409, "Driver availability is off; choose an available driver.");
+    if (!driver.driver_available)
+      throw new AppError(
+        409,
+        "Driver availability is off; choose an available driver.",
+      );
     await vehicleReady(tx, driver.id, o.id, o.branch_id);
     if (d.routeEstimateId)
       await validateRouteEstimate(tx, user, d.routeEstimateId, o.id, driver.id);
@@ -327,6 +422,17 @@ export async function driverOperations(
       reason: d.reason,
     });
     if (action === "dispatch.reassign") {
+      if (
+        await one(
+          tx,
+          "SELECT l.order_id FROM order_visit_links l JOIN orders c ON c.id=l.order_id WHERE l.parent_order_id=$1 AND c.status NOT IN ('delivered','cancelled') LIMIT 1",
+          [o.id],
+        )
+      )
+        throw new AppError(
+          409,
+          "Resolve linked extra orders before changing the original visit’s driver.",
+        );
       if (
         o.status !== "assigned" ||
         o.driver_id === driver.id ||
@@ -360,7 +466,7 @@ export async function driverOperations(
           JSON.stringify({ reason: d.reason, supersededBeforePickup: true }),
         ],
       );
-      await beginAttempt(tx, o, driver.id);
+      await beginAttempt(tx, o, driver.id, user);
       await tx.query(
         "UPDATE delivery_attempts SET requires_ack=true WHERE order_id=$1 AND state='assigned'",
         [o.id],
@@ -387,13 +493,40 @@ export async function driverOperations(
       });
       return { ok: true };
     }
+    if (d.prepare) {
+      if (Number(o.tracking_version) !== d.version)
+        throw new AppError(
+          409,
+          "This order changed. Refresh before assigning.",
+        );
+      for (const status of ["accepted", "preparing"]) {
+        if (
+          (status === "accepted" && o.status === "placed") ||
+          (status === "preparing" && o.status === "accepted")
+        ) {
+          await transitionOrder(tx, user, {
+            id: o.id,
+            status,
+            note: "Dispatcher confirmed this order for driver assignment",
+            version: Number(o.tracking_version),
+          });
+          const current = await one(
+            tx,
+            "SELECT status,tracking_version FROM orders WHERE id=$1",
+            [o.id],
+          );
+          o.status = current!.status;
+          o.tracking_version = current!.tracking_version;
+        }
+      }
+    }
     await fulfilmentReady(tx, o);
     const result = await transitionOrder(tx, user, {
       id: o.id,
       status: "assigned",
       driverId: driver.id,
       note: d.reason,
-      version: d.version,
+      version: d.prepare ? Number(o.tracking_version) : d.version,
     });
     await tx.query(
       "UPDATE delivery_attempts SET requires_ack=true WHERE order_id=$1 AND state='assigned'",
@@ -403,15 +536,19 @@ export async function driverOperations(
   }
   if (action === "dispatch.respond") {
     allow(user, ["driver"]);
-    const d = z
+    const parsed = z
       .object({
         orderId: uid,
         version: z.number().int().nonnegative(),
         decision: z.enum(["acknowledged", "rejected"]),
-        reason: z.string().min(5).max(500),
+        reason: z.string().max(500).optional(),
       })
       .strict()
       .parse(input);
+    const d = {
+      ...parsed,
+      reason: assignmentResponseReason(parsed.decision, parsed.reason, 500),
+    };
     const o = await one(tx, "SELECT * FROM orders WHERE id=$1 FOR UPDATE", [
       d.orderId,
     ]);
@@ -426,10 +563,17 @@ export async function driverOperations(
     );
     if (!a || a.driver_id !== user.id)
       throw new AppError(409, "Assignment changed.");
-    const branch = await one(tx, "SELECT id FROM branches WHERE id=$1 AND active=true FOR UPDATE", [o.branch_id]);
+    const branch = await one(
+      tx,
+      "SELECT id FROM branches WHERE id=$1 AND active=true FOR UPDATE",
+      [o.branch_id],
+    );
     if (!branch) throw new AppError(409, "Assignment branch is inactive.");
     if (new Date(o.delivery_code_expires_at).getTime() <= Date.now())
-      throw new AppError(409, "Assignment authorisation expired; dispatch must renew it.");
+      throw new AppError(
+        409,
+        "Assignment authorisation expired; dispatch must renew it.",
+      );
     const priorResponse = await one(
       tx,
       "SELECT decision,reason FROM dispatch_responses WHERE attempt_id=$1",
@@ -470,6 +614,52 @@ export async function driverOperations(
     });
     return { ok: true };
   }
+  if (action === "trip.location.enable") {
+    const d = z
+      .object({
+        tripId: uid,
+        version: z.number().int().positive(),
+        consent: z.literal(true),
+      })
+      .strict()
+      .parse(input);
+    const trip = await one(
+      tx,
+      "SELECT * FROM driver_trips WHERE id=$1 FOR UPDATE",
+      [d.tripId],
+    );
+    if (!trip) throw new AppError(404, "Trip not found.");
+    allow(user, ["driver"], trip.branch_id);
+    if (trip.driver_id !== user.id) throw new AppError(404, "Trip not found.");
+    if (
+      !(await one(tx, "SELECT id FROM branches WHERE id=$1 AND active=true", [
+        trip.branch_id,
+      ]))
+    )
+      throw new AppError(403, "An active driver branch is required.");
+    if (trip.ended_at) throw new AppError(409, "This work trip has ended.");
+    if (Number(trip.version) !== d.version)
+      throw new AppError(
+        409,
+        "Trip changed. Refresh location controls and try again.",
+      );
+    if (!trip.location_consent) {
+      await tx.query(
+        "UPDATE driver_trips SET location_consent=true,version=version+1 WHERE id=$1",
+        [trip.id],
+      );
+      await audit(tx, user, action, trip.id, "success", {
+        consent: true,
+        purpose: "active_work_trip",
+        previousVersion: d.version,
+      });
+    }
+    return {
+      ok: true,
+      tripId: trip.id,
+      version: d.version + (trip.location_consent ? 0 : 1),
+    };
+  }
   const d = z
     .object({
       tripId: uid,
@@ -508,6 +698,17 @@ export async function driverOperations(
     return { ok: true, stopLocation: true };
   }
   if (action === "trip.end") {
+    if (
+      await one(
+        tx,
+        "SELECT id FROM daily_delivery_runs WHERE driver_id=$1 AND state='active'",
+        [user.id],
+      )
+    )
+      throw new AppError(
+        409,
+        "Ask the office to record the closing gas weight and close today’s delivery day.",
+      );
     if (d.endOdometer === undefined || d.endOdometer < Number(t.start_odometer))
       throw new AppError(400, "End odometer must be at least the start.");
     if (t.ended_at) throw new AppError(409, "Trip already ended.");
@@ -535,8 +736,8 @@ export async function driverOperations(
       );
     const active = await one(
       tx,
-      "SELECT id FROM orders WHERE driver_id=$1 AND status='out_for_delivery' LIMIT 1",
-      [user.id],
+      "SELECT id FROM orders WHERE (driver_id=$1 AND status='out_for_delivery') OR (status NOT IN ('delivered','cancelled') AND EXISTS(SELECT 1 FROM order_visit_links l WHERE l.order_id=orders.id AND l.trip_id=$2)) LIMIT 1",
+      [user.id, t.id],
     );
     if (active)
       throw new AppError(
@@ -608,10 +809,21 @@ export async function driverOperations(
             ORDER BY recorded_at,sequence LIMIT 1)`,
           [t.id, user.id, e.recordedAt],
         );
-        if (nearby.rows.some((point) => implausibleRiderSegment(
-          { ...point.payload, recordedAt: new Date(point.recorded_at).toISOString() },
-          { ...payload, recordedAt: e.recordedAt },
-        ))) throw new AppError(409, "This GPS observation needs review because it conflicts with nearby recorded locations.");
+        if (
+          nearby.rows.some((point) =>
+            implausibleRiderSegment(
+              {
+                ...point.payload,
+                recordedAt: new Date(point.recorded_at).toISOString(),
+              },
+              { ...payload, recordedAt: e.recordedAt },
+            ),
+          )
+        )
+          throw new AppError(
+            409,
+            "This GPS observation needs review because it conflicts with nearby recorded locations.",
+          );
       }
     } else if (e.kind === "fuel")
       payload = z

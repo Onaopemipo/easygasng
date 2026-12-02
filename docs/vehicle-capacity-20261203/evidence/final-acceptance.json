@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-03",
+  "status": "PASS",
+  "scope": "Bounded local web correction and preserved vehicle-management lifecycle, not hosted or native acceptance",
+  "targetedRegression": {
+    "evidence": "docs/vehicle-capacity-20261203/evidence/targeted-regression.txt",
+    "sha256": "6aa1e4c59c8969be0b9a81dba21f9998bcb680b6e98241e27a0c4aa108992561",
+    "tests": 46,
+    "pass": 46,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "sourceTraceability": {
+    "evidence": "docs/vehicle-capacity-20261203/evidence/source-trace-regression.txt",
+    "sha256": "f001bcd584187f76588778e6ed4e9165602dd7370e755691685df020d4255517",
+    "tests": 42,
+    "pass": 42,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "browserCases": {
+    "date": "2026-12-03",
+    "status": "PASS",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "scope": "Manual CUA interactions on actual local Next.js UI and disposable canonical fixture; no hosted or native acceptance claimed",
+    "cases": [
+      {
+        "id": "VC03-BROWSER-FULL",
+        "status": "PASS",
+        "observation": "Full100kg vehicle shows clear no-capacity guidance and a disabled Add gas; Manage vehicles navigates to Vehicles."
+      },
+      {
+        "id": "VC03-BROWSER-CREATE",
+        "status": "PASS",
+        "observation": "Actual password-verified Register vehicle form created a distinct45kg synthetic vehicle; list showed3 records."
+      },
+      {
+        "id": "VC03-BROWSER-UPDATE",
+        "status": "PASS",
+        "observation": "Actual Edit form changed the approved capacity45\u219260kg and list displayed60kg."
+      },
+      {
+        "id": "VC03-BROWSER-DELETE",
+        "status": "PASS",
+        "observation": "Actual Delete form made the synthetic vehicle inactive, preserving its ID/capacity and showing Restore."
+      },
+      {
+        "id": "VC03-BROWSER-RESTORE",
+        "status": "PASS",
+        "observation": "Restore opened with Active selected and current verification; saved record is Active60kg with originalID."
+      }
+    ],
+    "canonicalEvidence": "docs/vehicle-capacity-20261203/evidence/canonical-browser-state.json",
+    "screenshots": [
+      "docs/vehicle-capacity-20261203/evidence/full-vehicle.png",
+      "docs/vehicle-capacity-20261203/evidence/vehicle-crud.png"
+    ]
+  },
+  "webBuild": {
+    "result": "PASS",
+    "exitCode": 0,
+    "evidence": "docs/vehicle-capacity-20261203/evidence/web-build.txt"
+  },
+  "webTypes": {
+    "result": "PASS",
+    "exitCode": 0,
+    "evidence": "docs/vehicle-capacity-20261203/evidence/web-types.txt"
+  },
+  "limits": "No new native app/source changes, no hosted deployment, no schema change, no real stock or financial mutation. Original production NO-GO and all prior gates retained.",
+  "preservationEvidence": "docs/vehicle-capacity-20261203/evidence/preservation.json",
+  "matrixValidation": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "docs/vehicle-capacity-20261203/evidence/traceability-final.txt"
+  },
+  "cleanup": {
+    "ownedPreviewServer": "STOPPED",
+    "ownedDisposablePostgres": "STOPPED",
+    "postgresEvidence": "docs/vehicle-capacity-20261203/evidence/postgres-stop.txt"
+  }
+}

@@ -1,4 +1,5 @@
 "use client";
+import { lockDialogScroll } from "./dialog-lifecycle";
 import { staffRoleLabel } from "../../../packages/business-rules/src/staff-roles";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { parseSidebarScroll, sidebarScrollTop } from "../lib/sidebar-scroll";
@@ -205,9 +206,8 @@ export default function AdminNavigation({
   useEffect(() => {
     if (!mobile || !open) return;
     const previous = document.activeElement as HTMLElement | null,
-      bodyOverflow = document.body.style.overflow,
+      releaseScroll = lockDialogScroll(),
       main = document.querySelector(".admin-main");
-    document.body.style.overflow = "hidden";
     main?.setAttribute("inert", "");
     const focusable = () =>
       Array.from(
@@ -246,7 +246,7 @@ export default function AdminNavigation({
     document.addEventListener("keydown", key);
     return () => {
       clearTimeout(focusTimer);
-      document.body.style.overflow = bodyOverflow;
+      releaseScroll();
       main?.removeAttribute("inert");
       document.removeEventListener("keydown", key);
       if (previous?.isConnected) previous.focus();

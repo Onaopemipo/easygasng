@@ -1,0 +1,232 @@
+{
+  "phase": "Retained homepage content —28 November2026",
+  "requirements": [
+    {
+      "id": "HOMEKEEP-01",
+      "priority": "P1",
+      "requirement": "Retain the loaded public homepage during a Home transition instead of displaying the full-page loader",
+      "implementationFiles": [
+        "apps/web/app/loading.tsx",
+        "apps/web/components/home-transition-fallback.tsx",
+        "apps/web/components/public-home-cache.ts",
+        "packages/business-rules/src/public-home-cache.ts"
+      ],
+      "authoritativeData": [
+        "Existing anonymous public catalogue response",
+        "Current pathname",
+        "Fresh server Home payload and canonical checkout"
+      ],
+      "securityControls": "Memory-only canonical public catalogue; no identity/cart/form/address/session data and no protected-page snapshot.",
+      "testIds": [
+        "HOME-COLD/WARM",
+        "HOME-ROUTES",
+        "HOME-CACHE",
+        "HOME-UPDATES"
+      ],
+      "acceptanceGate": "HOMEKEEP-G1",
+      "status": "VERIFIED_COMPLETE",
+      "evidence": [
+        "docs/home-continuity/README.md",
+        "docs/home-continuity/evidence/focused-tests.txt",
+        "docs/home-continuity/evidence/browser-verification.json",
+        "docs/home-continuity/evidence/release.json"
+      ],
+      "reason": "23 focused checks, root23 checks, types/build, all514 deployment source hashes and real hosted retained→fresh Home transition passed.",
+      "outstandingWork": "None for bounded requirement. Full reloads are cold; wider production NO-GO and device/provider gates remain separate.",
+      "routes": [
+        "/"
+      ],
+      "uiReference": "User-reported full-page loader on return to Home",
+      "testFiles": [
+        "tests/home-continuity.test.ts",
+        "tests/home-continuity-ui.test.ts",
+        "tests/public-price-loading.test.ts",
+        "tests/public-price-loading-ui.test.ts",
+        "tests/google-analytics.test.ts"
+      ],
+      "scope": "Retained homepage content —28 November2026",
+      "route": [
+        "/"
+      ],
+      "dataSource": [
+        "Existing anonymous public catalogue response",
+        "Current pathname",
+        "Fresh server Home payload and canonical checkout"
+      ],
+      "securityControl": "Memory-only canonical public catalogue; no identity/cart/form/address/session data and no protected-page snapshot.",
+      "testResult": "PASS — historical executed evidence retained; 23 focused checks, root23 checks, types/build, all514 deployment source hashes and real hosted retained→fresh Home transition passed."
+    },
+    {
+      "id": "HOMEKEEP-02",
+      "priority": "P1",
+      "requirement": "Keep Home visible if refresh fails and accept fresh canonical data without erasing already loaded content",
+      "implementationFiles": [
+        "apps/web/components/site.tsx"
+      ],
+      "authoritativeData": [
+        "Existing anonymous public catalogue response",
+        "Current pathname",
+        "Fresh server Home payload and canonical checkout"
+      ],
+      "securityControls": "Existing quote/checkout, role/session and server route guards remain authoritative. Refresh failure is labelled.",
+      "testIds": [
+        "HOME-REFRESH",
+        "HOME-LATE"
+      ],
+      "acceptanceGate": "HOMEKEEP-G2",
+      "status": "VERIFIED_COMPLETE",
+      "evidence": [
+        "docs/home-continuity/README.md",
+        "docs/home-continuity/evidence/focused-tests.txt",
+        "docs/home-continuity/evidence/browser-verification.json",
+        "docs/home-continuity/evidence/release.json"
+      ],
+      "reason": "23 focused checks, root23 checks, types/build, all514 deployment source hashes and real hosted retained→fresh Home transition passed.",
+      "outstandingWork": "None for bounded requirement. Full reloads are cold; wider production NO-GO and device/provider gates remain separate.",
+      "routes": [
+        "/"
+      ],
+      "uiReference": "User-reported full-page loader on return to Home",
+      "testFiles": [
+        "tests/home-continuity.test.ts",
+        "tests/home-continuity-ui.test.ts",
+        "tests/public-price-loading.test.ts",
+        "tests/public-price-loading-ui.test.ts",
+        "tests/google-analytics.test.ts"
+      ],
+      "scope": "Retained homepage content —28 November2026",
+      "route": [
+        "/"
+      ],
+      "dataSource": [
+        "Existing anonymous public catalogue response",
+        "Current pathname",
+        "Fresh server Home payload and canonical checkout"
+      ],
+      "securityControl": "Existing quote/checkout, role/session and server route guards remain authoritative. Refresh failure is labelled.",
+      "testResult": "PASS — historical executed evidence retained; 23 focused checks, root23 checks, types/build, all514 deployment source hashes and real hosted retained→fresh Home transition passed."
+    },
+    {
+      "id": "HOMEKEEP-03",
+      "priority": "P1",
+      "requirement": "Preserve continuity with analytics enabled without weakening private navigation boundaries, and verify the demo rollout",
+      "implementationFiles": [
+        "apps/web/components/workspace-link.tsx",
+        "packages/business-rules/src/home-navigation.ts"
+      ],
+      "authoritativeData": [
+        "Existing anonymous public catalogue response",
+        "Current pathname",
+        "Fresh server Home payload and canonical checkout"
+      ],
+      "securityControls": "Only same-origin plain public→Home navigation may remain client-side; private/query/hash/cross-origin transitions retain existing analytics isolation. Prior NO-GO remains.",
+      "testIds": [
+        "HOME-PRIVACY",
+        "HOME-ANALYTICS",
+        "HOME-DEPLOY"
+      ],
+      "acceptanceGate": "HOMEKEEP-G3",
+      "status": "VERIFIED_COMPLETE",
+      "evidence": [
+        "docs/home-continuity/README.md",
+        "docs/home-continuity/evidence/focused-tests.txt",
+        "docs/home-continuity/evidence/browser-verification.json",
+        "docs/home-continuity/evidence/release.json",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
+      ],
+      "reason": "23 focused checks, root23 checks, types/build, all514 deployment source hashes and real hosted retained→fresh Home transition passed.",
+      "outstandingWork": "None for bounded requirement. Full reloads are cold; wider production NO-GO and device/provider gates remain separate.",
+      "routes": [
+        "public→/",
+        "protected/query/hash/external navigation boundaries"
+      ],
+      "uiReference": "User-reported full-page loader on return to Home",
+      "testFiles": [
+        "tests/home-continuity.test.ts",
+        "tests/home-continuity-ui.test.ts",
+        "tests/public-price-loading.test.ts",
+        "tests/public-price-loading-ui.test.ts",
+        "tests/google-analytics.test.ts"
+      ],
+      "critical": true,
+      "scope": "Retained homepage content —28 November2026",
+      "route": [
+        "public→/",
+        "protected/query/hash/external navigation boundaries"
+      ],
+      "dataSource": [
+        "Existing anonymous public catalogue response",
+        "Current pathname",
+        "Fresh server Home payload and canonical checkout"
+      ],
+      "securityControl": "Only same-origin plain public→Home navigation may remain client-side; private/query/hash/cross-origin transitions retain existing analytics isolation. Prior NO-GO remains.",
+      "testResult": "PASS — historical executed evidence retained; 23 focused checks, root23 checks, types/build, all514 deployment source hashes and real hosted retained→fresh Home transition passed."
+    }
+  ],
+  "coverage": {
+    "requirements": 3,
+    "implemented": 3,
+    "verified": 3,
+    "criticalRequirements": 1,
+    "criticalVerified": 1,
+    "routes": 1,
+    "routesVerified": 1,
+    "gates": 3,
+    "gatesPassed": 3,
+    "excluded": 0
+  },
+  "productionDecision": "Existing production NO-GO and unrelated holds preserved",
+  "changeLog": [
+    "Approved follow-up: retain already loaded public Home during navigation/server refresh. First visits and protected-page loading remain explicit; no private state caching.",
+    "Verified application82a1427; all3 requirements/gates retained. Normal hosted transition and renderer failure tests; no native/schema/operational changes.",
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    }
+  ],
+  "acceptanceGates": [
+    {
+      "id": "HOMEKEEP-G1",
+      "status": "PASS",
+      "evidence": "docs/home-continuity/evidence/browser-verification.json",
+      "scope": "Actual hosted retained page during pending Home response, then fresh page without loader"
+    },
+    {
+      "id": "HOMEKEEP-G2",
+      "status": "PASS",
+      "evidence": "docs/home-continuity/evidence/focused-tests.txt",
+      "scope": "Refresh failure/replacement and cancelled old response renderer checks"
+    },
+    {
+      "id": "HOMEKEEP-G3",
+      "status": "PASS",
+      "evidence": "docs/home-continuity/evidence/deployed-source.json",
+      "scope": "Negative privacy/navigation checks, preserved checkout denial, source-verified demo rollout"
+    }
+  ],
+  "matrixValidation": {
+    "test": "tests/home-continuity-traceability.test.ts",
+    "evidence": "docs/home-continuity/evidence/matrix-validation.txt",
+    "result": "1 passed,0 failed"
+  },
+  "gates": [
+    {
+      "id": "HOMEKEEP-G1",
+      "status": "PASS",
+      "evidence": "docs/home-continuity/evidence/browser-verification.json",
+      "scope": "Actual hosted retained page during pending Home response, then fresh page without loader"
+    },
+    {
+      "id": "HOMEKEEP-G2",
+      "status": "PASS",
+      "evidence": "docs/home-continuity/evidence/focused-tests.txt",
+      "scope": "Refresh failure/replacement and cancelled old response renderer checks"
+    },
+    {
+      "id": "HOMEKEEP-G3",
+      "status": "PASS",
+      "evidence": "docs/home-continuity/evidence/deployed-source.json",
+      "scope": "Negative privacy/navigation checks, preserved checkout denial, source-verified demo rollout"
+    }
+  ]
+}

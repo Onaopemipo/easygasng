@@ -49,3 +49,14 @@ Final continuation verification: PASS: 434/434 broad regression with actual disp
 ## 21 November reconciliation
 
 Earlier local-only/no-Git/no-hosted-CI statements are historical. PUB21 records committed GitHub source, 1,137 passing CI tests, exact-source hosted demo deployment and known-good rollback. E2E-09/11 now link that evidence; commercial runtime/recovery and independent release acceptance remain partial. All eleven rows/gates, native 300-feature scope and import/retain-all holds remain. [Current blocker register and owner inputs](../blocker-reconciliation/README.md).
+
+## 2 December 2026 local-first continuation
+
+See [LOCAL02 traceability](completion-local-20261202-rtm.md) and [implementation/evidence](../completion-local-20261202/README.md). Local refund/collections/messaging/recovery capabilities advanced; native source only. Original scope/statuses, all requirement/scenario/gate denominators and historical evidence remain. Full acceptance remains incomplete; production NO-GO/import/retain-all holds persist. No new iOS/Android build or hosted/live activation.
+
+
+## Subsequent offline continuation — 2 December 2026
+
+[OFF02 implementation and execution](../offline-local-20261202/README.md) and [matrix](../traceability/offline-local-20261202-rtm.md) supersede the preceding offline-engineering outstanding item. Encrypted session-bound assignment notes, a read-only cold-start entry, paged draft review, whole-job review holds and receipt-first reconnection are implemented and tested locally. LOCAL02-05/E2E-04 remain partial for actual installed-device storage, background, process-death, camera and lifecycle acceptance. No new native binary was built or installed.
+
+Additional local acceptance exercises505 synthetic in-app recipients across worker batches, consent changes, quiet hours, branch changes, cancellation and deduplication; collections acceptance creates206 actual synthetic payment postings across report pages. Fixtures do not replace official channel/provider, independent business/safety, assistive, representative operational or production-scale acceptance. SMS inbound opt-out still needs an agreed provider contract. Original IDs, denominators, actual-import and retain-all holds, and production NO-GO are preserved. Historical execution records above remain unchanged; current execution evidence is recorded in OFF02.

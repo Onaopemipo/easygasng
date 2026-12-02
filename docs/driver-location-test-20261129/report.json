@@ -1,0 +1,79 @@
+{
+  "verdict": "FAIL \u2014 daily driver location tracking is not ready end to end",
+  "date": "2026-11-29",
+  "sourceCommit": "ab62f4141816b2e1558e40c9f92183f02f029531",
+  "automatedControls": {
+    "passed": 26,
+    "total": 26,
+    "failed": 0,
+    "skipped": 0,
+    "note": "Includes defect reproduction, not a claim that daily location acceptance passed. Native callback adapters simulate OS/storage; they do not prove real device capture."
+  },
+  "hostedBusinessWrites": 0,
+  "hostedLocationWrites": 0,
+  "nativeObservation": {
+    "device": "EasyGas First Sign-In QA",
+    "runtime": "iOS26.5 / Expo Go",
+    "observed": "Metro redbox: Unable to resolve module react from packages/ui/use-delivery-address.ts",
+    "result": "BLOCKED"
+  },
+  "findings": [
+    {
+      "id": "DTRACK29-01",
+      "status": "DEFECTIVE",
+      "requirementIds": [
+        "GPS-R01"
+      ],
+      "problem": "A new daily trip is non-consented and the existing-trip panel has no consent/enable action. Starting a second consented trip is rejected. Current active demo daily run also has no consent or recorded position.",
+      "implementationFiles": [
+        "apps/web/lib/daily-delivery.ts",
+        "apps/mobile/DriverTripTracking.tsx"
+      ],
+      "reproductionTests": [
+        "DTRACK29-DAY-REPRO",
+        "DTRACK29-UI-REPRO"
+      ],
+      "nextFix": "Let the driver explicitly enable location for the existing daily trip, with current session/ownership/branch/version checks and audit. Do not auto-grant consent."
+    },
+    {
+      "id": "DTRACK29-02",
+      "status": "DEFECTIVE",
+      "requirementIds": [
+        "GPS-R01"
+      ],
+      "problem": "The tracker exists only in Work > Earlier trip; switching away unmounts it and calls stopDriverLocation, ending background recording.",
+      "implementationFiles": [
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/mobile/DriverTripTracking.tsx"
+      ],
+      "reproductionTests": [
+        "DTRACK29-UI-REPRO"
+      ],
+      "nextFix": "Keep the tracking lifecycle mounted across normal driver screens while a consented daily trip is active. Retain stop/revocation/logout/expiry controls."
+    },
+    {
+      "id": "DTRACK29-03",
+      "status": "BLOCKED",
+      "requirementIds": [
+        "GPS-R04"
+      ],
+      "problem": "Current EasyGas First Sign-In QA Expo preview fails at startup: Metro cannot resolve react from packages/ui/use-delivery-address.ts. A physical/signed-device background journey was not executed.",
+      "implementationFiles": [
+        "apps/mobile/metro.config.cjs",
+        "packages/ui/use-delivery-address.ts"
+      ],
+      "reproductionTests": [],
+      "nextFix": "Repair the preview dependency resolution, then retest the installed native app with consent, travel, screen lock/background, offline/reconnect and logout."
+    }
+  ],
+  "notTested": [
+    "Physical driving/GPS reception",
+    "Locked-screen/background OS callbacks",
+    "Airplane mode and real encrypted queue/reconnect",
+    "Signed-installed iOS/Android acceptance",
+    "Real-device battery/storage/force-quit behaviour"
+  ],
+  "appCodeChanged": false,
+  "deploymentPerformed": false,
+  "productionDecision": "Existing production NO-GO/import/retain-all/provider and device/offline holds preserved"
+}

@@ -1,0 +1,56 @@
+--- published/apps/web/components/admin.tsx
++++ apps/web/components/admin.tsx
+@@ -891,11 +891,12 @@
+                     </div>
+                     <div className="setting-value-row">
+                       <div>
+-                        <small>ACTIVE VALUE · VERSION {d.version}</small>
+-                        <SettingSummary value={d.value} type={d.value_type} />
++                        <small>{d.admin_reward_add ? "ADMIN REWARD POINTS" : `ACTIVE VALUE · VERSION ${d.version}`}</small>
++                        {d.admin_reward_add ? <p>Add points directly to a selected customer. Every addition appears in Audit History.</p> : <SettingSummary value={d.value} type={d.value_type} />}
+                       </div>
+                       <div className="setting-actions">
+-                        <button
++                        {d.admin_reward_add && <Link href="/admin/audit" className="button secondary">View points audit trail</Link>}
++                        {!d.admin_reward_add && <button
+                           className="icon-button"
+                           aria-label={`View ${settingsDisplay(d).label} history`}
+                           onClick={async () => {
+@@ -914,7 +915,7 @@
+                           }}
+                         >
+                           <History size={17} />
+-                        </button>
++                        </button>}
+                         {d.propose_roles.includes(user.role) && (
+                           <button
+                             className="button secondary"
+@@ -929,7 +930,7 @@
+                               } else setEditing(settingsDisplay(d));
+                             }}
+                           >
+-                            {d.key === "payment.integration" && d.value !== true ? "Open online payment settings" : d.risk === 1 ? "Edit Setting" : "Propose Change"}
++                            {d.admin_reward_add ? "Add reward points" : d.key === "payment.integration" && d.value !== true ? "Open online payment settings" : d.risk === 1 ? "Edit Setting" : "Propose Change"}
+                             <ArrowRight size={14} />
+                           </button>
+                         )}
+@@ -938,7 +939,9 @@
+                     <div className="setting-owner">
+                       <LockKeyhole size={12} />
+                       Owner: {d.owner_role} ·{" "}
+-                      {d.owner_auto_approval
++                      {d.admin_reward_add
++                        ? "Admin additions apply directly with an audit trail; reversals retain approval checks"
++                        : d.owner_auto_approval
+                         ? "Admin requests: automatic approval; activation checks remain"
+                         : d.risk === 4
+                           ? "Two distinct authorised approvers + identity verification"
+@@ -980,6 +983,8 @@
+                     ? "Draft saved. It is not active until submitted."
+                     : result?.awaitingQualifiedReview
+                       ? "Owner approval recorded automatically. An independent qualified safety review is still required before activation."
++                      : result?.rewardAdded
++                        ? `Added ${result.pointsAdded} points to ${result.customerPublicId}. New balance: ${result.balance} points. Audit history recorded.`
+                       : result?.autoApproved
+                         ? result.status === "scheduled"
+                           ? "Automatically approved. It will apply on the selected effective date once activation checks pass."

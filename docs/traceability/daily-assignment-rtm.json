@@ -1,0 +1,369 @@
+{
+  "phase": "One-step daily assignment",
+  "date": "2026-11-28",
+  "requirements": [
+    {
+      "id": "DAYASSIGN-01",
+      "priority": "P1",
+      "requirement": "Offer direct reassignment to the current daily driver inside the order modal; keep it open and show resulting next action",
+      "implementationFiles": [
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/admin-order-details.tsx"
+      ],
+      "authoritativeData": [
+        "orders/tracking_version",
+        "active daily_delivery_runs and allocations",
+        "current delivery attempt",
+        "canonical verified payment/branch stock"
+      ],
+      "securityControls": "Same existing Dispatch privilege and owner/manager branch controls; atomic DB transaction, stable operation identity, fresh run/order versions, no physical handover migration or stock creation.",
+      "routes": [
+        "/admin/orders",
+        "/api/dispatch.assignToday",
+        "/api/order.transition",
+        "/api/dispatch.reassign"
+      ],
+      "testFiles": [
+        "tests/daily-assignment.test.ts",
+        "tests/daily-assignment-postgres.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-delivery.test.ts",
+        "tests/same-visit-orders.test.ts",
+        "tests/admin-order-modal.test.ts"
+      ],
+      "evidence": [
+        "docs/daily-assignment/README.md",
+        "docs/daily-assignment/evidence/regression.txt",
+        "docs/daily-assignment/evidence/security.txt",
+        "docs/daily-assignment/evidence/postgres.txt",
+        "docs/daily-assignment/evidence/browser-verification.json",
+        "docs/daily-assignment/evidence/browser-database.json",
+        "docs/daily-assignment/evidence/root-regression.txt",
+        "docs/daily-assignment/evidence/deployed-source.json",
+        "docs/daily-assignment/evidence/stable-verification.json",
+        "docs/daily-assignment/evidence/release.json",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
+      ],
+      "acceptanceGate": "DAYASSIGN-G1",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Targeted44/44, final security6/6, PostgreSQL2/2, root46/46, types/build and actual one-click browser/modal/database acceptance passed. Source-verified demo promoted; hosted anonymous401 checks passed.",
+      "outstandingWork": "None for bounded active-day assignment. Two pre-existing broader Dispatch audit/preparation-expectation checks remain in their broader denominator; prior production NO-GO/provider/device/physical gates unchanged.",
+      "testIds": [
+        "DAYASSIGN-UI",
+        "DAYASSIGN-BROWSER"
+      ],
+      "uiReference": "User screenshot: order driver differs from active delivery-day driver, leaving reserve button disabled",
+      "scope": "One-step daily assignment",
+      "route": [
+        "/admin/orders",
+        "/api/dispatch.assignToday",
+        "/api/order.transition",
+        "/api/dispatch.reassign"
+      ],
+      "dataSource": [
+        "orders/tracking_version",
+        "active daily_delivery_runs and allocations",
+        "current delivery attempt",
+        "canonical verified payment/branch stock"
+      ],
+      "securityControl": "Same existing Dispatch privilege and owner/manager branch controls; atomic DB transaction, stable operation identity, fresh run/order versions, no physical handover migration or stock creation.",
+      "testResult": "PASS \u2014 historical executed evidence retained; Targeted44/44, final security6/6, PostgreSQL2/2, root46/46, types/build and actual one-click browser/modal/database acceptance passed. Source-verified demo promoted; hosted anonymous401 checks passed."
+    },
+    {
+      "id": "DAYASSIGN-02",
+      "priority": "P1",
+      "requirement": "Assign/reassign and reserve daily gas atomically using current order/run versions, with no separate reservation/password form",
+      "implementationFiles": [
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/tanker-orders.ts",
+        "apps/web/lib/daily-delivery.ts",
+        "apps/web/lib/dispatch-centre.ts",
+        "apps/web/lib/order-tracking.ts",
+        "apps/web/lib/business-operation.ts"
+      ],
+      "authoritativeData": [
+        "orders/tracking_version",
+        "active daily_delivery_runs and allocations",
+        "current delivery attempt",
+        "canonical verified payment/branch stock"
+      ],
+      "securityControls": "Same existing Dispatch privilege and owner/manager branch controls; atomic DB transaction, stable operation identity, fresh run/order versions, no physical handover migration or stock creation.",
+      "routes": [
+        "/admin/orders",
+        "/api/dispatch.assignToday",
+        "/api/order.transition",
+        "/api/dispatch.reassign"
+      ],
+      "testFiles": [
+        "tests/daily-assignment.test.ts",
+        "tests/daily-assignment-postgres.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-delivery.test.ts",
+        "tests/same-visit-orders.test.ts",
+        "tests/admin-order-modal.test.ts"
+      ],
+      "evidence": [
+        "docs/daily-assignment/README.md",
+        "docs/daily-assignment/evidence/regression.txt",
+        "docs/daily-assignment/evidence/security.txt",
+        "docs/daily-assignment/evidence/postgres.txt",
+        "docs/daily-assignment/evidence/browser-verification.json",
+        "docs/daily-assignment/evidence/browser-database.json",
+        "docs/daily-assignment/evidence/root-regression.txt",
+        "docs/daily-assignment/evidence/deployed-source.json",
+        "docs/daily-assignment/evidence/stable-verification.json",
+        "docs/daily-assignment/evidence/release.json"
+      ],
+      "acceptanceGate": "DAYASSIGN-G2",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Targeted44/44, final security6/6, PostgreSQL2/2, root46/46, types/build and actual one-click browser/modal/database acceptance passed. Source-verified demo promoted; hosted anonymous401 checks passed.",
+      "outstandingWork": "None for bounded active-day assignment. Two pre-existing broader Dispatch audit/preparation-expectation checks remain in their broader denominator; prior production NO-GO/provider/device/physical gates unchanged.",
+      "testIds": [
+        "DAYASSIGN-ATOMIC",
+        "DAYASSIGN-CAPACITY",
+        "DAYASSIGN-RECOVER",
+        "DAYASSIGN-PG"
+      ],
+      "uiReference": "User screenshot: order driver differs from active delivery-day driver, leaving reserve button disabled",
+      "scope": "One-step daily assignment",
+      "route": [
+        "/admin/orders",
+        "/api/dispatch.assignToday",
+        "/api/order.transition",
+        "/api/dispatch.reassign"
+      ],
+      "dataSource": [
+        "orders/tracking_version",
+        "active daily_delivery_runs and allocations",
+        "current delivery attempt",
+        "canonical verified payment/branch stock"
+      ],
+      "securityControl": "Same existing Dispatch privilege and owner/manager branch controls; atomic DB transaction, stable operation identity, fresh run/order versions, no physical handover migration or stock creation.",
+      "testResult": "PASS \u2014 historical executed evidence retained; Targeted44/44, final security6/6, PostgreSQL2/2, root46/46, types/build and actual one-click browser/modal/database acceptance passed. Source-verified demo promoted; hosted anonymous401 checks passed."
+    },
+    {
+      "id": "DAYASSIGN-03",
+      "priority": "P0",
+      "requirement": "Preserve role/branch/release/idempotency/paid-order/stock/physical-handover protections; verify concurrent retries and demo rollout",
+      "implementationFiles": [
+        "apps/web/lib/service.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/lib/same-visit-orders.ts"
+      ],
+      "authoritativeData": [
+        "orders/tracking_version",
+        "active daily_delivery_runs and allocations",
+        "current delivery attempt",
+        "canonical verified payment/branch stock"
+      ],
+      "securityControls": "Same existing Dispatch privilege and owner/manager branch controls; atomic DB transaction, stable operation identity, fresh run/order versions, no physical handover migration or stock creation.",
+      "routes": [
+        "/admin/orders",
+        "/api/dispatch.assignToday",
+        "/api/order.transition",
+        "/api/dispatch.reassign"
+      ],
+      "testFiles": [
+        "tests/daily-assignment.test.ts",
+        "tests/daily-assignment-postgres.test.ts",
+        "tests/daily-delivery-components.test.ts",
+        "tests/daily-delivery.test.ts",
+        "tests/same-visit-orders.test.ts",
+        "tests/admin-order-modal.test.ts"
+      ],
+      "evidence": [
+        "docs/daily-assignment/README.md",
+        "docs/daily-assignment/evidence/regression.txt",
+        "docs/daily-assignment/evidence/security.txt",
+        "docs/daily-assignment/evidence/postgres.txt",
+        "docs/daily-assignment/evidence/browser-verification.json",
+        "docs/daily-assignment/evidence/browser-database.json",
+        "docs/daily-assignment/evidence/root-regression.txt",
+        "docs/daily-assignment/evidence/deployed-source.json",
+        "docs/daily-assignment/evidence/stable-verification.json",
+        "docs/daily-assignment/evidence/release.json",
+        "docs/settings-simple-20261129/retained-acceptance-index.json",
+        "docs/settings-simple-20261129/security-regressions.txt"
+      ],
+      "acceptanceGate": "DAYASSIGN-G3",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Targeted44/44, final security6/6, PostgreSQL2/2, root46/46, types/build and actual one-click browser/modal/database acceptance passed. Source-verified demo promoted; hosted anonymous401 checks passed.",
+      "outstandingWork": "None for bounded active-day assignment. Two pre-existing broader Dispatch audit/preparation-expectation checks remain in their broader denominator; prior production NO-GO/provider/device/physical gates unchanged.",
+      "testIds": [
+        "DAYASSIGN-DENY",
+        "DAYASSIGN-GUARDS",
+        "DAYASSIGN-PAYMENT",
+        "DAYASSIGN-DEPLOY"
+      ],
+      "uiReference": "User screenshot: order driver differs from active delivery-day driver, leaving reserve button disabled",
+      "critical": true,
+      "scope": "One-step daily assignment",
+      "route": [
+        "/admin/orders",
+        "/api/dispatch.assignToday",
+        "/api/order.transition",
+        "/api/dispatch.reassign"
+      ],
+      "dataSource": [
+        "orders/tracking_version",
+        "active daily_delivery_runs and allocations",
+        "current delivery attempt",
+        "canonical verified payment/branch stock"
+      ],
+      "securityControl": "Same existing Dispatch privilege and owner/manager branch controls; atomic DB transaction, stable operation identity, fresh run/order versions, no physical handover migration or stock creation.",
+      "testResult": "PASS \u2014 historical executed evidence retained; Targeted44/44, final security6/6, PostgreSQL2/2, root46/46, types/build and actual one-click browser/modal/database acceptance passed. Source-verified demo promoted; hosted anonymous401 checks passed.",
+      "negativeTests": [
+        "DAYASSIGN-GUARDS"
+      ]
+    },
+    {
+      "id": "DAYASSIGN-04",
+      "priority": "P1",
+      "requirement": "Execute full deployed demo flow from reassignment/automatic reservation through driver acceptance, scale refill, consented photo upload and delivery completion",
+      "implementationFiles": [
+        "apps/web/lib/driver-operations.ts",
+        "apps/web/lib/daily-delivery.ts",
+        "apps/web/lib/driver-workspace.ts",
+        "apps/web/lib/delivery-photos.ts",
+        "apps/web/components/driver-experience.tsx",
+        "apps/web/components/driver-delivery-controls.tsx"
+      ],
+      "authoritativeData": [
+        "Existing demo deployed endpoints",
+        "Current-attempt photo and daily refill records",
+        "Canonical order/payment/stock/audit records"
+      ],
+      "securityControls": "Separate labelled synthetic branch/day; preserve existing records and real opening/closing figures; test negative premature completion/old-driver access; no external payment/message or fabricated real evidence.",
+      "routes": [
+        "/admin/orders",
+        "/driver",
+        "/api/media",
+        "/api/driver.complete"
+      ],
+      "testFiles": [
+        "scripts/verify-daily-assignment-hosted.mjs",
+        "tests/daily-assignment-traceability.test.ts"
+      ],
+      "testIds": [
+        "DAYASSIGN-HOSTED-E2E"
+      ],
+      "evidence": [
+        "docs/daily-assignment/hosted-evidence/results.json",
+        "docs/daily-assignment/hosted-evidence/verification.txt",
+        "docs/daily-assignment/hosted-evidence/02-reassigned.jpg",
+        "docs/daily-assignment/hosted-evidence/08-delivered.jpg",
+        "docs/settings-simple-20261129/retained-acceptance-index.json"
+      ],
+      "acceptanceGate": "DAYASSIGN-G4",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual deployed UI completed all requested steps; authoritative API stock/history/photo/audit and negative checks passed. Separate Lagos reservation drift explicitly retained in evidence; no unchanged-snapshot claim.",
+      "outstandingWork": "None for this bounded hosted browser flow. Signed-native/physical/offline acceptance, two historical broader Dispatch failures and existing production NO-GO remain separate.",
+      "uiReference": "User-requested full hosted Admin \u2192 Driver \u2192 Delivered flow",
+      "scope": "One-step daily assignment",
+      "route": [
+        "/admin/orders",
+        "/driver",
+        "/api/media",
+        "/api/driver.complete"
+      ],
+      "dataSource": [
+        "Existing demo deployed endpoints",
+        "Current-attempt photo and daily refill records",
+        "Canonical order/payment/stock/audit records"
+      ],
+      "securityControl": "Separate labelled synthetic branch/day; preserve existing records and real opening/closing figures; test negative premature completion/old-driver access; no external payment/message or fabricated real evidence.",
+      "testResult": "PASS \u2014 historical executed evidence retained; Actual deployed UI completed all requested steps; authoritative API stock/history/photo/audit and negative checks passed. Separate Lagos reservation drift explicitly retained in evidence; no unchanged-snapshot claim."
+    }
+  ],
+  "coverage": {
+    "requirements": 4,
+    "implemented": 4,
+    "verified": 4,
+    "criticalRequirements": 1,
+    "criticalVerified": 1,
+    "routes": 7,
+    "routesVerified": 7,
+    "gates": 4,
+    "gatesPassed": 4,
+    "excluded": 0,
+    "broaderDispatchRegression": {
+      "total": 18,
+      "passed": 16,
+      "failed": 2,
+      "excluded": 0,
+      "baselineFailures": [
+        "DDI-AUDIT01",
+        "DDI-READ04"
+      ],
+      "baselineCommit": "2a7d8fe"
+    }
+  },
+  "productionDecision": "Existing production NO-GO and unrelated work preserved",
+  "changeLog": [
+    "User approved direct Reassign to today\u2019s driver in order modal and automatic reservation with assignment; daily opening/closing measured weight requirements retained.",
+    "Regression repair: exclude only display fetchedAt from same-visit quote hash; prices/versions/stock/visit checks remain. Two baseline Dispatch audit/preparation expectation failures preserved and documented; not excluded from broader test counts.",
+    "Verified source16160a1; demo dpl_7DrsEXcvd7HVS6Ndw3cJmLWawAjq. No schema/native/measurement changes. Existing holds and baseline failures preserved.",
+    "User requested full deployed demo acceptance; DAYASSIGN-04/G4 added without replacing earlier local acceptance or dropping wider holds.",
+    "Hosted synthetic EG-2026-FB8DDC69 full-flow PASS; closed QA day/disabled test area/suspended generated drivers. Strict original snapshot differs by a separate Lagos6kg reservation; original measured gas/settings unchanged, drift retained without rollback. No application source change or new deployment/native binary.",
+    {
+      "date": "2026-11-29",
+      "change": "Normalize existing metadata aliases/gate arrays for shared validation. Requirement IDs, status, evidence, scope and coverage denominators retained; no new acceptance inferred."
+    }
+  ],
+  "acceptanceGates": [
+    {
+      "id": "DAYASSIGN-G1",
+      "status": "PASS",
+      "evidence": "docs/daily-assignment/evidence/browser-verification.json",
+      "scope": "One click changed driver, reserved12.5kg, kept modal open and showed next action with no separate form"
+    },
+    {
+      "id": "DAYASSIGN-G2",
+      "status": "PASS",
+      "evidence": "docs/daily-assignment/evidence/postgres.txt",
+      "scope": "Atomic assignment, retries, concurrent reservations, capacity rollback and stock conservation"
+    },
+    {
+      "id": "DAYASSIGN-G3",
+      "status": "PASS",
+      "evidence": "docs/daily-assignment/evidence/release.json",
+      "scope": "Protected role/branch/release/payment/physical-handover negatives and source-verified active demo"
+    },
+    {
+      "id": "DAYASSIGN-G4",
+      "status": "PASS",
+      "evidence": "docs/daily-assignment/hosted-evidence/results.json",
+      "scope": "Actual hosted full UI flow, authoritative completion/stock/photo privacy/audit, negative gates and isolated-test cleanup; concurrent Lagos reservation drift recorded explicitly"
+    }
+  ],
+  "matrixValidation": {
+    "test": "tests/daily-assignment-traceability.test.ts",
+    "evidence": "docs/daily-assignment/evidence/matrix-validation.txt"
+  },
+  "gates": [
+    {
+      "id": "DAYASSIGN-G1",
+      "status": "PASS",
+      "evidence": "docs/daily-assignment/evidence/browser-verification.json",
+      "scope": "One click changed driver, reserved12.5kg, kept modal open and showed next action with no separate form"
+    },
+    {
+      "id": "DAYASSIGN-G2",
+      "status": "PASS",
+      "evidence": "docs/daily-assignment/evidence/postgres.txt",
+      "scope": "Atomic assignment, retries, concurrent reservations, capacity rollback and stock conservation"
+    },
+    {
+      "id": "DAYASSIGN-G3",
+      "status": "PASS",
+      "evidence": "docs/daily-assignment/evidence/release.json",
+      "scope": "Protected role/branch/release/payment/physical-handover negatives and source-verified active demo"
+    },
+    {
+      "id": "DAYASSIGN-G4",
+      "status": "PASS",
+      "evidence": "docs/daily-assignment/hosted-evidence/results.json",
+      "scope": "Actual hosted full UI flow, authoritative completion/stock/photo privacy/audit, negative gates and isolated-test cleanup; concurrent Lagos reservation drift recorded explicitly"
+    }
+  ]
+}

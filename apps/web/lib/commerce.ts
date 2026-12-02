@@ -1,3 +1,5 @@
+import { approveProviderRefund } from "./payments/refunds";
+import { operationNoteSchema } from "./operation-notes";
 import { invoiceBalance } from "./invoice-corrections";
 import { serviceRefundAllowance } from "./service-refunds";
 import { reverseServiceRewards } from "./reward-services";
@@ -44,8 +46,8 @@ export async function commerceAction(
       }).strict().parse(input);
       return one(tx, `
         WITH scoped AS (
-          SELECT c.*, u.name AS customer_name, o.reference AS order_reference,
-                 c.status='pending' AND c.requested_by<>$3 AS can_decide
+          SELECT c.*, (SELECT COALESCE(jsonb_agg(jsonb_build_object('id',r.id,'state',r.state,'amount_kobo',r.amount_kobo::text) ORDER BY r.id),'[]') FROM payment_refunds r WHERE r.credit_id=c.id) AS provider_refunds, u.name AS customer_name, o.reference AS order_reference,
+                 c.status='pending' AND NOT EXISTS(SELECT 1 FROM payment_refunds r WHERE r.credit_id=c.id) AND ($1::boolean OR c.requested_by<>$3) AS can_decide
           FROM credit_requests c JOIN users u ON u.id=c.customer_id
           LEFT JOIN orders o ON o.id=c.order_id
           WHERE ($1::boolean OR c.branch_id=$2)
@@ -71,7 +73,7 @@ export async function commerceAction(
     }
     return (
       await tx.query(
-        `SELECT c.*,u.name AS customer_name,o.reference AS order_reference FROM credit_requests c JOIN users u ON u.id=c.customer_id LEFT JOIN orders o ON o.id=c.order_id WHERE ${customer ? "c.customer_id=$1" : user.role === "owner" ? "true" : "c.branch_id=$1"} ORDER BY c.created_at DESC LIMIT 100`,
+        `SELECT c.*,(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',r.id,'state',r.state,'amount_kobo',r.amount_kobo::text) ORDER BY r.id),'[]') FROM payment_refunds r WHERE r.credit_id=c.id) AS provider_refunds,u.name AS customer_name,o.reference AS order_reference FROM credit_requests c JOIN users u ON u.id=c.customer_id LEFT JOIN orders o ON o.id=c.order_id WHERE ${customer ? "c.customer_id=$1" : user.role === "owner" ? "true" : "c.branch_id=$1"} ORDER BY c.created_at DESC LIMIT 100`,
         customer ? [user.id] : user.role === "owner" ? [] : [user.branch_id],
       )
     ).rows;
@@ -262,7 +264,7 @@ export async function commerceAction(
     if (!c) throw new AppError(404, "Credit request not found.");
     allow(user, ["owner", "finance"]);
     recentVerification(user);
-    if (c.requested_by === user.id)
+    if (user.role !== "owner" && (c.requested_by === user.id))
       throw new AppError(
         403,
         "A different finance approver must verify the credit.",
@@ -279,6 +281,8 @@ export async function commerceAction(
     );
     if (user.role !== "owner" && c.branch_id !== user.branch_id)
       throw new AppError(403, "Credit belongs to another branch.");
+    const processing = await one(tx,"SELECT id FROM payment_refunds WHERE credit_id=$1 LIMIT 1",[c.id]);
+    if(processing){if(d.decision==="approved")return {ok:true,providerRefund:true,status:"processing"};throw new AppError(409,"A provider refund is already approved; reconcile its outcome before changing the request.");}
     if (c.status !== "pending") {
       if (c.status === d.decision) return { ok: true };
       throw new AppError(409, "Credit request has already been decided.");
@@ -355,10 +359,7 @@ export async function commerceAction(
         [c.order_id ?? null, c.booking_id ?? null],
       ))
     )
-      throw new AppError(
-        409,
-        "Provider-funded refunds require the dedicated provider refund workflow; no purchase credit was created.",
-      );
+      return approveProviderRefund(tx,user,c,d.reason);
     if (d.decision === "approved") {
       if (o && o.payment_status !== "verified")
         throw new AppError(
@@ -644,7 +645,7 @@ export async function commerceAction(
       .object({
         shiftId: uuid,
         countedKobo: z.number().int().min(0).max(1000000000),
-        note: z.string().min(5).max(1000),
+        note: operationNoteSchema(action, input as any, "note", 1000),
       })
       .strict()
       .parse(input);
@@ -667,6 +668,8 @@ export async function commerceAction(
         ))!.n,
       ),
       expected = Number(s.opening_kobo) + total;
+    if (d.countedKobo !== expected)
+      z.string().trim().min(5, "Explain the cash-up discrepancy.").max(1000).parse((input as any).note ?? "");
     await tx.query(
       "UPDATE pos_shifts SET counted_kobo=$1,expected_kobo=$2,note=$3,status='submitted',closed_at=now() WHERE id=$4",
       [d.countedKobo, expected, d.note, s.id],
@@ -688,7 +691,7 @@ export async function commerceAction(
     if (!s) throw new AppError(404, "Shift not found.");
     allow(user, ["owner", "finance"], s.branch_id);
     recentVerification(user);
-    if (s.cashier_id === user.id)
+    if (user.role !== "owner" && (s.cashier_id === user.id))
       throw new AppError(
         403,
         "A different finance approver must verify this shift.",

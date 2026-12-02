@@ -779,7 +779,36 @@
       ],
       "negativeTests": [],
       "testResult": "PASS for executed isolated local subset; full requirement acceptance remains incomplete",
-      "acceptanceGate": "PM-G17"
+      "acceptanceGate": "PM-G17",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-03"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "apps/web/lib/channel-messaging.ts",
+            "apps/web/lib/phone-activation.ts",
+            "apps/web/lib/termii-receipts.ts",
+            "apps/web/app/api/messaging/termii/route.ts",
+            "apps/web/app/api/messaging/meta/route.ts",
+            "apps/web/lib/operations.ts",
+            "apps/web/lib/customer-management.ts"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/messaging-final.txt",
+            "docs/completion-local-20261202/evidence/workflow-regressions.txt"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "Official SMS/WhatsApp account/template/sender/receipt acceptance; SMS signed inbound opt-out contract and policy; representative campaign lifecycle/all-role/load/query-plan acceptance. All outbound activation remains OFF."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        }
+      ]
     },
     {
       "id": "PM-R13",
@@ -995,7 +1024,33 @@
       "testIds": [],
       "negativeTests": [],
       "testResult": "PASS for executed mapped subset only; full requirement acceptance remains incomplete PASS: 434/434 broad regression with actual disposable PostgreSQL enabled; 0 failures/skips. Subsequent final targeted 13/13 passes include actual restricted-driver HTTP, independent PostgreSQL capacity/replay/forced rollback, multi-cylinder credit/financial basis, physical manifest/serial handover, service settlement/recovery and customer document privacy. Focused tests overlap broad tests and are not additional whole-scope coverage. Web production build and web/native source types pass. MANIFEST-UI01 verifies inventory controls/product choices only; no active demo trip or full operational/device/provider acceptance claimed.",
-      "acceptanceGate": "PM-G23"
+      "acceptanceGate": "PM-G23",
+      "continuations": [
+        {
+          "phase": "completion-local-20261202",
+          "date": "2026-12-02",
+          "requirementIds": [
+            "LOCAL02-07"
+          ],
+          "matrix": "docs/traceability/completion-local-20261202-rtm.json",
+          "implementationFiles": [
+            "docs/user-manual/local-completion-20261202.md",
+            "docs/completion-local-20261202/README.md",
+            "docs/completion-local-20261202/source-changes.json",
+            "scripts/lib/reviewed-local-completion-source.mjs",
+            "scripts/lib/reviewed-authentication-source.mjs"
+          ],
+          "evidence": [
+            "docs/completion-local-20261202/evidence/native-scope-final.txt"
+          ],
+          "acceptance": "Bounded local capability advanced; predecessor full scope/status/gate and earlier evidence preserved. No production/native/provider completion inferred.",
+          "outstandingWork": [
+            "No remaining work for this bounded handover. Full customer training/business acceptance, final production-revision CI/release sign-off and earlier feature gates remain open."
+          ],
+          "executionEvidence": "docs/completion-local-20261202/evidence/final-acceptance.json",
+          "executionSummary": "1610/1611 broad passes; sole stale source expectation corrected and4/4 overlapping source/tamper rerun passes. No application correction, no unresolved test failures; web build/types/native source types pass. Full original status/gate retained."
+        }
+      ]
     }
   ],
   "gates": [
@@ -1192,6 +1247,11 @@
     {
       "date": "2026-11-09",
       "change": "Approved continuation adds actual multi-cylinder/physical manifest doorstep custody, invoice excess credit, failed-service settlement and material recovery. Current report and evidence linked; stable IDs, full scenarios/gates, NO-GO and previous holds preserved."
+    },
+    {
+      "phase": "completion-local-20261202",
+      "date": "2026-12-02",
+      "change": "Local-first recovery/finance/messaging continuation mapped in row.continuations and LOCAL02 matrix. All original requirement/scenario/gate denominators, statuses and historical evidence remain; no new native build, hosted rollout/live activation/import/erasure or production GO."
     }
   ]
 }

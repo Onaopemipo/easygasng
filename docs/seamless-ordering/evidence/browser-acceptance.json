@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "environment": "Disposable loopback synthetic fixture on port3157; reviewed web source composed over the previous published demo",
+  "method": "Actual in-app browser controls, followed by read-only service readback",
+  "checks": [
+    {"id":"SEAM-B-QUEUES","result":"PASS","observed":"The selected Lagos operations date shows separate Awaiting payment, Ready to assign, assigned/in-progress, Completed and Needs attention queues."},
+    {"id":"SEAM-B-ADDRESS","result":"PASS","observed":"Needs attention opens the exact street and approved coverage. An explicit checkbox and Confirm address succeed; the order moves to Ready to assign."},
+    {"id":"SEAM-B-ASSIGN","result":"PASS","observed":"A paid placed order opens a selectable ready driver with one existing active order. Selecting it and Assign driver prepares and assigns; the assigned count increases to two."},
+    {"id":"SEAM-B-PIN","result":"PASS","observed":"The private phone page clears its URL secret, accepts manual coordinates, displays an attributed map, requires explicit pin/detail confirmation and advances to Secure payment without account sign-in."},
+    {"id":"SEAM-B-DEPART","result":"PASS","observed":"Driver Start delivery is disabled before the explicit load check. After confirmation, one click changes the actual order to In progress and exposes I’ve arrived."},
+    {"id":"SEAM-B-SUPPLY","result":"PASS","observed":"I’ve arrived opens measured supply. Actual test input106000g against100000g records6000g; a mandatory physical-supply checkbox replaces routine prose."},
+    {"id":"SEAM-B-PROOF","result":"PASS","observed":"Uploaded a labelled synthetic JPEG through the real file chooser/media handler with simulated consent; completion stays gated until proof/supply and handover requirements pass."},
+    {"id":"SEAM-B-COMPLETE","result":"PASS","observed":"Complete refill opens History with Delivery completed and Delivered. The subsequent API readback confirms delivered at tracking version8."}
+  ],
+  "screenshots": ["docs/seamless-ordering/evidence/address-confirmed.jpg","docs/seamless-ordering/evidence/dispatch-ready-driver.jpg","docs/seamless-ordering/evidence/customer-pin.jpg","docs/seamless-ordering/evidence/driver-start.jpg"],
+  "readback": "docs/seamless-ordering/evidence/browser-final-state.json",
+  "limits": ["No real driving, gas, customer consent, delivery or money; physical confirmations were simulated only inside this disposable fixture.","The private browser payment page honestly reported unavailable local gateway configuration. Provider verification and full reconciliation/trip closure were executed in service-level synthetic tests, not claimed as a browser payment or physical shift.","Email and WhatsApp draft controls were tested without sending customer messages.","Native component execution and current iOS/Android JavaScript exports are separate from signed/physical-device acceptance."],
+  "cleanup": "Stopped only the owned3157 preview and removed its generated cache. Existing3140 web preview and8086 Metro processes remained running."
+}

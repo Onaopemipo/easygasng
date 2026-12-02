@@ -1,4 +1,7 @@
 "use client";
+import {clearSearchSelection} from "./search-selection";
+import {simpleGasGroups} from "../../../packages/business-rules/src/simple-gas-settings";
+import SimpleSettingsSetup from "./simple-settings-setup";
 import { useRecordsData as useData } from "./use-records-data";
 import { approvalStatusLabel } from "../../../packages/business-rules/src/approval-progress";
 import { FieldCaption } from "./field-caption";
@@ -21,7 +24,7 @@ import AuditHistory from "./audit-history";
 import OwnerGovernanceLinks from "./owner-governance-links";
 import AdminSearch from "./admin-search";
 
-import { OperationsExtensions } from "./operations-completion";
+import { FleetPanel, OperationsExtensions } from "./operations-completion";
 import AssistedOrder from "./assisted-order";
 import AdminOrderDetails from "./admin-order-details";
 import DispatchTracking from "./order-tracking";
@@ -127,6 +130,7 @@ export default function Admin({
     [verify, setVerify] = useState(false),
     [verified, setVerified] = useState(false);
   const router = useRouter();
+  const workspaceParams = useSearchParams();
   const signingOut = useRef(false);
   const closeMenu = useCallback(() => setMenu(false), []);
   useEffect(() => {
@@ -243,7 +247,7 @@ export default function Admin({
             <Menu />
           </button>
           <AdminSearch
-            identity={`${user?.id}:${user?.role}:${user?.branchId}`}
+            identity={`${user?.id}:${user?.role}:${user?.branchId}:${access?.allowed?.join(",")}`}
           />
           <div className="admin-header-actions">
             <ThemeToggle />
@@ -323,6 +327,8 @@ export default function Admin({
             <p role="status">{access?.allowed?.length ? "Opening your workspace…" : "No workspace menus are assigned. Contact your administrator to arrange access."}</p>
           ) : section === "deliveries" && user.role === "driver" ? (
             <DriverExperience userId={user.id} />
+          ) : section === "vehicles" ? (
+            <FleetPanel user={user} initialTab="vehicles" />
           ) : section === "drivers" ? (
             <DriversWorkspace refresh={refresh} />
           ) : section === "testimonials" ? (
@@ -364,9 +370,9 @@ export default function Admin({
           ) : section === "support" ? (
             <SupportDesk staff />
           ) : section === "customers" ? (
-            <CustomerManagement />
+            <CustomerManagement searchTarget={workspaceParams.get("customerId") ?? ""} />
           ) : section === "staff" ? (
-            <StaffManagement user={user} refresh={refresh} />
+            <StaffManagement user={user} refresh={refresh} searchTarget={workspaceParams.get("staffId") ?? ""} />
           ) : section === "settings" ? (
             <Settings
               user={user}
@@ -391,7 +397,7 @@ export default function Admin({
           ) : section === "audit" ? (
             <AuditHistory refresh={refresh} />
           ) : section === "products" ? (
-            <ProductCatalogue user={user} />
+            <ProductCatalogue user={user} searchTarget={workspaceParams.get("productId") ?? ""} searchBranch={workspaceParams.get("branchId") ?? ""} />
           ) : (
             <Records
               key={JSON.stringify([section, user.id, user.role, user.branch_id ?? user.branchId])}
@@ -774,10 +780,13 @@ function Settings({
 }) {
   const setupParams = useSearchParams();
   const settingsScope = setupParams.get("scope") || user.branchId || "lagos";
-  const { data, error } = useData(
+  const { data: loadedSettings, error } = useData(
       `settings?scope=${encodeURIComponent(settingsScope)}`,
       refresh,
     ),
+    [simple, setSimple] = useState(true),
+    [toolsOpen, setToolsOpen] = useState(false),
+    [toolsMounted, setToolsMounted] = useState(false),
     [category, setCategory] = useState(""),
     [query, setQuery] = useState(""),
     [editing, setEditing] = useState<any>(null),
@@ -787,14 +796,15 @@ function Settings({
     [historyError, setHistoryError] = useState(""),
     [message, setMessage] = useState(""),
     [actionError, setActionError] = useState("");
-  useEffect(() => { setQuery(setupParams.get("q") ?? ""); setCategory(setupParams.get("category") ?? ""); setEditing(null); setHistory(null); }, [setupParams]);
+  useEffect(() => { setQuery(setupParams.get("q") ?? ""); setCategory(setupParams.get("category") ?? ""); setSimple(!setupParams.get("q")&&!setupParams.get("category")); setEditing(null); setHistory(null); }, [setupParams]);
+  const data=loadedSettings?.every((s:any)=>s.scope===settingsScope)?loadedSettings:null;
   const categories = settingsCategories(data ?? []);
   const current = categories.includes(category) ? category : categories[0];
   return (
     <>
       <AdminHeading
         title="Business settings"
-        text="The right controls. The right people. Every change accounted for."
+        text="Simple settings for your gas delivery business. Every change is recorded."
         action={
           <button className="button secondary" onClick={verify}>
             <ShieldCheck size={17} />
@@ -802,17 +812,20 @@ function Settings({
           </button>
         }
       />
-      <p className="muted">Settings branch: {settingsScope}</p>
+      <SimpleSettingsSetup scope={settingsScope} refresh={refresh} onScope={scope=>window.location.assign("/admin/settings?scope="+encodeURIComponent(scope))}/>
+      <p className="muted">The daily process is Start Day → assign orders → driver refills → close and reconcile the day. No per-order LPG load form is needed.</p>
       {data && (
-        <details className="settings-tools">
+        <details className="settings-tools" onToggle={e=>{setToolsOpen(e.currentTarget.open);if(e.currentTarget.open)setToolsMounted(true);}}>
           <summary>Gas stock, pricing and delivery tools</summary>
-          <GasDeliveryAdmin
-            user={user}
+          {toolsMounted && <GasDeliveryAdmin
+            active={toolsOpen}
+            scope={settingsScope}
+            user={{...user,branchId:settingsScope}}
             settings={data}
             onEdit={setEditing}
             refresh={refresh}
             onRefresh={onChange}
-          />
+          />}
         </details>
       )}
       {message && <Notice type="success" message={message} />}
@@ -828,13 +841,16 @@ function Settings({
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          {categories.map((c: string) => (
+          <button className={simple&&!query?"active":""} aria-pressed={simple&&!query} onClick={()=>{setSimple(true);setQuery("");}}>Gas delivery basics</button>
+          <button className={!simple?"active":""} aria-pressed={!simple} onClick={()=>{setSimple(false);setQuery("");}}>All settings</button>
+          {(!simple || query.trim()) && categories.map((c: string) => (
             <button
               className={c === current ? "active" : ""}
               key={c}
               aria-pressed={c === current && !query}
               onClick={() => {
                 setCategory(c);
+                setSimple(false);
                 setQuery("");
               }}
             >
@@ -863,20 +879,20 @@ function Settings({
           ) : (
             <>
               <div className="section-heading">
-                <h2>{query.trim() ? "Search results" : current}</h2>
+                <h2>{query.trim() ? "Search results" : simple ? "Gas delivery basics" : current}</h2>
                 <span className="branch-badge">
                   <span />
-                  {user.branchId ?? "Lagos"}
+                  {settingsScope}
                 </span>
               </div>
-              {!query.trim() && settingsCategoryDescriptions[current] && <p className="settings-purpose-intro">{settingsCategoryDescriptions[current]}</p>}
+              {!query.trim() && !simple && settingsCategoryDescriptions[current] && <p className="settings-purpose-intro">{settingsCategoryDescriptions[current]}</p>}
               {query.trim() && !settingsGroups(data, current, query).length && (
                   <p className="settings-empty" role="status">
                     No settings match “{query}”. Try another word or choose a
                     category.
                   </p>
                 )}
-              {settingsGroups(data, current, query).map((group) => (
+              {(simple && !query.trim() ? simpleGasGroups(data) : settingsGroups(data, current, query)).map((group) => (
                 <SettingsPurposeGroup key={group.id} title={query.trim() && group.title !== group.category ? `${group.category} · ${group.title}` : group.title} advanced={group.advanced} searching={!!query.trim()}>
                 {group.settings.map((d: any) => (
                   <article className="setting-card" key={d.key}>
@@ -886,16 +902,17 @@ function Settings({
                         <p>{settingsDisplay(d).description}</p>
                       </div>
                       <span className={`risk risk-${d.risk}`} title={settingsApprovalBadge(d, user.role).detail}>
-                        {settingsApprovalBadge(d, user.role).label}
+                        {d.owner_auto_approval ? "Your confirmation" : settingsApprovalBadge(d, user.role).label}
                       </span>
                     </div>
-                    <div className="setting-value-row">
-                      <div>
-                        <small>ACTIVE VALUE · VERSION {d.version}</small>
-                        <SettingSummary value={d.value} type={d.value_type} />
+                    <div className="setting-value-row" style={d.admin_reward_add ? { flexWrap: "wrap", alignItems: "flex-start" } : undefined}>
+                      <div style={d.admin_reward_add ? { flex: "1 1 260px", maxWidth: "100%" } : undefined}>
+                        <small>{d.admin_reward_add ? "ADMIN REWARD POINTS" : `ACTIVE VALUE · VERSION ${d.version}`}</small>
+                        {d.admin_reward_add ? <p>Add points directly to a selected customer. Every addition appears in Audit History.</p> : simple && !query.trim() && d.value_type === "payment_gateway" ? <p>{d.value?.enabled ? "Online checkout enabled" : "Online checkout disabled"} · Test mode<br />{d.value?.fee ? "Processing fee configured" : "Processing fee needs setup"}. Open Edit setting for payment options.</p> : <SettingSummary value={d.value} type={d.value_type} />}
                       </div>
-                      <div className="setting-actions">
-                        <button
+                      <div className="setting-actions" style={d.admin_reward_add ? { flexWrap: "wrap", flex: "1 1 260px", minWidth: 0 } : undefined}>
+                        {d.admin_reward_add && <Link href="/admin/audit" className="button secondary">View points audit trail</Link>}
+                        {!d.admin_reward_add && <button
                           className="icon-button"
                           aria-label={`View ${settingsDisplay(d).label} history`}
                           onClick={async () => {
@@ -914,14 +931,14 @@ function Settings({
                           }}
                         >
                           <History size={17} />
-                        </button>
-                        {d.propose_roles.includes(user.role) && (
+                        </button>}
+                        {d.propose_roles.length > 0 && (user.role === "owner" || d.propose_roles.includes(user.role)) && (
                           <button
                             className="button secondary"
                             onClick={() => {
                               if (d.key === "payment.integration" && d.value !== true) {
                                 const gateway = data.find((setting: any) => setting.key === "payment.gateway");
-                                if (gateway?.propose_roles.includes(user.role)) {
+                                if (gateway && gateway.propose_roles.length > 0 && (user.role === "owner" || gateway.propose_roles.includes(user.role))) {
                                   setCategory(settingsDisplayCategory(gateway));
                                   setQuery("");
                                   setEditing(settingsDisplay(gateway));
@@ -929,7 +946,7 @@ function Settings({
                               } else setEditing(settingsDisplay(d));
                             }}
                           >
-                            {d.key === "payment.integration" && d.value !== true ? "Open online payment settings" : d.risk === 1 ? "Edit Setting" : "Propose Change"}
+                            {d.admin_reward_add ? "Add reward points" : d.key === "payment.integration" && d.value !== true ? "Open online payment settings" : d.owner_auto_approval || d.risk === 1 ? "Edit setting" : "Propose Change"}
                             <ArrowRight size={14} />
                           </button>
                         )}
@@ -937,14 +954,14 @@ function Settings({
                     </div>
                     <div className="setting-owner">
                       <LockKeyhole size={12} />
-                      Owner: {d.owner_role} ·{" "}
-                      {d.owner_auto_approval
-                        ? "Admin requests: automatic approval; activation checks remain"
-                        : d.risk === 4
-                          ? "Two distinct authorised approvers + identity verification"
+                      Responsible role: {roleLabel(d.owner_role)} ·{" "}
+                      {d.admin_reward_add
+                        ? "Admin additions apply directly with an audit trail; reversals retain approval checks"
+                        : user.role === "owner"
+                          ? "Your confirmation is the final Admin approval. Audit and activation checks apply."
                           : d.risk === 1
-                            ? "Changes take effect immediately"
-                            : "Independent approval required"}
+                            ? "Changes take effect immediately with an audit record"
+                            : "One Admin approval is final; current values remain until activation"}
                     </div>
                   </article>
                 ))}
@@ -979,14 +996,16 @@ function Settings({
                   : result?.status === "draft"
                     ? "Draft saved. It is not active until submitted."
                     : result?.awaitingQualifiedReview
-                      ? "Owner approval recorded automatically. An independent qualified safety review is still required before activation."
+                      ? "Admin approval recorded. Evidence and activation checks still apply."
+                      : result?.rewardAdded
+                        ? `Added ${result.pointsAdded} points to ${result.customerPublicId}. New balance: ${result.balance} points. Audit history recorded.`
                       : result?.autoApproved
                         ? result.status === "scheduled"
                           ? "Automatically approved. It will apply on the selected effective date once activation checks pass."
                           : "Automatically approved and applied. Audit history recorded."
                         : editing.risk === 1
                           ? "Setting saved and audit history recorded."
-                          : "Your request is awaiting independent approval. The current value remains active.",
+                          : "Your request is awaiting review. One Admin approval is final. The current value remains active until activation.",
               );
               onChange();
             }}
@@ -1374,13 +1393,13 @@ function Approvals({
           </p>
           <Notice
             message={
-              selected.owner_auto_approval && selected.approval_progress?.mode === "owner"
-                ? "This business setting can be authorised by its requesting Admin. No second Admin is needed. Use Approve after verifying your identity. Effective date and activation checks still apply."
+              selected.admin_single_approval || selected.owner_auto_approval && selected.approval_progress?.mode === "owner"
+                ? "One Admin approval is final, including your own request. No other reviewer is needed. Identity, evidence, effective date and activation checks still apply."
                 : selected.owner_auto_approval
-                  ? "The requesting Admin can record owner authorisation. An independent qualified safety review is still required before activation."
+                  ? "One Admin approval is final. Required operational evidence and activation checks still apply."
                 : selected.risk === 4
-                  ? "This restricted change needs two distinct authorised reviewers. The requester cannot review it. Required roles: " + selected.required_roles.map((role: string) => roleLabel(role)).join(", ") + ". Identity verification is required."
-                  : "The requester cannot approve their own request. Authority and the active version are checked again at activation."
+                  ? "One Admin approval is final. Other staff follow the required review policy. Staff review roles: " + selected.required_roles.map((role: string) => roleLabel(role)).join(", ") + ". Identity verification is required."
+                  : "Admin can approve their own request once. Other staff need an eligible reviewer. Authority and the active version are checked again at activation."
             }
           />
           {["pending_approval", "partially_approved"].includes(selected.status) && selected.approval_progress?.qualified_review_required && (
@@ -1638,7 +1657,7 @@ function Approvals({
           {["pending_approval", "partially_approved"].includes(
             selected.status,
           ) &&
-          selected.requester_id !== user.id &&
+          !selected.can_owner_apply &&
           selected.can_approve ? (
             <>
               <label>
@@ -1698,7 +1717,7 @@ function Approvals({
                 ? "Use Approve above. Verify your identity first if prompted."
                 : selected.owner_auto_approval &&
                     selected.requester_id === user.id
-                  ? `Your owner request is ${selected.status.replaceAll("_", " ")}. Saved drafts must be submitted; qualified safety reviews and activation checks still apply.`
+                  ? `Your owner request is ${selected.status.replaceAll("_", " ")}. Saved drafts must be submitted. One Admin approval is final; evidence and activation checks still apply.`
                   : selected.requester_id === user.id &&
                       ["pending_approval", "partially_approved"].includes(
                         selected.status,
@@ -1879,6 +1898,9 @@ function Records({
   );
   const params = useSearchParams();
   const targetOrder = params.get("orderId");
+  const targetQuery = params.get("q") ?? "";
+  const targetRecord = section === "cylinders" && query === targetQuery ? params.get("recordId") : null;
+  useEffect(() => {if(section === "cylinders") setQuery(targetQuery);},[section,targetQuery]);
   useEffect(() => setMessage(""), [selected?.id]);
   useEffect(() => {
     let live = true;
@@ -1928,7 +1950,7 @@ function Records({
                   ? "See how your business is doing."
                   : "Every naira, accounted for.";
   const rows = data?.filter((r: any) =>
-    JSON.stringify(r).toLowerCase().includes(query.toLowerCase()),
+    (!targetRecord || r.id === targetRecord) && JSON.stringify(r).toLowerCase().includes(query.toLowerCase()),
   );
   async function exportCsv() {
     if (!data) return;
@@ -2010,7 +2032,11 @@ function Records({
       {section === "orders" &&
         ["owner", "manager"].includes(user.role) && (
           <div className="orders-assisted-action">
-            <AssistedOrder user={user} onCreated={onChange} />
+            <AssistedOrder user={user} onCreated={onChange} onOpenOrder={async (id) => {
+              const rows = await api("orders?id=" + encodeURIComponent(id));
+              if (!rows[0]) throw new Error("This order is unavailable in your authorised scope.");
+              setSelected(rows[0]);
+            }} />
           </div>
         )}
       {section === "finance" && (
@@ -2185,7 +2211,8 @@ function Records({
                         <td>
                           {r.id && (
                             <button
-                              className="text-link"
+                              className="button secondary row-action"
+                              aria-label={`View ${r.reference ?? "record"} details`}
                               onClick={() => setSelected(r)}
                             >
                               Details <ArrowRight size={14} />
@@ -2202,7 +2229,7 @@ function Records({
         )}
       </div>
       {section === "staff" && (
-        <Notice message="Accounts register as customers. Role changes require a protected Staff & Permissions request, two independent approvals, and verification. Staff cannot grant themselves business authority." />
+        <Notice message="Accounts register as customers. Role changes require a protected Staff & Permissions request, one Admin approval and identity verification. Staff cannot grant themselves business authority." />
       )}
       {["finance", "reports"].includes(section) && (
         <Notice message="Amounts are based on recorded orders. An unpaid order does not count as verified revenue. Purchase credit and refunds are reviewed under Credits & Refunds; external payment providers remain unconnected. CSV amounts are in kobo." />
@@ -2211,7 +2238,21 @@ function Records({
         <CylinderForm user={user} onDone={() => { setSelected(null); onChange(); }} />
       </Modal>}
       {selected && !selected.newCylinder && <AdminOrderDetails key={selected.id} order={selected} user={user}
-        drivers={staff.data ?? []} onClose={() => setSelected(null)} onChanged={() => { setSelected(null); onChange(); }} />}
+        drivers={staff.data ?? []} onClose={() => {setSelected(null);clearSearchSelection("orderId");}} onChanged={(options) => {
+          if (options?.keepOpen) {
+            const orderId = selected.id;
+            void api("orders?id=" + encodeURIComponent(orderId))
+              .then((rows) => {
+                if (rows[0]) setSelected((current: any) =>
+                  current?.id === orderId ? rows[0] : current,
+                );
+              })
+              .catch((error) => setMessage(error.message));
+          } else {
+            setSelected(null);
+          }
+          onChange();
+        }} />}
 
     </>
   );

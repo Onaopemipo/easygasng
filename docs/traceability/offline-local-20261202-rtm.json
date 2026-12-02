@@ -1,0 +1,477 @@
+{
+  "phase": "Native offline and remaining local development",
+  "date": "2026-12-02",
+  "productionDecision": "NO-GO retained; no native build/export/store activity, hosting/live activation/import/erasure",
+  "scopeChanges": [
+    {
+      "date": "2026-12-02",
+      "change": "User explicitly authorizes native offline UX and remaining local development/tests without iOS or Android builds. Predecessor requirements and full denominators retained."
+    }
+  ],
+  "predecessorRequirementIds": [
+    "LOCAL02-01",
+    "LOCAL02-02",
+    "LOCAL02-03",
+    "LOCAL02-04",
+    "LOCAL02-05",
+    "E2E-04",
+    "E2E-05",
+    "E2E-06",
+    "E2E-11",
+    "PR-R14"
+  ],
+  "requirements": [
+    {
+      "id": "OFF02-01",
+      "requirement": "Encrypted account/session/origin-scoped field assignment notes",
+      "priority": "P0",
+      "scope": "Explicitly authorized local source and native-host/SQL-fixture acceptance; complete predecessor and installed-device scope retained",
+      "uiReference": "Existing driver/technician workspaces and limited offline notes",
+      "route": [
+        "Native driver and technician workspace"
+      ],
+      "implementationFiles": [
+        "packages/business-rules/src/field-offline.ts",
+        "apps/mobile/field-offline-store.ts",
+        "apps/mobile/field-offline-native.ts",
+        "apps/web/lib/service.ts",
+        "apps/web/lib/technician-mobile.ts"
+      ],
+      "dataSource": "Authenticated me current session expiry/user/branch plus canonical scoped orders/bookings/technician.jobs. Whitelisted requested products/gas, contact/instructions only; private keychain descriptor and authenticated encrypted notes. No prices/OTP/token/GPS authority cached.",
+      "securityControl": "Account+session-hash+origin+role+branch binding, server expiry, device-only when-unlocked independent cache key, authenticated encryption, commit pointer after durable write, current caller scope checks and no cached response substitution.",
+      "testFiles": [
+        "tests/native-offline-ux.test.ts",
+        "tests/native-offline-source.test.ts"
+      ],
+      "testIds": [
+        "OFF02-BOUNDARY",
+        "OFF02-STORAGE",
+        "OFF02-PAGES",
+        "OFF02-SERVER",
+        "OFF02-NOTES"
+      ],
+      "negativeTests": [
+        "OFF02-BOUNDARY",
+        "OFF02-STORAGE"
+      ],
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt",
+        "docs/offline-local-20261202/evidence/full-regression.txt",
+        "docs/offline-local-20261202/evidence/input-correction.txt",
+        "docs/offline-local-20261202/evidence/device-surface-check.json",
+        "docs/offline-local-20261202/evidence/preservation.json"
+      ],
+      "testResult": "PASS: focused21/21 on corrected source; input/UI13/13; full suite1631/1632 with sole FC-02 defect corrected and rerun. Original failed log preserved; no unresolved test failure. Source/traceability rerun recorded separately; suites overlap.",
+      "acceptanceGate": "OFF02-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Real cryptography and restarted store instances, disk/keychain interruption, corruption, expiry/foreign session/origin/account/branch negatives and real server expiry/role fixtures pass. Bounded source/local capability; physical I/O acceptance remains separate.",
+      "outstandingWork": "No remaining development for this bounded local capability. Full predecessor business/financial-policy/provider/physical-device/release acceptance remains separately mapped; no completion inferred from compilation or route existence."
+    },
+    {
+      "id": "OFF02-02",
+      "requirement": "Read-only offline entry after failed startup and live field reads",
+      "priority": "P0",
+      "scope": "Explicitly authorized local source and native-host/SQL-fixture acceptance; complete predecessor and installed-device scope retained",
+      "uiReference": "Existing driver/technician workspaces and limited offline notes",
+      "route": [
+        "Native driver and technician workspace"
+      ],
+      "implementationFiles": [
+        "apps/mobile/App.tsx",
+        "apps/mobile/FieldOffline.tsx",
+        "apps/mobile/DriverWorkspace.tsx",
+        "apps/mobile/TechnicianWorkspace.tsx"
+      ],
+      "dataSource": "Existing encrypted note store and canonical me response. Actual native UI components and extracted App startup/reconnect code on local native-host shims; cached data never enters setUser/live snapshot.",
+      "securityControl": "Cold-start reader does not authenticate; server-only identity restoration, me401/403 invalidation, session expiry, failed-read propagation, safe-area workspace slot, bounded ten-note pages, secrets hidden and no offline completion/payment/assignment authority.",
+      "testFiles": [
+        "tests/native-offline-ux.test.ts",
+        "tests/native-offline-startup.test.ts"
+      ],
+      "testIds": [
+        "OFF02-COLD-START",
+        "OFF02-COLD-REVOKED",
+        "OFF02-UI",
+        "OFF02-SESSION-UI",
+        "OFF02-EXPIRED-UI"
+      ],
+      "negativeTests": [
+        "OFF02-COLD-REVOKED",
+        "OFF02-EXPIRED-UI",
+        "OFF02-BOUNDARY"
+      ],
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt",
+        "docs/offline-local-20261202/evidence/full-regression.txt",
+        "docs/offline-local-20261202/evidence/input-correction.txt",
+        "docs/offline-local-20261202/evidence/device-surface-check.json",
+        "docs/offline-local-20261202/evidence/preservation.json"
+      ],
+      "testResult": "PASS: focused21/21 on corrected source; input/UI13/13; full suite1631/1632 with sole FC-02 defect corrected and rerun. Original failed log preserved; no unresolved test failure. Source/traceability rerun recorded separately; suites overlap.",
+      "acceptanceGate": "OFF02-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Cold restart/read-only identity, real native component interactions, paging, current-session invalidation and expired-view suppression pass locally. No installed iOS/Android behavior inferred.",
+      "outstandingWork": "No remaining development for this bounded local capability. Full predecessor business/financial-policy/provider/physical-device/release acceptance remains separately mapped; no completion inferred from compilation or route existence."
+    },
+    {
+      "id": "OFF02-03",
+      "requirement": "Visible encrypted draft review and safe disposition",
+      "priority": "P0",
+      "scope": "Explicitly authorized local source and native-host/SQL-fixture acceptance; complete predecessor and installed-device scope retained",
+      "uiReference": "Existing driver/technician workspaces and limited offline notes",
+      "route": [
+        "Native driver and technician workspace"
+      ],
+      "implementationFiles": [
+        "apps/mobile/FieldOffline.tsx",
+        "apps/mobile/field-queue.ts",
+        "packages/business-rules/src/field-offline.ts",
+        "packages/business-rules/src/technician-recovery.ts"
+      ],
+      "dataSource": "Original encrypted FieldEvent payload, original operationKey and append-only encrypted local review journals; existing canonical server operation receipts. No unconfirmed evidence deletion.",
+      "securityControl": "Authenticated decryption/owner identity, individual selected record read, credential masking, consented local photo preview only, whole-job holds even when held event comes later, atomic journal publication and interrupted-review hold; original values/keys never rebased.",
+      "testFiles": [
+        "tests/native-offline-ux.test.ts",
+        "tests/native-offline-queue.test.ts"
+      ],
+      "testIds": [
+        "OFF02-UI",
+        "OFF02-QUEUE",
+        "OFF02-QUEUE-TECH",
+        "OFF02-HOLD-JOB",
+        "OFF02-REVIEW-INTERRUPT",
+        "OFF02-REVIEW-DETAILS"
+      ],
+      "negativeTests": [
+        "OFF02-REVIEW-INTERRUPT",
+        "OFF02-HOLD-JOB",
+        "OFF02-BOUNDARY"
+      ],
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt",
+        "docs/offline-local-20261202/evidence/full-regression.txt",
+        "docs/offline-local-20261202/evidence/input-correction.txt",
+        "docs/offline-local-20261202/evidence/device-surface-check.json",
+        "docs/offline-local-20261202/evidence/preservation.json"
+      ],
+      "testResult": "PASS: focused21/21 on corrected source; input/UI13/13; full suite1631/1632 with sole FC-02 defect corrected and rerun. Original failed log preserved; no unresolved test failure. Source/traceability rerun recorded separately; suites overlap.",
+      "acceptanceGate": "OFF02-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual queue implementation with native I/O shims and real encryption preserves payloads, later holds block earlier events, interrupted publication remains held, and nested values are reviewable without secrets. Existing retain-all requirement preserved.",
+      "outstandingWork": "No remaining development for this bounded local capability. Full predecessor business/financial-policy/provider/physical-device/release acceptance remains separately mapped; no completion inferred from compilation or route existence."
+    },
+    {
+      "id": "OFF02-04",
+      "requirement": "Receipt-first reconnect and stale or revoked assignment handling",
+      "priority": "P0",
+      "scope": "Explicitly authorized local source and native-host/SQL-fixture acceptance; complete predecessor and installed-device scope retained",
+      "uiReference": "Existing driver/technician workspaces and limited offline notes",
+      "route": [
+        "Native driver and technician workspace"
+      ],
+      "implementationFiles": [
+        "apps/mobile/FieldOffline.tsx",
+        "apps/mobile/field-queue.ts",
+        "packages/business-rules/src/field-offline.ts",
+        "packages/business-rules/src/technician-recovery.ts",
+        "apps/mobile/App.tsx"
+      ],
+      "dataSource": "Existing tracking.operation/booking.operation receipts and freshly scoped orders/bookings with current attempt/version. No new backend mutation or financial authority endpoint.",
+      "securityControl": "Receipt before resubmission, exact original operation keys, fresh owner/branch/attempt/version before releasing holds, unsupported service publication/work-start never auto-replays, read abort/deadline, mutation uncertainty retained and no duplicate acknowledgement.",
+      "testFiles": [
+        "tests/native-offline-startup.test.ts",
+        "tests/native-offline-ux.test.ts",
+        "tests/native-offline-queue.test.ts",
+        "tests/technician-recovery.test.ts"
+      ],
+      "testIds": [
+        "OFF02-QUEUE-TECH",
+        "OFF02-REVIEW-TECH",
+        "OFF02-DEADLINE",
+        "OFF02-UI"
+      ],
+      "negativeTests": [
+        "OFF02-REVIEW-TECH",
+        "OFF02-DEADLINE",
+        "OFF02-BOUNDARY"
+      ],
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt",
+        "docs/offline-local-20261202/evidence/full-regression.txt",
+        "docs/offline-local-20261202/evidence/input-correction.txt",
+        "docs/offline-local-20261202/evidence/device-surface-check.json",
+        "docs/offline-local-20261202/evidence/preservation.json"
+      ],
+      "testResult": "PASS: focused21/21 on corrected source; input/UI13/13; full suite1631/1632 with sole FC-02 defect corrected and rerun. Original failed log preserved; no unresolved test failure. Source/traceability rerun recorded separately; suites overlap.",
+      "acceptanceGate": "OFF02-G04",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Receipt-first/unknown outcome, changed version and unsupported report boundaries pass through actual UI and queue implementations; startup authenticates only the true server identity. Installed network/OS lifecycle remains a distinct gate.",
+      "outstandingWork": "No remaining development for this bounded local capability. Full predecessor business/financial-policy/provider/physical-device/release acceptance remains separately mapped; no completion inferred from compilation or route existence."
+    },
+    {
+      "id": "OFF02-05",
+      "requirement": "Local remaining finance/campaign/operations acceptance",
+      "priority": "P1",
+      "scope": "Explicitly authorized local source and native-host/SQL-fixture acceptance; complete predecessor and installed-device scope retained",
+      "uiReference": "Existing driver/technician workspaces and limited offline notes",
+      "route": [
+        "Native driver and technician workspace"
+      ],
+      "implementationFiles": [
+        "apps/web/lib/payments/reporting.ts",
+        "apps/web/lib/scheduling.ts",
+        "tests/local-final-acceptance.test.ts",
+        "docs/user-manual/offline-field-notes.md",
+        "docs/offline-local-20261202/README.md"
+      ],
+      "dataSource": "206 actual synthetic canonical payment postings created through the orchestrator with an injected provider;505 explicitly synthetic in-app campaign recipients; current preferences/branch membership and immutable original source witnesses.",
+      "securityControl": "No live providers/money/messages, finance role/branch and report cursor rules, campaign approval/current consent/quiet hours/cancellation, stable original requirement IDs and exact11-path source seal with committed/previously sealed predecessors.",
+      "testFiles": [
+        "tests/local-final-acceptance.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-offline-source.test.ts",
+        "tests/service-exception-settlements.test.ts",
+        "tests/service-material-recovery.test.ts",
+        "tests/dispatch-routing.test.ts"
+      ],
+      "testIds": [
+        "OFF02-FINANCE-SCALE",
+        "OFF02-CAMPAIGN-LOCAL",
+        "OFF02-SOURCE",
+        "OFF02-SOURCE-TAMPER"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt",
+        "docs/offline-local-20261202/evidence/full-regression.txt",
+        "docs/offline-local-20261202/evidence/input-correction.txt",
+        "docs/offline-local-20261202/evidence/device-surface-check.json",
+        "docs/offline-local-20261202/evidence/preservation.json"
+      ],
+      "testResult": "PASS: focused21/21 on corrected source; input/UI13/13; full suite1631/1632 with sole FC-02 defect corrected and rerun. Original failed log preserved; no unresolved test failure. Source/traceability rerun recorded separately; suites overlap.",
+      "acceptanceGate": "OFF02-G05",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Larger finance and campaign local lifecycle checks pass; source/tamper and all phase-shape checks execute. Existing broader safety/business/provider/scale/production gates remain counted and are not replaced by fixtures.",
+      "outstandingWork": "No remaining development for this bounded local capability. Full predecessor business/financial-policy/provider/physical-device/release acceptance remains separately mapped; no completion inferred from compilation or route existence."
+    },
+    {
+      "id": "OFF02-06",
+      "requirement": "Preserve no-build and external production gates",
+      "priority": "P0",
+      "scope": "Explicitly authorized local source and native-host/SQL-fixture acceptance; complete predecessor and installed-device scope retained",
+      "uiReference": "Existing driver/technician workspaces and limited offline notes",
+      "route": [
+        "Native driver and technician workspace"
+      ],
+      "implementationFiles": [
+        "docs/offline-local-20261202/README.md",
+        "docs/traceability/production-end-to-end-rtm.json",
+        "docs/traceability/production-release-rtm.json",
+        "docs/traceability/paystack-rtm.json"
+      ],
+      "dataSource": "Original authoritative production/provider/business/installed-device gate registers and user explicit no-build instruction. No inferred provider receipt or physical-device observation.",
+      "securityControl": "No new app binary/export/install/store action, no hosting/live activation/import/erasure. Bound cache cannot create authenticated role/permission or backend mutations. All original denominators and NO-GO retained.",
+      "testFiles": [
+        "tests/native-offline-ux.test.ts",
+        "tests/native-offline-source.test.ts"
+      ],
+      "testIds": [
+        "OFF02-BOUNDARY",
+        "OFF02-SOURCE-TAMPER"
+      ],
+      "negativeTests": [
+        "OFF02-BOUNDARY",
+        "OFF02-SOURCE-TAMPER"
+      ],
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt",
+        "docs/offline-local-20261202/evidence/full-regression.txt",
+        "docs/offline-local-20261202/evidence/input-correction.txt",
+        "docs/offline-local-20261202/evidence/device-surface-check.json",
+        "docs/offline-local-20261202/evidence/preservation.json"
+      ],
+      "testResult": "NOT_RUN: real provider/hosting/physical-device acceptance. Local negative boundaries pass; no new mobile binaries.",
+      "acceptanceGate": "OFF02-G06",
+      "status": "BLOCKED",
+      "reason": "Commercial host/provider/business and actual installed-device acceptance unavailable; new native builds explicitly excluded. This gate stays blocked while local development proceeds.",
+      "outstandingWork": "Commercial hosting/monitoring/off-site recovery, provider contracts/receipts, signed installed-device/lifecycle/camera/background/assistive acceptance and independent finance/safety/release sign-off. Business refund/chargeback/fee allocation decisions remain in original matrices. Actual import/retain-all holds persist."
+    }
+  ],
+  "gates": [
+    {
+      "id": "OFF02-G01",
+      "requirementIds": [
+        "OFF02-01"
+      ],
+      "status": "PASSED",
+      "reason": "Real cryptography and restarted store instances, disk/keychain interruption, corruption, expiry/foreign session/origin/account/branch negatives and real server expiry/role fixtures pass. Bounded source/local capability; physical I/O acceptance remains separate.",
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt"
+      ]
+    },
+    {
+      "id": "OFF02-G02",
+      "requirementIds": [
+        "OFF02-02"
+      ],
+      "status": "PASSED",
+      "reason": "Cold restart/read-only identity, real native component interactions, paging, current-session invalidation and expired-view suppression pass locally. No installed iOS/Android behavior inferred.",
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt"
+      ]
+    },
+    {
+      "id": "OFF02-G03",
+      "requirementIds": [
+        "OFF02-03"
+      ],
+      "status": "PASSED",
+      "reason": "Actual queue implementation with native I/O shims and real encryption preserves payloads, later holds block earlier events, interrupted publication remains held, and nested values are reviewable without secrets. Existing retain-all requirement preserved.",
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt"
+      ]
+    },
+    {
+      "id": "OFF02-G04",
+      "requirementIds": [
+        "OFF02-04"
+      ],
+      "status": "PASSED",
+      "reason": "Receipt-first/unknown outcome, changed version and unsupported report boundaries pass through actual UI and queue implementations; startup authenticates only the true server identity. Installed network/OS lifecycle remains a distinct gate.",
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt"
+      ]
+    },
+    {
+      "id": "OFF02-G05",
+      "requirementIds": [
+        "OFF02-05"
+      ],
+      "status": "PASSED",
+      "reason": "Larger finance and campaign local lifecycle checks pass; source/tamper and all phase-shape checks execute. Existing broader safety/business/provider/scale/production gates remain counted and are not replaced by fixtures.",
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt"
+      ]
+    },
+    {
+      "id": "OFF02-G06",
+      "requirementIds": [
+        "OFF02-06"
+      ],
+      "status": "BLOCKED",
+      "reason": "Commercial host/provider/business and actual installed-device acceptance unavailable; new native builds explicitly excluded. This gate stays blocked while local development proceeds.",
+      "evidence": [
+        "docs/offline-local-20261202/evidence/focused-final.txt",
+        "docs/offline-local-20261202/evidence/source-trace-regression.txt",
+        "docs/offline-local-20261202/evidence/native-types.txt",
+        "docs/offline-local-20261202/evidence/web-build.txt",
+        "docs/offline-local-20261202/evidence/web-types.txt"
+      ]
+    }
+  ],
+  "coverage": {
+    "requirementsDenominator": 6,
+    "localImplemented": 5,
+    "verifiedLocalCapabilities": 5,
+    "blocked": 1,
+    "excluded": 0,
+    "criticalDenominator": 5,
+    "criticalVerifiedLocalCapabilities": 4,
+    "criticalBlocked": 1,
+    "gateDenominator": 6,
+    "localGatesPassed": 5,
+    "blockedGates": 1,
+    "routeCoverage": "Bounded actual native component/startup-code interactions and scoped server dispatch only; installed route/device coverage not claimed.",
+    "originalDenominators": "All original11 E2E areas,18 Paystack requirements/82 scenarios/26 gates,14 production-release rows and native feature leaves remain in their original matrices."
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-02",
+      "change": "Six OFF02 IDs registered before coding. Implemented encrypted session-bound read-only job notes, explicit cold-start reader, credential-safe original draft review and append-only whole-job holds with receipt-first online recovery. Added206-collection and505-recipient local lifecycle acceptance. No new native binaries/exports/installs/providers/hosting/import/erasure. Source model and all prior IDs/gates retained."
+    }
+  ],
+  "executionSummary": {
+    "fullRegression": {
+      "tests": 1632,
+      "passed": 1631,
+      "failed": 1,
+      "skipped": 0,
+      "evidence": "docs/offline-local-20261202/evidence/full-regression.txt",
+      "failedCase": "FC-02 shared native input theme",
+      "resolution": "FieldOffline search now imports the existing shared typography TextInput. No test expectation was weakened. The13-case input/UI rerun and21-case final offline/local rerun pass. Original failing log retained."
+    },
+    "focusedFinal": {
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "docs/offline-local-20261202/evidence/focused-final.txt"
+    },
+    "inputCorrection": {
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "docs/offline-local-20261202/evidence/input-correction.txt"
+    },
+    "sourceAndTraceability": {
+      "tests": 40,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "docs/offline-local-20261202/evidence/source-trace-regression.txt"
+    },
+    "webBuild": "PASS",
+    "webTypes": "PASS",
+    "nativeSourceTypes": "PASS",
+    "nativeInstalledAcceptance": "NOT_RUN: Device Hub window lookup returned cgWindowNotFound; no new build or install.",
+    "unresolvedTestFailures": 0,
+    "scope": "Local source/components/SQL fixtures only. Original physical/provider/business/hosting/release gates stay counted and NO-GO remains.",
+    "finalAcceptance": "docs/offline-local-20261202/evidence/final-acceptance.json",
+    "postgresCleanup": "Owned disposable server stopped successfully; no hosted database changed."
+  }
+}

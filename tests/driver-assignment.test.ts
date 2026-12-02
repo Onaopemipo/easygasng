@@ -1,3 +1,4 @@
+import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import {reviewedDispatchSetupSourceHash} from '../scripts/lib/reviewed-dispatch-setup-source.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -16,11 +17,11 @@ import {reviewedAssignmentSourceHash} from "../scripts/lib/reviewed-assignment-s
 test("DASSIGN-SOURCE: historical proofs accept only the explicit six-file web continuation and reject changed baselines", async () => {
   const review=JSON.parse(await readFile('docs/driver-assignment/reviewed-source-changes.json','utf8'));
   for(const [file, baseline] of Object.entries(review.baseline)) {
-    assert.equal(await reviewedAssignmentSourceHash(file,baseline),createHash('sha256').update(await readFile(file)).digest('hex'));
+    assert.equal(await reviewedCurrentSourceHash(file, await reviewedAssignmentSourceHash(file,baseline)),createHash('sha256').update(await readFile(file)).digest('hex'));
     await assert.rejects(()=>reviewedAssignmentSourceHash(file,'0'.repeat(64)),/historical assignment baseline/);
   }
   assert.equal(await reviewedAssignmentSourceHash('apps/mobile/unreviewed-surface.tsx','retained-native-proof'),'retained-native-proof');
-  for(const [file, hash] of Object.entries(review.addedFiles)) assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'),await reviewedDispatchSetupSourceHash(file,hash));
+  for(const [file, hash] of Object.entries(review.addedFiles)) assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'),await reviewedCurrentSourceHash(file, await reviewedDispatchSetupSourceHash(file,hash)));
 });
 
 async function setup() {

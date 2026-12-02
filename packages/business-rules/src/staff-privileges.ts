@@ -12,6 +12,15 @@ export type Privilege = {
 const operational = ["owner", "manager", "finance"];
 export const staffPrivileges: readonly Privilege[] = [
   {
+    id: "vehicles.manage",
+    label: "Manage vehicles",
+    group: "Delivery & services",
+    description: "Register, edit and remove idle vehicles in the assigned branch. Active trips and custody history remain protected.",
+    roles: ["owner"],
+    grantRole: "manager",
+    actions: ["fleet.vehicle.create", "fleet.vehicle.update", "fleet.vehicle.delete"],
+  },
+  {
     id: "orders.view",
     label: "View orders",
     group: "Sales & customers",
@@ -51,9 +60,19 @@ export const staffPrivileges: readonly Privilege[] = [
     roles: ["owner", "manager", "driver"],
     actions: [
       "order.transition",
+      "driver.depart",
+      "daily.refill.record",
       "order.additions",
       "order.addition.quote",
       "order.addition.create",
+      "order.visit.context",
+      "order.visit.quote",
+      "order.visit.create",
+      "order.assisted.create",
+      "order.assisted.quote",
+      "order.phone.payment.create",
+      "order.phone.payment.send",
+      "order.phone.payment.revoke",
     ],
   },
   {
@@ -65,6 +84,12 @@ export const staffPrivileges: readonly Privilege[] = [
     roles: ["owner", "manager"],
     actions: [
       "dispatch.centre",
+      "daily.fulfilment",
+      "daily.followup",
+      "daily.start",
+      "daily.order.attach",
+      "daily.add",
+      "daily.close",
       "dispatch.vehicle.options",
       "dispatch.vehicle.assign",
       "dispatch.trip.options",
@@ -75,6 +100,7 @@ export const staffPrivileges: readonly Privilege[] = [
       "dispatch.candidates",
       "dispatch.assign",
       "dispatch.reassign",
+      "dispatch.assignToday",
     ],
     routes: ["deliveries", "drivers"],
   },
@@ -215,7 +241,15 @@ export const staffPrivileges: readonly Privilege[] = [
     description: "Reply to and update accessible support requests.",
     roles: ["owner", "manager"],
     grantRole: "manager",
-    actions: ["support.reply", "support.update", "support.attachment", "support.sla.enroll", "support.sla.save", "support.sla.policy", "support.sla.scan"],
+    actions: [
+      "support.reply",
+      "support.update",
+      "support.attachment",
+      "support.sla.enroll",
+      "support.sla.save",
+      "support.sla.policy",
+      "support.sla.scan",
+    ],
   },
   {
     id: "reports.view",
@@ -247,6 +281,8 @@ export const staffPrivileges: readonly Privilege[] = [
     actions: [
       "finance",
       "finance.summary",
+      "finance.paystack",
+      "finance.settlements",
       "finance.ledger",
       "cash.collections",
       "credits",
@@ -265,6 +301,8 @@ export const staffPrivileges: readonly Privilege[] = [
       "cash.reconcile",
       "credit.request",
       "credit.decide",
+      "payment.refund.check",
+      "finance.settlement.review",
       "pos.verify",
     ],
   },
@@ -272,7 +310,8 @@ export const staffPrivileges: readonly Privilege[] = [
     id: "audit.view",
     label: "View Audit History",
     group: "Finance & reporting",
-    description: "Review business-wide audit history as an owner, or scoped finance and inventory activity in your branch.",
+    description:
+      "Review business-wide audit history as an owner, or scoped finance and inventory activity in your branch.",
     roles: ["owner", "finance"],
     actions: ["audit"],
     routes: ["audit"],
@@ -286,6 +325,9 @@ export const staffPrivileges: readonly Privilege[] = [
     roles: ["owner", "manager", "finance"],
     actions: [
       "settings",
+      "rewards.customers",
+      "rewards.add",
+      "rewards.add.operation",
       "setting.history",
       "setting.propose",
       "setting.rollback",
@@ -349,6 +391,8 @@ export function canGrantStaffPrivilege(
   role: string,
   branchId: string | null,
 ) {
-  return privilege.roles.includes(role) ||
-    Boolean(privilege.grantRole && isBusinessStaff(role) && branchId);
+  return (
+    privilege.roles.includes(role) ||
+    Boolean(privilege.grantRole && isBusinessStaff(role) && branchId)
+  );
 }

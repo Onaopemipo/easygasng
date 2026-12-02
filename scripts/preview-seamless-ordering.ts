@@ -1,0 +1,24 @@
+// Synthetic loopback UI only. Never connect this preview to a hosted database/provider.
+import 'next/dist/server/node-environment.js';
+import next from 'next';
+import {createServer} from 'node:http';
+import {writeFile,mkdir} from 'node:fs/promises';
+import {phonePaymentFixture} from '../tests/helpers/phone-order-payment-fixture';
+import {hashPassword,id} from '../apps/web/lib/auth';
+if(process.env.DATABASE_URL||process.env.NODE_ENV==='production')throw Error('Disposable local preview only');
+const f=await phonePaymentFixture(),password='Synthetic-seam-ui-only-123!';
+process.env.APP_URL='http://127.0.0.1:3157';
+const p=await f.makePhone(true),trip=await f.start(),o=await f.make(true);
+await f.call('owner','delivery.coverage.confirm',{orderId:o.id,reason:'Synthetic loopback reviewed actual fixture address'});
+await f.run('dispatcher','dispatch.assign',{orderId:o.id,driverId:f.actors.driver.id,version:(await f.snapshot(o.id)).tracking_version,prepare:true,reason:'Synthetic loopback assignment for current preview'});
+await f.ack(o);
+const load=await f.run('inventory','bulk.load.issue',{tripId:trip.id,meterId:f.meter.id,grams:10000,meterReadingGrams:100000,orderIds:[o.id],reason:'Synthetic load only for disposable UI'});
+await f.run('driver','bulk.load.acknowledge',{loadId:load.id,version:1,returnGrams:10000,meterReadingGrams:100000,reason:'Synthetic independently acknowledged load'});
+const pending=await f.make(true);
+for(const [role,a]of Object.entries(f.actors))await f.db.query('UPDATE users SET email=$1,password_hash=$2,verified=true WHERE id=$3',[role+'@seam-ui.example.test',hashPassword(password),a.id]);
+(globalThis as any).easygasDb=Promise.resolve(f.db);(globalThis as any).easygasLocalVersion=83;
+process.env.EASYGAS_BACKGROUND_JOBS='false';process.env.EASYGAS_CLIENT_DEMO='true';delete process.env.EASYGAS_EMAIL_ENABLED;delete process.env.EASYGAS_WHATSAPP_ENABLED;
+const app=next({dev:true,hostname:'127.0.0.1',port:3157,dir:process.env.EASYGAS_SEAM_PREVIEW_DIR??'apps/web',conf:{distDir:'.next-seamless',serverExternalPackages:['@electric-sql/pglite','pg']}});await app.prepare();
+await mkdir('.data/seamless-ordering',{recursive:true});
+await writeFile('.data/seamless-ordering/ui.json',JSON.stringify({password,owner:'owner@seam-ui.example.test',customer:'customer@seam-ui.example.test',driver:'driver@seam-ui.example.test',url:p.o.paymentLink.url,assignedOrder:o.id,pendingOrder:pending.id,reference:o.reference}),{mode:0o600});
+createServer(app.getRequestHandler()).listen(3157,'127.0.0.1',()=>console.log('Disposable seamless-ordering preview ready on3157'));

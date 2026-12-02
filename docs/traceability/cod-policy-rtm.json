@@ -1,0 +1,235 @@
+{
+  "phase": "Cash-on-delivery Admin policy \u201426 November2026",
+  "requirements": [
+    {
+      "priority": "P0",
+      "scope": "Disable current demo COD through existing Admin setting;retain future governed toggle and remove misleading checkout presentation",
+      "uiReference": "User instruction26 November2026:business does not allow COD for now;Admin can turn it on/off",
+      "route": [
+        "/admin/settings",
+        "/gas-order",
+        "/checkout",
+        "/api/checkout.payment-options"
+      ],
+      "dataSource": "Canonical branch settings.payment.cod,active change-request/audit/version and server-filtered checkout payment options;existing phone-prepayment policy",
+      "securityControl": "Existing Owner/finance proposal and Owner approval authority,branch/version/boolean/authentication/activation controls unchanged. No real COD enablement test,no historic order/payment/cash rewrite;no live gateway activation.",
+      "implementationFiles": [
+        "apps/web/components/checkout-payment-methods.tsx",
+        "packages/business-rules/src/order-payment.ts",
+        "apps/web/lib/checkout-payments.ts",
+        "apps/web/lib/governance.ts",
+        "apps/web/lib/operations.ts"
+      ],
+      "testFiles": [
+        "tests/cod-policy.test.ts"
+      ],
+      "evidence": [
+        "docs/cod-policy/evidence/targeted-tests.txt",
+        "docs/cod-policy/evidence/regression.txt",
+        "docs/cod-policy/evidence/web-types.txt",
+        "docs/cod-policy/evidence/hosted-disabled.json"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Canonical hosted Owner request activated Lagos COD=false,v3;actual payment options omit cash. Synthetic governed on/off,stale/invalid/unauthorised and direct cash checkout denials plus real component refresh tests pass.",
+      "testResult": "PASS \u20144 targeted tests;22 overlapping focused regression passes,0failures,1existing PostgreSQL wallet-concurrency skip retained. Web types pass.",
+      "outstandingWork": "Final rollout/browser acceptance is COD-04. Original commercial/provider/physical/native and wallet-PG concurrency gaps remain outside bounded completion.",
+      "id": "COD-01",
+      "requirement": "Admin retains governed branch COD toggle;current active business policy is OFF",
+      "testIds": [
+        "COD-ADMIN"
+      ],
+      "negativeTests": [
+        "unauthorised roles remain blocked"
+      ],
+      "acceptanceGate": "COD-01-G"
+    },
+    {
+      "priority": "P0",
+      "scope": "Disable current demo COD through existing Admin setting;retain future governed toggle and remove misleading checkout presentation",
+      "uiReference": "User instruction26 November2026:business does not allow COD for now;Admin can turn it on/off",
+      "route": [
+        "/admin/settings",
+        "/gas-order",
+        "/checkout",
+        "/api/checkout.payment-options"
+      ],
+      "dataSource": "Canonical branch settings.payment.cod,active change-request/audit/version and server-filtered checkout payment options;existing phone-prepayment policy",
+      "securityControl": "Existing Owner/finance proposal and Owner approval authority,branch/version/boolean/authentication/activation controls unchanged. No real COD enablement test,no historic order/payment/cash rewrite;no live gateway activation.",
+      "implementationFiles": [
+        "apps/web/components/checkout-payment-methods.tsx",
+        "packages/business-rules/src/order-payment.ts",
+        "apps/web/lib/checkout-payments.ts",
+        "apps/web/lib/governance.ts",
+        "apps/web/lib/operations.ts"
+      ],
+      "testFiles": [
+        "tests/cod-policy.test.ts"
+      ],
+      "evidence": [
+        "docs/cod-policy/evidence/targeted-tests.txt",
+        "docs/cod-policy/evidence/regression.txt",
+        "docs/cod-policy/evidence/web-types.txt",
+        "docs/cod-policy/evidence/hosted-disabled.json"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Canonical hosted Owner request activated Lagos COD=false,v3;actual payment options omit cash. Synthetic governed on/off,stale/invalid/unauthorised and direct cash checkout denials plus real component refresh tests pass.",
+      "testResult": "PASS \u20144 targeted tests;22 overlapping focused regression passes,0failures,1existing PostgreSQL wallet-concurrency skip retained. Web types pass.",
+      "outstandingWork": "Final rollout/browser acceptance is COD-04. Original commercial/provider/physical/native and wallet-PG concurrency gaps remain outside bounded completion.",
+      "id": "COD-02",
+      "requirement": "Disabled COD is absent from checkout and stale selected cash/hints are cleared on current options",
+      "testIds": [
+        "COD-UI"
+      ],
+      "negativeTests": [
+        "never promises unavailable cash"
+      ],
+      "acceptanceGate": "COD-02-G"
+    },
+    {
+      "priority": "P0",
+      "scope": "Disable current demo COD through existing Admin setting;retain future governed toggle and remove misleading checkout presentation",
+      "uiReference": "User instruction26 November2026:business does not allow COD for now;Admin can turn it on/off",
+      "route": [
+        "/admin/settings",
+        "/gas-order",
+        "/checkout",
+        "/api/checkout.payment-options"
+      ],
+      "dataSource": "Canonical branch settings.payment.cod,active change-request/audit/version and server-filtered checkout payment options;existing phone-prepayment policy",
+      "securityControl": "Existing Owner/finance proposal and Owner approval authority,branch/version/boolean/authentication/activation controls unchanged. No real COD enablement test,no historic order/payment/cash rewrite;no live gateway activation.",
+      "implementationFiles": [
+        "apps/web/components/checkout-payment-methods.tsx",
+        "packages/business-rules/src/order-payment.ts",
+        "apps/web/lib/checkout-payments.ts",
+        "apps/web/lib/governance.ts",
+        "apps/web/lib/operations.ts"
+      ],
+      "testFiles": [
+        "tests/cod-policy.test.ts"
+      ],
+      "evidence": [
+        "docs/cod-policy/evidence/targeted-tests.txt",
+        "docs/cod-policy/evidence/regression.txt",
+        "docs/cod-policy/evidence/web-types.txt",
+        "docs/cod-policy/evidence/hosted-disabled.json"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Canonical hosted Owner request activated Lagos COD=false,v3;actual payment options omit cash. Synthetic governed on/off,stale/invalid/unauthorised and direct cash checkout denials plus real component refresh tests pass.",
+      "testResult": "PASS \u20144 targeted tests;22 overlapping focused regression passes,0failures,1existing PostgreSQL wallet-concurrency skip retained. Web types pass.",
+      "outstandingWork": "Final rollout/browser acceptance is COD-04. Original commercial/provider/physical/native and wallet-PG concurrency gaps remain outside bounded completion.",
+      "id": "COD-03",
+      "requirement": "Server rejects disabled COD checkout without an order/reservation;phone prepayment remains unchanged",
+      "testIds": [
+        "COD-ENFORCE"
+      ],
+      "negativeTests": [
+        "rejects direct stale cash checkout"
+      ],
+      "acceptanceGate": "COD-03-G"
+    },
+    {
+      "priority": "P0",
+      "scope": "Disable current demo COD through existing Admin setting;retain future governed toggle and remove misleading checkout presentation",
+      "uiReference": "User instruction26 November2026:business does not allow COD for now;Admin can turn it on/off",
+      "route": [
+        "/admin/settings",
+        "/gas-order",
+        "/checkout",
+        "/api/checkout.payment-options"
+      ],
+      "dataSource": "Canonical branch settings.payment.cod,active change-request/audit/version and server-filtered checkout payment options;existing phone-prepayment policy",
+      "securityControl": "Existing Owner/finance proposal and Owner approval authority,branch/version/boolean/authentication/activation controls unchanged. No real COD enablement test,no historic order/payment/cash rewrite;no live gateway activation.",
+      "implementationFiles": [
+        "apps/web/components/checkout-payment-methods.tsx",
+        "packages/business-rules/src/order-payment.ts",
+        "apps/web/lib/checkout-payments.ts",
+        "apps/web/lib/governance.ts",
+        "apps/web/lib/operations.ts",
+        "scripts/verify-cod-policy-hosted.mjs",
+        "docs/user-manual/cash-on-delivery.md"
+      ],
+      "testFiles": [
+        "tests/cod-policy.test.ts",
+        "tests/cod-policy-evidence.test.ts"
+      ],
+      "evidence": [
+        "docs/cod-policy/evidence/targeted-tests.txt",
+        "docs/cod-policy/evidence/regression.txt",
+        "docs/cod-policy/evidence/web-types.txt",
+        "docs/cod-policy/evidence/hosted-disabled.json",
+        "docs/cod-policy/evidence/release-validation.txt",
+        "docs/cod-policy/evidence/release-source.json",
+        "docs/cod-policy/evidence/candidate-hosted.json",
+        "docs/cod-policy/evidence/stable-hosted.json",
+        "docs/cod-policy/evidence/browser-result.json",
+        "docs/cod-policy/evidence/live-admin-editor.txt",
+        "docs/cod-policy/evidence/live-admin-editor.jpg",
+        "docs/cod-policy/evidence/live-checkout.txt",
+        "docs/cod-policy/evidence/web-build.txt"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Scoped2-path checkout release is live as dpl_CAgfuKXXYG2uHdGsMUFcNM4aqgK2;all484 uploaded source hashes match. Candidate/stable each pass3 policy/denial/preservation checks. Actual Admin editor shows Disabled with Enabled available;actual shopping checkout omits cash,uses an empty unavailable selection and no cash hint. Verification session signed out;no hosted COD enablement or order submitted.",
+      "testResult": "PASS \u2014COD-SOURCE and COD-RELEASE;22overlapping focused regression passes,0failures,1existing wallet-PG concurrency skip retained;web types and final cloud build pass.",
+      "outstandingWork": "No remaining bounded COD policy/control work. Existing wallet-PG concurrency skip and commercial/provider/physical/current signed-device/import/retain-all gates remain;live gateway still unsupported. No new mobile binary.",
+      "id": "COD-04",
+      "requirement": "Publish only reviewed checkout changes and verify live Admin disabled setting and customer-facing choices",
+      "testIds": [
+        "COD-SOURCE",
+        "COD-RELEASE"
+      ],
+      "negativeTests": [
+        "without changing governed permissions"
+      ],
+      "acceptanceGate": "COD-04-G"
+    }
+  ],
+  "gates": [
+    {
+      "id": "COD-01-G",
+      "status": "PASS",
+      "reason": "Canonical hosted Owner request activated Lagos COD=false,v3;actual payment options omit cash. Synthetic governed on/off,stale/invalid/unauthorised and direct cash checkout denials plus real component refresh tests pass."
+    },
+    {
+      "id": "COD-02-G",
+      "status": "PASS",
+      "reason": "Canonical hosted Owner request activated Lagos COD=false,v3;actual payment options omit cash. Synthetic governed on/off,stale/invalid/unauthorised and direct cash checkout denials plus real component refresh tests pass."
+    },
+    {
+      "id": "COD-03-G",
+      "status": "PASS",
+      "reason": "Canonical hosted Owner request activated Lagos COD=false,v3;actual payment options omit cash. Synthetic governed on/off,stale/invalid/unauthorised and direct cash checkout denials plus real component refresh tests pass."
+    },
+    {
+      "id": "COD-04-G",
+      "status": "PASS",
+      "reason": "Scoped2-path checkout release is live as dpl_CAgfuKXXYG2uHdGsMUFcNM4aqgK2;all484 uploaded source hashes match. Candidate/stable each pass3 policy/denial/preservation checks. Actual Admin editor shows Disabled with Enabled available;actual shopping checkout omits cash,uses an empty unavailable selection and no cash hint. Verification session signed out;no hosted COD enablement or order submitted."
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "implemented": 4,
+    "verified": 4,
+    "unverified": 0,
+    "excluded": 0,
+    "criticalTotal": 4,
+    "criticalVerified": 4,
+    "totalGates": 4,
+    "verifiedGates": 4,
+    "routesMapped": 4,
+    "hostedBrowserRoutesVerified": 2,
+    "regressionCases": 23,
+    "regressionPassed": 22,
+    "regressionSkipped": 1
+  },
+  "productionDecision": "Existing NO-GO,test-only gateway,provider/physical/current signed-device/import/retain-all and wallet-PG concurrency gaps remain;COD off is not live-payment enablement.",
+  "changeLog": [
+    {
+      "date": "2026-11-26",
+      "change": "Use existing Admin-controlled payment.cod;Lagos changed truev2\u2192falsev3 through canonical auto-approved Owner policy. No approval/permission changes. Add bounded checkout presentation repair and policy manual addendum;old PDF describes optional future COD and remains historical."
+    },
+    {
+      "date": "2026-11-26",
+      "change": "Published exact484-file2-path release;COD=falsev3 retained across rollout. Four targeted tests and one additional release-evidence test pass;22focused regression passes/0failures/1existingPGskip retained. Admin editor and shopping checkout observed,own sessions revoked. No hosted test enablement,orders,cash/stock/custody writes,schema/env changes or new mobile binary."
+    }
+  ]
+}
