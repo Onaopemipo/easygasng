@@ -1,0 +1,36 @@
+npm notice run easygas-platform@0.1.0 build
+npm notice run npm run build --workspace apps/web
+npm notice run @easygas/web@0.1.0 build
+npm notice run next build --webpack
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 82ms
+
+  Creating an optimized production build ...
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOSPC: no space left on device, write
+✓ Compiled successfully in 9.6s
+  Running TypeScript ...
+  Finished TypeScript in 8.5s ...
+  Collecting page data using 11 workers ...
+Error: ENOSPC: no space left on device, open '/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/web/.next/trace-build'
+    at ignore-listed frames {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'open',
+  path: '/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/web/.next/trace-build'
+}
+
+> Build error occurred
+Error: ENOSPC: no space left on device, open '/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/web/.next/diagnostics/build-diagnostics.json'
+    at ignore-listed frames {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'open',
+  path: '/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/web/.next/diagnostics/build-diagnostics.json'
+}
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path /Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/web
+npm error workspace @easygas/web@0.1.0
+npm error location /Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/web
+npm error command failed
+npm error command sh -c next build --webpack

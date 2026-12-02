@@ -25,3 +25,8 @@ Focused21/21 and source/traceability40/40 pass and overlap. See final executed r
 The full PostgreSQL-enabled suite ran1,632 cases:1,631 passed,1 failed,0 skipped. FC-02 caught a new search input importing the platform control directly. The product now uses the existing shared native typography input; no test expectation was weakened. All13 affected input/UI checks and all21 offline/local acceptance checks pass on the corrected source. The original failure is preserved in the full log. Source/traceability checks are rerun after the final source seal; their result and preservation details are in the [final acceptance record](../offline-local-20261202/evidence/final-acceptance.json). These overlapping reruns are not additional whole-project coverage.
 
 Web production build, web typecheck and native source typecheck pass. Device Hub has no accessible window (`cgWindowNotFound`), so no installed-device test is claimed. No new iOS/Android build, export or installation was performed. Original production NO-GO and all external/device/business gates remain.
+
+
+## Existing-demo publication —3December2026
+
+Reviewed source and schema087 are published to the existing demo. [PUB03 release report](../releases/20261203/README.md) records clean CI,546-file remote readback, backup/migration, stable browser/API acceptance and preserved canonical business data. Native source publication does not certify installation, offline lifecycle or physical operations; no new native apps were built. All original requirement IDs, denominators and production NO-GO/provider/import/retain-all holds remain.

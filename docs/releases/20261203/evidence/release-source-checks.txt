@@ -1,0 +1,98 @@
+(node:24128) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AL-SOURCE: exact reviewed read-only repairs retain committed baselines; native, mutation, finance, stock and assignment guards remain unchanged (1134.8115ms)
+(node:24129) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ MOBILE-DEP-01: every installed glob consumer uses the integrity-pinned reviewed security patch (1.320208ms)
+✖ MOBILE-DEP-02: malicious repeated extglobs finish in bounded processes for every installed copy (35.817458ms)
+✖ MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected matching (0.335584ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1267.902917
+
+✖ failing tests:
+
+test at tests/mobile-dependencies.test.ts:1:713
+✖ MOBILE-DEP-01: every installed glob consumer uses the integrity-pinned reviewed security patch (1.320208ms)
+  AssertionError [ERR_ASSERTION]: Expo, Metro, Jest and codegen need audited glob matchers
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/tests/mobile-dependencies.test.ts:17:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/mobile-dependencies.test.ts:1:1822
+✖ MOBILE-DEP-02: malicious repeated extglobs finish in bounded processes for every installed copy (35.817458ms)
+  AssertionError [ERR_ASSERTION]: node_modules/picomatch: node:internal/modules/cjs/loader:1573
+    throw err;
+    ^
+  
+  Error: Cannot find module '/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/mobile/node_modules/picomatch'
+  Require stack:
+  - /Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/[eval]
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+      at Module._load (node:internal/modules/cjs/loader:1346:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.require (node:internal/modules/cjs/loader:1679:12)
+      at require (node:internal/modules/helpers:196:16)
+      at [eval]:3:16
+      at runScriptInThisContext (node:internal/vm:219:10) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [
+      '/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/[eval]'
+    ]
+  }
+  
+  Node.js v26.5.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/tests/mobile-dependencies.test.ts:58:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mobile-dependencies.test.ts:17:224
+✖ MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected matching (0.335584ms)
+  Error: Cannot find module '/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/mobile/node_modules/picomatch'
+  Require stack:
+  - /Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/mobile/package.json
+      at node:internal/modules/cjs/loader:1569:15
+      at m._resolveFilename (file:///Users/philipog/Documents/ChatGPT/Easygas%20Smart%20Solution/node_modules/tsx/dist/register-B7jrtLTO.mjs:1:789)
+      at nextResolveSimple (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/tsx/dist/register-D46fvsV_.cjs:4:1004)
+      at /Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/tsx/dist/register-D46fvsV_.cjs:3:2630
+      at /Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/tsx/dist/register-D46fvsV_.cjs:3:1542
+      at resolveTsPaths (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/tsx/dist/register-D46fvsV_.cjs:4:760)
+      at Module._resolveFilename (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/tsx/dist/register-D46fvsV_.cjs:4:1102)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ '/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/apps/mobile/package.json' ]
+  }

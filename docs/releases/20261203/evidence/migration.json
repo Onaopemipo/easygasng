@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "failed": 0,
+  "total": 1,
+  "passed": 1,
+  "cases": [
+    {
+      "id": "PUB03-SCHEMA",
+      "status": "PASS",
+      "migration": "087",
+      "sha256": "b202ef4bb06757a9dd520dda686e5e04e4b986292dec249d5681f0b4ad637a52",
+      "beforeTables": 160,
+      "afterTables": 164,
+      "existingTablesByteDigestUnchanged": 157,
+      "newEmptyTables": [
+        "payment_refund_observations",
+        "payment_refunds",
+        "payment_settlement_items",
+        "payment_settlement_reviews"
+      ],
+      "expectedSchemaMarker": true,
+      "concurrentMetadata": {
+        "userChangedColumns": [
+          "driver_last_seen_at"
+        ],
+        "usersCountUnchanged": 96,
+        "auditAppended": 6,
+        "activities": [
+          {
+            "action": "security.denied",
+            "outcome": "denied",
+            "count": 20
+          }
+        ]
+      },
+      "note": "Initial strict all-table hash check detected ongoing driver heartbeat and append-only audit activity. Backup-to-current comparison confirms every other user field unchanged; all 157 other existing table digests unchanged. No migration business DML."
+    }
+  ],
+  "at": "2026-12-02T22:54:04.170Z"
+}

@@ -16,23 +16,29 @@
         "/api/me"
       ],
       "implementationFiles": [
-        "release-schema-check.ts",
-        "database/migrations/087_payment_recovery.sql",
+        ".gitignore",
+        "scripts/lib/reviewed-release-20261203-source.mjs",
         ".github/workflows/release-validation.yml"
       ],
       "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
       "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        "tests/admin-loading-source.test.ts",
+        "tests/auth-redesign.test.ts",
+        "tests/mobile-dependencies.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "PUB03-SOURCE"
+      ],
       "negativeTests": [],
-      "evidence": [],
-      "testResult": "NOT_RUN: release in progress",
+      "evidence": [
+        "docs/releases/20261203/evidence/source-preservation.json"
+      ],
+      "testResult": "PASS: executed release evidence; original full-suite and interrupted logs retained.",
       "acceptanceGate": "PUB03-G01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Registered before release mutation; evidence to follow.",
-      "outstandingWork": "Execute and verify this gate."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded publication gate verified; broader production and physical/provider gates remain.",
+      "outstandingWork": "No remaining bounded work for this gate. Original production NO-GO, native/provider/import/retain-all scope remains."
     },
     {
       "id": "PUB03-02",
@@ -54,16 +60,30 @@
       "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
       "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        "tests/mobile-dependencies.test.ts",
+        "tests/admin-loading-source.test.ts",
+        "tests/auth-redesign.test.ts",
+        "tests/dispatch-design-tamper.test.ts",
+        "tests/dispatch-journey-source.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "DJ-SOURCE"
+      ],
       "negativeTests": [],
-      "evidence": [],
-      "testResult": "NOT_RUN: release in progress",
+      "evidence": [
+        "docs/releases/20261203/evidence/full-regression.txt",
+        "docs/releases/20261203/evidence/resolved-regression-checks.txt",
+        "docs/releases/20261203/evidence/web-build.txt",
+        "docs/releases/20261203/evidence/web-types.txt",
+        "docs/releases/20261203/evidence/native-types.txt",
+        "docs/releases/20261203/evidence/web-audit.txt",
+        "docs/releases/20261203/evidence/native-audit.txt"
+      ],
+      "testResult": "PASS:1645 retained local cases executed (1641 passed/4 source checks initially failed); all four corrected and passed in16/16 focused rerun,0skips. Web build, both typechecks and audits pass. Clean hosted CI remains a separate gate.",
       "acceptanceGate": "PUB03-G02",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Registered before release mutation; evidence to follow.",
-      "outstandingWork": "Execute and verify this gate."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded publication gate verified; broader production and physical/provider gates remain.",
+      "outstandingWork": "No remaining bounded work for this gate. Original production NO-GO, native/provider/import/retain-all scope remains."
     },
     {
       "id": "PUB03-03",
@@ -78,23 +98,30 @@
         "/api/me"
       ],
       "implementationFiles": [
-        "release-schema-check.ts",
         "database/migrations/087_payment_recovery.sql",
-        ".github/workflows/release-validation.yml"
+        "release-schema-check.ts",
+        "payment-recovery-schema-check.ts"
       ],
       "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
       "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        "tests/payment-recovery-postgres.test.ts",
+        "tests/payment-recovery-http.test.ts"
       ],
-      "testIds": [],
+      "testIds": [
+        "PUB03-SCHEMA"
+      ],
       "negativeTests": [],
-      "evidence": [],
-      "testResult": "NOT_RUN: release in progress",
+      "evidence": [
+        "docs/releases/20261203/evidence/migration.json",
+        "docs/releases/20261203/evidence/backup.json",
+        "docs/releases/20261203/evidence/runtime-schema-guard.txt"
+      ],
+      "testResult": "PASS: executed release evidence; original full-suite and interrupted logs retained.",
       "acceptanceGate": "PUB03-G03",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Registered before release mutation; evidence to follow.",
-      "outstandingWork": "Execute and verify this gate."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded publication gate verified; broader production and physical/provider gates remain.",
+      "outstandingWork": "No remaining bounded work for this gate. Original production NO-GO, native/provider/import/retain-all scope remains."
     },
     {
       "id": "PUB03-04",
@@ -109,23 +136,25 @@
         "/api/me"
       ],
       "implementationFiles": [
-        "release-schema-check.ts",
-        "database/migrations/087_payment_recovery.sql",
         ".github/workflows/release-validation.yml"
       ],
       "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
       "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        ".github/workflows/release-validation.yml"
       ],
-      "testIds": [],
+      "testIds": [
+        "PUB03-CI"
+      ],
       "negativeTests": [],
-      "evidence": [],
-      "testResult": "NOT_RUN: release in progress",
+      "evidence": [
+        "docs/releases/20261203/evidence/ci.json"
+      ],
+      "testResult": "PASS: executed GitHub/Vercel/read-only browser/API acceptance; original logs retained.",
       "acceptanceGate": "PUB03-G04",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Registered before release mutation; evidence to follow.",
-      "outstandingWork": "Execute and verify this gate."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified existing-demo publication only. Commercial production and installed-native/provider scope remains held.",
+      "outstandingWork": "No remaining bounded publication work. Existing production NO-GO and all original business/provider/physical/native/import/retain-all gates remain."
     },
     {
       "id": "PUB03-05",
@@ -140,23 +169,35 @@
         "/api/me"
       ],
       "implementationFiles": [
-        "release-schema-check.ts",
-        "database/migrations/087_payment_recovery.sql",
-        ".github/workflows/release-validation.yml"
+        "apps/web/components/dispatch-setup.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/lib/service.ts"
       ],
       "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
       "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        "scripts/verify-push-deploy-20261203.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "PUB03-UPLOAD",
+        "PUB03-READY",
+        "PUB03-ROLES",
+        "PUB03-OFFLINE",
+        "PUB03-GUARDS",
+        "PUB03-PAYMENTS",
+        "PUB03-PRESERVE"
+      ],
       "negativeTests": [],
-      "evidence": [],
-      "testResult": "NOT_RUN: release in progress",
+      "evidence": [
+        "docs/releases/20261203/evidence/uploaded-source.json",
+        "docs/releases/20261203/evidence/candidate-hosted.json"
+      ],
+      "testResult": "PASS: executed release evidence; original full-suite and interrupted logs retained.",
       "acceptanceGate": "PUB03-G05",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Registered before release mutation; evidence to follow.",
-      "outstandingWork": "Execute and verify this gate."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded publication gate verified; broader production and physical/provider gates remain.",
+      "outstandingWork": "No remaining bounded work for this gate. Original production NO-GO, native/provider/import/retain-all scope remains."
     },
     {
       "id": "PUB03-06",
@@ -171,66 +212,109 @@
         "/api/me"
       ],
       "implementationFiles": [
-        "release-schema-check.ts",
-        "database/migrations/087_payment_recovery.sql",
-        ".github/workflows/release-validation.yml"
+        "apps/web/components/dispatch-setup.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/lib/service.ts"
       ],
       "dataSource": "Reviewed Git tree; existing Vercel project and canonical demo PostgreSQL",
       "securityControl": "Restricted runtime, forced RLS, encrypted backup, unchanged flags and no business mutation",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        "scripts/verify-push-deploy-20261203.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "PUB03-STABLE",
+        "PUB03-READY",
+        "PUB03-PRESERVE",
+        "PUB03-BROWSER-DESKTOP",
+        "PUB03-BROWSER-VEHICLES"
+      ],
       "negativeTests": [],
-      "evidence": [],
-      "testResult": "NOT_RUN: release in progress",
+      "evidence": [
+        "docs/releases/20261203/evidence/stable-hosted.json",
+        "docs/releases/20261203/evidence/browser-results.json",
+        "docs/releases/20261203/evidence/promotion.json",
+        "docs/releases/20261203/evidence/remote-publication.json",
+        "docs/releases/20261203/evidence/environment-preservation.json"
+      ],
+      "testResult": "PASS: executed GitHub/Vercel/read-only browser/API acceptance; original logs retained.",
       "acceptanceGate": "PUB03-G06",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Registered before release mutation; evidence to follow.",
-      "outstandingWork": "Execute and verify this gate."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Verified existing-demo publication only. Commercial production and installed-native/provider scope remains held.",
+      "outstandingWork": "No remaining bounded publication work. Existing production NO-GO and all original business/provider/physical/native/import/retain-all gates remain."
     }
   ],
   "gates": [
     {
       "id": "PUB03-G01",
       "description": "Publish reviewed changes and preserve original work",
-      "status": "NOT_RUN"
+      "status": "PASSED",
+      "evidence": [
+        "docs/releases/20261203/evidence/source-preservation.json"
+      ]
     },
     {
       "id": "PUB03-G02",
       "description": "Run complete local regression without native builds",
-      "status": "NOT_RUN"
+      "status": "PASSED",
+      "evidence": [
+        "docs/releases/20261203/evidence/resolved-regression-checks.txt"
+      ]
     },
     {
       "id": "PUB03-G03",
       "description": "Back up demo and apply only reviewed missing schema",
-      "status": "NOT_RUN"
+      "status": "PASSED",
+      "evidence": [
+        "docs/releases/20261203/evidence/migration.json"
+      ]
     },
     {
       "id": "PUB03-G04",
       "description": "Push source and verify CI without native exports",
-      "status": "NOT_RUN"
+      "status": "PASSED",
+      "evidence": [
+        "docs/releases/20261203/evidence/ci.json"
+      ]
     },
     {
       "id": "PUB03-G05",
       "description": "Verify unaliased existing-project candidate",
-      "status": "NOT_RUN"
+      "status": "PASSED",
+      "evidence": [
+        "docs/releases/20261203/evidence/uploaded-source.json"
+      ]
     },
     {
       "id": "PUB03-G06",
       "description": "Promote stable and preserve business data and original holds",
-      "status": "NOT_RUN"
+      "status": "PASSED",
+      "evidence": [
+        "docs/releases/20261203/evidence/stable-hosted.json",
+        "docs/releases/20261203/evidence/browser-results.json",
+        "docs/releases/20261203/evidence/promotion.json",
+        "docs/releases/20261203/evidence/remote-publication.json",
+        "docs/releases/20261203/evidence/environment-preservation.json"
+      ]
     }
   ],
   "coverage": {
     "requirements": 6,
-    "verified": 0,
-    "excluded": 0
+    "verified": 6,
+    "excluded": 0,
+    "gateDenominator": 6,
+    "passedGates": 6,
+    "criticalScope": "All prior critical requirement denominators retained",
+    "requirementDenominator": 6
   },
   "changeLog": [
     {
       "date": "2026-12-03",
       "change": "User authorized push/deployment; no native builds or provider activation."
+    },
+    {
+      "date": "2026-12-03",
+      "change": "Existing demo published after verified encrypted backup, additive087 migration, clean CI,546-file remote source readback, candidate/stable auth/privacy/data checks and desktop/phone/dark UI acceptance. No native exports/builds, provider activation or production GO."
     }
   ]
 }

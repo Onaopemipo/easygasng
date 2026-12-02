@@ -1,0 +1,34 @@
+(node:29565) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ AL-SOURCE: exact reviewed read-only repairs retain committed baselines; native, mutation, finance, stock and assignment guards remain unchanged (1171.356458ms)
+(node:29566) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ MOBILE-DEP-01: every installed glob consumer uses the integrity-pinned reviewed security patch (1.596667ms)
+✔ MOBILE-DEP-02: malicious repeated extglobs finish in bounded processes for every installed copy (44.253334ms)
+✔ MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected matching (18.227166ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1313.273291
+
+✖ failing tests:
+
+test at tests/mobile-dependencies.test.ts:1:713
+✖ MOBILE-DEP-01: every installed glob consumer uses the integrity-pinned reviewed security patch (1.596667ms)
+  AssertionError [ERR_ASSERTION]: Expo, Metro, Jest and codegen need audited glob matchers
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/tests/mobile-dependencies.test.ts:17:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

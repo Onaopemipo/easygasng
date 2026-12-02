@@ -1,0 +1,86 @@
+(node:22385) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ AL-SOURCE: exact reviewed read-only repairs retain committed baselines; native, mutation, finance, stock and assignment guards remain unchanged (447.926958ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 573.689542
+
+✖ failing tests:
+
+test at tests/admin-loading-source.test.ts:1:828
+✖ AL-SOURCE: exact reviewed read-only repairs retain committed baselines; native, mutation, finance, stock and assignment guards remain unchanged (447.926958ms)
+  AssertionError [ERR_ASSERTION]: only approved native auth/refill/acceptance files may change
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      'apps/mobile/App.tsx',
+      'apps/mobile/AssignmentResponseActions.tsx',
+      'apps/mobile/AuthPresentation.tsx',
+      'apps/mobile/AuthRecovery.tsx',
+  ...
+      'apps/mobile/metro.config.cjs',
+  +   'apps/mobile/node_modules',
+      'apps/mobile/package-lock.json',
+      'apps/mobile/package.json',
+      'apps/mobile/typography.tsx'
+    ]
+  
+      at assertReviewedAuthenticationNativeScope (file:///Users/philipog/Documents/ChatGPT/Easygas%20Smart%20Solution/.data/release-20261203/source/scripts/lib/reviewed-authentication-source.mjs:144:10)
+      at async TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/release-20261203/source/tests/admin-loading-source.test.ts:22:2)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'apps/mobile/App.tsx',                 'apps/mobile/AssignmentResponseActions.tsx',
+      'apps/mobile/AuthPresentation.tsx',    'apps/mobile/AuthRecovery.tsx',
+      'apps/mobile/BulkLPG.tsx',             'apps/mobile/CustomerOrderRefunds.tsx',
+      'apps/mobile/DailyDriverGuide.tsx',    'apps/mobile/DailyRefill.tsx',
+      'apps/mobile/DeliveryPinPicker.tsx',   'apps/mobile/DriverAssignmentAlerts.tsx',
+      'apps/mobile/DriverDeparture.tsx',     'apps/mobile/DriverLoadReadiness.tsx',
+      'apps/mobile/DriverPhoto.tsx',         'apps/mobile/DriverPickupSummary.tsx',
+      'apps/mobile/DriverProof.tsx',         'apps/mobile/DriverSignIn.tsx',
+      'apps/mobile/DriverTripTracking.tsx',  'apps/mobile/DriverWorkspace.tsx',
+      'apps/mobile/EasyRewards.tsx',         'apps/mobile/FieldOffline.tsx',
+      'apps/mobile/GasOrder.tsx',            'apps/mobile/MobileNextFieldWork.tsx',
+      'apps/mobile/MobileNextOrders.tsx',    'apps/mobile/NativeEntry.tsx',
+      'apps/mobile/OrderVisit.tsx',          'apps/mobile/ScreenTransition.tsx',
+      'apps/mobile/Services.tsx',            'apps/mobile/TechnicianSignIn.tsx',
+      'apps/mobile/TechnicianWorkspace.tsx', 'apps/mobile/Workflows.tsx',
+      'apps/mobile/app.config.js',           'apps/mobile/driver-location.ts',
+      'apps/mobile/field-offline-native.ts', 'apps/mobile/field-offline-store.ts',
+      'apps/mobile/field-queue.ts',          'apps/mobile/metro.config.cjs',
+      'apps/mobile/node_modules',            'apps/mobile/package-lock.json',
+      'apps/mobile/package.json',            'apps/mobile/typography.tsx'
+    ],
+    expected: [
+      'apps/mobile/App.tsx',                 'apps/mobile/AssignmentResponseActions.tsx',
+      'apps/mobile/AuthPresentation.tsx',    'apps/mobile/AuthRecovery.tsx',
+      'apps/mobile/BulkLPG.tsx',             'apps/mobile/CustomerOrderRefunds.tsx',
+      'apps/mobile/DailyDriverGuide.tsx',    'apps/mobile/DailyRefill.tsx',
+      'apps/mobile/DeliveryPinPicker.tsx',   'apps/mobile/DriverAssignmentAlerts.tsx',
+      'apps/mobile/DriverDeparture.tsx',     'apps/mobile/DriverLoadReadiness.tsx',
+      'apps/mobile/DriverPhoto.tsx',         'apps/mobile/DriverPickupSummary.tsx',
+      'apps/mobile/DriverProof.tsx',         'apps/mobile/DriverSignIn.tsx',
+      'apps/mobile/DriverTripTracking.tsx',  'apps/mobile/DriverWorkspace.tsx',
+      'apps/mobile/EasyRewards.tsx',         'apps/mobile/FieldOffline.tsx',
+      'apps/mobile/GasOrder.tsx',            'apps/mobile/MobileNextFieldWork.tsx',
+      'apps/mobile/MobileNextOrders.tsx',    'apps/mobile/NativeEntry.tsx',
+      'apps/mobile/OrderVisit.tsx',          'apps/mobile/ScreenTransition.tsx',
+      'apps/mobile/Services.tsx',            'apps/mobile/TechnicianSignIn.tsx',
+      'apps/mobile/TechnicianWorkspace.tsx', 'apps/mobile/Workflows.tsx',
+      'apps/mobile/app.config.js',           'apps/mobile/driver-location.ts',
+      'apps/mobile/field-offline-native.ts', 'apps/mobile/field-offline-store.ts',
+      'apps/mobile/field-queue.ts',          'apps/mobile/metro.config.cjs',
+      'apps/mobile/package-lock.json',       'apps/mobile/package.json',
+      'apps/mobile/typography.tsx'
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

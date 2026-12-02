@@ -1,0 +1,37 @@
+
+up to date, audited 491 packages in 11s
+
+52 packages are looking for funding
+  run `npm fund` for details
+
+# npm audit report
+
+glob  13.0.5 - 14.0.5
+Severity: high
+Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` - https://github.com/advisories/GHSA-qxr8-q827-836c
+Depends on vulnerable versions of minimatch
+fix available via `npm audit fix`
+node_modules/glob
+  @expo/cli  58.1.18
+  Depends on vulnerable versions of @expo/metro-config
+  Depends on vulnerable versions of glob
+  node_modules/expo/node_modules/@expo/cli
+  @expo/metro-config  
+  Depends on vulnerable versions of glob
+  node_modules/expo/node_modules/@expo/metro-config
+
+minimatch  7.4.0 - 11.0.7
+Severity: high
+minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`) - https://github.com/advisories/GHSA-cf2h-pxjq-68xw
+minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+minimatch: Global pattern cache retains large expansions, enabling memory exhaustion - https://github.com/advisories/GHSA-hqmv-qgp3-jx75
+fix available via `npm audit fix`
+node_modules/minimatch
+  @expo/fingerprint  
+  Depends on vulnerable versions of minimatch
+  node_modules/@expo/fingerprint
+
+5 vulnerabilities (2 moderate, 3 high)
+
+To address all issues, run:
+  npm audit fix

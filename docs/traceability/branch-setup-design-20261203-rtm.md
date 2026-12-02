@@ -16,3 +16,8 @@ All4 bounded local requirements implemented/verified,0excluded;1/1critical requi
 One card, one readiness summary and four compact rows replace nested panels. Assignment appears once. Missing operational requirements are disclosed only where needed; explicit release holds remain visible. Canonical branch/permission/release/custody/final-order checks and the office-controlled workflow remain.
 
 The new presentation is local and has not been rolled out to the hosted demo. No new native source/binary, schema or real-data mutation. Independent business/safety/provider/physical/assistive/release gates and retain-all/import holds remain.
+
+
+## Existing-demo publication —3December2026
+
+Reviewed source and schema087 are published to the existing demo. [PUB03 release report](../releases/20261203/README.md) records clean CI,546-file remote readback, backup/migration, stable browser/API acceptance and preserved canonical business data. Native source publication does not certify installation, offline lifecycle or physical operations; no new native apps were built. All original requirement IDs, denominators and production NO-GO/provider/import/retain-all holds remain.

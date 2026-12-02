@@ -555,3 +555,5 @@ Vehicle capacity/Admin management continuation —3December2026: [VC03 matrix](v
 Branch setup SaaS presentation —3December2026: [BS03 matrix](branch-setup-design-20261203-rtm.md), [implementation/evidence](../branch-setup-design-20261203/README.md). One readiness panel, compact checklist rows, a single assignment entry and responsive light/dark presentation retain DS/DSP/VEH/VC03 scope and manual assignment/security. Local acceptance does not imply hosted rollout or production GO.
 
 Push/deploy continuation —3December2026: [PUB03 matrix](push-deploy-20261203-rtm.md), six retained requirements/gates. Existing demo only; no new native builds or provider activation.
+
+All reviewed changes published —3December2026: [PUB03 matrix](push-deploy-20261203-rtm.md) retains6/6 bounded verified requirements/gates,0excluded. Existing client demo only;546remote files match reviewed source, schema087 and backup verified, clean CI and stable API/browser acceptance pass. [Release report](../releases/20261203/README.md). VC03 hosted gate verified; original native/provider/physical/production/import/retain-all holds remain. No native exports or new iOS/Android builds.

@@ -203,18 +203,35 @@
         "/admin/orders",
         "/admin/vehicles"
       ],
-      "implementationFiles": [],
+      "implementationFiles": [
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/lib/dispatch-vehicle.ts"
+      ],
       "dataSource": "Canonical driver_vehicles, daily_delivery_runs, gas stock, trip/custody and audit records",
       "securityControl": "Existing recent verification, Admin or explicit management grant, branch scope, optimistic revision, operation idempotency and in-use/custody guards; no bypass or fabricated stock",
-      "testFiles": [],
-      "testIds": [],
+      "testFiles": [
+        "scripts/verify-push-deploy-20261203.mjs",
+        "tests/vehicle-capacity-20261203.test.ts",
+        "tests/vehicle-crud.test.ts"
+      ],
+      "testIds": [
+        "PUB03-UPLOAD",
+        "PUB03-GUARDS",
+        "PUB03-BROWSER-VEHICLES",
+        "PUB03-BROWSER-CAPACITY"
+      ],
       "negativeTests": [],
-      "evidence": [],
-      "testResult": "NOT_RUN: registered before implementation",
+      "evidence": [
+        "docs/releases/20261203/evidence/uploaded-source.json",
+        "docs/releases/20261203/evidence/stable-hosted.json",
+        "docs/releases/20261203/evidence/browser-results.json"
+      ],
+      "testResult": "PASS: exact546-file Ready deployment readback, hosted vehicle control/capacity acceptance and seven-role denied-write checks. Canonical business data unchanged.",
       "acceptanceGate": "VC03-G05",
-      "status": "BLOCKED",
-      "reason": "Hosted deployment is outside this local continuation; existing demo unchanged until an explicit reviewed rollout.",
-      "outstandingWork": "Reviewed existing-demo rollout and hosted acceptance. No new native binary."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Explicit3December push/deploy authorization supersedes the earlier local-only rollout restriction. Existing demo acceptance verified; no new native binary or production GO.",
+      "outstandingWork": "No remaining bounded existing-demo rollout work. Original physical, installed-native, live-provider and production gates retained."
     }
   ],
   "gates": [
@@ -287,9 +304,13 @@
       "requirementIds": [
         "VC03-05"
       ],
-      "status": "BLOCKED",
-      "reason": "Hosted deployment is outside this local continuation; existing demo unchanged until an explicit reviewed rollout.",
-      "evidence": []
+      "status": "PASSED",
+      "reason": "Explicit3December push/deploy authorization supersedes the earlier local-only rollout restriction. Existing demo acceptance verified; no new native binary or production GO.",
+      "evidence": [
+        "docs/releases/20261203/evidence/uploaded-source.json",
+        "docs/releases/20261203/evidence/stable-hosted.json",
+        "docs/releases/20261203/evidence/browser-results.json"
+      ]
     }
   ],
   "coverage": {
@@ -298,20 +319,27 @@
     "originalScope": "All prior VEH30/DF29/DSP30/E2E/PR/native and provider gates retained",
     "localImplemented": 4,
     "localVerified": 4,
-    "blocked": 1,
+    "blocked": 0,
     "criticalDenominator": 3,
     "criticalLocallyVerified": 3,
     "gateDenominator": 5,
     "localGatesPassed": 4,
-    "routeCoverage": "Two actual browser routes: /admin/deliveries and /admin/vehicles. Shared order-overlay component exercised through retained daily component/dispatch tests; no new hosted/full-route acceptance inferred.",
-    "blockedGates": 1,
-    "implementationCoverage": "4/5 local continuation capabilities implemented; hosted acceptance retained as blocked",
-    "verificationCoverage": "4/5 locally verified;1/5 hosted acceptance blocked. No exclusions and no whole-project percentage."
+    "routeCoverage": "Hosted /admin/deliveries and /admin/vehicles browser acceptance and canonical API checks verified. Shared order-overlay component retains local component/dispatch coverage; no new full /admin/orders browser acceptance inferred.",
+    "blockedGates": 0,
+    "implementationCoverage": "5/5 bounded continuation capabilities implemented;4 local plus1 hosted rollout.",
+    "verificationCoverage": "5/5 bounded requirements/gates verified,0exclusions. Not whole-project completion.",
+    "hostedVerified": 1,
+    "verifiedRequirements": 5,
+    "passedGates": 5
   },
   "changeLog": [
     {
       "date": "2026-12-03",
       "change": "User requests no-capacity validation fix and Admin vehicle CRUD including capacity increases. Existing CRUD will be preserved and made discoverable; no automatic operational or safety approval."
+    },
+    {
+      "date": "2026-12-03",
+      "change": "Explicit3December push/deploy authorization supersedes the earlier local-only rollout restriction. Existing demo acceptance verified; no new native binary or production GO."
     }
   ],
   "executionSummary": {
@@ -327,5 +355,18 @@
     "evidence": "docs/vehicle-capacity-20261203/evidence/final-acceptance.json",
     "hostedRollout": "NOT_RUN",
     "nativeBuilds": "NOT_RUN; unchanged native inputs"
+  },
+  "releaseContinuation20261203": {
+    "scope": "Existing synthetic client demo only; original IDs, denominators, statuses outside this rollout and all production/provider/installed-device holds preserved",
+    "sourceCommit": "7251c592704f9d6f82793988676174e210c22899",
+    "deploymentId": "dpl_6JGJJdKey22RPrtxYXCDfeRL3sbX",
+    "evidence": [
+      "docs/releases/20261203/evidence/uploaded-source.json",
+      "docs/releases/20261203/evidence/stable-hosted.json",
+      "docs/releases/20261203/evidence/ci.json",
+      "docs/releases/20261203/evidence/migration.json",
+      "docs/releases/20261203/evidence/browser-results.json"
+    ],
+    "native": "Source pushed; no native bundle export or new iOS/Android build. Physical/offline/camera/background/assistive acceptance remains separate."
   }
 }

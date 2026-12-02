@@ -1,0 +1,24 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'audit_events',
+    'schema_migrations',
++   'users'
+  ]
+
+    at file:///Users/philipog/Documents/ChatGPT/Easygas%20Smart%20Solution/.data/release-20261203/migrate.mjs:5:234
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'audit_events', 'schema_migrations', 'users' ],
+  expected: [ 'schema_migrations' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0
