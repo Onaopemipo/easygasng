@@ -9685,6 +9685,18 @@ body label > input[type="checkbox"] {
 .fleet-badge.warning { background: #fff2da; color: #815209; }
 .fleet-location { font-size: 13px; }
 .fleet-text-button { border: 0; background: none; color: var(--foreground); font: inherit; font-size: 13px; font-weight: 650; padding: 10px 0; min-height: 44px; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+/* Vehicle names open details; row actions remain in a compact, sticky table column. */
+.fleet-vehicle-link { display: block; max-width: 250px; min-height: 44px; padding: 4px 0; border: 0; border-radius: 4px; background: transparent; color: var(--foreground); font: inherit; font-weight: 600; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.fleet-vehicle-link:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.fleet-workspace .fleet-row-actions { position: sticky; right: 0; width: 84px; padding-inline: 14px; text-align: center; background: var(--surface); }
+.fleet-workspace th.fleet-row-actions { background: var(--raised, #f5f8f6); }
+.fleet-overflow-button { display: inline-grid; place-items: center; width: 40px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
+.fleet-overflow-button:is(:hover, [aria-expanded="true"]) { background: var(--raised, #edf5ef); border-color: var(--border); color: var(--foreground); }
+.fleet-vehicle-link:focus-visible, .fleet-overflow-button:focus-visible, .fleet-actions-menu button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.fleet-actions-menu { position: fixed; inset: auto; margin: 0; padding: 6px; min-width: 192px; max-width: calc(100vw - 16px); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--foreground); box-shadow: 0 12px 32px #06241726; }
+.fleet-actions-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 7px; background: transparent; color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.fleet-actions-menu button:is(:hover, :focus-visible) { background: var(--raised, #edf5ef); }
+.fleet-actions-menu .fleet-menu-danger { color: var(--danger, #c13d3d); }
 .fleet-pagination { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; color: var(--muted); font-size: 13px; }
 .fleet-pagination > div { display: flex; gap: 10px; align-items: center; }
 .fleet-pagination button { display: grid; place-items: center; min-width: 44px; min-height: 44px; background: var(--surface); color: var(--foreground); border: 1px solid var(--border); border-radius: 8px; }

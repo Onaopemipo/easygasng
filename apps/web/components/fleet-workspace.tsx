@@ -1,8 +1,13 @@
 "use client";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
+  Eye,
+  MoreHorizontal,
+  PencilLine,
+  RotateCcw,
+  Trash2,
   Plus,
   RefreshCw,
   Search,
@@ -47,6 +52,152 @@ export function vehicleRegistrationRequest(data: Record<string, any>) {
       ? {}
       : { physicalCapacityGrams: toGrams(physicalCapacityKg) }),
   };
+}
+
+// Native popovers enter the top layer, so the table scroll container cannot clip actions.
+export function VehicleActions({
+  vehicle,
+  canManage,
+  onOpen,
+}: {
+  vehicle: { id: string; label: string; active: boolean };
+  canManage: boolean;
+  onOpen: (mode: "vehicle" | "edit" | "delete" | "restore") => void;
+}) {
+  const id = useId();
+  const anchor = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Node && panel.current?.contains(event.target))
+        return;
+      if (panel.current?.matches(":popover-open")) panel.current.hidePopover();
+    };
+    window.addEventListener("scroll", dismiss, true);
+    window.addEventListener("resize", dismiss);
+    return () => {
+      window.removeEventListener("scroll", dismiss, true);
+      window.removeEventListener("resize", dismiss);
+    };
+  }, [open]);
+  const choose = (mode: "vehicle" | "edit" | "delete" | "restore") => {
+    panel.current?.hidePopover();
+    anchor.current?.focus();
+    onOpen(mode);
+  };
+  return (
+    <>
+      <button
+        ref={anchor}
+        type="button"
+        className="fleet-overflow-button"
+        popoverTarget={id}
+        aria-controls={id}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Actions for ${vehicle.label} · ${shortId(vehicle.id)}`}
+      >
+        <MoreHorizontal size={20} aria-hidden="true" />
+      </button>
+      <div
+        ref={panel}
+        id={id}
+        popover="auto"
+        role="menu"
+        aria-label={`Actions for ${vehicle.label}`}
+        className="fleet-actions-menu"
+        onToggle={(event) => {
+          const menu = event.currentTarget;
+          const visible = menu.matches(":popover-open");
+          setOpen(visible);
+          if (!visible || !anchor.current) return;
+          const rect = anchor.current.getBoundingClientRect();
+          const { clientWidth: width, clientHeight: height } =
+            document.documentElement;
+          menu.style.left = `${Math.max(8, Math.min(rect.right - menu.offsetWidth, width - menu.offsetWidth - 8))}px`;
+          const below = rect.bottom + 6;
+          menu.style.top = `${Math.max(8, below + menu.offsetHeight <= height - 8 ? below : rect.top - menu.offsetHeight - 6)}px`;
+          menu
+            .querySelector<HTMLButtonElement>("button")
+            ?.focus({ preventScroll: true });
+        }}
+        onBlur={(event) => {
+          if (
+            event.relatedTarget instanceof Node &&
+            !event.currentTarget.contains(event.relatedTarget)
+          ) {
+            event.currentTarget.hidePopover();
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            event.currentTarget.hidePopover();
+            anchor.current?.focus();
+            return;
+          }
+          if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key))
+            return;
+          event.preventDefault();
+          const items = Array.from(
+            event.currentTarget.querySelectorAll<HTMLButtonElement>("button"),
+          );
+          const current = items.indexOf(
+            document.activeElement as HTMLButtonElement,
+          );
+          const index =
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? items.length - 1
+                : (current +
+                    (event.key === "ArrowDown" ? 1 : -1) +
+                    items.length) %
+                  items.length;
+          items[index]?.focus();
+        }}
+      >
+        <button type="button" role="menuitem" onClick={() => choose("vehicle")}>
+          <Eye size={16} aria-hidden="true" />
+          View details
+        </button>
+        {canManage && (
+          <>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => choose("edit")}
+            >
+              <PencilLine size={16} aria-hidden="true" />
+              Edit vehicle
+            </button>
+            {vehicle.active ? (
+              <button
+                type="button"
+                role="menuitem"
+                className="fleet-menu-danger"
+                onClick={() => choose("delete")}
+              >
+                <Trash2 size={16} aria-hidden="true" />
+                Delete vehicle
+              </button>
+            ) : (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => choose("restore")}
+              >
+                <RotateCcw size={16} aria-hidden="true" />
+                Restore vehicle
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    </>
+  );
 }
 
 export function FleetWorkspace({
@@ -443,54 +594,24 @@ export function FleetWorkspace({
                         <th scope="col">LPG capacity</th>
                         <th scope="col">Product payload</th>
                         <th scope="col">LPG suitability</th>
+                        <th scope="col" className="fleet-row-actions">
+                          Actions
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
                       {rows.map((v: any) => (
                         <tr key={v.id}>
                           <td>
-                            <strong>{v.label}</strong>
+                            <button
+                              type="button"
+                              className="fleet-vehicle-link"
+                              aria-label={`View vehicle ${v.label}`}
+                              onClick={() => setDialog(`vehicle:${v.id}`)}
+                            >
+                              {v.label}
+                            </button>
                             <small>{shortId(v.id)}</small>
-                            <div className="fleet-actions">
-                              <button
-                                type="button"
-                                className="fleet-text-button"
-                                aria-label={`View vehicle ${v.label}`}
-                                onClick={() => setDialog(`vehicle:${v.id}`)}
-                              >
-                                Details
-                              </button>
-                              {canManage && (
-                                <button
-                                  type="button"
-                                  className="fleet-text-button"
-                                  aria-label={`Edit vehicle ${v.label}`}
-                                  onClick={() => setDialog(`edit:${v.id}`)}
-                                >
-                                  Edit
-                                </button>
-                              )}
-                              {canManage && v.active && (
-                                <button
-                                  type="button"
-                                  className="fleet-text-button"
-                                  aria-label={`Delete vehicle ${v.label}`}
-                                  onClick={() => setDialog(`delete:${v.id}`)}
-                                >
-                                  Delete
-                                </button>
-                              )}
-                              {canManage && !v.active && (
-                                <button
-                                  type="button"
-                                  className="fleet-text-button"
-                                  aria-label={`Restore vehicle ${v.label}`}
-                                  onClick={() => setDialog(`restore:${v.id}`)}
-                                >
-                                  Restore
-                                </button>
-                              )}
-                            </div>
                           </td>
                           <td>{branchName(v.branch_id)}</td>
                           <td>
@@ -508,6 +629,13 @@ export function FleetWorkspace({
                             >
                               {v.lpg_suitable ? "Verified" : "Not verified"}
                             </span>
+                          </td>
+                          <td className="fleet-row-actions">
+                            <VehicleActions
+                              vehicle={v}
+                              canManage={canManage}
+                              onOpen={(mode) => setDialog(`${mode}:${v.id}`)}
+                            />
                           </td>
                         </tr>
                       ))}

@@ -561,3 +561,5 @@ All reviewed changes published —3December2026: [PUB03 matrix](push-deploy-2026
 Fleet search layout —3December2026: [FS03 matrix](fleet-search-20261203-rtm.md). Two retained toolbar presentation requirements; original production and native/provider gates unchanged.
 
 Fleet search layout published —3December2026: [FS03 matrix](fleet-search-20261203-rtm.md),2/2 bounded requirements/gates verified. Wider720px search, single-line visible label, aligned status and responsive/themed behavior pass4local/3hosted browser cases,41focused checks,build/types and546remote source matches. No business-data or native/provider changes; existing holds remain.
+
+Vehicle table actions (3 December 2026): [matrix](vehicle-actions-20261203-rtm.md). Dedicated Actions overflow column and clickable vehicle-name details popup; existing permitted forms and safety controls retained. Original production NO-GO and native/provider/import/retain-all holds preserved.

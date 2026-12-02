@@ -710,11 +710,11 @@ test('VEH30-CONTROLS: server capability shows management for granted staff and r
  const v={id:'00000000-0000-4000-a000-000000000030',label:'SANDBOX manageable van',branch_id:'lagos',capacity_grams:30000,physical_capacity_grams:null,lpg_suitable:true,active:true,editToken:'a'.repeat(64)};
  let granted=true; (globalThis as any).fleetVerifyApi=async()=>({vehicles:[v],trips:[],canManageVehicles:granted,branches:[{id:'lagos',name:'Lagos',active:true}]});let tree:any;
  try {await act(async()=>{tree=create(React.createElement(FleetPanel,{user:{id:'manager',role:'manager',branch_id:'lagos'},initialTab:'vehicles'}));});
- const buttons=()=>tree.root.findAllByType('button');const click=async(name:string)=>act(async()=>buttons().find((b:any)=>b.props['aria-label']===name)?.props.onClick());
- assert.ok(buttons().some((b:any)=>b.props['aria-label']==='Edit vehicle '+v.label));await click('Edit vehicle '+v.label);
+ const buttons=()=>tree.root.findAllByType('button');const click=async(name:string)=>act(async()=>buttons().find((b:any)=>(b.props['aria-label']===name || (b.props.role==='menuitem' && b.children.includes(name))))?.props.onClick());
+ assert.ok(buttons().some((b:any)=>b.props.role==='menuitem' && b.children.includes('Edit vehicle')));await click('Edit vehicle');
  assert.equal(tree.root.findByProps({name:'capacityKg'}).props.defaultValue,30);assert.equal(tree.root.findByProps({name:'active'}).props.defaultChecked,true);
  assert.equal(tree.root.findByProps({name:'editToken'}).props.defaultValue,v.editToken);assert.equal(tree.root.findAllByType('input').filter((i:any)=>i.props.name==='verificationPassword').length,1);
  granted=false;await act(async()=>tree.update(React.createElement(FleetPanel,{user:{id:'denied-owner',role:'owner',branch_id:'lagos'},initialTab:'vehicles'})));
- assert.equal(tree.root.findAllByType('form').length,0);assert.ok(!buttons().some((b:any)=>b.props['aria-label']?.startsWith('Edit vehicle')));await click('View vehicle '+v.label);assert.match(JSON.stringify(tree.toJSON()),/Approved LPG capacity/);assert.equal(tree.root.findAllByType('form').length,0);
+ assert.equal(tree.root.findAllByType('form').length,0);assert.ok(!buttons().some((b:any)=>b.props.role==='menuitem' && b.children.includes('Edit vehicle')));await click('View vehicle '+v.label);assert.match(JSON.stringify(tree.toJSON()),/Approved LPG capacity/);assert.equal(tree.root.findAllByType('form').length,0);
  }finally{if(tree)await act(async()=>tree.unmount());delete(globalThis as any).fleetVerifyApi;}
 });
