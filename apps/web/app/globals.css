@@ -9663,11 +9663,16 @@ body label > input[type="checkbox"] {
 .fleet-tabs button { min-height: 46px; padding: 0 0 13px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; display: inline-flex; gap: 8px; align-items: center; }
 .fleet-tabs button.selected { border-bottom-color: var(--primary); color: var(--foreground); font-weight: 650; }
 .fleet-tabs button > span { padding: 2px 7px; border-radius: 6px; background: var(--raised, #edf5ef); color: var(--foreground); font-size: 12px; }
-.fleet-filters { display: flex; gap: 12px; padding: 16px 20px; align-items: center; }
-.fleet-search { display: flex; gap: 9px; align-items: center; border: 1px solid var(--border); border-radius: 9px; padding: 0 12px; color: var(--muted); width: min(100%, 420px); }
-.fleet-search input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--foreground); padding: 10px 0; min-height: 44px; box-shadow: none; }
-.fleet-filters > label:last-child { margin-left: auto; }
-.fleet-filters select { min-height: 44px; min-width: 140px; border-radius: 9px; padding: 8px 12px; }
+.fleet-filters { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 24px; padding: 20px; align-items: end; }
+.fleet-filters .fleet-search, .fleet-filters .fleet-status { display: grid; gap: 8px; min-width: 0; width: 100%; margin: 0; padding: 0; color: var(--foreground); font-size: 14px; }
+.fleet-filters .fleet-search { max-width: 720px; }
+.fleet-filter-label { display: block; white-space: nowrap; line-height: 1.4; font-weight: 600; }
+.fleet-search-control { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--muted); }
+.fleet-search-control > svg { flex: 0 0 18px; }
+.fleet-search-control input { flex: 1 1 auto; width: 100%; min-width: 0; min-height: 44px; margin: 0; border: 0; border-radius: 0; background: transparent; color: var(--foreground); padding: 10px 0; box-shadow: none; font: inherit; font-weight: 400; }
+.fleet-search-control input:focus { outline: none; box-shadow: none; }
+.fleet-search-control:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.fleet-filters select { width: 100%; min-width: 0; min-height: 46px; border-radius: 9px; padding: 10px 12px; }
 .fleet-table-scroll { overflow-x: auto; }
 .fleet-workspace table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
 .fleet-workspace th { background: var(--raised, #f5f8f6); color: var(--muted); font-weight: 550; font-size: 12px; }
@@ -9727,9 +9732,9 @@ body label > input[type="checkbox"] {
   .fleet-summary > p { margin-left: 0; width: 100%; }
   .fleet-records-top { padding: 12px 14px 0; flex-wrap: wrap; gap: 4px; }
   .fleet-records-top p { width: 100%; }
-  .fleet-filters { padding: 12px 14px; flex-wrap: wrap; }
-  .fleet-search { width: 100%; }
-  .fleet-filters > label:last-child { width: 100%; }
+  .fleet-filters { padding: 16px 14px; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .fleet-filters .fleet-search { max-width: none; }
+  .fleet-filters .fleet-status { width: 100%; }
   .fleet-filters select { width: 100%; }
   .fleet-pagination { padding: 12px 14px; flex-wrap: wrap; }
   .fleet-current { flex-wrap: wrap; }

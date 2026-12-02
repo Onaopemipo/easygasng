@@ -294,23 +294,26 @@ export function FleetWorkspace({
             </div>
             <div className="fleet-filters">
               <label className="fleet-search">
-                <Search size={18} />
-                <span className="sr-only">Search fleet records</span>
-                <input
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder={
-                    tab === "trips"
-                      ? "Search vehicle, trip ID or branch"
-                      : "Search registration or branch"
-                  }
-                />
+                <span className="fleet-filter-label">Search fleet records</span>
+                <span className="fleet-search-control">
+                  <Search size={18} aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setPage(1);
+                    }}
+                    placeholder={
+                      tab === "trips"
+                        ? "Search vehicle, trip ID or branch"
+                        : "Search registration or branch"
+                    }
+                  />
+                </span>
               </label>
-              <label>
-                <span className="sr-only">Record status</span>
+              <label className="fleet-status">
+                <span className="fleet-filter-label">Record status</span>
                 <select
                   value={status}
                   onChange={(e) => {

@@ -557,3 +557,5 @@ Branch setup SaaS presentation —3December2026: [BS03 matrix](branch-setup-desi
 Push/deploy continuation —3December2026: [PUB03 matrix](push-deploy-20261203-rtm.md), six retained requirements/gates. Existing demo only; no new native builds or provider activation.
 
 All reviewed changes published —3December2026: [PUB03 matrix](push-deploy-20261203-rtm.md) retains6/6 bounded verified requirements/gates,0excluded. Existing client demo only;546remote files match reviewed source, schema087 and backup verified, clean CI and stable API/browser acceptance pass. [Release report](../releases/20261203/README.md). VC03 hosted gate verified; original native/provider/physical/production/import/retain-all holds remain. No native exports or new iOS/Android builds.
+
+Fleet search layout —3December2026: [FS03 matrix](fleet-search-20261203-rtm.md). Two retained toolbar presentation requirements; original production and native/provider gates unchanged.

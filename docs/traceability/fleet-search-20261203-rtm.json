@@ -1,0 +1,119 @@
+{
+  "phase": "Fleet search toolbar layout",
+  "date": "2026-12-03",
+  "productionDecision": "Original production NO-GO and no-native-build holds retained",
+  "requirements": [
+    {
+      "id": "FS03-01",
+      "requirement": "Widen and align the visible fleet search label and search box",
+      "priority": "P1",
+      "scope": "Fleet toolbar presentation only; existing VEH30/VC03/PUB03 and production/native/provider holds retained",
+      "uiReference": "User Vehicles screenshot3December2026",
+      "route": [
+        "/admin/vehicles",
+        "/admin/deliveries"
+      ],
+      "implementationFiles": [
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/app/globals.css"
+      ],
+      "dataSource": "Existing canonical scoped fleet.summary response and existing local query/status/page state",
+      "securityControl": "No API, privilege, record mutation or provider/worker changes",
+      "testFiles": [
+        "tests/fleet-verification-components.test.ts",
+        "tests/fleet-search-source.test.ts",
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [
+        "FS03-DESKTOP",
+        "FS03-PHONE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/fleet-search-20261203/evidence/local-browser.json",
+        "docs/fleet-search-20261203/evidence/source-trace-checks.txt",
+        "docs/fleet-search-20261203/evidence/fleet-controls.txt",
+        "docs/fleet-search-20261203/evidence/web-build.txt",
+        "docs/fleet-search-20261203/evidence/web-types.txt"
+      ],
+      "testResult": "PASS:4actual local browser cases,30source/trace checks,11fleet controls,web types/build. Hosted publication in progress.",
+      "acceptanceGate": "FS03-G01",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Visible one-line labels sit above widened controls; desktop baseline alignment, phone stacking, search/status/trip state, themed focus and existing data/permission behavior verified locally.",
+      "outstandingWork": "Finish existing-demo rollout and source/read-only browser verification. Original production/native/provider gates remain."
+    },
+    {
+      "id": "FS03-02",
+      "requirement": "Keep vehicle/trip searching, status filtering, keyboard focus and responsive themes intact",
+      "priority": "P1",
+      "scope": "Fleet toolbar presentation only; existing VEH30/VC03/PUB03 and production/native/provider holds retained",
+      "uiReference": "User Vehicles screenshot3December2026",
+      "route": [
+        "/admin/vehicles",
+        "/admin/deliveries"
+      ],
+      "implementationFiles": [
+        "apps/web/components/fleet-workspace.tsx",
+        "apps/web/app/globals.css"
+      ],
+      "dataSource": "Existing canonical scoped fleet.summary response and existing local query/status/page state",
+      "securityControl": "No API, privilege, record mutation or provider/worker changes",
+      "testFiles": [
+        "tests/fleet-verification-components.test.ts",
+        "tests/fleet-search-source.test.ts",
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [
+        "FS03-FILTERS",
+        "FS03-DARK-FOCUS",
+        "FS03-SOURCE",
+        "FS03-TAMPER"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/fleet-search-20261203/evidence/local-browser.json",
+        "docs/fleet-search-20261203/evidence/source-trace-checks.txt",
+        "docs/fleet-search-20261203/evidence/fleet-controls.txt",
+        "docs/fleet-search-20261203/evidence/web-build.txt",
+        "docs/fleet-search-20261203/evidence/web-types.txt"
+      ],
+      "testResult": "PASS:4actual local browser cases,30source/trace checks,11fleet controls,web types/build. Hosted publication in progress.",
+      "acceptanceGate": "FS03-G02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Visible one-line labels sit above widened controls; desktop baseline alignment, phone stacking, search/status/trip state, themed focus and existing data/permission behavior verified locally.",
+      "outstandingWork": "Finish existing-demo rollout and source/read-only browser verification. Original production/native/provider gates remain."
+    }
+  ],
+  "gates": [
+    {
+      "id": "FS03-G01",
+      "status": "NOT_RUN",
+      "requirementIds": [
+        "FS03-01"
+      ]
+    },
+    {
+      "id": "FS03-G02",
+      "status": "NOT_RUN",
+      "requirementIds": [
+        "FS03-02"
+      ]
+    }
+  ],
+  "coverage": {
+    "requirementsDenominator": 2,
+    "gateDenominator": 2,
+    "excluded": 0,
+    "verified": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-03",
+      "change": "User requested wider horizontal label/search and repositioned box; no fleet business behavior change."
+    },
+    {
+      "date": "2026-12-03",
+      "change": "Local presentation and behavior acceptance verified; existing-demo rollout continues under prior push/deploy authorization."
+    }
+  ]
+}

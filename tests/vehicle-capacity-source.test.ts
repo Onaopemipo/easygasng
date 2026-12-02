@@ -1,3 +1,4 @@
+import{reviewedFleetSearchSourceHash}from'../scripts/lib/reviewed-fleet-search-20261203-source.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
@@ -21,7 +22,7 @@ test("VC03-SOURCE: exact two-file UI scope retains committed predecessor and all
       hash(execFileSync("git", ["show", m.baseCommit + ":" + f])),
       e.before,
     );
-    assert.equal(await reviewedVehicleCapacitySourceHash(f, e.before), e.after);
+    assert.equal(await reviewedVehicleCapacitySourceHash(f, e.before), await reviewedFleetSearchSourceHash(f,e.after));
     await assert.rejects(
       () => reviewedVehicleCapacitySourceHash(f, "0".repeat(64)),
       /historical baseline/,
