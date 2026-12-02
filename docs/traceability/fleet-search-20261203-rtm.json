@@ -26,7 +26,9 @@
       ],
       "testIds": [
         "FS03-DESKTOP",
-        "FS03-PHONE"
+        "FS03-PHONE",
+        "FS03-LIVE",
+        "FS03-LIVE-PHONE"
       ],
       "negativeTests": [],
       "evidence": [
@@ -34,13 +36,15 @@
         "docs/fleet-search-20261203/evidence/source-trace-checks.txt",
         "docs/fleet-search-20261203/evidence/fleet-controls.txt",
         "docs/fleet-search-20261203/evidence/web-build.txt",
-        "docs/fleet-search-20261203/evidence/web-types.txt"
+        "docs/fleet-search-20261203/evidence/web-types.txt",
+        "docs/fleet-search-20261203/evidence/live-browser.json",
+        "docs/fleet-search-20261203/evidence/deployment.json"
       ],
-      "testResult": "PASS:4actual local browser cases,30source/trace checks,11fleet controls,web types/build. Hosted publication in progress.",
+      "testResult": "PASS:4local and3hosted browser cases,30source/trace checks,11fleet-control checks,web build/types and546remote source matches;0business writes.",
       "acceptanceGate": "FS03-G01",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Visible one-line labels sit above widened controls; desktop baseline alignment, phone stacking, search/status/trip state, themed focus and existing data/permission behavior verified locally.",
-      "outstandingWork": "Finish existing-demo rollout and source/read-only browser verification. Original production/native/provider gates remain."
+      "outstandingWork": "No remaining bounded toolbar work. Original production NO-GO, native/provider/import/retain-all gates remain."
     },
     {
       "id": "FS03-02",
@@ -67,7 +71,9 @@
         "FS03-FILTERS",
         "FS03-DARK-FOCUS",
         "FS03-SOURCE",
-        "FS03-TAMPER"
+        "FS03-TAMPER",
+        "FS03-LIVE-FILTERS",
+        "FS03-DEPLOY"
       ],
       "negativeTests": [],
       "evidence": [
@@ -75,28 +81,48 @@
         "docs/fleet-search-20261203/evidence/source-trace-checks.txt",
         "docs/fleet-search-20261203/evidence/fleet-controls.txt",
         "docs/fleet-search-20261203/evidence/web-build.txt",
-        "docs/fleet-search-20261203/evidence/web-types.txt"
+        "docs/fleet-search-20261203/evidence/web-types.txt",
+        "docs/fleet-search-20261203/evidence/live-browser.json",
+        "docs/fleet-search-20261203/evidence/deployment.json"
       ],
-      "testResult": "PASS:4actual local browser cases,30source/trace checks,11fleet controls,web types/build. Hosted publication in progress.",
+      "testResult": "PASS:4local and3hosted browser cases,30source/trace checks,11fleet-control checks,web build/types and546remote source matches;0business writes.",
       "acceptanceGate": "FS03-G02",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Visible one-line labels sit above widened controls; desktop baseline alignment, phone stacking, search/status/trip state, themed focus and existing data/permission behavior verified locally.",
-      "outstandingWork": "Finish existing-demo rollout and source/read-only browser verification. Original production/native/provider gates remain."
+      "outstandingWork": "No remaining bounded toolbar work. Original production NO-GO, native/provider/import/retain-all gates remain."
     }
   ],
   "gates": [
     {
       "id": "FS03-G01",
-      "status": "NOT_RUN",
+      "status": "PASSED",
       "requirementIds": [
         "FS03-01"
+      ],
+      "evidence": [
+        "docs/fleet-search-20261203/evidence/local-browser.json",
+        "docs/fleet-search-20261203/evidence/source-trace-checks.txt",
+        "docs/fleet-search-20261203/evidence/fleet-controls.txt",
+        "docs/fleet-search-20261203/evidence/web-build.txt",
+        "docs/fleet-search-20261203/evidence/web-types.txt",
+        "docs/fleet-search-20261203/evidence/live-browser.json",
+        "docs/fleet-search-20261203/evidence/deployment.json"
       ]
     },
     {
       "id": "FS03-G02",
-      "status": "NOT_RUN",
+      "status": "PASSED",
       "requirementIds": [
         "FS03-02"
+      ],
+      "evidence": [
+        "docs/fleet-search-20261203/evidence/local-browser.json",
+        "docs/fleet-search-20261203/evidence/source-trace-checks.txt",
+        "docs/fleet-search-20261203/evidence/fleet-controls.txt",
+        "docs/fleet-search-20261203/evidence/web-build.txt",
+        "docs/fleet-search-20261203/evidence/web-types.txt",
+        "docs/fleet-search-20261203/evidence/live-browser.json",
+        "docs/fleet-search-20261203/evidence/deployment.json"
       ]
     }
   ],
@@ -104,7 +130,8 @@
     "requirementsDenominator": 2,
     "gateDenominator": 2,
     "excluded": 0,
-    "verified": 0
+    "verified": 2,
+    "passedGates": 2
   },
   "changeLog": [
     {
@@ -114,6 +141,10 @@
     {
       "date": "2026-12-03",
       "change": "Local presentation and behavior acceptance verified; existing-demo rollout continues under prior push/deploy authorization."
+    },
+    {
+      "date": "2026-12-03",
+      "change": "Published c67ee94 to existing demo; final546-file readback matches Git with only2approved presentation changes. Initial generated Next dev type reference was detected, restored and excluded from the verified replacement deployment."
     }
   ]
 }

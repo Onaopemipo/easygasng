@@ -559,3 +559,5 @@ Push/deploy continuation —3December2026: [PUB03 matrix](push-deploy-20261203-r
 All reviewed changes published —3December2026: [PUB03 matrix](push-deploy-20261203-rtm.md) retains6/6 bounded verified requirements/gates,0excluded. Existing client demo only;546remote files match reviewed source, schema087 and backup verified, clean CI and stable API/browser acceptance pass. [Release report](../releases/20261203/README.md). VC03 hosted gate verified; original native/provider/physical/production/import/retain-all holds remain. No native exports or new iOS/Android builds.
 
 Fleet search layout —3December2026: [FS03 matrix](fleet-search-20261203-rtm.md). Two retained toolbar presentation requirements; original production and native/provider gates unchanged.
+
+Fleet search layout published —3December2026: [FS03 matrix](fleet-search-20261203-rtm.md),2/2 bounded requirements/gates verified. Wider720px search, single-line visible label, aligned status and responsive/themed behavior pass4local/3hosted browser cases,41focused checks,build/types and546remote source matches. No business-data or native/provider changes; existing holds remain.
