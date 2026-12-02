@@ -2,7 +2,9 @@
 
 | ID | Requirement | Status |
 |---|---|---|
-| VA03-01 | Actions overflow table column and clickable vehicle-name details modal | IMPLEMENTED_UNVERIFIED |
-| VA03-02 | Permitted existing edit/delete/restore forms, keyboard, mobile and themes | IMPLEMENTED_UNVERIFIED |
+| VA03-01 | Actions overflow table column and clickable vehicle-name details modal | VERIFIED_COMPLETE |
+| VA03-02 | Permitted edit/delete/restore forms, keyboard, mobile and themes | VERIFIED_COMPLETE |
 
-14 component/flow checks,32 source/trace checks,6 local browser cases and web build/types pass. Hosted acceptance pending. Both requirements and gates remain in the denominator. See [machine-readable mappings](vehicle-actions-20261203-rtm.json). Original production NO-GO and native/provider/import/retain-all holds remain.
+Both requirements and both gates passed;0excluded.46 focused automated checks,7 integrated workspace checks,6 local and6 hosted browser cases,web types/build and546-file remote source match passed. No vehicle mutations.
+
+[Machine-readable mappings](vehicle-actions-20261203-rtm.json) · [Delivery report](../vehicle-actions-20261203/README.md). No remaining bounded UI work. Original commercial production NO-GO and native/provider/import/retain-all gates remain unchanged.

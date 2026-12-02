@@ -18,7 +18,7 @@
         "apps/web/app/globals.css"
       ],
       "dataSource": "Existing canonical scoped fleet.summary response and existing local query/status/page state",
-      "securityControl": "No API, privilege, record mutation or provider/worker changes",
+      "securityControl": "Canonical server canManageVehicles capability retained; details-only when denied, current editToken and password verification preserved in original forms; no API/backend/database/native changes.",
       "testFiles": [
         "tests/vehicle-actions-components.test.ts",
         "tests/vehicle-actions-source.test.ts",
@@ -36,7 +36,16 @@
         "VA03-BROWSER-KEYBOARD",
         "VA03-BROWSER-DISMISS",
         "VA03-BROWSER-PHONE",
-        "VA03-BROWSER-DARK"
+        "VA03-BROWSER-DARK",
+        "VA03-LIVE-TABLE",
+        "VA03-LIVE-DETAILS",
+        "VA03-LIVE-FORMS",
+        "VA03-LIVE-KEYBOARD",
+        "VA03-LIVE-LAST-ROW",
+        "VA03-LIVE-PHONE",
+        "VA03-DEPLOY-SOURCE",
+        "VA03-DEPLOY",
+        "VA03-PRESERVE"
       ],
       "negativeTests": [
         "VA03-PERMISSIONS"
@@ -46,13 +55,18 @@
         "docs/vehicle-actions-20261203/evidence/source-trace.txt",
         "docs/vehicle-actions-20261203/evidence/local-browser.json",
         "docs/vehicle-actions-20261203/evidence/web-types.txt",
-        "docs/vehicle-actions-20261203/evidence/web-build.txt"
+        "docs/vehicle-actions-20261203/evidence/web-build.txt",
+        "docs/vehicle-actions-20261203/evidence/live-browser.json",
+        "docs/vehicle-actions-20261203/evidence/deployment-source.json",
+        "docs/vehicle-actions-20261203/evidence/deployment.json",
+        "docs/vehicle-actions-20261203/evidence/preservation.json",
+        "docs/vehicle-actions-20261203/evidence/root-checks.txt"
       ],
-      "testResult": "PASS:14 component/flow checks,32 source/trace checks,6 local browser cases and web types/build. Hosted acceptance pending.",
+      "testResult": "PASS:46 focused automated checks,7 integrated workspace checks,6 local and6 hosted browser cases,web types/build and546-file remote source readback;0 vehicle mutations.",
       "acceptanceGate": "VA03-G01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implementation and local automated/browser acceptance pass; existing-demo publication pending.",
-      "outstandingWork": "Publish and verify existing demo, preserve unrelated WIP. Original production/native/provider/import/retention holds remain."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actions column, clickable name/modal, existing permitted forms, keyboard dismissal/focus, readable mobile names, sticky actions, themes and hosted publication verified.",
+      "outstandingWork": "No remaining bounded vehicle-table work. Original commercial production NO-GO and native/provider/import/retain-all acceptance gates remain unchanged."
     },
     {
       "id": "VA03-02",
@@ -69,7 +83,7 @@
         "apps/web/app/globals.css"
       ],
       "dataSource": "Existing canonical scoped fleet.summary response and existing local query/status/page state",
-      "securityControl": "No API, privilege, record mutation or provider/worker changes",
+      "securityControl": "Canonical server canManageVehicles capability retained; details-only when denied, current editToken and password verification preserved in original forms; no API/backend/database/native changes.",
       "testFiles": [
         "tests/vehicle-actions-components.test.ts",
         "tests/vehicle-actions-source.test.ts",
@@ -87,7 +101,16 @@
         "VA03-BROWSER-KEYBOARD",
         "VA03-BROWSER-DISMISS",
         "VA03-BROWSER-PHONE",
-        "VA03-BROWSER-DARK"
+        "VA03-BROWSER-DARK",
+        "VA03-LIVE-TABLE",
+        "VA03-LIVE-DETAILS",
+        "VA03-LIVE-FORMS",
+        "VA03-LIVE-KEYBOARD",
+        "VA03-LIVE-LAST-ROW",
+        "VA03-LIVE-PHONE",
+        "VA03-DEPLOY-SOURCE",
+        "VA03-DEPLOY",
+        "VA03-PRESERVE"
       ],
       "negativeTests": [
         "VA03-PERMISSIONS"
@@ -97,39 +120,66 @@
         "docs/vehicle-actions-20261203/evidence/source-trace.txt",
         "docs/vehicle-actions-20261203/evidence/local-browser.json",
         "docs/vehicle-actions-20261203/evidence/web-types.txt",
-        "docs/vehicle-actions-20261203/evidence/web-build.txt"
+        "docs/vehicle-actions-20261203/evidence/web-build.txt",
+        "docs/vehicle-actions-20261203/evidence/live-browser.json",
+        "docs/vehicle-actions-20261203/evidence/deployment-source.json",
+        "docs/vehicle-actions-20261203/evidence/deployment.json",
+        "docs/vehicle-actions-20261203/evidence/preservation.json",
+        "docs/vehicle-actions-20261203/evidence/root-checks.txt"
       ],
-      "testResult": "PASS:14 component/flow checks,32 source/trace checks,6 local browser cases and web types/build. Hosted acceptance pending.",
+      "testResult": "PASS:46 focused automated checks,7 integrated workspace checks,6 local and6 hosted browser cases,web types/build and546-file remote source readback;0 vehicle mutations.",
       "acceptanceGate": "VA03-G02",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Implementation and local automated/browser acceptance pass; existing-demo publication pending.",
-      "outstandingWork": "Publish and verify existing demo, preserve unrelated WIP. Original production/native/provider/import/retention holds remain."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actions column, clickable name/modal, existing permitted forms, keyboard dismissal/focus, readable mobile names, sticky actions, themes and hosted publication verified.",
+      "outstandingWork": "No remaining bounded vehicle-table work. Original commercial production NO-GO and native/provider/import/retain-all acceptance gates remain unchanged."
     }
   ],
   "gates": [
     {
       "id": "VA03-G01",
-      "status": "OPEN",
+      "status": "PASSED",
       "requirementIds": [
         "VA03-01"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/vehicle-actions-20261203/evidence/components.txt",
+        "docs/vehicle-actions-20261203/evidence/source-trace.txt",
+        "docs/vehicle-actions-20261203/evidence/local-browser.json",
+        "docs/vehicle-actions-20261203/evidence/web-types.txt",
+        "docs/vehicle-actions-20261203/evidence/web-build.txt",
+        "docs/vehicle-actions-20261203/evidence/live-browser.json",
+        "docs/vehicle-actions-20261203/evidence/deployment-source.json",
+        "docs/vehicle-actions-20261203/evidence/deployment.json",
+        "docs/vehicle-actions-20261203/evidence/preservation.json",
+        "docs/vehicle-actions-20261203/evidence/root-checks.txt"
+      ]
     },
     {
       "id": "VA03-G02",
-      "status": "OPEN",
+      "status": "PASSED",
       "requirementIds": [
         "VA03-02"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/vehicle-actions-20261203/evidence/components.txt",
+        "docs/vehicle-actions-20261203/evidence/source-trace.txt",
+        "docs/vehicle-actions-20261203/evidence/local-browser.json",
+        "docs/vehicle-actions-20261203/evidence/web-types.txt",
+        "docs/vehicle-actions-20261203/evidence/web-build.txt",
+        "docs/vehicle-actions-20261203/evidence/live-browser.json",
+        "docs/vehicle-actions-20261203/evidence/deployment-source.json",
+        "docs/vehicle-actions-20261203/evidence/deployment.json",
+        "docs/vehicle-actions-20261203/evidence/preservation.json",
+        "docs/vehicle-actions-20261203/evidence/root-checks.txt"
+      ]
     }
   ],
   "coverage": {
     "requirementsDenominator": 2,
     "gateDenominator": 2,
     "excluded": 0,
-    "verified": 0,
-    "passedGates": 0
+    "verified": 2,
+    "passedGates": 2
   },
   "changeLog": [
     {
@@ -139,6 +189,10 @@
     {
       "date": "2026-12-03",
       "change": "Local desktop/mobile/theme/keyboard/modal checks and46 automated checks pass. Existing VEH30 capability assertions adapted to menu items; controls and negative assertions preserved."
+    },
+    {
+      "date": "2026-12-03",
+      "change": "Added180px minimum name width after local mobile review;repeat46 automated checks and web build/types passed. Published source d56dd3e after546-file exact upload readback. Existing stable demo verified with6 hosted cases and0 vehicle mutations;all8511 unrelated workspace inputs and original staging preserved."
     }
   ]
 }
