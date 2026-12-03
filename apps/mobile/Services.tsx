@@ -1375,18 +1375,6 @@ export function Appointment({
               ]}
               onDone={done}
             />
-            <NativeForm
-              api={api}
-              action="reauth"
-              title="Verify password before sensitive quotation review"
-              fields={[
-                {
-                  name: "password",
-                  label: "Current password",
-                  type: "password",
-                },
-              ]}
-            />
             {q && (
               <NativeForm
                 api={(_, v) =>

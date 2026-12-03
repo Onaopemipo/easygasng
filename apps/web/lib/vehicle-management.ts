@@ -1,3 +1,4 @@
+import { vehicleSafetyChangeRequiresPassword } from "../../../packages/business-rules/src/password-confirmation";
 import { z } from "zod";
 import {
   allow,
@@ -56,9 +57,9 @@ export async function vehicleManagement(
       "Vehicle management requires administrator access or the Manage vehicles privilege.",
       "FORBIDDEN",
     );
-  recentVerification(user);
   if (action === "fleet.vehicle.create") {
     const d = fields.extend({ branchId: z.string() }).strict().parse(input);
+    if (vehicleSafetyChangeRequiresPassword(null, { lpg_suitable: d.lpgSuitable, capacity_grams: d.capacityGrams, physical_capacity_grams: d.physicalCapacityGrams ?? null })) recentVerification(user);
     allow(user, ["owner", "manager"], d.branchId);
     if (
       !(await one(tx, "SELECT id FROM branches WHERE id=$1 AND active=true", [
@@ -139,6 +140,7 @@ export async function vehicleManagement(
     };
   }
   const u = d as unknown as z.infer<typeof fields> & { active: boolean };
+  if (vehicleSafetyChangeRequiresPassword(v as any, { lpg_suitable: u.lpgSuitable, capacity_grams: u.capacityGrams, physical_capacity_grams: u.physicalCapacityGrams ?? null })) recentVerification(user);
   if (
     u.active &&
     !(await one(tx, "SELECT id FROM branches WHERE id=$1 AND active=true", [

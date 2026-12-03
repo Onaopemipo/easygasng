@@ -35,7 +35,6 @@ function administration(user: Actor) {
       403,
       "Only the Business Owner or an administrator can manage individual privileges.",
     );
-  recentVerification(user);
 }
 async function target(tx: SQL, user: Actor, userId: string, lock = false) {
   const t = await one(
@@ -115,6 +114,7 @@ export async function staffPrivilegeAction(
       ).rows,
     };
   }
+  recentVerification(user);
   const d = z
     .object({
       userId: z.string().uuid(),

@@ -157,7 +157,6 @@ export async function gasDeliveryAction(
       .strict()
       .parse(input);
     allow(user, ["owner", "finance"], d.branchId);
-    recentVerification(user);
     const branch = await one(
       tx,
       "SELECT id FROM branches WHERE id=$1 AND active=true FOR UPDATE",

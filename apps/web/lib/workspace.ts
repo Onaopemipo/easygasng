@@ -569,7 +569,6 @@ export async function workspaceAction(
   }
   if (action === "branch.create") {
     allow(user, ["owner"]);
-    recentVerification(user);
     const d = z
       .object({
         id: z.string().regex(/^[a-z][a-z0-9-]{1,40}$/),

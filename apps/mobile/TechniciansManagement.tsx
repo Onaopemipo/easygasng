@@ -550,7 +550,7 @@ export default function TechniciansManagement({
                       />
                     </>
                   ) : null}
-                  {["invite", "verify", "edit", "revoke"].includes(modal) && (
+                  {["invite", "verify", "revoke"].includes(modal) && (
                     <NativeForm
                       api={api}
                       action="reauth"

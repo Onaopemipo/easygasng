@@ -183,7 +183,6 @@ export default function DispatchVehicleAssignment({
                     key={selectedBranch + ":" + revision}
                     title="Assign vehicle"
                     action="dispatch.vehicle.assign"
-                    requireVerification
                     onDone={onDone}
                     mapRequest={(values) => ({
                       ...values,

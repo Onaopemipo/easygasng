@@ -1,8 +1,12 @@
 # Confirming sensitive actions with your password
 
-EasyGas asks for your current password again when an action needs recent identity verification. Verification lasts five minutes in the current signed-in session. It confirms who is acting; the action must still satisfy your role, branch, approval and operational requirements.
+EasyGas asks for your current password again only when a sensitive action needs recent identity verification. Verification lasts five minutes in the current signed-in session. Sign-in, roles, branch access, approval and operational safeguards still apply to every change.
 
-Some screens, such as vehicle registration and settings changes, already show an inline Current password field. On other screens, a **Verify your identity** dialog appears when you submit an action that needs verification. Viewing individual staff privileges can also trigger it.
+Routine changes do not need another password:staff display names, driver availability, normal dispatch assignment and reconciled trip changes, vehicle names and fuel estimates, measured daily gas records and balanced close, stock receipts/transfers, low-stock alert thresholds, SLA timing, editorial content and inactive drafts.
+
+Confirmation remains for account/access changes, private-data exports, financial approvals and payments, issued financial documents, stock corrections/write-offs, safety qualifications, LPG suitability and approved vehicle capacities, and closing-stock discrepancy overrides. A vehicle's name can save directly; changing its approved capacity prompts only when you choose Save. Creating an unverified vehicle entry needs no confirmation; approving LPG suitability does.
+
+Complete the form normally. If the server requires recent confirmation, the shared **Verify your identity** dialog appears. An already-current confirmation may be reused within the same signed-in session. Routine read-only inspection of staff privileges is password-free for authorised admins; changing those privileges still requires confirmation.
 
 1. Complete the form and choose its normal action.
 2. If the verification dialog opens, enter the password for the account currently signed in. Use **Show password** if needed.
@@ -27,7 +31,7 @@ This applies to web Admin, Inventory/finance, Service Manager, Driver, Technicia
 
 ![Password confirmation on the published client demo](../sensitive-action-verification/evidence/desktop-verification.jpg)
 
-The same compact dialog also protects sensitive reads, such as opening individual staff privileges. Confirmation completes the read; it does not change anyone’s access.
+The same compact dialog protects sensitive exports and access changes. Merely opening the authorised staff-privileges view no longer requires another password.
 
 ![Phone layout after an incorrect password](../sensitive-action-verification/evidence/phone-verification.jpg)
 

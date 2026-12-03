@@ -7,7 +7,7 @@ import {
   isHostedClientDemo,
 } from "./release-checks";
 import recordedRelease from "./readiness-release-evidence.json";
-import { allow, recentVerification, id, AppError, type Actor } from "./auth";
+import { allow, id, AppError, type Actor } from "./auth";
 export async function readiness(tx: SQL, user: Actor) {
   allow(user, ["owner"]);
   const count = async (q: string) => Number((await one(tx, q))!.n);
@@ -201,7 +201,6 @@ export async function readiness(tx: SQL, user: Actor) {
 /** Evidence intake never changes a gate or the production recommendation. */
 export async function reviewReadiness(tx: SQL, user: Actor, input: unknown) {
   allow(user, ["owner"]);
-  recentVerification(user);
   const d = z
     .object({
       gateId: z.number().int().positive(),

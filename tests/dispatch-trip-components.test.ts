@@ -91,7 +91,7 @@ async function submit(t: any, values: any) {
   }
 }
 
-test("TC-UI: real manager dialog exposes separate end/change actions and separate odometers/password; wrong verification and uncertain save preserve exact retry identity", async () => {
+test("TC-UI: real manager dialog exposes separate end/change actions and separate odometers without routine passwords; uncertain save preserve exact retry identity", async () => {
   let t: any,
     done = 0,
     first = true;
@@ -125,7 +125,7 @@ test("TC-UI: real manager dialog exposes separate end/change actions and separat
     await act(async () => button(t, "Change vehicle").props.onClick());
     assert.ok(t.root.findByProps({ name: "endOdometer" }));
     assert.ok(t.root.findByProps({ name: "startOdometer" }));
-    assert.ok(t.root.findByProps({ name: "verificationPassword" }));
+    assert.equal(t.root.findAllByProps({ name: "verificationPassword" }).length, 0);
     const values = {
       tripId: "T",
       version: "1",
@@ -134,8 +134,6 @@ test("TC-UI: real manager dialog exposes separate end/change actions and separat
       startOdometer: "9000",
       verificationPassword: "fixture-only",
     };
-    await submit(t, { ...values, verificationPassword: "wrong" });
-    assert.equal(calls.filter((c) => c.a === "dispatch.trip.change").length, 0);
     const input = t.root.findByProps({ name: "endOdometer" });
     await submit(t, values);
     assert.equal(t.root.findByProps({ name: "endOdometer" }), input);
@@ -152,6 +150,7 @@ test("TC-UI: real manager dialog exposes separate end/change actions and separat
       startOdometer: 9000,
       operationKey: writes[0].d.operationKey,
     });
+    assert.equal(calls.filter((c) => c.a === "reauth").length, 0);
     assert.equal(done, 1);
   } finally {
     if (t) await act(async () => t.unmount());

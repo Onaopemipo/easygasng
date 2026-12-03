@@ -44,7 +44,7 @@
       "acceptanceGate": "FVERIFY-G01",
       "status": "VERIFIED_COMPLETE",
       "reason": "Owner registration displays a required masked Current password field up front and one Verify and register vehicle action. Actual desktop and390px phone form verified, including keyboard access and successful normal registration.",
-      "testResult": "PASS \u2014 bounded fleet/shared-form recovery only.",
+      "testResult": "PASS — bounded fleet/shared-form recovery only.",
       "outstandingWork": "None in this scope. Separate production NO-GO and native/provider/physical/import/retain-all gates unchanged."
     },
     {
@@ -93,7 +93,7 @@
       "acceptanceGate": "FVERIFY-G02",
       "status": "VERIFIED_COMPLETE",
       "reason": "Actual shared component tests exercise expired verification, incorrect password, mounted draft fields, original operation key, mapped payload and repeated submits. Hosted incorrect-password test preserved vehicle entries and cleared only password; normal retry saved one QA record.19direct forms and delegated manifest forms use the shared recovery; no claim that every separate operational workflow was retested.",
-      "testResult": "PASS \u2014 bounded fleet/shared-form recovery only.",
+      "testResult": "PASS — bounded fleet/shared-form recovery only.",
       "outstandingWork": "None in this scope. Separate production NO-GO and native/provider/physical/import/retain-all gates unchanged."
     },
     {
@@ -141,7 +141,7 @@
       "acceptanceGate": "FVERIFY-G03",
       "status": "VERIFIED_COMPLETE",
       "reason": "Server code/flags unchanged: unverified and expired owner, verified nonowner, invalid active branch and idempotency controls tested. Hosted unverified owner/dispatcher/restricted driver403 and anonymous401 remain. One labelled QA vehicle created with suitability false;22original orders, inventory, ledger, existing vehicles and trips unchanged.",
-      "testResult": "PASS \u2014 bounded fleet/shared-form recovery only.",
+      "testResult": "PASS — bounded fleet/shared-form recovery only.",
       "outstandingWork": "None in this scope. Separate production NO-GO and native/provider/physical/import/retain-all gates unchanged."
     },
     {
@@ -173,7 +173,7 @@
       ],
       "testIds": [
         "UM-MATRIX",
-        "RTM-01\u201307"
+        "RTM-01–07"
       ],
       "negativeTests": [
         "FVERIFY-SOURCE",
@@ -193,7 +193,7 @@
       "acceptanceGate": "FVERIFY-G04",
       "status": "VERIFIED_COMPLETE",
       "reason": "Final exact439-file source deployed to existing client demo;3candidate/3stable grouped checks, actual desktop/phone UI and full sourceCI passed. Current illustrated manual/traceability updated. Own browser and3API sessions signed out/revoked401; native artifacts unchanged; historical production/native/provider/physical/import/retain-all holds preserved.",
-      "testResult": "PASS \u2014 bounded fleet/shared-form recovery only.",
+      "testResult": "PASS — bounded fleet/shared-form recovery only.",
       "outstandingWork": "None in this scope. Separate production NO-GO and native/provider/physical/import/retain-all gates unchanged."
     }
   ],
@@ -262,6 +262,15 @@
     {
       "date": "2026-11-22",
       "change": "Closed4bounded gates after actual desktop/phone initial field, wrong-password retention and one synthetic verified save;12focused/source/documentation checks and fullCI passed. Server verification, owner/branch and replay guards retained. Initial renderer harness needed a window shim before the three confirmed red UI assertions; logs retained. Three native API sessions revoked and own browser signed out. No user-supplied vehicle or existing operational record changed."
+    },
+    {
+      "date": "2026-12-03",
+      "requirementIds": [
+        "FVERIFY-01",
+        "FVERIFY-03"
+      ],
+      "change": "User-approved scope revision on 3 December 2026: password confirmation is now risk based. Routine vehicle metadata, reversible status, eligible dispatch, reconciled trips and other routine changes no longer require step-up. Safety/capacity, financial/access/privacy changes and discrepancy overrides retain confirmation. PWA03-01–05 and docs/password-confirmation-20261203/decisions.json map all original sites to implementation and executed evidence. Stable IDs, historical evidence, denominators and unrelated NO-GO/acceptance holds remain unchanged.",
+      "successorMatrix": "docs/traceability/password-confirmation-20261203-rtm.json"
     }
   ],
   "release": {

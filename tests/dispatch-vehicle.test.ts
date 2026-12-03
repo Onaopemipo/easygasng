@@ -39,7 +39,7 @@ test("DV-ASSIGN: owner and branch manager create a real driver trip, preserve co
   } finally { await f.db.close?.(); }
 });
 
-test("DV-AUTH: lower roles, stale password, denied Dispatch/staff authority, anonymous and foreign branch fail closed; scoped options expose no foreign data", async () => {
+test("DV-AUTH: lower roles, denied Dispatch/staff authority, anonymous and foreign branch fail closed; scoped options expose no foreign data", async () => {
   const f = await setup();
   try {
     const technician=id(); await f.db.query("INSERT INTO users(id,name,email,password_hash,role,branch_id) SELECT $1,'Synthetic technician',$2,password_hash,'technician','lagos' FROM users WHERE id=$3",[technician,technician+"@dv.test",f.actors.driver.id]); f.actors.technician={id:technician,token:await issueSession(f.db,technician)};
@@ -50,7 +50,7 @@ test("DV-AUTH: lower roles, stale password, denied Dispatch/staff authority, ano
       await assert.rejects(() => f.call(role, "dispatch.vehicle.assign", f.request()), status(403));
     }
     await f.db.query("UPDATE sessions SET verified_at=now()-interval '6 minutes' WHERE user_id=$1", [f.actors.owner.id]);
-    await assert.rejects(() => f.call("owner", "dispatch.vehicle.assign", f.request()), (e: any) => e.code === "REAUTH_REQUIRED");
+    await assert.rejects(() => f.call("owner", "dispatch.vehicle.assign", f.request({startOdometer:-1})), (e: any) => e.code !== "REAUTH_REQUIRED");
     await f.call("owner", "reauth", { password: "Tracking-fixture-only-123!" });
     await f.db.exec("INSERT INTO branches(id,name) VALUES('dv-private','Synthetic foreign branch')");
     await f.db.query("UPDATE users SET branch_id='dv-private' WHERE id=$1", [f.actors.driver.id]);

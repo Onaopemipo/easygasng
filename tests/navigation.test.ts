@@ -604,9 +604,8 @@ test("DRIVER-MGMT-01: directory management reuses audited staff actions and prot
     assert.equal(owner.canManageAccounts, true);
     assert.ok(owner.branches.some((branch: any) => branch.value === "lagos"));
     const availability = { userId: driverId, available: false, reason };
-    await assert.rejects(f.call("service_manager", "staff.driver.availability", availability), { code: "REAUTH_REQUIRED" });
-    await assert.rejects(f.call("service_manager", "staff.edit", edit), { code: "REAUTH_REQUIRED" });
-    await f.call("service_manager", "reauth", { password });
+    // Routine profile and availability changes work without recent password verification.
+    await f.call("service_manager", "staff.edit", edit);
     // Another branch and a non-manager cannot change this preference.
     await assert.rejects(f.call("service_manager", "staff.driver.availability", { ...availability, userId: otherId }), /another branch/);
     await assert.rejects(f.call("finance", "staff.driver.availability", availability), /permission|authorised/i);
@@ -616,7 +615,6 @@ test("DRIVER-MGMT-01: directory management reuses audited staff actions and prot
     assert.equal((await f.call("service_manager", "drivers.workspace")).drivers[0].driver_available, true);
     await assert.rejects(f.call("service_manager", "staff.edit", { ...edit, userId: otherId }), /another branch/);
     await assert.rejects(f.call("service_manager", "staff.suspend", target), /permission/);
-    await f.call("service_manager", "staff.edit", edit);
     assert.equal((await f.call("service_manager", "drivers.workspace")).drivers[0].name, edit.name);
     await assert.rejects(f.call("owner", "staff.edit", { ...edit, userId: f.actors.technician.id }), /no longer a driver/);
     await assert.rejects(f.call("owner", "staff.suspend", { ...target, userId: f.actors.technician.id }), /no longer a driver/);

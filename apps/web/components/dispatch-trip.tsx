@@ -347,7 +347,6 @@ export default function DispatchTripManagement({
                           ? "dispatch.trip.end"
                           : "dispatch.trip.change"
                       }
-                      requireVerification
                       onDone={onDone}
                       mapRequest={(d) => ({ ...d, version: Number(d.version) })}
                       fields={[

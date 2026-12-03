@@ -190,16 +190,16 @@ test("VC03-GRAM: one gram of genuine space accepts0.001kg and rejects a larger a
     await submit(t, "0.001");
     assert.deepEqual(
       calls.map((c) => c[0]),
-      ["reauth", "daily.add"],
+      ["daily.add"],
     );
-    assert.equal(calls[1][1].kg, 0.001);
-    assert(!("password" in calls[1][1]));
+    assert.equal(calls[0][1].kg, 0.001);
+    assert(!("password" in calls[0][1]));
   } finally {
     if (t) await act(async () => t.unmount());
     (globalThis as any).capacityAPI = old;
   }
 });
-test("VC03-CONTROLS: vehicle actions stay beside the vehicle name; explicit restore defaults active and denied management exposes no mutation form", async () => {
+test("VC03-CONTROLS: table overflow contains vehicle actions; routine restore defaults active and denied management exposes no mutation form", async () => {
   const old = (globalThis as any).capacityAPI;
   let t: any,
     grant = true;
@@ -230,15 +230,16 @@ test("VC03-CONTROLS: vehicle actions stay beside the vehicle name; explicit rest
         }),
       );
     });
-    const restore = button(t, "Restore vehicle " + vehicle.label);
+    const restore = t.root.findAllByProps({role: "menuitem"}).find((n:any)=>n.children.includes("Restore vehicle"));
     assert(restore);
-    const row = restore.parent.parent.parent;
+    const row = t.root.findByType("tbody").findByType("tr");
     assert.equal(row.type, "tr");
-    assert.equal(row.findAllByType("td")[0].findAllByType("button").length, 3);
+    assert.equal(row.findAllByType("td")[0].findAllByType("button").length, 1);
+    assert.equal(row.findAllByType("td").at(-1).findAllByProps({"aria-haspopup":"menu"}).length,1);
     await act(async () => restore.props.onClick());
     const form = t.root.findByType("operationform");
     assert.equal(form.props.action, "fleet.vehicle.update");
-    assert.equal(form.props.requireVerification, true);
+    assert.equal(Boolean(form.props.requireVerification), false);
     assert.equal(
       form.props.fields.find((f: any) => f.name === "active").value,
       true,
@@ -263,8 +264,7 @@ test("VC03-CONTROLS: vehicle actions stay beside the vehicle name; explicit rest
       ),
     );
     assert.equal(t.root.findAllByType("operationform").length, 0);
-    assert(!button(t, "Restore vehicle " + vehicle.label));
-    assert(!button(t, "Edit vehicle " + vehicle.label));
+    assert(!t.root.findAllByProps({role:"menuitem"}).some((n:any)=>n.children.includes("Restore vehicle")||n.children.includes("Edit vehicle")));
     assert(button(t, "View vehicle " + vehicle.label));
   } finally {
     if (t) await act(async () => t.unmount());

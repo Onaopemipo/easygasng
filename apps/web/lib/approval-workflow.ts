@@ -1,3 +1,4 @@
+import { definitionPasswordRequired } from "./governance";
 import { operationNoteSchema } from "./operation-notes";
 import { validateRewardsCustomer } from "./rewards-customers";
 import { z } from "zod";
@@ -67,7 +68,7 @@ export async function approvalWorkflowAction(
       "Only the requester or owner may manage this request.",
     );
   if (
-    def.additional_verification &&
+    definitionPasswordRequired(def) &&
     (action === "approval.retry" ||
       (action === "approval.cancel" &&
         ["approved", "scheduled", "failed"].includes(r.status)))

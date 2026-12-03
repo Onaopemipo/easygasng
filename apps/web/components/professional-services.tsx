@@ -2285,17 +2285,6 @@ export function BookingCard({
               quotation approval, customer acceptance and verified
               payment.
             </p>
-            <ServiceForm
-              title="Verify password for quotation review"
-              fields={[
-                {
-                  name: "password",
-                  label: "Current password",
-                  type: "password",
-                },
-              ]}
-              send={(v) => api("reauth", v)}
-            />
             {q && (
               <ServiceForm
                 title="Submit latest quote for business approval"

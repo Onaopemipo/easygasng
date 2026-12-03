@@ -231,7 +231,6 @@ export default function DailyDelivery({
     setBusy(true);
     setError("");
     try {
-      await api("reauth", { password: String(f.get("password")) });
       const result = await api(action, {
         ...input,
         operationKey: operation.current.key,
@@ -244,8 +243,6 @@ export default function DailyDelivery({
     } catch (err: any) {
       setError(err.message);
     } finally {
-      const p = form.elements.namedItem("password") as HTMLInputElement;
-      if (p) p.value = "";
       setBusy(false);
       pending.current = false;
     }
@@ -633,15 +630,6 @@ export default function DailyDelivery({
                   </label>
                 </details>
               )}
-              <label>
-                Your password
-                <input
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                />
-              </label>
               <div className="day-form-actions">
                 <CancelDayForm disabled={busy} />
                 <button

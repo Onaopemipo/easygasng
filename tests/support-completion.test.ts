@@ -309,11 +309,7 @@ test("SUPPORT-C04: Lagos work windows, governed SLA policy, snapshots and one-ti
     call("customer", "support.sla.save", { branch: "lagos", policy }),
     /permission/,
   );
-  await assert.rejects(
-    call("manager", "support.sla.save", { branch: "lagos", policy }),
-    /password/i,
-  );
-  await call("manager", "reauth", { password });
+  // SLA timing is a routine scoped setting; saving it needs no password step-up.
   await assert.rejects(
     call("manager", "support.sla.save", {
       branch: "support-test-branch",

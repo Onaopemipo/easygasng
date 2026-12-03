@@ -1,3 +1,4 @@
+import { settingPasswordRequired } from "../../../packages/business-rules/src/password-confirmation";
 import { validateRewardsCustomer } from "./rewards-customers";
 import { validateInvitationAccess } from "./staff-invitation-access";
 import { accountRoles } from "../../../packages/business-rules/src/staff-roles";
@@ -94,7 +95,16 @@ export async function definition(
     permission === "propose" ? proposalRoles(d) : ["owner", ...d[`${permission}_roles`]],
     scope,
   );
-  return d;
+  return withPasswordPolicy(tx, d, scope);
+}
+async function withPasswordPolicy(tx: SQL, d: Row, scope: string): Promise<Row> {
+  const operation = d.value_type === "inventory_operation" && d.key.startsWith("inventory.operation.")
+    ? await one(tx, "SELECT kind FROM inventory_operations WHERE id=$1 AND branch_id=$2", [d.key.slice("inventory.operation.".length), scope])
+    : null;
+  return { ...d, password_confirmation_required: settingPasswordRequired(d, operation?.kind) };
+}
+export function definitionPasswordRequired(d: Row) {
+  return typeof d.password_confirmation_required === "boolean" ? d.password_confirmation_required : settingPasswordRequired(d);
 }
 export function validateValue(d: Row, value: any) {
   if (d.value_type === "payment_gateway") gatewayPolicy.parse(value);
@@ -391,7 +401,7 @@ export async function autoApproveOwnerRequest(tx: SQL, user: Actor, requestId: s
     throw new AppError(403, "Only your own Business Owner requests qualify for automatic approval.");
   const d = await definition(tx, user, r.key, r.scope, "propose");
   if (!canAutoApproveDefinition(d)) throw new AppError(403, "This change requires independent approval.");
-  if (d.additional_verification) recentVerification(user);
+  if (definitionPasswordRequired(d)) recentVerification(user);
   if (new Date(r.expires_at).getTime() <= Date.now()) throw new AppError(409, "This request has expired. Create a fresh request.");
   if (r.status === "active") return { id: r.id, status: "active", state: "ACTIVE", autoApproved: true };
   if (["pending_approval", "partially_approved"].includes(r.status)) {
@@ -415,6 +425,7 @@ export async function hasQualifiedSafetyReviewer(tx: SQL, ids: string[]) {
       AND q.verified_by<>q.user_id AND verifier.active=true AND verifier.role='owner' LIMIT 1`, [ids]));
 }
 export async function approvalProgress(tx: SQL, r: Row, d: Row) {
+  d = await withPasswordPolicy(tx, d, r.scope);
   const ownerMode = canAutoApproveDefinition(d) && r.requester_role === "owner";
   const ownerAuthorized = canAutoApproveDefinition(d) && await ownerRequestAuthorized(tx, r);
   const decisions = (
@@ -433,7 +444,7 @@ export async function approvalProgress(tx: SQL, r: Row, d: Row) {
     )
       continue;
     if (
-      d.additional_verification &&
+      definitionPasswordRequired(d) &&
       (!a.verified_at ||
         new Date(a.created_at).getTime() - new Date(a.verified_at).getTime() <
           0 ||
@@ -882,7 +893,7 @@ export async function decide(
       400,
       "Explain your decision in at least five characters.",
     );
-  if (d.additional_verification || delegation) recentVerification(user);
+  if (definitionPasswordRequired(d) || delegation) recentVerification(user);
   if (d.value_type === "access" && r.proposed_value.userId === user.id)
     throw new AppError(
       403,

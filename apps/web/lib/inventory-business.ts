@@ -709,7 +709,6 @@ export async function inventoryBusiness(
       ]);
     if (!s) throw new AppError(404, "Stocktake not found.");
     allow(user, writers, s.branch_id);
-    recentVerification(user);
     await activeBranch(tx, s.branch_id);
     const hash = digest(JSON.stringify(d.counts));
     if (s.status !== "open") {
@@ -851,7 +850,7 @@ export async function inventoryBusiness(
       .strict()
       .parse(input);
     allow(user, writers, d.branchId);
-    recentVerification(user);
+    if (!d.draft && !["inventory.quarantine", "inventory.threshold"].includes(action)) recentVerification(user);
     await activeBranch(tx, d.branchId);
     await product(tx, d.gas, d.productId);
     if (action === "inventory.quarantine") {
@@ -1429,7 +1428,6 @@ export async function inventoryBusiness(
       writers,
       action === "transfer.receive" ? t.destination_branch : t.source_branch,
     );
-    recentVerification(user);
     await tx.query(
       "SELECT id FROM branches WHERE id IN ($1,$2) ORDER BY id FOR UPDATE",
       [t.source_branch, t.destination_branch],
@@ -1638,7 +1636,7 @@ export async function inventoryBusiness(
       .strict()
       .parse(input);
     allow(user, ["owner", "finance"], d.branchId);
-    recentVerification(user);
+    if (!d.draft) recentVerification(user);
     await activeBranch(tx, d.branchId);
     if (
       !(await one(

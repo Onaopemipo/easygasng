@@ -15,11 +15,11 @@ const options={branches:[{id:'lagos',name:'Synthetic Lagos',active:true}],driver
 const text=(t:any)=>JSON.stringify(t.toJSON());
 async function submit(t:any,values:any){const original=globalThis.FormData;(globalThis as any).FormData=class{get(n:string){return values[n]??null;}};try{await act(async()=>t.root.findByType('form').props.onSubmit({preventDefault(){},currentTarget:{}}));}finally{globalThis.FormData=original;}}
 
-test('DV-UI: real dialog exposes driver/vehicle/odometer/password and excludes occupied choices; role/release/empty states cannot submit',async()=>{
+test('DV-UI: real dialog exposes driver/vehicle/odometer without routine passwords and excludes occupied choices; role/release/empty states cannot submit',async()=>{
  let t:any; (globalThis as any).dvApi=async()=>options;
  try{
   await act(async()=>{t=create(React.createElement(Assignment,{branch:'lagos',onClose(){},onDone(){}}));});
-  assert.equal(t.root.findAllByProps({name:'verificationPassword'}).length>0,true);
+  assert.equal(t.root.findAllByProps({name:'verificationPassword'}).length,0);
   const vehicle=t.root.findByProps({name:'vehicleId'});assert.deepEqual(vehicle.findAllByType('option').map((o:any)=>o.props.value),['','V']);
   assert.deepEqual(t.root.findByProps({name:'driverId'}).findAllByType('option').map((o:any)=>o.props.value),['','D']);
   assert.match(text(t),/Location sharing stays off|Drivers already on a trip/);
@@ -35,18 +35,17 @@ test('DV-UI: real dialog exposes driver/vehicle/odometer/password and excludes o
  }finally{if(t)await act(async()=>t.unmount());delete(globalThis as any).dvApi;}
 });
 
-test('DV-FORM: wrong password makes no mutation; failed response retains exact operation key and fields; duplicate submits commit once without password or GPS consent in payload',async()=>{
+test('DV-FORM: routine changes do not reauthenticate; failed response retains exact operation key and fields; duplicate submits commit once without password or GPS consent in payload',async()=>{
  let t:any,done=0,first=true,resolve:any;const calls:any[]=[];
  (globalThis as any).dvApi=async(action:string,data:any)=>{calls.push({action,data});if(action==='dispatch.vehicle.options')return options;if(action==='reauth'){if(data.password==='wrong')throw Error('Incorrect password');return{};}if(first){first=false;throw Error('Response unavailable. Retry the same request.');}return new Promise(r=>resolve=r);};
  const values={driverId:'D',vehicleId:'V',startOdometer:'123.5',makeAvailable:'on',verificationPassword:'fixture-only'};
  try{
   await act(async()=>{t=create(React.createElement(Assignment,{branch:'lagos',onClose(){},onDone(){done++;}}));});
   const field=t.root.findByProps({name:'driverId'});
-  await submit(t,{...values,verificationPassword:'wrong'});assert.equal(calls.filter(c=>c.action==='dispatch.vehicle.assign').length,0);
   await submit(t,values);assert.equal(t.root.findByProps({name:'driverId'}),field);assert.match(text(t),/Response unavailable/);
   const original=globalThis.FormData;(globalThis as any).FormData=class{get(n:string){return(values as any)[n]??null;}};
   try{let promise:any;await act(async()=>{const form=t.root.findByType('form');promise=form.props.onSubmit({preventDefault(){},currentTarget:{}});await form.props.onSubmit({preventDefault(){},currentTarget:{}});});assert.equal(calls.filter(c=>c.action==='dispatch.vehicle.assign').length,2);await act(async()=>{resolve({id:'trip',message:'Assigned'});await promise;});}finally{globalThis.FormData=original;}
-  const writes=calls.filter(c=>c.action==='dispatch.vehicle.assign');assert.equal(writes[0].data.operationKey,writes[1].data.operationKey);assert.deepEqual(writes[1].data,{driverId:'D',vehicleId:'V',startOdometer:123.5,makeAvailable:true,operationKey:writes[0].data.operationKey});assert.equal(done,1);
+  const writes=calls.filter(c=>c.action==='dispatch.vehicle.assign');assert.equal(writes[0].data.operationKey,writes[1].data.operationKey);assert.deepEqual(writes[1].data,{driverId:'D',vehicleId:'V',startOdometer:123.5,makeAvailable:true,operationKey:writes[0].data.operationKey});assert.equal(calls.filter(c=>c.action==='reauth').length,0);assert.equal(done,1);
  }finally{if(t)await act(async()=>t.unmount());delete(globalThis as any).dvApi;}
 });
 

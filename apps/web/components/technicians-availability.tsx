@@ -809,7 +809,7 @@ export default function TechniciansAvailability({ user }: { user: any }) {
               </>
             )
           )}
-          {["invite", "verify", "edit", "revoke"].includes(modal) && (
+          {["invite", "verify", "revoke"].includes(modal) && (
             <ServiceForm
               title="Verify your identity if requested"
               fields={[

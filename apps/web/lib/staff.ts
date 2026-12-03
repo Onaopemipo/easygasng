@@ -64,7 +64,6 @@ export async function staffAction(
   }
   if (action === "staff.driver.availability") {
     allow(user, ["owner", "manager"]);
-    recentVerification(user);
     const d = z.object({
       userId: z.string().uuid(),
       available: z.boolean(),
@@ -74,7 +73,6 @@ export async function staffAction(
   }
   if (action === "staff.edit") {
     allow(user, ["owner", "manager"]);
-    recentVerification(user);
     const d = z
       .object({
         userId: z.string().uuid(),

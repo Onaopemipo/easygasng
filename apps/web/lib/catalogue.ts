@@ -345,7 +345,6 @@ export async function catalogueAction(
     );
     if (!r) throw new AppError(404, "Rule not found.");
     allow(user, ["owner"], r.branch_id);
-    recentVerification(user);
     if (user.role !== "owner" && (r.created_by === user.id))
       throw new AppError(
         403,

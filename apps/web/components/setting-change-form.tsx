@@ -230,6 +230,8 @@ export default function SettingForm({
         submission.action = "rewards.add";
         submission.body = { scope: s.scope, value, reason: reason.trim(), operationKey: additionIdentity.current.key } as any;
       }
+      // Saving an inactive draft must not inherit a previous sensitive-submit challenge.
+      if (draft) { setNeedsVerification(false); setPassword(""); }
       setIntent(draft);
       setReview(submission);
       setTab("review");

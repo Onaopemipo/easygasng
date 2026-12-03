@@ -82,12 +82,17 @@ test('NATIVE-HTTP-WRITES: native controller submits API-shaped stock, purchase, 
    await assert.rejects(()=>f.api('manager')('business.report',{report:'profit'}),{status:403});
    const schedule=await submit(owner,'reports','report.schedule',{branchId:'lagos',report:'movements',frequency:'daily'});assert.ok(schedule.id);await submit(owner,'reports','report.schedule.cancel',{id:schedule.id});
   });
-  await t.test('release evidence is audited; missing gate, stale identity and non-owner rejected; NO-GO unchanged',async()=>{
+  await t.test('evidence-only review is audited without password; missing gate and non-owner rejected; NO-GO unchanged',async()=>{
    const before=await api('production.readiness');const input={gateId:3,evidence:'Synthetic QA native workflow evidence; no device release acceptance implied.',reason:'Record bounded native continuation evidence'};
    const r=await submit(owner,'readiness','readiness.review',input);const after=await api('production.readiness');assert.ok(after.reviews.some((x:any)=>x.detail.reference===r.reference));assert.deepEqual(after.gates,before.gates);assert.equal(after.recommendation,'NO-GO');
    await assert.rejects(()=>api('readiness.review',{...input,gateId:999}),{status:404});
    await assert.rejects(()=>f.api('finance')('readiness.review',input),{status:403});
-   await f.db.query('UPDATE sessions SET verified_at=NULL WHERE user_id=$1',[f.actors.owner.id]);await assert.rejects(()=>api('readiness.review',input),{status:403});await api('reauth',{password});
+   await f.db.query('UPDATE sessions SET verified_at=NULL WHERE user_id=$1',[f.actors.owner.id]);
+   const routine=await api('readiness.review',input);assert.ok(routine.reference);
+   const unchanged=await api('production.readiness');assert.deepEqual(unchanged.gates,before.gates);assert.equal(unchanged.recommendation,'NO-GO');
+   // Permission/export confirmation remains sensitive even when evidence notes are routine.
+   await assert.rejects(()=>api('account.export',{}),{status:403,code:'REAUTH_REQUIRED'});
+   await api('reauth',{password});
   });
   await t.test('cross-branch, inactive account, expired session and method bypass fail with no mutation',async()=>{
    await f.db.query("INSERT INTO branches(id,name) VALUES('native-other','Other isolated branch')");

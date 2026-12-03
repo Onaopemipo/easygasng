@@ -88,7 +88,7 @@ test("VEH30-CRUD: create, details, edit, soft delete, restore and idempotent rep
     await f.db.close();
   }
 });
-test("VEH30-AUTH: explicit grants work without role escalation; ungranted/revoked staff, customers, drivers, cross-branch and expired verification are rejected", async () => {
+test("VEH30-AUTH: explicit grants work without role escalation; ungranted/revoked staff, customers, drivers, cross-branch are rejected; inactive registry changes need no step-up", async () => {
   const f = await ready();
   try {
     const made = await f.run("owner", "fleet.vehicle.create", body);
@@ -162,14 +162,9 @@ test("VEH30-AUTH: explicit grants work without role escalation; ungranted/revoke
       "UPDATE sessions SET verified_at=now()-interval '6 minutes' WHERE user_id=$1",
       [f.actors.owner.id],
     );
-    await assert.rejects(
-      () =>
-        f.run("owner", "fleet.vehicle.delete", {
-          vehicleId: other.id,
-          editToken: other.editToken,
-        }),
-      (e: any) => e.code === "REAUTH_REQUIRED",
-    );
+    await f.run("owner", "fleet.vehicle.delete", { vehicleId: other.id, editToken: other.editToken });
+    assert.equal((await one(f.db,"SELECT active FROM driver_vehicles WHERE id=$1",[other.id]))!.active,false);
+
   } finally {
     await f.db.close();
   }

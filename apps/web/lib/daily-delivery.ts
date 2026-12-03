@@ -416,7 +416,6 @@ export async function dailyDelivery(
   }
   allow(user, ["owner", "manager"]);
   enforceStaffPrivilege(user, "dispatch.centre");
-  recentVerification(user);
   if (action === "daily.order.attach") {
     const d = z
       .object({ orderId: uid, version: z.number().int().nonnegative() })
@@ -681,6 +680,8 @@ export async function dailyDelivery(
       409,
       "A weight difference requires one Admin confirmation and an explanation. Enter the actual measured closing weight.",
     );
+  // Routine measured records use existing permissions; only a stock-loss override needs step-up.
+  if (variance !== 0) recentVerification(user);
   const unfinished = (
     await tx.query(
       "SELECT a.*,o.status FROM daily_delivery_allocations a JOIN orders o ON o.id=a.order_id WHERE a.run_id=$1 AND a.state IN ('allocated','supplied') ORDER BY a.order_id FOR UPDATE OF a,o",

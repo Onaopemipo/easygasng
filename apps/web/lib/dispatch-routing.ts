@@ -6,7 +6,7 @@ import {
   AppError,
   digest,
   id,
-  recentVerification,
+
   type Actor,
 } from "./auth";
 import {
@@ -30,7 +30,6 @@ export async function confirmDispatchDestination(
   input: unknown,
 ) {
   allow(user, ["owner", "manager"]);
-  recentVerification(user);
   const d = z
     .object({
       orderId: uid,

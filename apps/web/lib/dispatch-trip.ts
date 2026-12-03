@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { allow, AppError, id, recentVerification, type Actor } from "./auth";
+import { allow, AppError, id, type Actor } from "./auth";
 import { one, type SQL } from "./db";
 import { audit } from "./governance";
 import { enforceStaffPrivilege } from "./staff-privileges";
@@ -117,7 +117,6 @@ export async function dispatchTrip(
   }
   if (!["dispatch.trip.end", "dispatch.trip.change"].includes(action))
     throw new AppError(400, "Unsupported trip action.");
-  recentVerification(user);
   if (!dispatchVehicleWritesEnabled())
     throw new AppError(
       503,

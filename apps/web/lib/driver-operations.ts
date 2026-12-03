@@ -68,7 +68,6 @@ export async function driverOperations(
   }
   if (action === "fleet.vehicle.create") {
     if (!canManageVehicles(user)) throw new AppError(403, "Vehicle management requires administrator access or the Manage vehicles privilege.", "FORBIDDEN");
-    recentVerification(user);
     return vehicleManagement(tx,user,action,input);
   }
   if (["fleet.vehicle.update", "fleet.vehicle.delete"].includes(action))

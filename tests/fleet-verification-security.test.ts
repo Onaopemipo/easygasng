@@ -46,13 +46,13 @@ test("FVERIFY-SOURCE: narrow current proof retains committed historical source a
     await reviewedOperationNotesHash(file, await reviewedFleetUiSourceHash(file, review.files[file])),
   );
 });
-test("FVERIFY-AUTH: unverified/expired owners and verified nonowners cannot register; normal reauth permits one idempotent registration without raising suitability", async () => {
+test("FVERIFY-AUTH: unverified/expired owners and verified nonowners cannot sign off LPG suitability; reauth permits one idempotent safety-approved registration", async () => {
   const f = await fixture();
   const body = {
     branchId: "lagos",
     label: "SYNTHETIC FLEET VERIFICATION FIXTURE",
     capacityGrams: 2000,
-    lpgSuitable: false,
+    lpgSuitable: true,
     operationKey: id(),
   };
   const count = async () =>
@@ -100,7 +100,7 @@ test("FVERIFY-AUTH: unverified/expired owners and verified nonowners cannot regi
     (await one(f.db, "SELECT lpg_suitable FROM driver_vehicles WHERE id=$1", [
       made.id,
     ]))!.lpg_suitable,
-    false,
+    true,
   );
   await f.db.query(
     "UPDATE sessions SET verified_at=now()-interval '6 minutes' WHERE user_id=$1",

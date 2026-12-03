@@ -429,7 +429,7 @@ export async function testimonialAction(
           403,
           "Only the customer may submit or withdraw consent.",
         );
-      recentVerification(user);
+      if (d.status === "PUBLISHED") recentVerification(user);
       if (!d.reason)
         throw new AppError(400, "A moderation reason is required.");
     }

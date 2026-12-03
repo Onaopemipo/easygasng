@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { one, type SQL } from "./db";
-import { allow, AppError, id, recentVerification, type Actor } from "./auth";
+import { allow, AppError, id, type Actor } from "./auth";
 import { enforceStaffPrivilege } from "./staff-privileges";
 import { audit, notify } from "./governance";
 import { prepareImage } from "./media";
@@ -83,7 +83,6 @@ export async function supportAdvancedAction(
   }
   if (action === "support.sla.save") {
     allow(user, ["owner", "manager"]);
-    recentVerification(user);
     const d = z
       .object({ branch: z.string().min(1).max(100), policy: supportSlaPolicy })
       .strict()

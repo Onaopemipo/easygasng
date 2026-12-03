@@ -80,7 +80,6 @@ export async function serviceInvoiceAction(
       : null;
   if (saving) {
     allow(user, ["owner", "finance"], b.branch_id);
-    recentVerification(user);
     if (invoice)
       throw new AppError(
         409,

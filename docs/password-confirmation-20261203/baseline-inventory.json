@@ -1,0 +1,1443 @@
+{
+  "scope": "All tracked web/native/package TypeScript sources; server recentVerification gates, client reauth transports, explicit verification UI and credential fields. Login/password-change credentials are inventoried but retained. Unknown sensitive operations remain protected.",
+  "baseCommit": "dca1649189cd86e006c1879ff490310180a47bd8",
+  "serverGuards": [
+    {
+      "id": "PWA03-S001",
+      "file": "apps/web/lib/accounts.ts",
+      "line": 476,
+      "function": "accountAction",
+      "conditions": [
+        "action === \"account.export\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S002",
+      "file": "apps/web/lib/accounts.ts",
+      "line": 835,
+      "function": "accountAction",
+      "conditions": [
+        "action === \"privacy.request\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S003",
+      "file": "apps/web/lib/accounts.ts",
+      "line": 898,
+      "function": "accountAction",
+      "conditions": [
+        "action === \"staff.invite\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S004",
+      "file": "apps/web/lib/accounts.ts",
+      "line": 990,
+      "function": "accountAction",
+      "conditions": [
+        "action === \"staff.invitation.revoke\" ||\n    action === \"staff.invitation.resend\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S005",
+      "file": "apps/web/lib/accounts.ts",
+      "line": 1068,
+      "function": "accountAction",
+      "conditions": [
+        "action === \"staff.suspend\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S006",
+      "file": "apps/web/lib/approval-workflow.ts",
+      "line": 75,
+      "function": "approvalWorkflowAction",
+      "conditions": [
+        "def.additional_verification &&\n    (action === \"approval.retry\" ||\n      (action === \"approval.cancel\" &&\n        [\"approved\", \"scheduled\", \"failed\"].includes(r.status)))"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S007",
+      "file": "apps/web/lib/bulk-lpg-recovery.ts",
+      "line": 30,
+      "function": "requestBulkRecovery",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S008",
+      "file": "apps/web/lib/bulk-lpg-recovery.ts",
+      "line": 132,
+      "function": "applyBulkRecovery",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S009",
+      "file": "apps/web/lib/bulk-lpg.ts",
+      "line": 135,
+      "function": "bulkLPG",
+      "conditions": [
+        "[\"bulk.meter.recalibrate\", \"bulk.meter.retire\"].includes(action)"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S010",
+      "file": "apps/web/lib/bulk-lpg.ts",
+      "line": 252,
+      "function": "bulkLPG",
+      "conditions": [
+        "action === \"bulk.meter.register\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S011",
+      "file": "apps/web/lib/bulk-lpg.ts",
+      "line": 294,
+      "function": "bulkLPG",
+      "conditions": [
+        "[\"bulk.load.issue\", \"bulk.load.recover\"].includes(action)"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S012",
+      "file": "apps/web/lib/bulk-lpg.ts",
+      "line": 814,
+      "function": "bulkLPG",
+      "conditions": [
+        "action === \"bulk.return.receive\"",
+        "action === \"bulk.return.declare\"",
+        "action === \"bulk.dispense\"",
+        "action === \"bulk.collection.record\"",
+        "action === \"bulk.load.acknowledge\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S013",
+      "file": "apps/web/lib/catalogue.ts",
+      "line": 80,
+      "function": "catalogueAction",
+      "conditions": [
+        "action === \"compatibility.review\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S014",
+      "file": "apps/web/lib/catalogue.ts",
+      "line": 348,
+      "function": "catalogueAction",
+      "conditions": [
+        "action === \"recommendation.approve\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S015",
+      "file": "apps/web/lib/commerce.ts",
+      "line": 105,
+      "function": "commerceAction",
+      "conditions": [
+        "action === \"credit.request\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S016",
+      "file": "apps/web/lib/commerce.ts",
+      "line": 266,
+      "function": "commerceAction",
+      "conditions": [
+        "action === \"credit.decide\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S017",
+      "file": "apps/web/lib/commerce.ts",
+      "line": 693,
+      "function": "commerceAction",
+      "conditions": [
+        "action === \"pos.verify\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S018",
+      "file": "apps/web/lib/daily-delivery.ts",
+      "line": 419,
+      "function": "dailyDelivery",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S019",
+      "file": "apps/web/lib/delegation.ts",
+      "line": 64,
+      "function": "delegationAction",
+      "conditions": [
+        "action === \"delegation.request\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S020",
+      "file": "apps/web/lib/delegation.ts",
+      "line": 149,
+      "function": "delegationAction",
+      "conditions": [
+        "action === \"delegation.decide\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S021",
+      "file": "apps/web/lib/delegation.ts",
+      "line": 220,
+      "function": "delegationAction",
+      "conditions": [
+        "action === \"delegation.revoke\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S022",
+      "file": "apps/web/lib/delivery.ts",
+      "line": 251,
+      "function": "reconcileCash",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S023",
+      "file": "apps/web/lib/dispatch-routing.ts",
+      "line": 33,
+      "function": "confirmDispatchDestination",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S024",
+      "file": "apps/web/lib/dispatch-trip.ts",
+      "line": 120,
+      "function": "dispatchTrip",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S025",
+      "file": "apps/web/lib/dispatch-vehicle.ts",
+      "line": 71,
+      "function": "dispatchVehicle",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S026",
+      "file": "apps/web/lib/doorstep-execution.ts",
+      "line": 188,
+      "function": "doorstepExecution",
+      "conditions": [
+        "action === \"doorstep.prepare\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S027",
+      "file": "apps/web/lib/doorstep-execution.ts",
+      "line": 426,
+      "function": "doorstepExecution",
+      "conditions": [
+        "action === \"doorstep.cancel\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S028",
+      "file": "apps/web/lib/doorstep-execution.ts",
+      "line": 536,
+      "function": "doorstepExecution",
+      "conditions": [
+        "action === \"doorstep.collection.verify\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S029",
+      "file": "apps/web/lib/doorstep-products.ts",
+      "line": 134,
+      "function": "doorstepProducts",
+      "conditions": [
+        "action === \"doorstep.products.prepare\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S030",
+      "file": "apps/web/lib/doorstep-products.ts",
+      "line": 335,
+      "function": "doorstepProducts",
+      "conditions": [
+        "action === \"doorstep.products.cancel\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S031",
+      "file": "apps/web/lib/doorstep-products.ts",
+      "line": 440,
+      "function": "doorstepProducts",
+      "conditions": [
+        "action === \"doorstep.products.collection.verify\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S032",
+      "file": "apps/web/lib/driver-operations.ts",
+      "line": 38,
+      "function": "driverOperations",
+      "conditions": [
+        "action === \"fleet.vehicle.payload.request\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S033",
+      "file": "apps/web/lib/driver-operations.ts",
+      "line": 71,
+      "function": "driverOperations",
+      "conditions": [
+        "action === \"fleet.vehicle.create\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S034",
+      "file": "apps/web/lib/gas-delivery.ts",
+      "line": 160,
+      "function": "gasDeliveryAction",
+      "conditions": [
+        "action === \"gas.stock.receive\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S035",
+      "file": "apps/web/lib/gas-delivery.ts",
+      "line": 243,
+      "function": "gasDeliveryAction",
+      "conditions": [
+        "action === \"gas.cylinder.intake\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S036",
+      "file": "apps/web/lib/gas-delivery.ts",
+      "line": 292,
+      "function": "gasDeliveryAction",
+      "conditions": [
+        "action === \"gas.inspection.record\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S037",
+      "file": "apps/web/lib/governance.ts",
+      "line": 394,
+      "function": "autoApproveOwnerRequest",
+      "conditions": [
+        "d.additional_verification"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S038",
+      "file": "apps/web/lib/governance.ts",
+      "line": 885,
+      "function": "decide",
+      "conditions": [
+        "d.additional_verification || delegation"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S039",
+      "file": "apps/web/lib/governance.ts",
+      "line": 975,
+      "function": "emergencyDisable",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S040",
+      "file": "apps/web/lib/inventory-business.ts",
+      "line": 712,
+      "function": "inventoryBusiness",
+      "conditions": [
+        "action === \"inventory.stocktake.submit\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S041",
+      "file": "apps/web/lib/inventory-business.ts",
+      "line": 854,
+      "function": "inventoryBusiness",
+      "conditions": [
+        "[\n      \"inventory.adjust\",\n      \"inventory.stocktake\",\n      \"inventory.quarantine\",\n      \"inventory.threshold\",\n      \"inventory.release\",\n    ].includes(action)"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S042",
+      "file": "apps/web/lib/inventory-business.ts",
+      "line": 1140,
+      "function": "inventoryBusiness",
+      "conditions": [
+        "action === \"inventory.disposition\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S043",
+      "file": "apps/web/lib/inventory-business.ts",
+      "line": 1432,
+      "function": "inventoryBusiness",
+      "conditions": [
+        "[\"transfer.dispatch\", \"transfer.receive\", \"transfer.cancel\"].includes(\n      action,\n    )"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S044",
+      "file": "apps/web/lib/inventory-business.ts",
+      "line": 1641,
+      "function": "inventoryBusiness",
+      "conditions": [
+        "action === \"expense.create\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S045",
+      "file": "apps/web/lib/inventory-business.ts",
+      "line": 1736,
+      "function": "inventoryBusiness",
+      "conditions": [
+        "[\"expense.record\", \"expense.pay\", \"expense.reverse\"].includes(action)"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S046",
+      "file": "apps/web/lib/invoice-corrections.ts",
+      "line": 221,
+      "function": "invoiceCorrections",
+      "conditions": [
+        "action === \"invoice.correction.propose\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S047",
+      "file": "apps/web/lib/invoice-corrections.ts",
+      "line": 264,
+      "function": "invoiceCorrections",
+      "conditions": [
+        "action === \"invoice.correction.decide\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S048",
+      "file": "apps/web/lib/invoice-corrections.ts",
+      "line": 309,
+      "function": "invoiceCorrections",
+      "conditions": [
+        "action === \"invoice.request.create\"",
+        "action === \"invoice.correction.decide\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S049",
+      "file": "apps/web/lib/invoice-corrections.ts",
+      "line": 392,
+      "function": "invoiceCorrections",
+      "conditions": [
+        "action === \"invoice.request.revoke\"",
+        "action === \"invoice.request.view\"",
+        "action === \"invoice.request.create\"",
+        "action === \"invoice.correction.decide\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S050",
+      "file": "apps/web/lib/invoices.ts",
+      "line": 33,
+      "function": "invoiceAction",
+      "conditions": [
+        "action === \"invoice.issue\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S051",
+      "file": "apps/web/lib/payments/refunds.ts",
+      "line": 308,
+      "function": "anonymous",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S052",
+      "file": "apps/web/lib/payments/settlements.ts",
+      "line": 50,
+      "function": "settlementAction",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S053",
+      "file": "apps/web/lib/phone-activation.ts",
+      "line": 54,
+      "function": "phoneActivation",
+      "conditions": [
+        "action === \"phone.invite\" || action === \"phone.revoke\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S054",
+      "file": "apps/web/lib/professional-services.ts",
+      "line": 656,
+      "function": "professionalServiceAction",
+      "conditions": [
+        "action === \"technician.qualify\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S055",
+      "file": "apps/web/lib/professional-services.ts",
+      "line": 970,
+      "function": "professionalServiceAction",
+      "conditions": [
+        "incident.category === \"service_dispute\"",
+        "action === \"incident.update\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S056",
+      "file": "apps/web/lib/professional-services.ts",
+      "line": 1002,
+      "function": "professionalServiceAction",
+      "conditions": [
+        "action === \"technician.revoke\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S057",
+      "file": "apps/web/lib/professional-services.ts",
+      "line": 1633,
+      "function": "professionalServiceAction",
+      "conditions": [
+        "[\"booking.cancel.request_review\", \"booking.cancel.execute_review\"].includes(\n      action,\n    )"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S058",
+      "file": "apps/web/lib/professional-services.ts",
+      "line": 2357,
+      "function": "professionalServiceAction",
+      "conditions": [
+        "user.role === \"owner\"",
+        "action === \"booking.cash.record\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S059",
+      "file": "apps/web/lib/professional-services.ts",
+      "line": 2404,
+      "function": "professionalServiceAction",
+      "conditions": [
+        "action === \"booking.cash.verify\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S060",
+      "file": "apps/web/lib/readiness.ts",
+      "line": 204,
+      "function": "reviewReadiness",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S061",
+      "file": "apps/web/lib/refills.ts",
+      "line": 183,
+      "function": "refillAction",
+      "conditions": [
+        "action === \"jobs.run\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S062",
+      "file": "apps/web/lib/reward-offers.ts",
+      "line": 119,
+      "function": "rewardOfferAction",
+      "conditions": [
+        "action === \"rewards.retry\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S063",
+      "file": "apps/web/lib/rewards-direct.ts",
+      "line": 16,
+      "function": "addRewardPoints",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S064",
+      "file": "apps/web/lib/rewards.ts",
+      "line": 323,
+      "function": "rewardsAction",
+      "conditions": [
+        "action === \"rewards.export\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S065",
+      "file": "apps/web/lib/scheduling.ts",
+      "line": 29,
+      "function": "schedulingAction",
+      "conditions": [
+        "action === \"schedule.authorise\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S066",
+      "file": "apps/web/lib/scheduling.ts",
+      "line": 205,
+      "function": "schedulingAction",
+      "conditions": [
+        "d.decision === \"approved\"",
+        "action === \"campaign.decide\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S067",
+      "file": "apps/web/lib/service-invoices.ts",
+      "line": 83,
+      "function": "serviceInvoiceAction",
+      "conditions": [
+        "saving"
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S068",
+      "file": "apps/web/lib/service-invoices.ts",
+      "line": 167,
+      "function": "serviceInvoiceAction",
+      "conditions": [
+        "action === \"invoice.service.issue\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S069",
+      "file": "apps/web/lib/service-material-recovery.ts",
+      "line": 31,
+      "function": "serviceMaterialRecoveryAction",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S070",
+      "file": "apps/web/lib/service-settlements.ts",
+      "line": 25,
+      "function": "serviceSettlements",
+      "conditions": [
+        "action === \"booking.settlement.propose\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S071",
+      "file": "apps/web/lib/staff-privileges.ts",
+      "line": 38,
+      "function": "administration",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S072",
+      "file": "apps/web/lib/staff.ts",
+      "line": 67,
+      "function": "staffAction",
+      "conditions": [
+        "action === \"staff.driver.availability\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S073",
+      "file": "apps/web/lib/staff.ts",
+      "line": 77,
+      "function": "staffAction",
+      "conditions": [
+        "action === \"staff.edit\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S074",
+      "file": "apps/web/lib/staff.ts",
+      "line": 124,
+      "function": "staffAction",
+      "conditions": [
+        "action === \"staff.reinstate\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S075",
+      "file": "apps/web/lib/staff.ts",
+      "line": 158,
+      "function": "staffAction",
+      "conditions": [
+        "action === \"staff.access.request\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S076",
+      "file": "apps/web/lib/support-desk.ts",
+      "line": 86,
+      "function": "supportAdvancedAction",
+      "conditions": [
+        "action === \"support.sla.save\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S077",
+      "file": "apps/web/lib/testimonials.ts",
+      "line": 432,
+      "function": "testimonialAction",
+      "conditions": [
+        "own",
+        "action === \"testimonial.transition\"",
+        "action === \"testimonial.edit\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S078",
+      "file": "apps/web/lib/transactional-mail.ts",
+      "line": 230,
+      "function": "mailAction",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S079",
+      "file": "apps/web/lib/vehicle-management.ts",
+      "line": 59,
+      "function": "vehicleManagement",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S080",
+      "file": "apps/web/lib/vehicle-products.ts",
+      "line": 119,
+      "function": "vehicleProducts",
+      "conditions": [
+        "action === \"manifest.issue\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S081",
+      "file": "apps/web/lib/vehicle-products.ts",
+      "line": 333,
+      "function": "vehicleProducts",
+      "conditions": [],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S082",
+      "file": "apps/web/lib/workspace.ts",
+      "line": 179,
+      "function": "workspaceAction",
+      "conditions": [
+        "action === \"product.import\"",
+        "action === \"product.save\" || action === \"product.import\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S083",
+      "file": "apps/web/lib/workspace.ts",
+      "line": 377,
+      "function": "workspaceAction",
+      "conditions": [
+        "d.status === \"approved\"",
+        "action === \"purchase.update\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S084",
+      "file": "apps/web/lib/workspace.ts",
+      "line": 460,
+      "function": "workspaceAction",
+      "conditions": [
+        "d.passed",
+        "action === \"cylinder.inspect\""
+      ],
+      "source": "recentVerification(user)"
+    },
+    {
+      "id": "PWA03-S085",
+      "file": "apps/web/lib/workspace.ts",
+      "line": 572,
+      "function": "workspaceAction",
+      "conditions": [
+        "action === \"branch.create\""
+      ],
+      "source": "recentVerification(user)"
+    }
+  ],
+  "clientSurfaces": [
+    {
+      "id": "PWA03-C001",
+      "file": "apps/mobile/DriverWorkspace.tsx",
+      "line": 1451,
+      "kind": "credential field",
+      "source": "{\n                  name: \"currentPassword\",\n                  label: \"Current password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C002",
+      "file": "apps/mobile/DriverWorkspace.tsx",
+      "line": 1456,
+      "kind": "credential field",
+      "source": "{\n                  name: \"newPassword\",\n                  label: `New password (at least ${PASSWORD_MIN_LENGTH} characters)`,\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C003",
+      "file": "apps/mobile/NativeBusinessWorkspace.tsx",
+      "line": 583,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C004",
+      "file": "apps/mobile/NativeBusinessWorkspace.tsx",
+      "line": 586,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Current password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C005",
+      "file": "apps/mobile/NativeBusinessWorkspace.tsx",
+      "line": 1593,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C006",
+      "file": "apps/mobile/NativeBusinessWorkspace.tsx",
+      "line": 1596,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Current password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C007",
+      "file": "apps/mobile/NativeEntry.tsx",
+      "line": 159,
+      "kind": "credential field",
+      "source": "{\n                  name: \"password\",\n                  label: \"Invitation temporary password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C008",
+      "file": "apps/mobile/NativeEntry.tsx",
+      "line": 179,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"New password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C009",
+      "file": "apps/mobile/NativeEntry.tsx",
+      "line": 255,
+      "kind": "credential field",
+      "source": "{\n                      name: \"password\",\n                      label: \"New password\",\n                      type: \"password\",\n                    }"
+    },
+    {
+      "id": "PWA03-C010",
+      "file": "apps/mobile/OwnerApprovals.tsx",
+      "line": 58,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", { password })"
+    },
+    {
+      "id": "PWA03-C011",
+      "file": "apps/mobile/RetailPos.tsx",
+      "line": 110,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C012",
+      "file": "apps/mobile/RetailPos.tsx",
+      "line": 110,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Your password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C013",
+      "file": "apps/mobile/Services.tsx",
+      "line": 1380,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C014",
+      "file": "apps/mobile/Services.tsx",
+      "line": 1384,
+      "kind": "credential field",
+      "source": "{\n                  name: \"password\",\n                  label: \"Current password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C015",
+      "file": "apps/mobile/TechnicianWorkspace.tsx",
+      "line": 598,
+      "kind": "credential field",
+      "source": "{\n                  name: \"currentPassword\",\n                  label: \"Current password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C016",
+      "file": "apps/mobile/TechnicianWorkspace.tsx",
+      "line": 603,
+      "kind": "credential field",
+      "source": "{\n                  name: \"newPassword\",\n                  label: \"New password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C017",
+      "file": "apps/mobile/TechniciansManagement.tsx",
+      "line": 556,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C018",
+      "file": "apps/mobile/TechniciansManagement.tsx",
+      "line": 560,
+      "kind": "credential field",
+      "source": "{\n                          name: \"password\",\n                          label: \"Current password\",\n                          type: \"password\",\n                        }"
+    },
+    {
+      "id": "PWA03-C019",
+      "file": "apps/mobile/Workflows.tsx",
+      "line": 661,
+      "kind": "credential field",
+      "source": "{\n              name: \"currentPassword\",\n              label: \"Current password\",\n              type: \"password\",\n            }"
+    },
+    {
+      "id": "PWA03-C020",
+      "file": "apps/mobile/Workflows.tsx",
+      "line": 666,
+      "kind": "credential field",
+      "source": "{\n              name: \"newPassword\",\n              label: `New password (${PASSWORD_MIN_LENGTH}+ characters)`,\n              type: \"password\",\n            }"
+    },
+    {
+      "id": "PWA03-C021",
+      "file": "apps/mobile/Workflows.tsx",
+      "line": 828,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C022",
+      "file": "apps/mobile/Workflows.tsx",
+      "line": 830,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C023",
+      "file": "apps/mobile/Workflows.tsx",
+      "line": 862,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C024",
+      "file": "apps/mobile/Workflows.tsx",
+      "line": 864,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C025",
+      "file": "apps/web/components/admin.tsx",
+      "line": 450,
+      "kind": "reauth transport",
+      "source": "api(\n            \"reauth\",\n            Object.fromEntries(new FormData(e.currentTarget)),\n          )"
+    },
+    {
+      "id": "PWA03-C026",
+      "file": "apps/web/components/admin.tsx",
+      "line": 466,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C027",
+      "file": "apps/web/components/app-dialog.tsx",
+      "line": 228,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C028",
+      "file": "apps/web/components/cash-reconciliation.tsx",
+      "line": 175,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C029",
+      "file": "apps/web/components/cash-reconciliation.tsx",
+      "line": 180,
+      "kind": "credential field",
+      "source": "{\n                  name: \"password\",\n                  label: \"Current password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C030",
+      "file": "apps/web/components/customer-account.tsx",
+      "line": 741,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C031",
+      "file": "apps/web/components/customer-account.tsx",
+      "line": 744,
+      "kind": "credential field",
+      "source": "{\n                name: \"password\",\n                label: \"Current password\",\n                type: \"password\",\n                autoComplete: \"current-password\",\n              }"
+    },
+    {
+      "id": "PWA03-C032",
+      "file": "apps/web/components/customer-account.tsx",
+      "line": 1012,
+      "kind": "credential field",
+      "source": "{\n                    name: \"currentPassword\",\n                    label: \"Current password\",\n                    type: \"password\",\n                    autoComplete: \"current-password\",\n                  }"
+    },
+    {
+      "id": "PWA03-C033",
+      "file": "apps/web/components/customer-account.tsx",
+      "line": 1018,
+      "kind": "credential field",
+      "source": "{\n                    name: \"newPassword\",\n                    label: \"New password\",\n                    type: \"password\",\n                    autoComplete: \"new-password\",\n                  }"
+    },
+    {
+      "id": "PWA03-C034",
+      "file": "apps/web/components/daily-delivery.tsx",
+      "line": 234,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", { password: String(f.get(\"password\")) })"
+    },
+    {
+      "id": "PWA03-C035",
+      "file": "apps/web/components/daily-delivery.tsx",
+      "line": 640,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C036",
+      "file": "apps/web/components/dispatch-trip.tsx",
+      "line": 350,
+      "kind": "password UI",
+      "source": "requireVerification"
+    },
+    {
+      "id": "PWA03-C037",
+      "file": "apps/web/components/dispatch-vehicle.tsx",
+      "line": 186,
+      "kind": "password UI",
+      "source": "requireVerification"
+    },
+    {
+      "id": "PWA03-C038",
+      "file": "apps/web/components/driver-experience.tsx",
+      "line": 1063,
+      "kind": "credential field",
+      "source": "{\n                      name: \"currentPassword\",\n                      label: \"Current password\",\n                      type: \"password\",\n                      required: true,\n                    }"
+    },
+    {
+      "id": "PWA03-C039",
+      "file": "apps/web/components/driver-experience.tsx",
+      "line": 1069,
+      "kind": "credential field",
+      "source": "{\n                      name: \"newPassword\",\n                      label: \"New password\",\n                      type: \"password\",\n                      required: true,\n                    }"
+    },
+    {
+      "id": "PWA03-C040",
+      "file": "apps/web/components/drivers-workspace.tsx",
+      "line": 82,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", { password: form.get(\"password\") })"
+    },
+    {
+      "id": "PWA03-C041",
+      "file": "apps/web/components/drivers-workspace.tsx",
+      "line": 179,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C042",
+      "file": "apps/web/components/fleet-workspace.tsx",
+      "line": 759,
+      "kind": "password UI",
+      "source": "requireVerification"
+    },
+    {
+      "id": "PWA03-C043",
+      "file": "apps/web/components/fleet-workspace.tsx",
+      "line": 789,
+      "kind": "password UI",
+      "source": "requireVerification"
+    },
+    {
+      "id": "PWA03-C044",
+      "file": "apps/web/components/fleet-workspace.tsx",
+      "line": 871,
+      "kind": "password UI",
+      "source": "requireVerification"
+    },
+    {
+      "id": "PWA03-C045",
+      "file": "apps/web/components/operational-incidents.tsx",
+      "line": 619,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", { password: fields.get(\"password\") })"
+    },
+    {
+      "id": "PWA03-C046",
+      "file": "apps/web/components/operational-incidents.tsx",
+      "line": 674,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C047",
+      "file": "apps/web/components/operations-completion.tsx",
+      "line": 81,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", { password: f.get(\"verificationPassword\") })"
+    },
+    {
+      "id": "PWA03-C048",
+      "file": "apps/web/components/operations-completion.tsx",
+      "line": 166,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C049",
+      "file": "apps/web/components/order-cylinder-inspection.tsx",
+      "line": 114,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C050",
+      "file": "apps/web/components/order-cylinder-inspection.tsx",
+      "line": 118,
+      "kind": "credential field",
+      "source": "{\n              name: \"password\",\n              label: \"Current password\",\n              type: \"password\",\n              autoComplete: \"current-password\",\n            }"
+    },
+    {
+      "id": "PWA03-C051",
+      "file": "apps/web/components/order-invoice.tsx",
+      "line": 101,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C052",
+      "file": "apps/web/components/order-invoice.tsx",
+      "line": 105,
+      "kind": "credential field",
+      "source": "{\n                  name: \"password\",\n                  label: \"Current password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C053",
+      "file": "apps/web/components/payment-settlement-review.tsx",
+      "line": 90,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C054",
+      "file": "apps/web/components/payment-settlement-review.tsx",
+      "line": 93,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Your password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C055",
+      "file": "apps/web/components/phone-completion.tsx",
+      "line": 109,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C056",
+      "file": "apps/web/components/product-catalogue.tsx",
+      "line": 471,
+      "kind": "credential field",
+      "source": "{\n                  name: \"password\",\n                  label: \"Current password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C057",
+      "file": "apps/web/components/product-catalogue.tsx",
+      "line": 476,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", v)"
+    },
+    {
+      "id": "PWA03-C058",
+      "file": "apps/web/components/professional-services.tsx",
+      "line": 2292,
+      "kind": "credential field",
+      "source": "{\n                  name: \"password\",\n                  label: \"Current password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C059",
+      "file": "apps/web/components/professional-services.tsx",
+      "line": 2297,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", v)"
+    },
+    {
+      "id": "PWA03-C060",
+      "file": "apps/web/components/setting-change-form.tsx",
+      "line": 257,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", { password })"
+    },
+    {
+      "id": "PWA03-C061",
+      "file": "apps/web/components/setting-change-form.tsx",
+      "line": 1248,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C062",
+      "file": "apps/web/components/site.tsx",
+      "line": 1386,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C063",
+      "file": "apps/web/components/site.tsx",
+      "line": 1402,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C064",
+      "file": "apps/web/components/staff-invitation.tsx",
+      "line": 53,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", { password: form.get(\"verifyPassword\") })"
+    },
+    {
+      "id": "PWA03-C065",
+      "file": "apps/web/components/staff-invitation.tsx",
+      "line": 205,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C066",
+      "file": "apps/web/components/staff-management.tsx",
+      "line": 607,
+      "kind": "credential field",
+      "source": "{\n                  name: \"password\",\n                  label: \"Current password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C067",
+      "file": "apps/web/components/staff-management.tsx",
+      "line": 612,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", v)"
+    },
+    {
+      "id": "PWA03-C068",
+      "file": "apps/web/components/staff-privileges.tsx",
+      "line": 91,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Current password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C069",
+      "file": "apps/web/components/staff-privileges.tsx",
+      "line": 93,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", v)"
+    },
+    {
+      "id": "PWA03-C070",
+      "file": "apps/web/components/support-controls.tsx",
+      "line": 219,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", { password: form.get(\"password\") })"
+    },
+    {
+      "id": "PWA03-C071",
+      "file": "apps/web/components/support-controls.tsx",
+      "line": 312,
+      "kind": "password UI",
+      "source": "type=\"password\""
+    },
+    {
+      "id": "PWA03-C072",
+      "file": "apps/web/components/technicians-availability.tsx",
+      "line": 817,
+      "kind": "credential field",
+      "source": "{\n                  name: \"password\",\n                  label: \"Current password\",\n                  type: \"password\",\n                }"
+    },
+    {
+      "id": "PWA03-C073",
+      "file": "apps/web/components/technicians-availability.tsx",
+      "line": 822,
+      "kind": "reauth transport",
+      "source": "api(\"reauth\", v)"
+    },
+    {
+      "id": "PWA03-C074",
+      "file": "apps/web/components/ui.tsx",
+      "line": 358,
+      "kind": "reauth transport",
+      "source": "requestApi(\"reauth\", JSON.stringify({ password }), options, false)"
+    },
+    {
+      "id": "PWA03-C075",
+      "file": "apps/web/components/vehicle-manifest-panel.tsx",
+      "line": 616,
+      "kind": "password UI",
+      "source": "requireVerification={currentTask.verify}"
+    },
+    {
+      "id": "PWA03-C076",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 323,
+      "kind": "credential field",
+      "source": "{\n              name: \"password\",\n              label: link?.temporary ? \"Temporary password\" : `New password (at least ${PASSWORD_MIN_LENGTH} characters)`,\n              type: \"password\",\n              autoComplete: link?.temporary ? \"current-passwo"
+    },
+    {
+      "id": "PWA03-C077",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1113,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C078",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1113,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Your password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C079",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1161,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C080",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1161,
+      "kind": "credential field",
+      "source": "{name:\"password\",label:\"Your password\",type:\"password\"}"
+    },
+    {
+      "id": "PWA03-C081",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1164,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C082",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1164,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Your password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C083",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1323,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C084",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1323,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Your password\", type: \"password\" }"
+    },
+    {
+      "id": "PWA03-C085",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1352,
+      "kind": "password UI",
+      "source": "action=\"reauth\""
+    },
+    {
+      "id": "PWA03-C086",
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1354,
+      "kind": "credential field",
+      "source": "{ name: \"password\", label: \"Password\", type: \"password\" }"
+    }
+  ],
+  "sourceFiles": 488
+}

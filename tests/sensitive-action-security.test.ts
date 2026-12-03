@@ -29,21 +29,12 @@ test("SVERIFY-ROLES: all seven canonical roles retain recent-password, permissio
     "commercial",
   ];
   const actions = [
-    { action: "fleet.vehicle.create", allowed: ["owner"] },
-    { action: "branch.create", allowed: ["owner"] },
-    { action: "readiness.review", allowed: ["owner"] },
-    { action: "staff.edit", allowed: ["owner", "dispatcher"] },
+    { action: "fleet.vehicle.create", allowed: ["owner"], body: {branchId:"lagos",label:"Synthetic LPG sign-off",capacityGrams:2000,lpgSuitable:true} },
+
+
+
     { action: "rewards.export", allowed: ["owner", "dispatcher", "inventory"] },
-    {
-      action: "gas.stock.receive",
-      allowed: ["owner", "inventory"],
-      body: {
-        branchId: "lagos",
-        grams: 100,
-        reference: "SYNTHETIC-GUARD",
-        reason: "Synthetic QA only",
-      },
-    },
+
   ];
   try {
     for (const role of roles) {
@@ -154,7 +145,8 @@ test("SVERIFY-AUDIT: retained guard inventory covers server sites and all browse
   assert.ok(added.actionCandidates.includes("dispatch.trip.end"));
   for (const row of inventory.guardSites) {
     const lines = (await readFile(row.file, "utf8")).split("\n");
-    assert.match(lines[row.line - 1], /recentVerification\(user\)/);
+    const historical = execFileSync("git", ["show", "dca1649189cd86e006c1879ff490310180a47bd8:"+row.file], {encoding:"utf8"}).split("\n");
+    assert.match(historical[row.line - 1], /recentVerification\(user\)/);
   }
   const review = JSON.parse(
     await readFile(

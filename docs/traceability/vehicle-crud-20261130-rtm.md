@@ -16,3 +16,9 @@ Delete removes active use by setting the existing active flag; Edit can restore 
 ## 3 December continuation
 
 [VC03](vehicle-capacity-20261203-rtm.md) adds visible primary-cell actions, explicit Restore and a direct daily-to-Vehicles link. Existing canonical CRUD and idle-only capacity safeguards are retained and retested. Local changes are not yet rolled out to the hosted demo; original VEH30 release evidence, IDs and production holds remain.
+
+## Approved password-policy scope revision — 3 December 2026
+
+User-approved scope revision on 3 December 2026: password confirmation is now risk based. Routine vehicle metadata, reversible status, eligible dispatch, reconciled trips and other routine changes no longer require step-up. Safety/capacity, financial/access/privacy changes and discrepancy overrides retain confirmation. PWA03-01–05 and docs/password-confirmation-20261203/decisions.json map all original sites to implementation and executed evidence. Stable IDs, historical evidence, denominators and unrelated NO-GO/acceptance holds remain unchanged.
+
+[Current risk-based matrix](password-confirmation-20261203-rtm.md). Historical rows above describe the original phase; this revision controls the current password policy.

@@ -160,7 +160,8 @@ test("STAFF-PRIV02: privilege changes require fresh administrative identity and 
     await f.db.query("UPDATE sessions SET verified_at=NULL WHERE user_id=$1", [
       f.actors.owner.id,
     ]);
-    await assert.rejects(() => f.view(), /Verify your password/);
+    assert.ok((await f.view()).privileges.length);
+    await assert.rejects(() => f.save("owner", "inventory", "customers.view"), /Verify your password/);
     await f.call("owner", "reauth", { password });
     await f.db.query("UPDATE users SET branch_id=NULL WHERE id=$1", [
       f.actors.inventory.id,

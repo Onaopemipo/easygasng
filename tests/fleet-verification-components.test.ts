@@ -80,7 +80,7 @@ async function submit(tree: any, data: any) {
     globalThis.FormData = Original;
   }
 }
-test("FVERIFY-INITIAL: actual owner vehicle form exposes current password before registration and other roles cannot register", async () => {
+test("FVERIFY-INITIAL: unverified registry form avoids a blanket password field and other roles cannot register", async () => {
   (globalThis as any).fleetVerifyApi = async () => ({
     vehicles: [],
     trips: [],
@@ -115,9 +115,9 @@ test("FVERIFY-INITIAL: actual owner vehicle form exposes current password before
       tree.root
         .findAllByType("input")
         .filter((e: any) => e.props.name === "verificationPassword").length,
-      1,
+      0,
     );
-    assert.match(JSON.stringify(tree.toJSON()), /Current password/);
+    assert.doesNotMatch(JSON.stringify(tree.toJSON()), /Current password/);
     await act(async () =>
       tree.update(
         React.createElement(FleetPanel, {
@@ -713,7 +713,7 @@ test('VEH30-CONTROLS: server capability shows management for granted staff and r
  const buttons=()=>tree.root.findAllByType('button');const click=async(name:string)=>act(async()=>buttons().find((b:any)=>(b.props['aria-label']===name || (b.props.role==='menuitem' && b.children.includes(name))))?.props.onClick());
  assert.ok(buttons().some((b:any)=>b.props.role==='menuitem' && b.children.includes('Edit vehicle')));await click('Edit vehicle');
  assert.equal(tree.root.findByProps({name:'capacityKg'}).props.defaultValue,30);assert.equal(tree.root.findByProps({name:'active'}).props.defaultChecked,true);
- assert.equal(tree.root.findByProps({name:'editToken'}).props.defaultValue,v.editToken);assert.equal(tree.root.findAllByType('input').filter((i:any)=>i.props.name==='verificationPassword').length,1);
+ assert.equal(tree.root.findByProps({name:'editToken'}).props.defaultValue,v.editToken);assert.equal(tree.root.findAllByType('input').filter((i:any)=>i.props.name==='verificationPassword').length,0);
  granted=false;await act(async()=>tree.update(React.createElement(FleetPanel,{user:{id:'denied-owner',role:'owner',branch_id:'lagos'},initialTab:'vehicles'})));
  assert.equal(tree.root.findAllByType('form').length,0);assert.ok(!buttons().some((b:any)=>b.props.role==='menuitem' && b.children.includes('Edit vehicle')));await click('View vehicle '+v.label);assert.match(JSON.stringify(tree.toJSON()),/Approved LPG capacity/);assert.equal(tree.root.findAllByType('form').length,0);
  }finally{if(tree)await act(async()=>tree.unmount());delete(globalThis as any).fleetVerifyApi;}

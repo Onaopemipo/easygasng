@@ -340,7 +340,7 @@ test("TC-RECEIVE: actual qualified manifest return and independent receipt clear
   }
 });
 
-test("TC-AUTH: all roles, branch/revoked/password/release/version/odometer/replacement exceptions fail closed and preserve the original trip", async () => {
+test("TC-AUTH: all roles, branch/revoked/release/version/odometer/replacement exceptions fail closed and preserve the original trip", async () => {
   const f = await setup(),
     env = { ...process.env };
   try {
@@ -377,8 +377,8 @@ test("TC-AUTH: all roles, branch/revoked/password/release/version/odometer/repla
       [f.actors.owner.id],
     );
     await assert.rejects(
-      () => f.call("owner", "dispatch.trip.end", f.body()),
-      (e: any) => e.code === "REAUTH_REQUIRED",
+      () => f.call("owner", "dispatch.trip.end", {...f.body(),endOdometer:-1}),
+      (e: any) => e.code !== "REAUTH_REQUIRED",
     );
     await f.call("owner", "reauth", { password: "Tracking-fixture-only-123!" });
     await f.db.exec(

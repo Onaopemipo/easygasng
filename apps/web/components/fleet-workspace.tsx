@@ -756,7 +756,6 @@ export function FleetWorkspace({
               <Form
                 title="Delete vehicle"
                 action="fleet.vehicle.delete"
-                requireVerification
                 onDone={saved}
                 fields={[
                   {
@@ -786,7 +785,6 @@ export function FleetWorkspace({
               <Form
                 title="Save vehicle"
                 action="fleet.vehicle.update"
-                requireVerification
                 onDone={saved}
                 mapRequest={(d: any) => ({
                   ...vehicleRegistrationRequest(d),
@@ -868,7 +866,6 @@ export function FleetWorkspace({
           <Form
             title="Register vehicle"
             action="fleet.vehicle.create"
-            requireVerification
             onDone={saved}
             mapRequest={vehicleRegistrationRequest}
             fields={[

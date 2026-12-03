@@ -12,3 +12,9 @@ All four approved requirements and gates are verified; zero exclusions.
 [JSON matrix](dispatch-vehicle-rtm.json) maps actual sources, controls, test IDs and outstanding work. [Report](../dispatch-vehicle/README.md), [manual](../user-manual/dispatch-setup.md). Original production NO-GO and unrelated native/provider/physical/import/retain-all holds remain.
 
 [Full CI 45312122235](https://github.com/Onaopemipo/easygasng/actions/runs/45312122235) passes at test/inventory-only `e6d8af0`; all 450 application files equal Ready deployed `99fd4d0`. Final documentation/evidence changes require no further deployment or mobile binary.
+
+## Approved password-policy scope revision — 3 December 2026
+
+User-approved scope revision on 3 December 2026: password confirmation is now risk based. Routine vehicle metadata, reversible status, eligible dispatch, reconciled trips and other routine changes no longer require step-up. Safety/capacity, financial/access/privacy changes and discrepancy overrides retain confirmation. PWA03-01–05 and docs/password-confirmation-20261203/decisions.json map all original sites to implementation and executed evidence. Stable IDs, historical evidence, denominators and unrelated NO-GO/acceptance holds remain unchanged.
+
+[Current risk-based matrix](password-confirmation-20261203-rtm.md). Historical rows above describe the original phase; this revision controls the current password policy.

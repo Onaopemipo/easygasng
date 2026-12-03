@@ -216,7 +216,6 @@ export function SupportSlaForm({
     setBusy(true);
     setError("");
     try {
-      await api("reauth", { password: form.get("password") });
       await api("support.sla.save", { branch: selected, policy });
       done();
     } catch (e) {
@@ -302,15 +301,6 @@ export function SupportSlaForm({
               min="1"
               max="24"
               defaultValue={policy?.endHour}
-            />
-          </label>
-          <label>
-            <FieldCaption required={true}>Verify your password</FieldCaption>
-            <FormInput
-              required
-              name="password"
-              type="password"
-              autoComplete="current-password"
             />
           </label>
           {error && <Notice type="error" message={error} />}
