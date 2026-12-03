@@ -1,3 +1,4 @@
+import{reviewedInventoryCompactSourceHash}from'./reviewed-inventory-compact-20261203-source.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -10,8 +11,8 @@ export async function reviewedRequiredFormsSourceHash(file,incoming){
  const m=JSON.parse(bytes);
  for(const[f,h]of Object.entries(m.newFiles))assert.equal(hash(await readFile(f)),h,f+' unreviewed required-only forms source');
  if(m.newFiles[file]){assert(incoming==null||incoming===m.newFiles[file],file+' unknown required-only forms historical baseline');return m.newFiles[file];}
- const e=m.sourceFiles[file];if(!e)return incoming;
+ const e=m.sourceFiles[file];if(!e)return reviewedInventoryCompactSourceHash(file,incoming);
  assert(incoming===e.before||incoming===e.after,file+' unknown required-only forms historical baseline');
  assert.equal(hash(execFileSync('git',['show',m.baseCommit+':'+file],{maxBuffer:32*1024*1024})),e.before,file+' committed required-only forms predecessor');
- assert.equal(hash(await readFile(file)),e.after,file+' unreviewed required-only forms source');return e.after;
+ const expected=await reviewedInventoryCompactSourceHash(file,e.after);assert.equal(hash(await readFile(file)),expected,file+' unreviewed required-only forms source');return expected;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { InventoryActionMenu } from "./inventory-action-menu";
 import React, { useEffect, useState } from "react";
 import {
   ClipboardList,
@@ -27,10 +28,12 @@ type Task = {
 export function VehicleManifestPanel({
   user,
   Form,
+  compact = false,
 }: {
   user: any;
   Form: React.ComponentType<any>;
   expanded?: boolean;
+  compact?: boolean;
 }) {
   const scope = JSON.stringify([
     user.id,
@@ -180,7 +183,7 @@ export function VehicleManifestPanel({
     );
   return (
     <section
-      className="manifest-workspace"
+      className={"manifest-workspace" + (compact ? " manifest-compact" : "")}
       aria-label="Vehicle product manifests and returns"
     >
       <header className="fleet-heading">
@@ -199,6 +202,7 @@ export function VehicleManifestPanel({
           >
             <RefreshCw size={17} /> Refresh
           </button>
+          {compact && <InventoryActionMenu label="Manifest actions" items={[{label:"About vehicle stock",onSelect:()=>open({title:"About vehicle stock",action:"about",fields:[],description:""})},...(stock?[{label:"Request payload review",disabled:loading||!!error||!vehicles.length,onSelect:()=>open(payload)}]:[])]}/>}
           {stock && (
             <button
               type="button"
@@ -223,13 +227,13 @@ export function VehicleManifestPanel({
       {!data && !error && <Loading label="Loading vehicle manifests" />}
       {data && (
         <>
-          <div className="manifest-guidance">
+          {!compact && <div className="manifest-guidance">
             <ShieldCheck size={19} aria-hidden="true" />
             <p>
               Vehicle stock remains part of branch stock. Independent receipt,
               measured capacity and serial checks still apply.
             </p>
-          </div>
+          </div>}
           <div className="manifest-overview">
             <div>
               <span>Active trips</span>
@@ -252,7 +256,7 @@ export function VehicleManifestPanel({
               <strong>{loads.filter(needsReturn).length}</strong>
             </div>
           </div>
-          {stock && (
+          {stock && !compact && (
             <aside className="manifest-capacity">
               <div>
                 <h3>Vehicle payload capacity</h3>
@@ -278,7 +282,7 @@ export function VehicleManifestPanel({
                 A driver must start a suitable branch vehicle trip before stock
                 can be issued or its payload reviewed here.
               </p>
-              <a className="fleet-text-button" href="#driver-fleet">
+              <a className="fleet-text-button" href={compact ? "/admin/vehicles" : "#driver-fleet"}>
                 View fleet &amp; trips
               </a>
             </div>
@@ -392,38 +396,11 @@ export function VehicleManifestPanel({
                           description: `${l.name} · ${l.label} · Manifest ${shortId(l.id)}. Enter observed quantities and evidence; existing independent review and custody checks apply.`,
                           mapRequest: contextRequest,
                         });
-                      return (
-                        <tr key={`${l.id}:${l.version}`}>
-                          <td>
-                            <strong>{l.name}</strong>
-                            <small>
-                              {l.label} · {l.branch_id}
-                              <br />
-                              Manifest {shortId(l.id)}
-                            </small>
-                          </td>
-                          <td>
-                            <span
-                              className={`fleet-badge ${l.state === "held" ? "warning" : ""}`}
-                            >
-                              {l.state}
-                            </span>
-                          </td>
-                          <td>
-                            <strong>{count(l.available)} available</strong>
-                            <small>{count(l.reserved)} reserved</small>
-                          </td>
-                          <td>
-                            <small>
-                              {count(l.handed)} handed over ·{" "}
-                              {count(l.returned)} returned
-                              <br />
-                              {count(l.removed)} removed after approved review
-                            </small>
-                          </td>
-                          <td className="manifest-record-actions">
+                      const recordActions = <>
+
                             <button
                               type="button"
+                              role={compact ? "menuitem" : undefined}
                               className="fleet-text-button"
                               onClick={() =>
                                 open({
@@ -440,6 +417,7 @@ export function VehicleManifestPanel({
                             {driver && l.state === "issued" && (
                               <button
                                 type="button"
+                              role={compact ? "menuitem" : undefined}
                                 className="fleet-text-button"
                                 disabled={loading || !!error}
                                 onClick={() =>
@@ -476,6 +454,7 @@ export function VehicleManifestPanel({
                               ) && (
                                 <button
                                   type="button"
+                              role={compact ? "menuitem" : undefined}
                                   className="fleet-text-button"
                                   disabled={loading || !!error}
                                   onClick={() =>
@@ -510,6 +489,7 @@ export function VehicleManifestPanel({
                               <>
                                 <button
                                   type="button"
+                              role={compact ? "menuitem" : undefined}
                                   className="fleet-text-button"
                                   disabled={loading || !!error}
                                   onClick={() =>
@@ -526,6 +506,7 @@ export function VehicleManifestPanel({
                                 {["owner", "finance"].includes(user.role) && (
                                   <button
                                     type="button"
+                              role={compact ? "menuitem" : undefined}
                                     className="fleet-text-button"
                                     disabled={loading || !!error}
                                     onClick={() =>
@@ -542,7 +523,38 @@ export function VehicleManifestPanel({
                                 )}
                               </>
                             )}
+
+                      </>;
+                      return (
+                        <tr key={`${l.id}:${l.version}`}>
+                          <td>
+                            {compact ? <button type="button" className="inv-record-link" aria-label={`View manifest ${shortId(l.id)}`} onClick={()=>open({title:"Manifest details",action:"details",fields:[],description:l.id})}>{l.name}</button> : <strong>{l.name}</strong>}
+                            <small>
+                              {l.label} · {l.branch_id}
+                              <br />
+                              Manifest {shortId(l.id)}
+                            </small>
                           </td>
+                          <td>
+                            <span
+                              className={`fleet-badge ${l.state === "held" ? "warning" : ""}`}
+                            >
+                              {l.state}
+                            </span>
+                          </td>
+                          <td>
+                            <strong>{count(l.available)} available</strong>
+                            <small>{count(l.reserved)} reserved</small>
+                          </td>
+                          <td>
+                            <small>
+                              {count(l.handed)} handed over ·{" "}
+                              {count(l.returned)} returned
+                              <br />
+                              {count(l.removed)} removed after approved review
+                            </small>
+                          </td>
+                          <td className="manifest-record-actions">{compact ? <InventoryActionMenu label={`Manifest actions for ${shortId(l.id)}`}>{recordActions}</InventoryActionMenu> : recordActions}                          </td>
                         </tr>
                       );
                     })}
@@ -611,7 +623,7 @@ export function VehicleManifestPanel({
           title={currentTask.title}
           onClose={() => setTask(null)}
         >
-          {currentTask.action === "details" ? (
+          {currentTask.action === "about" ? <div className="inv-about"><p>Vehicle stock remains part of branch stock. Issuing a manifest does not create additional inventory.</p><p>Independent receipt, measured capacity, exact cylinder serials and return reconciliation remain required.</p><p>Changing a certified payload requires its separate safety review. Active-trip vehicles are the authoritative choices.</p></div> : currentTask.action === "details" ? (
             <ManifestDetails
               load={loads.find((l: any) => l.id === currentTask.description)}
             />
@@ -655,6 +667,7 @@ function ManifestDetails({ load }: { load: any }) {
       <p className="fleet-reference">
         Manifest {load.id} · Version {load.version}
       </p>
+      <section><h4>Recorded quantities</h4><dl className="inv-detail-grid">{[["available","Available"],["reserved","Reserved"],["handed","Handed over"],["returned","Returned"],["removed","Removed after approved review"]].map(([key,label])=><div key={key}><dt>{label}</dt><dd>{count(load[key])} units</dd></div>)}</dl></section>
       <section>
         <h4>Cylinder serials</h4>
         {load.serials?.length ? (

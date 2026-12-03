@@ -19,3 +19,6 @@ All 548 uploaded files match reviewed runtime source 411d79a; exactly 25 deploye
 The complete [414-site decisions](../forms-required-only-20261203/decisions.json), [implementation report](../forms-required-only-20261203/README.md) and JSON matrix preserve authoritative data sources, security controls, tests, acceptance gates and scope history. Existing saved metadata is preserved and all 8590 original shared-workspace inputs, HEAD and staging remain protected.
 
 Published to main and codex/forms-required-only-20261203 at 632bc9f0. GitHub push checks [47019517712](https://github.com/Onaopemipo/easygasng/actions/runs/47019517712) and [47019517650](https://github.com/Onaopemipo/easygasng/actions/runs/47019517650) are in progress; local acceptance and the hosted demo are verified. Native export is not dispatched.
+
+
+3 December compact inventory scope continuation: [INV03 matrix](inventory-compact-20261203-rtm.md) records focused stock/manifests/movements views and modal detail/actions. Historical IDs, denominators, evidence and existing release holds remain retained.

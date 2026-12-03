@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "failed": 0,
+  "total": 3,
+  "passed": 3,
+  "cases": [
+    {
+      "id": "INV03-WEB-TYPES",
+      "status": "PASS",
+      "command": "tsc --noEmit --project apps/web/tsconfig.json",
+      "exitCode": 0
+    },
+    {
+      "id": "INV03-WEB-BUILD",
+      "status": "PASS",
+      "command": "npm run build --workspace apps/web",
+      "exitCode": 0,
+      "log": "web-build-final-density.txt"
+    },
+    {
+      "id": "INV03-ROOT-CHECKS",
+      "status": "PASS",
+      "webTypesExitCode": 0,
+      "componentAndSourceTestsPassed": 8,
+      "failed": 0,
+      "log": "root-checks.txt"
+    }
+  ]
+}

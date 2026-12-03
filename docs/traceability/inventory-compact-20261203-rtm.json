@@ -1,0 +1,324 @@
+{
+  "phase": "Compact inventory workspace",
+  "date": "2026-12-03",
+  "productionDecision": "Existing commercial production NO-GO and native/provider/import/retention holds retained",
+  "requirements": [
+    {
+      "id": "INV03-01",
+      "requirement": "Separate stock, vehicle manifests and movements into focused views with stable links and permissions",
+      "priority": "P1",
+      "scope": "Inventory web UX, existing manifest component in compact mode; no native builds, new providers or database migrations",
+      "uiReference": "User inventory screenshots and request, 3 December 2026",
+      "route": [
+        "/admin/inventory"
+      ],
+      "implementationFiles": [
+        "apps/web/components/inventory-workspace.tsx",
+        "apps/web/components/vehicle-manifest-panel.tsx",
+        "apps/web/components/business-centre.tsx",
+        "apps/web/components/workflows.tsx",
+        "apps/web/components/inventory-action-menu.tsx",
+        "apps/web/app/inventory-compact.css"
+      ],
+      "dataSource": "Existing inventory.workspace, inventory.movements, inventory.export, manifest.summary and governed stock operations",
+      "securityControl": "Existing role/branch/session, stale-version, custody, cost evidence and sensitive-action checks remain authoritative; no invented quantities/valuations",
+      "testFiles": [
+        "tests/inventory-compact-20261203.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/inventory-workspace.test.ts",
+        "tests/inventory-workspace-http.test.ts",
+        "tests/vehicle-manifest-workspace.test.ts"
+      ],
+      "testIds": [
+        "INV03-VIEWS",
+        "INV03-LOCAL-MANIFEST"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/inventory-compact-20261203/evidence/regression-final.txt",
+        "docs/inventory-compact-20261203/evidence/component-final.txt",
+        "docs/inventory-compact-20261203/evidence/final-density-checks.txt",
+        "docs/inventory-compact-20261203/evidence/local-browser-final.json",
+        "docs/inventory-compact-20261203/evidence/local-receipt-readback.json"
+      ],
+      "testResult": "51/51 focused regression cases; 7/7 current component cases; 14/14 final source/shared checks; 11/11 local browser cases and independent canonical receipt readback PASS. Web types and production build PASS.",
+      "acceptanceGate": "INV03-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web UX acceptance verified locally.",
+      "outstandingWork": "No remaining bounded local UX work; existing production NO-GO and native/provider/import/retention holds remain."
+    },
+    {
+      "id": "INV03-02",
+      "requirement": "Present compact truthful summaries, useful stock tables and scoped filters without competing sidebars",
+      "priority": "P1",
+      "scope": "Inventory web UX, existing manifest component in compact mode; no native builds, new providers or database migrations",
+      "uiReference": "User inventory screenshots and request, 3 December 2026",
+      "route": [
+        "/admin/inventory"
+      ],
+      "implementationFiles": [
+        "apps/web/components/inventory-workspace.tsx",
+        "apps/web/components/vehicle-manifest-panel.tsx",
+        "apps/web/components/business-centre.tsx",
+        "apps/web/components/workflows.tsx",
+        "apps/web/components/inventory-action-menu.tsx",
+        "apps/web/app/inventory-compact.css"
+      ],
+      "dataSource": "Existing inventory.workspace, inventory.movements, inventory.export, manifest.summary and governed stock operations",
+      "securityControl": "Existing role/branch/session, stale-version, custody, cost evidence and sensitive-action checks remain authoritative; no invented quantities/valuations",
+      "testFiles": [
+        "tests/inventory-compact-20261203.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/inventory-workspace.test.ts",
+        "tests/inventory-workspace-http.test.ts",
+        "tests/vehicle-manifest-workspace.test.ts"
+      ],
+      "testIds": [
+        "INV03-FILTERS",
+        "INV03-LOCAL-RESPONSIVE",
+        "INV03-LOCAL-DENSITY"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/inventory-compact-20261203/evidence/regression-final.txt",
+        "docs/inventory-compact-20261203/evidence/component-final.txt",
+        "docs/inventory-compact-20261203/evidence/final-density-checks.txt",
+        "docs/inventory-compact-20261203/evidence/local-browser-final.json",
+        "docs/inventory-compact-20261203/evidence/local-receipt-readback.json"
+      ],
+      "testResult": "51/51 focused regression cases; 7/7 current component cases; 14/14 final source/shared checks; 11/11 local browser cases and independent canonical receipt readback PASS. Web types and production build PASS.",
+      "acceptanceGate": "INV03-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web UX acceptance verified locally.",
+      "outstandingWork": "No remaining bounded local UX work; existing production NO-GO and native/provider/import/retention holds remain."
+    },
+    {
+      "id": "INV03-03",
+      "requirement": "Open stock, movement, gas, valuation, alerts and stock operations in accessible focused modals",
+      "priority": "P1",
+      "scope": "Inventory web UX, existing manifest component in compact mode; no native builds, new providers or database migrations",
+      "uiReference": "User inventory screenshots and request, 3 December 2026",
+      "route": [
+        "/admin/inventory"
+      ],
+      "implementationFiles": [
+        "apps/web/components/inventory-workspace.tsx",
+        "apps/web/components/vehicle-manifest-panel.tsx",
+        "apps/web/components/business-centre.tsx",
+        "apps/web/components/workflows.tsx",
+        "apps/web/components/inventory-action-menu.tsx",
+        "apps/web/app/inventory-compact.css"
+      ],
+      "dataSource": "Existing inventory.workspace, inventory.movements, inventory.export, manifest.summary and governed stock operations",
+      "securityControl": "Existing role/branch/session, stale-version, custody, cost evidence and sensitive-action checks remain authoritative; no invented quantities/valuations",
+      "testFiles": [
+        "tests/inventory-compact-20261203.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/inventory-workspace.test.ts",
+        "tests/inventory-workspace-http.test.ts",
+        "tests/vehicle-manifest-workspace.test.ts"
+      ],
+      "testIds": [
+        "INV03-DETAILS",
+        "INV03-OPERATIONS",
+        "INV03-LOCAL-DETAIL",
+        "INV03-LOCAL-DRAFT"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/inventory-compact-20261203/evidence/regression-final.txt",
+        "docs/inventory-compact-20261203/evidence/component-final.txt",
+        "docs/inventory-compact-20261203/evidence/final-density-checks.txt",
+        "docs/inventory-compact-20261203/evidence/local-browser-final.json",
+        "docs/inventory-compact-20261203/evidence/local-receipt-readback.json"
+      ],
+      "testResult": "51/51 focused regression cases; 7/7 current component cases; 14/14 final source/shared checks; 11/11 local browser cases and independent canonical receipt readback PASS. Web types and production build PASS.",
+      "acceptanceGate": "INV03-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web UX acceptance verified locally.",
+      "outstandingWork": "No remaining bounded local UX work; existing production NO-GO and native/provider/import/retention holds remain."
+    },
+    {
+      "id": "INV03-04",
+      "requirement": "Preserve authoritative quantities, permissions, validation, drafts and manifest custody workflows",
+      "priority": "P0",
+      "scope": "Inventory web UX, existing manifest component in compact mode; no native builds, new providers or database migrations",
+      "uiReference": "User inventory screenshots and request, 3 December 2026",
+      "route": [
+        "/admin/inventory"
+      ],
+      "implementationFiles": [
+        "apps/web/components/inventory-workspace.tsx",
+        "apps/web/components/vehicle-manifest-panel.tsx",
+        "apps/web/components/business-centre.tsx",
+        "apps/web/components/workflows.tsx",
+        "apps/web/components/inventory-action-menu.tsx",
+        "apps/web/app/inventory-compact.css"
+      ],
+      "dataSource": "Existing inventory.workspace, inventory.movements, inventory.export, manifest.summary and governed stock operations",
+      "securityControl": "Existing role/branch/session, stale-version, custody, cost evidence and sensitive-action checks remain authoritative; no invented quantities/valuations",
+      "testFiles": [
+        "tests/inventory-compact-20261203.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/inventory-workspace.test.ts",
+        "tests/inventory-workspace-http.test.ts",
+        "tests/vehicle-manifest-workspace.test.ts"
+      ],
+      "testIds": [
+        "INV03-RECOVERY",
+        "INV03-IDENTITY",
+        "INV03-MANIFEST-ACTION",
+        "INV03-SOURCE",
+        "INV03-RECEIPT-READBACK"
+      ],
+      "negativeTests": [
+        "INV03-RECOVERY",
+        "INV03-IDENTITY",
+        "INV03-SOURCE",
+        "INV03-MANIFEST-ACTION"
+      ],
+      "evidence": [
+        "docs/inventory-compact-20261203/evidence/regression-final.txt",
+        "docs/inventory-compact-20261203/evidence/component-final.txt",
+        "docs/inventory-compact-20261203/evidence/final-density-checks.txt",
+        "docs/inventory-compact-20261203/evidence/local-browser-final.json",
+        "docs/inventory-compact-20261203/evidence/local-receipt-readback.json"
+      ],
+      "testResult": "51/51 focused regression cases; 7/7 current component cases; 14/14 final source/shared checks; 11/11 local browser cases and independent canonical receipt readback PASS. Web types and production build PASS.",
+      "acceptanceGate": "INV03-G04",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web UX acceptance verified locally.",
+      "outstandingWork": "No remaining bounded local UX work; existing production NO-GO and native/provider/import/retention holds remain."
+    },
+    {
+      "id": "INV03-05",
+      "requirement": "Verify responsive/keyboard/error states locally and publish the reviewed existing demo with traceability",
+      "priority": "P1",
+      "scope": "Inventory web UX, existing manifest component in compact mode; no native builds, new providers or database migrations",
+      "uiReference": "User inventory screenshots and request, 3 December 2026",
+      "route": [
+        "/admin/inventory"
+      ],
+      "implementationFiles": [
+        "apps/web/components/inventory-workspace.tsx",
+        "apps/web/components/vehicle-manifest-panel.tsx",
+        "apps/web/components/business-centre.tsx",
+        "apps/web/components/workflows.tsx",
+        "apps/web/components/inventory-action-menu.tsx",
+        "apps/web/app/inventory-compact.css"
+      ],
+      "dataSource": "Existing inventory.workspace, inventory.movements, inventory.export, manifest.summary and governed stock operations",
+      "securityControl": "Existing role/branch/session, stale-version, custody, cost evidence and sensitive-action checks remain authoritative; no invented quantities/valuations",
+      "testFiles": [
+        "tests/inventory-compact-20261203.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/inventory-workspace.test.ts",
+        "tests/inventory-workspace-http.test.ts",
+        "tests/vehicle-manifest-workspace.test.ts"
+      ],
+      "testIds": [
+        "INV03-LOCAL-RESPONSIVE",
+        "INV03-LOCAL-THEME",
+        "INV03-SOURCE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/inventory-compact-20261203/evidence/regression-final.txt",
+        "docs/inventory-compact-20261203/evidence/component-final.txt",
+        "docs/inventory-compact-20261203/evidence/final-density-checks.txt",
+        "docs/inventory-compact-20261203/evidence/local-browser-final.json",
+        "docs/inventory-compact-20261203/evidence/local-receipt-readback.json"
+      ],
+      "testResult": "51/51 focused regression cases; 7/7 current component cases; 14/14 final source/shared checks; 11/11 local browser cases and independent canonical receipt readback PASS. Web types and production build PASS.",
+      "acceptanceGate": "INV03-G05",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Local acceptance verified; existing demo rollout/source archive and hosted checks pending.",
+      "outstandingWork": "Publish reviewed existing client demo and verify hosted layout/links/permissions."
+    }
+  ],
+  "gates": [
+    {
+      "id": "INV03-G01",
+      "status": "PASS",
+      "requirementIds": [
+        "INV03-01"
+      ],
+      "evidence": [
+        "docs/inventory-compact-20261203/evidence/regression-final.txt",
+        "docs/inventory-compact-20261203/evidence/component-final.txt",
+        "docs/inventory-compact-20261203/evidence/final-density-checks.txt",
+        "docs/inventory-compact-20261203/evidence/local-browser-final.json",
+        "docs/inventory-compact-20261203/evidence/local-receipt-readback.json"
+      ]
+    },
+    {
+      "id": "INV03-G02",
+      "status": "PASS",
+      "requirementIds": [
+        "INV03-02"
+      ],
+      "evidence": [
+        "docs/inventory-compact-20261203/evidence/regression-final.txt",
+        "docs/inventory-compact-20261203/evidence/component-final.txt",
+        "docs/inventory-compact-20261203/evidence/final-density-checks.txt",
+        "docs/inventory-compact-20261203/evidence/local-browser-final.json",
+        "docs/inventory-compact-20261203/evidence/local-receipt-readback.json"
+      ]
+    },
+    {
+      "id": "INV03-G03",
+      "status": "PASS",
+      "requirementIds": [
+        "INV03-03"
+      ],
+      "evidence": [
+        "docs/inventory-compact-20261203/evidence/regression-final.txt",
+        "docs/inventory-compact-20261203/evidence/component-final.txt",
+        "docs/inventory-compact-20261203/evidence/final-density-checks.txt",
+        "docs/inventory-compact-20261203/evidence/local-browser-final.json",
+        "docs/inventory-compact-20261203/evidence/local-receipt-readback.json"
+      ]
+    },
+    {
+      "id": "INV03-G04",
+      "status": "PASS",
+      "requirementIds": [
+        "INV03-04"
+      ],
+      "evidence": [
+        "docs/inventory-compact-20261203/evidence/regression-final.txt",
+        "docs/inventory-compact-20261203/evidence/component-final.txt",
+        "docs/inventory-compact-20261203/evidence/final-density-checks.txt",
+        "docs/inventory-compact-20261203/evidence/local-browser-final.json",
+        "docs/inventory-compact-20261203/evidence/local-receipt-readback.json"
+      ]
+    },
+    {
+      "id": "INV03-G05",
+      "status": "OPEN",
+      "requirementIds": [
+        "INV03-05"
+      ],
+      "evidence": []
+    }
+  ],
+  "coverage": {
+    "requirementsDenominator": 5,
+    "gateDenominator": 5,
+    "excluded": 0,
+    "verified": 4,
+    "passedGates": 4,
+    "implemented": 5,
+    "implementationDenominator": 5,
+    "criticalVerified": 1,
+    "criticalDenominator": 1,
+    "routesVerified": 1,
+    "routesDenominator": 1
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-03",
+      "change": "User authorizes compact inventory redesign separating manifests from stock and moving supporting information/actions to modals. Existing saved data, operational controls, native build hold and unrelated work preserved."
+    }
+  ]
+}

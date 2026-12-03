@@ -202,10 +202,14 @@ export function BusinessCentre({
   mode,
   user,
   inventoryTab,
+  inventoryBranch,
+  inventoryDialog = false,
 }: {
   mode: "overview" | "inventory" | "finance" | "reports";
   user: any;
   inventoryTab?: string;
+  inventoryBranch?: string;
+  inventoryDialog?: boolean;
 }) {
   const params = useSearchParams();
   const { data, error, live, updated, reload } = useBusiness(),
@@ -245,7 +249,7 @@ export function BusinessCentre({
     });
     return () => controller.abort();
   }, [scoped, financeQuery, updated]);
-  const branchId = user.branchId ?? user.branch_id ?? "lagos";
+  const branchId = inventoryBranch ?? user.branchId ?? user.branch_id ?? "lagos";
   const rows = useMemo(() => {
     const list = (data?.inventory ?? []).filter(
       (r: any) =>
@@ -727,7 +731,7 @@ export function BusinessCentre({
           {tab === "receipts" && (
             <>
               {inventoryWrite && (
-                <ActionForm
+                <ActionForm trackDraft={inventoryDialog}
                   action="inventory.receipt"
                   title="Record verified incoming stock"
                   onDone={reload}
@@ -792,7 +796,7 @@ export function BusinessCentre({
           {tab === "adjustments" && (
             <>
               {inventoryWrite && (
-                <ActionForm
+                <ActionForm trackDraft={inventoryDialog}
                   action="inventory.stocktake.create"
                   title="Create a physical count session"
                   onDone={reload}
@@ -878,7 +882,7 @@ export function BusinessCentre({
                       min: 0,
                     },
                   ].map((x) => (
-                    <ActionForm
+                    <ActionForm trackDraft={inventoryDialog}
                       key={x.action}
                       action={x.action}
                       title={x.label}
@@ -925,7 +929,7 @@ export function BusinessCentre({
               <Notice message="Returns are unsaleable until condition checks and release approval. Cancelled orders and unused technician materials use their original reconciliation workflows. Cylinders use serial inspections and custody." />
               {inventoryWrite && (
                 <div className="business-grid">
-                  <ActionForm
+                  <ActionForm trackDraft={inventoryDialog}
                     action="inventory.return"
                     title="Record physical return into hold"
                     onDone={reload}
@@ -948,7 +952,7 @@ export function BusinessCentre({
                       ...evidence,
                     ]}
                   />
-                  <ActionForm
+                  <ActionForm trackDraft={inventoryDialog}
                     action="inventory.release"
                     title="Request verified return release"
                     onDone={reload}
@@ -967,7 +971,7 @@ export function BusinessCentre({
                 </div>
               )}
               {inventoryWrite && (
-                <ActionForm
+                <ActionForm trackDraft={inventoryDialog}
                   action="inventory.disposition"
                   title="Request supplier return or held-stock write-off"
                   onDone={reload}
@@ -995,7 +999,7 @@ export function BusinessCentre({
                 />
               )}{" "}
               {user.role === "owner" && (
-                <ActionForm
+                <ActionForm trackDraft={inventoryDialog}
                   action="technician.qualify"
                   title="Independently verify an inspector qualification"
                   onDone={reload}
@@ -1039,7 +1043,7 @@ export function BusinessCentre({
             <>
               <Notice message="Approval reserves source stock. Dispatch moves it into transit. An independent destination receiver records actual quantities; shortages and damage remain visible." />
               {inventoryWrite && (
-                <ActionForm
+                <ActionForm trackDraft={inventoryDialog}
                   action="transfer.create"
                   title="Request transfer"
                   onDone={reload}
@@ -1086,7 +1090,7 @@ export function BusinessCentre({
               </p>
               {inventoryWrite && (
                 <div className="business-grid">
-                  <ActionForm
+                  <ActionForm trackDraft={inventoryDialog}
                     action="transfer.dispatch"
                     title="Dispatch approved transfer"
                     onDone={reload}
@@ -1095,7 +1099,7 @@ export function BusinessCentre({
                       { name: "reason", label: "Dispatch evidence" },
                     ]}
                   />
-                  <ActionForm
+                  <ActionForm trackDraft={inventoryDialog}
                     action="transfer.receive"
                     title="Receive transferred stock"
                     onDone={reload}
@@ -1122,7 +1126,7 @@ export function BusinessCentre({
                       },
                     ]}
                   />
-                  <ActionForm
+                  <ActionForm trackDraft={inventoryDialog}
                     action="transfer.cancel"
                     title="Cancel undisbursed transfer"
                     onDone={reload}
@@ -1142,7 +1146,7 @@ export function BusinessCentre({
                 Supplier profiles and existing purchase workspace →
               </Link>
               {inventoryWrite && (
-                <ActionForm
+                <ActionForm trackDraft={inventoryDialog}
                   action="purchase.create"
                   title="Request supplier purchase"
                   onDone={reload}
@@ -1175,7 +1179,7 @@ export function BusinessCentre({
                 />
               )}
               {inventoryWrite && (
-                <ActionForm
+                <ActionForm trackDraft={inventoryDialog}
                   action="supplier.create"
                   title="Add supplier"
                   onDone={reload}
@@ -1188,7 +1192,7 @@ export function BusinessCentre({
               )}
               <Table rows={data.suppliers} />
               {["owner", "manager"].includes(user.role) && (
-                <ActionForm
+                <ActionForm trackDraft={inventoryDialog}
                   action="supplier.update"
                   title="Manage supplier"
                   onDone={reload}

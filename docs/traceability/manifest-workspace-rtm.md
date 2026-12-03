@@ -14,3 +14,6 @@ Four bounded local requirements and four gates verified; zero excluded. Existing
 The workspace continues to display the latest100 server-returned manifests, ten per page. Payload choices come only from vehicles on active trips, deduplicated by vehicle ID; product choices require positive available stock. Earlier records, inactive-trip vehicles, hosted rollout and physical/assistive-device acceptance are not silently counted as complete. Existing API enforcement and production driver delivery-only restrictions remain unchanged. No new native build or hosted data mutation.
 
 Hosted continuation: application `e3ac270` is published to the existing client demo. Separate controls and honest empty-trip prerequisites observed; positive submissions remain covered by local synthetic tests. [LOAD release/evidence](../loading-performance/README.md). All four MANUI IDs and original broader holds retained.
+
+
+3 December compact inventory scope continuation: [INV03 matrix](inventory-compact-20261203-rtm.md) records focused stock/manifests/movements views and modal detail/actions. Historical IDs, denominators, evidence and existing release holds remain retained.

@@ -54,6 +54,7 @@ export function ActionForm({
   submit = "Save",
   confirm,
   contextual = false,
+  trackDraft = false,
   request = api,
 }: {
   action: string;
@@ -64,6 +65,7 @@ export function ActionForm({
   submit?: string;
   confirm?: string;
   contextual?: boolean;
+  trackDraft?: boolean;
   request?: typeof api;
 }) {
   const [busy, setBusy] = useState(false),
@@ -147,7 +149,7 @@ export function ActionForm({
     }
   }
   return (
-    <form className={`surface workflow-form product-form ${contextual ? "support-dialog-form" : ""}`} onSubmit={send} onChange={(e) => { const target = e.target as HTMLInputElement; setFieldValues(v => ({...v, [target.name]: target.type === "checkbox" ? target.checked : target.value})); if (contextual) setDirty(true); }} data-unsaved={contextual && dirty ? "true" : undefined}>
+    <form className={`surface workflow-form product-form ${contextual ? "support-dialog-form" : ""}`} onSubmit={send} onChange={(e) => { const target = e.target as HTMLInputElement; setFieldValues(v => ({...v, [target.name]: target.type === "checkbox" ? target.checked : target.value})); if (contextual || trackDraft) setDirty(true); }} data-unsaved={(contextual || trackDraft) && dirty ? "true" : undefined} data-submit-pending={busy ? "true" : undefined}>
       {!contextual && <h3>{title}</h3>}
       {fields.filter(f => showFormField(action, f, fieldValues)).map((f) =>
         action === "address.save" && f.name === "locationId" ? null : action ===

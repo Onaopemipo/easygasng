@@ -1,3 +1,4 @@
+import {reviewedInventoryCompactSourceHash} from '../scripts/lib/reviewed-inventory-compact-20261203-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -14,6 +15,6 @@ test('FORM03-AUDIT: every sealed baseline site has an explicit decision, no excl
  assert(d.decisions.every((r:any)=>['KEEP_ESSENTIAL','CONDITIONAL_ESSENTIAL','REMOVE_EXTRA'].includes(r.disposition)&&r.reason.length>30));
  for(const r of d.decisions)for(const f of r.implementationFiles)await fs.access(f);
  const m=JSON.parse(await fs.readFile('docs/forms-required-only-20261203/source-changes.json','utf8'));
- for(const [f,e]of Object.entries(m.sourceFiles) as [string,any][])assert.equal(await reviewedRequiredFormsSourceHash(f,e.before),e.after);
+ for(const [f,e]of Object.entries(m.sourceFiles) as [string,any][])assert.equal(await reviewedRequiredFormsSourceHash(f,e.before),await reviewedInventoryCompactSourceHash(f,e.after));
  await assert.rejects(reviewedRequiredFormsSourceHash('apps/web/components/fleet-workspace.tsx','unreviewed'),/unknown.*historical/);
 });

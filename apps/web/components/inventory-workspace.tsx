@@ -1,4 +1,6 @@
 "use client";
+import "../app/inventory-compact.css";
+import { InventoryActionMenu } from "./inventory-action-menu";
 import { VehicleManifestPanel } from "./vehicle-manifest-panel";
 import { OperationForm } from "./operations-completion";
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -17,19 +19,21 @@ import {
   SlidersHorizontal,
   TriangleAlert,
   ArrowDownToLine,
+  Search,
+  RefreshCw,
+  Info,
 } from "lucide-react";
 import { BusinessCentre } from "./business-centre";
-import { Loading, Notice, money, ProductArt } from "./ui";
+import { Loading, Modal, Notice, money, ProductArt } from "./ui";
 import { ActionLoadingIndicator } from "./easygas-loader";
-const tabs = [
-  "stock",
+const operationTabs = [
   "receipts",
   "adjustments",
   "returns",
   "transfers",
   "purchases",
-  "history",
 ];
+const tabs = ["stock", "manifests", "history"];
 const label = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 function amount(v: any, unit: string) {
   return new Intl.NumberFormat("en-NG", { maximumFractionDigits: 3 }).format(
@@ -74,13 +78,30 @@ export default function InventoryWorkspace({ user }: { user: any }) {
     router = useRouter(),
     query = search.toString(),
     current = search.get("tab") ?? "stock",
-    tab = tabs.includes(current) ? current : "stock";
-  const [data, setData] = useState<any>(null),
-    [moves, setMoves] = useState<any>(null),
+    tab = tabs.includes(current) ? current : "stock",
+    operation = operationTabs.includes(current) ? current : null;
+  const actorScope = JSON.stringify([
+    user.id,
+    user.role,
+    user.branchId ?? user.branch_id,
+    user.privilege_overrides,
+  ]);
+  const snapshotScope = actorScope + ":" + (search.get("branchId") ?? "");
+  const [dialog, setDialog] = useState<{
+    scope: string;
+    mode: string;
+    key?: string;
+  } | null>(null);
+  const openDialog = (mode: string, key?: string) =>
+    setDialog({ scope: snapshotScope, mode, key });
+  const activeDialog = dialog?.scope === snapshotScope ? dialog : null;
+  const [snapshot, setSnapshot] = useState<any>(null),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(true),
     [exporting, setExporting] = useState(false),
     [exportError, setExportError] = useState("");
+  const data = snapshot?.scope === snapshotScope ? snapshot.data : null,
+    moves = snapshot?.scope === snapshotScope ? snapshot.moves : null;
   const version = useRef(0),
     q = search.get("q") ?? "",
     category = search.get("category") ?? "all",
@@ -106,7 +127,8 @@ export default function InventoryWorkspace({ user }: { user: any }) {
     }
     return p;
   }, [query]);
-  function change(values: Record<string, string>) {
+  function change(values: Record<string, string>, keepDialog = false) {
+    if (!keepDialog) setDialog(null);
     const p = new URLSearchParams(query);
     if (!("page" in values)) p.delete("page");
     for (const [k, v] of Object.entries(values)) {
@@ -147,14 +169,12 @@ export default function InventoryWorkspace({ user }: { user: any }) {
             throw Object.assign(new Error(history.error), { status: m.status });
         }
         if (signal?.aborted || n !== version.current) return;
-        setData(r);
-        setMoves(history);
+        setSnapshot({ scope: snapshotScope, data: r, moves: history });
         setError("");
       } catch (e: any) {
         if (e.name !== "AbortError" && n === version.current) {
           if ([401, 403].includes(e.status)) {
-            setData(null);
-            setMoves(null);
+            setSnapshot(null);
             if (e.status === 401) router.replace("/login");
           }
           setError(e.message);
@@ -163,7 +183,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
         if (!signal?.aborted && n === version.current) setLoading(false);
       }
     },
-    [parameters, tab, router],
+    [parameters, tab, router, snapshotScope],
   );
   useEffect(() => {
     const c = new AbortController();
@@ -255,7 +275,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
       Box,
       "purple",
       data?.valuation.totalKobo == null
-        ? "Cost evidence incomplete · not zero value"
+        ? "Needs verified costs"
         : "Acquisition costs only",
     ],
   ];
@@ -268,7 +288,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
             maxLength={100}
             placeholder="Product, SKU or branch"
             value={q}
-            onChange={(e) => change({ q: e.target.value })}
+            onChange={(e) => change({ q: e.target.value }, true)}
           />
         </label>
         <label>
@@ -280,7 +300,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                 ? ""
                 : (user.branchId ?? user.branch_id ?? ""))
             }
-            onChange={(e) => change({ branchId: e.target.value })}
+            onChange={(e) => change({ branchId: e.target.value }, true)}
           >
             {user.role === "owner" && (
               <option value="">All authorised branches</option>
@@ -299,7 +319,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
               Stock state
               <select
                 value={status}
-                onChange={(e) => change({ status: e.target.value })}
+                onChange={(e) => change({ status: e.target.value }, true)}
               >
                 {[
                   ["all", "All stock states"],
@@ -320,7 +340,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
               Sort
               <select
                 value={sort}
-                onChange={(e) => change({ sort: e.target.value })}
+                onChange={(e) => change({ sort: e.target.value }, true)}
               >
                 <option value="name">Product name</option>
                 <option value="available">Available ascending</option>
@@ -337,7 +357,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
               <input
                 type="date"
                 value={search.get("from") ?? ""}
-                onChange={(e) => change({ from: e.target.value })}
+                onChange={(e) => change({ from: e.target.value }, true)}
               />
             </label>
             <label>
@@ -345,7 +365,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
               <input
                 type="date"
                 value={search.get("to") ?? ""}
-                onChange={(e) => change({ to: e.target.value })}
+                onChange={(e) => change({ to: e.target.value }, true)}
               />
             </label>
             <label>
@@ -353,7 +373,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
               <input
                 maxLength={80}
                 value={search.get("kind") ?? ""}
-                onChange={(e) => change({ kind: e.target.value })}
+                onChange={(e) => change({ kind: e.target.value }, true)}
               />
             </label>
           </>
@@ -408,436 +428,733 @@ export default function InventoryWorkspace({ user }: { user: any }) {
       <Loading page label="Loading inventory records" />
     );
   }
+  const canManifest = ["owner", "finance", "manager"].includes(user.role);
+  const viewTabs = tabs
+    .filter((t) => t !== "manifests" || canManifest)
+    .filter((t) => t !== "history" || data.permissions.history);
+  const selected =
+    activeDialog?.mode === "stock"
+      ? data.rows.find(
+          (r: any) => r.branch_id + ":" + r.sku === activeDialog.key,
+        )
+      : activeDialog?.mode === "movement"
+        ? moves?.rows.find((r: any) => r.id + ":" + r.unit === activeDialog.key)
+        : null;
+  const workflow = (name: string) =>
+    change({ tab: name, page: search.get("page") ?? "" });
+  const stockState = (r: any) =>
+    Number(r.available) === 0
+      ? "Out of stock"
+      : r.threshold === null
+        ? "Threshold unset"
+        : Number(r.available) <= Number(r.threshold)
+          ? "Low stock"
+          : "Healthy";
+  const quantity = (r: any, k: string) =>
+    r[k] == null
+      ? "Unconfigured"
+      : amount(r[k], r.unit) + (r.unit === "grams" ? " kg" : " units");
+  const metricMode = ["scope", "gas", "alerts", "alerts", "value"];
+  const disabledWrite = loading || !!error || !write;
   return (
-    <div className="inventory-workspace">
-      {["owner", "finance", "manager"].includes(user.role) && (
-        <VehicleManifestPanel user={user} Form={OperationForm} />
-      )}
-      <section className="iw-heading">
-        <div className="iw-title-icon">
-          <Box size={30} />
-        </div>
+    <div className="inventory-workspace inventory-compact">
+      <header className="inv-heading">
         <div>
           <h1>Inventory</h1>
-          <p>
-            Monitor stock levels, acquisition values and movements. Gas in kg;
-            physical goods in units.
-          </p>
-        </div>
-        <div className="iw-top-actions">
-          {data?.permissions.history && (
-            <button
-              className="button secondary"
-              onClick={() => change({ tab: "history" })}
-            >
-              <ArrowRightLeft size={18} />
-              Stock Movement
-            </button>
-          )}
-          {data?.permissions.export && (
-            <button
-              className="button secondary"
-              disabled={exporting}
-              onClick={download}
-            >
-              <Download size={18} />
-              {exporting ? "Exporting…" : "Export Stock CSV"}
-            </button>
-          )}
-          {write && (
-            <button
-              className="button"
-              onClick={() => change({ tab: "receipts" })}
-            >
-              <Plus size={18} />
-              Add Stock
-            </button>
-          )}
-        </div>
-      </section>
-      <div className="iw-freshness" role="status">
-        {loading ? (
-          <ActionLoadingIndicator label="Refreshing inventory records" />
-        ) : error ? (
-          "Stale / unavailable — " + error
-        ) : (
-          `As of ${new Date(data.generatedAt).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })} · Africa/Lagos · ${data.scope}`
-        )}
-        <button
-          className="button secondary"
-          disabled={loading}
-          onClick={() => load()}
-        >
-          Refresh
-        </button>
-      </div>
-      {exportError && <p role="alert">{exportError}</p>}
-      <section className="iw-kpis" aria-label="Inventory metrics">
-        {cards.map(([name, value, Icon, color, note]: any) => (
-          <div key={name} className={"ac-kpi " + color}>
-            <span className="ac-kpi-icon">
-              <Icon size={28} />
-            </span>
-            <div>
-              <span>{name}</span>
-              <strong>{value}</strong>
-              <small>{note}</small>
-            </div>
-          </div>
-        ))}
-      </section>
-      <p className="iw-scope-note">
-        Cards cover the selected branch scope, before table filters. Physical
-        on-hand includes held goods; available stock excludes holds already
-        removed by the ledger. Cylinder quantities do not certify serial
-        eligibility.
-      </p>
-      <div
-        className="iw-tabs"
-        role="tablist"
-        aria-label="Inventory workflows"
-        onKeyDown={(e) => {
-          if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
-            e.preventDefault();
-            let i = tabs.indexOf(tab);
-            i =
-              e.key === "Home"
-                ? 0
-                : e.key === "End"
-                  ? 6
-                  : (i + (e.key === "ArrowRight" ? 1 : 6)) % 7;
-            change({ tab: tabs[i] });
-            (e.currentTarget.children[i] as HTMLElement)?.focus();
-          }
-        }}
-      >
-        {tabs.map((t) => (
-          <button
-            role="tab"
-            aria-selected={tab === t}
-            aria-controls={"inventory-" + t}
-            key={t}
-            className={tab === t ? "active" : ""}
-            onClick={() => change({ tab: t })}
-          >
-            {label(t)}
-          </button>
-        ))}
-      </div>
-      {["stock", "history"].includes(tab) ? (
-        <div className="iw-layout">
-          <div className="iw-primary">
-            <section
-              className="iw-panel"
-              role="tabpanel"
-              id={"inventory-" + tab}
-              aria-label={label(tab)}
-            >
-              {tab === "stock" && (
-                <div className="iw-categories" aria-label="Stock categories">
-                  {[
-                    ["all", "All stock records"],
-                    ["gas", "Gas"],
-                    ["cylinders", "Cylinders"],
-                    ["accessories", "Accessories"],
-                    ["other", "Other physical / kits"],
-                  ].map(([v, t]) => (
-                    <button
-                      key={v}
-                      aria-pressed={category === v}
-                      className={category === v ? "active" : ""}
-                      onClick={() => change({ category: v })}
-                    >
-                      {t}
-                      {data
-                        ? " (" +
-                          (v === "all"
-                            ? data.categories.reduce(
-                                (n: number, c: any) => n + c.count,
-                                0,
-                              )
-                            : counts(v)) +
-                          ")"
-                        : ""}
-                    </button>
-                  ))}
-                </div>
-              )}
-              {toolbar()}
-              {tab === "stock" ? (
-                <>
-                  <div className="table-scroll iw-stock">
-                    <table>
-                      <caption className="sr-only">
-                        Authoritative branch stock; kg and units are separate.
-                      </caption>
-                      <thead>
-                        <tr>
-                          {[
-                            "Product / Item",
-                            "SKU",
-                            "Category",
-                            "Branch / Location",
-                            "On hand",
-                            "Reserved",
-                            "Available",
-                            "Held",
-                            "Reorder level",
-                            "Status",
-                            "Actions",
-                          ].map((h) => (
-                            <th key={h} scope="col">
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {data?.rows.map((r: any) => {
-                          const state =
-                            Number(r.available) === 0
-                              ? "Out of stock"
-                              : r.threshold === null
-                                ? "Threshold unset"
-                                : Number(r.available) <= Number(r.threshold)
-                                  ? "Low stock"
-                                  : "Healthy";
-                          return (
-                            <tr key={r.branch_id + ":" + r.sku}>
-                              <td>
-                                <div className="iw-product">
-                                  <ProductArt product={r} />
-                                  <strong>{r.name}</strong>
-                                </div>
-                              </td>
-                              <td>{r.sku}</td>
-                              <td>{r.category}</td>
-                              <td>{r.branch}</td>
-                              {[
-                                "on_hand",
-                                "reserved",
-                                "available",
-                                "held",
-                                "threshold",
-                              ].map((k) => (
-                                <td key={k}>
-                                  {r[k] === null
-                                    ? "Unconfigured"
-                                    : amount(r[k], r.unit) +
-                                      " " +
-                                      (r.unit === "grams" ? "kg" : "units")}
-                                </td>
-                              ))}
-                              <td>
-                                <span
-                                  className={
-                                    "iw-state " +
-                                    (state === "Healthy"
-                                      ? "healthy"
-                                      : state === "Out of stock"
-                                        ? "out"
-                                        : "warning")
-                                  }
-                                >
-                                  {state}
-                                </span>
-                              </td>
-                              <td>
-                                <details>
-                                  <summary aria-label={"Actions for " + r.name}>
-                                    •••
-                                  </summary>
-                                  <div className="iw-row-menu">
-                                    {r.asset === "cylinder" &&
-                                      data.permissions.cylinders && (
-                                        <Link href="/admin/cylinders">
-                                          Serials and custody
-                                        </Link>
-                                      )}
-                                    {r.asset !== "gas" &&
-                                      data.permissions.products && (
-                                        <Link href="/admin/products">
-                                          Product catalogue
-                                        </Link>
-                                      )}
-                                    {data.permissions.history && (
-                                      <button
-                                        onClick={() =>
-                                          change({
-                                            tab: "history",
-                                            q: r.sku,
-                                            branchId: r.branch_id,
-                                          })
-                                        }
-                                      >
-                                        Movement history
-                                      </button>
-                                    )}
-                                    {write &&
-                                      [
-                                        "receipts",
-                                        "adjustments",
-                                        "returns",
-                                        "transfers",
-                                      ].map((t) => (
-                                        <button
-                                          key={t}
-                                          onClick={() => change({ tab: t })}
-                                        >
-                                          {label(t)}
-                                        </button>
-                                      ))}
-                                  </div>
-                                </details>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                  {data && !data.rows.length && (
-                    <p>
-                      No stock records match these filters. Nothing has been
-                      added from the mockup.
-                    </p>
-                  )}
-                  {pager(data?.total ?? 0)}
-                </>
-              ) : (
-                <>
-                  {!data?.permissions.history ? (
-                    <p>Movement history is not permitted for this role.</p>
-                  ) : (
-                    <>
-                      <div className="table-scroll">
-                        <table>
-                          <thead>
-                            <tr>
-                              {[
-                                "Time (Lagos)",
-                                "Item / SKU",
-                                "Branch",
-                                "Movement",
-                                "Quantity",
-                                "Reference",
-                                "Actor",
-                                "Reason",
-                              ].map((h) => (
-                                <th key={h}>{h}</th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {moves?.rows.map((r: any) => (
-                              <tr key={r.id + ":" + r.unit}>
-                                <td>
-                                  {new Date(r.created_at).toLocaleString(
-                                    "en-NG",
-                                    { timeZone: "Africa/Lagos" },
-                                  )}
-                                </td>
-                                <td>
-                                  {r.name}
-                                  <br />
-                                  {r.sku}
-                                </td>
-                                <td>{r.branch_id}</td>
-                                <td>{r.kind}</td>
-                                <td>
-                                  {amount(r.quantity, "units")} {r.unit}
-                                </td>
-                                <td>{r.reference}</td>
-                                <td>{r.actor ?? "Unavailable"}</td>
-                                <td>{r.reason}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                      {moves && !moves.rows.length && (
-                        <p>No committed movements match these filters.</p>
-                      )}
-                      {pager(moves?.total ?? 0)}
-                    </>
-                  )}
-                </>
-              )}
-            </section>
-            {tab === "stock" && (
-              <div className="iw-bottom">
-                <section className="iw-panel">
-                  <h2>
-                    <Flame size={23} />
-                    Bulk Gas Balances
-                  </h2>
-                  <div className="table-scroll">
-                    <table>
-                      <thead>
-                        <tr>
-                          {[
-                            "Branch",
-                            "On hand (kg)",
-                            "Reserved (kg)",
-                            "Held (kg)",
-                            "Available (kg)",
-                            "Threshold (kg)",
-                          ].map((h) => (
-                            <th key={h}>{h}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {data?.gas.map((r: any) => (
-                          <tr key={r.branch_id}>
-                            <td>{r.branch}</td>
-                            {[
-                              "on_hand",
-                              "reserved",
-                              "held",
-                              "available",
-                              "threshold",
-                            ].map((k) => (
-                              <td key={k}>
-                                {r[k] === null
-                                  ? "Unconfigured"
-                                  : amount(r[k], "grams")}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </section>
-                <section className="iw-panel">
-                  <h2>Inventory Value by Category</h2>
-                  {data?.valuation.totalKobo == null ? (
-                    <>
-                      <strong>Unavailable</strong>
-                      <p>
-                        {data?.valuation.reason ??
-                          "Acquisition-cost verification required."}
-                      </p>
-                      <Link href="/admin/reports">
-                        Review valuation and reconciliation →
-                      </Link>
-                    </>
-                  ) : (
-                    <>
-                      <strong>{money(data.valuation.totalKobo)}</strong>
-                      <p>{data.valuation.reason}</p>
-                      <ValueChart valuation={data.valuation} />
-                    </>
-                  )}
-                </section>
-              </div>
+          <div className="inv-freshness" role="status">
+            {loading ? (
+              <ActionLoadingIndicator label="Refreshing inventory records" />
+            ) : error ? (
+              "Showing saved results · " + error
+            ) : (
+              <>
+                {tab === "manifests" ? (
+                  "Vehicle stock · Your authorised trips"
+                ) : (
+                  <>
+                    Updated{" "}
+                    {new Date(data.generatedAt).toLocaleTimeString("en-NG", {
+                      timeZone: "Africa/Lagos",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}{" "}
+                    Lagos · {data.scope}
+                  </>
+                )}
+              </>
             )}
           </div>
-          <aside className="iw-rail">
-            <section className="iw-panel">
-              <h2>Inventory Alerts</h2>
+        </div>
+        {tab !== "manifests" && (
+          <div className="inv-heading-actions">
+            <button
+              type="button"
+              className="button secondary inv-icon-button"
+              aria-label="Inventory information"
+              onClick={() => openDialog("scope")}
+            >
+              <Info size={18} />
+            </button>
+            <button
+              type="button"
+              className="button secondary inv-icon-button"
+              disabled={loading}
+              aria-label="Refresh inventory records"
+              onClick={() => load()}
+            >
+              <RefreshCw size={17} />
+            </button>
+            {write && (
               <button
+                type="button"
+                className="button"
+                disabled={disabledWrite}
+                onClick={() => workflow("receipts")}
+              >
+                <Plus size={17} /> Add stock
+              </button>
+            )}
+            <InventoryActionMenu
+              label="Inventory actions"
+              items={[
+                ...(write
+                  ? operationTabs
+                      .filter((t) => t !== "receipts")
+                      .map((t) => ({
+                        label: (
+                          {
+                            adjustments: "Adjust / stocktake",
+                            returns: "Review returns",
+                            transfers: "Transfer stock",
+                            purchases: "Supplier purchases",
+                          } as Record<string, string>
+                        )[t],
+                        disabled: disabledWrite,
+                        onSelect: () => workflow(t),
+                      }))
+                  : []),
+                ...(data.permissions.export
+                  ? [
+                      {
+                        label: exporting ? "Exporting…" : "Export stock CSV",
+                        disabled: exporting || loading || !!error,
+                        onSelect: download,
+                      },
+                    ]
+                  : []),
+                {
+                  label: "Bulk gas balances",
+                  onSelect: () => openDialog("gas"),
+                },
+                {
+                  label: "Stock valuation",
+                  onSelect: () => openDialog("value"),
+                },
+                {
+                  label: "Inventory alerts",
+                  onSelect: () => openDialog("alerts"),
+                },
+              ]}
+            />
+          </div>
+        )}
+      </header>
+      {error && <Notice type="error" message={error} />}
+      {exportError && <Notice type="error" message={exportError} />}
+      <nav className="inv-view-tabs" aria-label="Inventory views">
+        {viewTabs.map((t) => (
+          <button
+            type="button"
+            key={t}
+            aria-pressed={tab === t}
+            onClick={() => change({ tab: t })}
+          >
+            {t === "stock"
+              ? "Stock"
+              : t === "manifests"
+                ? "Vehicle manifests"
+                : "Movements"}
+          </button>
+        ))}
+      </nav>
+      {tab === "manifests" ? (
+        canManifest ? (
+          <VehicleManifestPanel user={user} Form={OperationForm} compact />
+        ) : (
+          <Notice
+            type="error"
+            message="Vehicle manifests are not permitted for this role."
+          />
+        )
+      ) : (
+        <>
+          {tab === "stock" && (
+            <section className="inv-metrics" aria-label="Inventory metrics">
+              {cards.map(([name, value, Icon, _color, note]: any, i) => (
+                <button
+                  type="button"
+                  key={name}
+                  onClick={() => openDialog(metricMode[i])}
+                >
+                  <span className="inv-metric-label">
+                    <Icon size={15} />
+                    {name}
+                  </span>
+                  <strong>{value}</strong>
+                  <small>{note}</small>
+                </button>
+              ))}
+            </section>
+          )}
+          <section
+            className="inv-records"
+            aria-label={tab === "stock" ? "Stock records" : "Stock movements"}
+            aria-busy={loading}
+          >
+            {tab === "stock" && (
+              <div className="inv-categories" aria-label="Stock categories">
+                {[
+                  ["all", "All stock"],
+                  ["gas", "Gas"],
+                  ["cylinders", "Cylinders"],
+                  ["accessories", "Accessories"],
+                  ["other", "Other / kits"],
+                ].map(([v, t]) => (
+                  <button
+                    type="button"
+                    key={v}
+                    aria-pressed={category === v}
+                    onClick={() => change({ category: v })}
+                  >
+                    {t}
+                    <span>
+                      {v === "all"
+                        ? data.categories.reduce(
+                            (n: number, c: any) => n + c.count,
+                            0,
+                          )
+                        : counts(v)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="inv-toolbar">
+              <label className="inv-search">
+                <span className="sr-only">Search inventory</span>
+                <Search size={17} aria-hidden="true" />
+                <input
+                  aria-label="Search inventory"
+                  maxLength={100}
+                  placeholder="Search product, SKU or branch"
+                  value={q}
+                  onChange={(e) => change({ q: e.target.value })}
+                />
+              </label>
+              <label>
+                <span className="sr-only">Branch</span>
+                <select
+                  aria-label="Inventory branch"
+                  value={
+                    branchId ||
+                    (user.role === "owner"
+                      ? ""
+                      : (user.branchId ?? user.branch_id ?? ""))
+                  }
+                  onChange={(e) => change({ branchId: e.target.value })}
+                >
+                  {user.role === "owner" && (
+                    <option value="">All authorised branches</option>
+                  )}
+                  {data.branches.map((b: any) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                      {b.active ? "" : " (inactive)"}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {tab === "stock" && (
+                <label>
+                  <span className="sr-only">Stock state</span>
+                  <select
+                    value={status}
+                    onChange={(e) => change({ status: e.target.value })}
+                  >
+                    {[
+                      ["all", "All stock states"],
+                      ["healthy", "Healthy"],
+                      ["shortage", "At/below threshold"],
+                      ["low", "Low stock"],
+                      ["out", "Out of stock"],
+                      ["held", "Held / damaged"],
+                      ["reserved", "Reserved"],
+                    ].map(([v, t]) => (
+                      <option key={v} value={v}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <button
+                type="button"
+                className="button secondary"
+                onClick={() => openDialog("filters")}
+              >
+                <SlidersHorizontal size={16} /> Filters
+              </button>
+            </div>
+            {(q ||
+              category !== "all" ||
+              status !== "all" ||
+              sort !== "name" ||
+              search.get("from") ||
+              search.get("to") ||
+              search.get("kind")) && (
+              <div className="inv-active-filters">
+                <span>Filtered results</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    change({
+                      q: "",
+                      category: "",
+                      status: "",
+                      sort: "",
+                      from: "",
+                      to: "",
+                      kind: "",
+                    })
+                  }
+                >
+                  Clear filters
+                </button>
+              </div>
+            )}
+            {tab === "stock" ? (
+              <>
+                <div
+                  className="inv-table-scroll"
+                  role="region"
+                  aria-label="Stock table, scroll for more records"
+                  tabIndex={0}
+                >
+                  <table>
+                    <caption className="sr-only">
+                      Authoritative branch stock. Gas in kg; physical goods in
+                      units.
+                    </caption>
+                    <thead>
+                      <tr>
+                        {[
+                          "Product / item",
+                          "Branch",
+                          "On hand",
+                          "Reserved",
+                          "Available",
+                          "Status",
+                          "Actions",
+                        ].map((h) => (
+                          <th key={h} scope="col">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.rows.map((r: any) => {
+                        const state = stockState(r);
+                        return (
+                          <tr key={r.branch_id + ":" + r.sku}>
+                            <td>
+                              <div className="iw-product">
+                                <ProductArt product={r} />
+                                <div>
+                                  <button
+                                    type="button"
+                                    className="inv-record-link"
+                                    onClick={() =>
+                                      openDialog(
+                                        "stock",
+                                        r.branch_id + ":" + r.sku,
+                                      )
+                                    }
+                                  >
+                                    {r.name}
+                                  </button>
+                                  <small>{r.sku}</small>
+                                </div>
+                              </div>
+                            </td>
+                            <td>
+                              <span className="inv-branch" title={r.branch}>
+                                {r.branch}
+                              </span>
+                            </td>
+                            {["on_hand", "reserved", "available"].map((k) => (
+                              <td
+                                className={
+                                  k === "available" ? "inv-available" : ""
+                                }
+                                key={k}
+                              >
+                                {quantity(r, k)}
+                              </td>
+                            ))}
+                            <td>
+                              <span
+                                className={
+                                  "iw-state " +
+                                  (state === "Healthy"
+                                    ? "healthy"
+                                    : state === "Out of stock"
+                                      ? "out"
+                                      : "warning")
+                                }
+                              >
+                                {state}
+                              </span>
+                            </td>
+                            <td>
+                              <InventoryActionMenu
+                                label={
+                                  "Stock actions for " +
+                                  r.name +
+                                  " · " +
+                                  r.branch
+                                }
+                                items={[
+                                  {
+                                    label: "View stock details",
+                                    onSelect: () =>
+                                      openDialog(
+                                        "stock",
+                                        r.branch_id + ":" + r.sku,
+                                      ),
+                                  },
+                                  ...(data.permissions.history
+                                    ? [
+                                        {
+                                          label: "Movement history",
+                                          onSelect: () =>
+                                            change({
+                                              tab: "history",
+                                              q: r.sku,
+                                              branchId: r.branch_id,
+                                            }),
+                                        },
+                                      ]
+                                    : []),
+                                  ...(r.asset === "cylinder" &&
+                                  data.permissions.cylinders
+                                    ? [
+                                        {
+                                          label: "Serials and custody",
+                                          onSelect: () =>
+                                            router.push("/admin/cylinders"),
+                                        },
+                                      ]
+                                    : []),
+                                  ...(r.asset !== "gas" &&
+                                  data.permissions.products
+                                    ? [
+                                        {
+                                          label: "Product catalogue",
+                                          onSelect: () =>
+                                            router.push("/admin/products"),
+                                        },
+                                      ]
+                                    : []),
+                                ]}
+                              />
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                {!data.rows.length && (
+                  <div className="inv-empty">
+                    <Box size={27} />
+                    <h2>No matching stock</h2>
+                    <p>Try another search or adjust your filters.</p>
+                  </div>
+                )}
+                {pager(data.total)}
+              </>
+            ) : !data.permissions.history ? (
+              <Notice message="Movement history is not permitted for this role." />
+            ) : (
+              <>
+                <div
+                  className="inv-table-scroll"
+                  role="region"
+                  aria-label="Movement table, scroll for more records"
+                  tabIndex={0}
+                >
+                  <table>
+                    <thead>
+                      <tr>
+                        {[
+                          "Time (Lagos)",
+                          "Item / SKU",
+                          "Branch",
+                          "Movement",
+                          "Quantity",
+                          "Details",
+                        ].map((h) => (
+                          <th key={h} scope="col">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {moves?.rows.map((r: any) => (
+                        <tr key={r.id + ":" + r.unit}>
+                          <td>
+                            {new Date(r.created_at).toLocaleString("en-NG", {
+                              timeZone: "Africa/Lagos",
+                            })}
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              className="inv-record-link"
+                              onClick={() =>
+                                openDialog("movement", r.id + ":" + r.unit)
+                              }
+                            >
+                              {r.name}
+                            </button>
+                            <small>{r.sku}</small>
+                          </td>
+                          <td>
+                            <span className="inv-branch" title={r.branch_id}>
+                              {r.branch_id}
+                            </span>
+                          </td>
+                          <td>{r.kind}</td>
+                          <td>
+                            {amount(r.quantity, r.unit)}{" "}
+                            {r.unit === "grams" ? "kg" : r.unit}
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              className="inv-record-link"
+                              aria-label={"View movement " + r.reference}
+                              onClick={() =>
+                                openDialog("movement", r.id + ":" + r.unit)
+                              }
+                            >
+                              View details
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {moves && !moves.rows.length && (
+                  <div className="inv-empty">
+                    <History size={27} />
+                    <h2>No matching movements</h2>
+                    <p>No committed movements match these filters.</p>
+                  </div>
+                )}
+                {pager(moves?.total ?? 0)}
+              </>
+            )}
+          </section>
+        </>
+      )}
+      {activeDialog && (
+        <Modal
+          title={
+            activeDialog.mode === "stock"
+              ? "Stock details"
+              : activeDialog.mode === "movement"
+                ? "Movement details"
+                : activeDialog.mode === "gas"
+                  ? "Bulk gas balances"
+                  : activeDialog.mode === "value"
+                    ? "Stock valuation"
+                    : activeDialog.mode === "alerts"
+                      ? "Inventory alerts"
+                      : activeDialog.mode === "filters"
+                        ? "Inventory filters"
+                        : "About inventory"
+          }
+          className="inv-detail-dialog"
+          onClose={() => setDialog(null)}
+        >
+          {["stock", "movement"].includes(activeDialog.mode) ? (
+            selected ? (
+              <>
+                <header className="inv-detail-heading">
+                  <h3>{selected.name}</h3>
+                  <p>
+                    {selected.sku} · {selected.branch ?? selected.branch_id}
+                  </p>
+                </header>
+                {activeDialog.mode === "stock" ? (
+                  <>
+                    <dl className="inv-detail-grid">
+                      {[
+                        "on_hand",
+                        "reserved",
+                        "available",
+                        "held",
+                        "threshold",
+                      ].map((k) => (
+                        <div key={k}>
+                          <dt>
+                            {{
+                              on_hand: "On hand",
+                              reserved: "Reserved",
+                              available: "Available",
+                              held: "Held / damaged",
+                              threshold: "Reorder level",
+                            }[k as "on_hand"] ?? k}
+                          </dt>
+                          <dd>{quantity(selected, k)}</dd>
+                        </div>
+                      ))}
+                      <div>
+                        <dt>Category</dt>
+                        <dd>{selected.category}</dd>
+                      </div>
+                      <div>
+                        <dt>Status</dt>
+                        <dd>{stockState(selected)}</dd>
+                      </div>
+                    </dl>
+                    <p className="inv-note">
+                      On hand includes held goods. Available stock already
+                      excludes quarantined stock. Cylinder quantities do not
+                      certify serial eligibility.
+                    </p>
+                    {data.permissions.history && (
+                      <button
+                        className="button secondary"
+                        onClick={() =>
+                          change({
+                            tab: "history",
+                            q: selected.sku,
+                            branchId: selected.branch_id,
+                          })
+                        }
+                      >
+                        <History size={16} /> View movement history
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <dl className="inv-detail-grid">
+                    {[
+                      "created_at",
+                      "kind",
+                      "quantity",
+                      "unit",
+                      "reference",
+                      "actor",
+                      "reason",
+                    ].map((k) => (
+                      <div key={k}>
+                        <dt>
+                          {k === "created_at" ? "Time (Lagos)" : label(k)}
+                        </dt>
+                        <dd>
+                          {k === "created_at"
+                            ? new Date(selected[k]).toLocaleString("en-NG", {
+                                timeZone: "Africa/Lagos",
+                              })
+                            : (selected[k] ?? "Unavailable")}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </>
+            ) : (
+              <p>
+                This record is no longer in the current results. Close and
+                refresh before continuing.
+              </p>
+            )
+          ) : activeDialog.mode === "filters" ? (
+            <div className="inv-filter-dialog">{toolbar()}</div>
+          ) : activeDialog.mode === "gas" ? (
+            <>
+              <p>Current selected branch scope · kilograms.</p>
+              <div className="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      {[
+                        "Branch",
+                        "On hand (kg)",
+                        "Reserved (kg)",
+                        "Held (kg)",
+                        "Available (kg)",
+                        "Threshold (kg)",
+                      ].map((h) => (
+                        <th key={h}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.gas.map((r: any) => (
+                      <tr key={r.branch_id}>
+                        <td>{r.branch}</td>
+                        {[
+                          "on_hand",
+                          "reserved",
+                          "held",
+                          "available",
+                          "threshold",
+                        ].map((k) => (
+                          <td key={k}>
+                            {r[k] == null
+                              ? "Unconfigured"
+                              : amount(r[k], "grams")}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          ) : activeDialog.mode === "value" ? (
+            <>
+              <strong className="inv-value-total">
+                {data.valuation.totalKobo == null
+                  ? "Unavailable"
+                  : money(data.valuation.totalKobo)}
+              </strong>
+              <p>
+                {data.valuation.reason ??
+                  "Acquisition-cost verification required."}
+              </p>
+              {data.valuation.totalKobo != null && (
+                <ValueChart valuation={data.valuation} />
+              )}
+              <Link href="/admin/reports">
+                Review valuation and reconciliation →
+              </Link>
+            </>
+          ) : activeDialog.mode === "alerts" ? (
+            <div className="inv-alerts">
+              <p>
+                Alerts follow the selected branch scope. Sidebar counters may
+                include a wider authorised scope.
+              </p>
+              <button
+                className="button secondary"
                 onClick={() =>
                   change({
                     tab: "stock",
@@ -847,10 +1164,10 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                   })
                 }
               >
-                <TriangleAlert size={20} />
-                {s?.alerts ?? "—"} stock records at/below threshold →
+                {s.alerts} stock records at/below threshold →
               </button>
               <button
+                className="button secondary"
                 onClick={() =>
                   change({
                     tab: "stock",
@@ -860,94 +1177,84 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                   })
                 }
               >
-                <ShieldAlert size={20} />
-                {s?.out ?? "—"} records out of stock →
+                {s.out} records out of stock →
               </button>
-              {data?.permissions.approvals && (
+              <button
+                className="button secondary"
+                onClick={() =>
+                  change({
+                    tab: "stock",
+                    status: "held",
+                    category: "all",
+                    q: "",
+                  })
+                }
+              >
+                {amount(s.held, "units")} held physical units ·{" "}
+                {amount(s.gas_held, "grams")} kg gas held →
+              </button>
+              {data.permissions.approvals && (
                 <Link href="/admin/approvals">
                   {data.pending} pending inventory approvals →
                 </Link>
               )}
-              <small>
-                Sidebar alerts use your full navigation scope; these alerts
-                follow the selected branch. Pending approvals are separate.
-              </small>
-            </section>
-            <section className="iw-panel">
-              <h2>Quick Actions</h2>
-              <div className="iw-quick">
-                {write &&
-                  [
-                    ["receipts", "Add Stock", PackagePlus],
-                    ["adjustments", "Adjust / Stocktake", SlidersHorizontal],
-                    ["transfers", "Transfer Stock", ArrowRightLeft],
-                    ["returns", "Review Returns", ArrowDownToLine],
-                  ].map(([t, n, Icon]: any) => (
-                    <button key={t} onClick={() => change({ tab: t })}>
-                      <Icon size={25} />
-                      {n}
-                    </button>
-                  ))}
-                {data?.permissions.services && (
-                  <Link href="/admin/bookings">
-                    Record service usage in the authorised job →
-                  </Link>
-                )}
-              </div>
-            </section>
-            {data?.permissions.history && (
-              <section className="iw-panel">
-                <h2>Recent Stock Movements</h2>
-                <button
-                  onClick={() =>
-                    change({
-                      tab: "history",
-                      q: "",
-                      status: "all",
-                      category: "all",
-                    })
-                  }
-                >
-                  View all movements →
-                </button>
-                {data?.recent.length ? (
-                  data.recent.map((r: any) => (
-                    <div className="iw-recent" key={r.id + ":" + r.unit}>
-                      <History size={19} />
-                      <div>
-                        <strong>{r.kind}</strong>
-                        <span>
-                          {amount(r.quantity, "units")} {r.unit} · {r.reference}
-                        </span>
-                        <small>
-                          {new Date(r.created_at).toLocaleString("en-NG", {
-                            timeZone: "Africa/Lagos",
-                          })}
-                        </small>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <p>No committed stock movements.</p>
-                )}
-              </section>
-            )}
-          </aside>
-        </div>
-      ) : (
-        <div
-          className="inventory-legacy"
-          role="tabpanel"
-          id={"inventory-" + tab}
-          aria-label={label(tab)}
+            </div>
+          ) : (
+            <div className="inv-about">
+              <p>
+                Stock summaries cover the selected branch, before table filters.
+                Physical goods use units; bulk LPG uses kilograms.
+              </p>
+              <p>
+                Vehicle stock remains part of branch stock and is shown
+                separately under Vehicle manifests. Custody, independent receipt
+                and serial checks remain required.
+              </p>
+              <p>
+                Acquisition value is unavailable when cost evidence or approved
+                policy is incomplete. Unavailable does not mean zero.
+              </p>
+              {data.permissions.services && (
+                <Link href="/admin/bookings">
+                  Record service material usage in the original job →
+                </Link>
+              )}
+            </div>
+          )}
+        </Modal>
+      )}
+      {operation && (
+        <Modal
+          title={
+            (
+              {
+                receipts: "Add stock",
+                adjustments: "Adjustments & stocktake",
+                returns: "Stock returns",
+                transfers: "Transfer stock",
+                purchases: "Supplier purchases",
+              } as Record<string, string>
+            )[operation]
+          }
+          className="inv-operation-dialog"
+          onClose={() => workflow("stock")}
         >
-          <BusinessCentre
-            key={tab}
-            mode="inventory"
-            user={user}
-            inventoryTab={tab}
-          />
-        </div>
+          {write ? (
+            <BusinessCentre
+              key={actorScope + ":" + operation + ":" + branchId}
+              mode="inventory"
+              user={user}
+              inventoryTab={operation}
+              inventoryBranch={branchId || undefined}
+              inventoryDialog
+            />
+          ) : (
+            <Notice
+              type="error"
+              message="Stock changes are not permitted for this role."
+            />
+          )}
+        </Modal>
       )}
     </div>
   );
