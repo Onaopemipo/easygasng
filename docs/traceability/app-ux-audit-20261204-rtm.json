@@ -8,8 +8,8 @@
       "id": "AUD04-01",
       "requirement": "Audit the complete existing web route/component inventory and similar lookup, form and table patterns",
       "priority": "P1",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified.",
       "implementationFiles": [
         "docs/app-ux-audit-20261204/README.md",
         "docs/app-ux-audit-20261204/current-surface-inventory.json",
@@ -19,7 +19,7 @@
         "scripts/audit-lagos-displays-20261204.mjs",
         "scripts/lib/reviewed-app-ux-audit-20261204-source.mjs"
       ],
-      "dataSource": "Existing canonical server actions and role/branch-scoped records",
+      "dataSource": "Actual web route entries/navigation and canonical lib/service.ts dispatch actions; admin-routes.json/public-routes.json;210 TSX source files and80 form sites.",
       "securityControl": "Existing role/branch, sensitive verification, financial immutability and provider/physical gates retained",
       "testFiles": [
         "tests/app-ux-audit-20261204.test.ts",
@@ -27,25 +27,50 @@
         "tests/account-centre-source.test.ts",
         "tests/customer-orders.test.ts",
         "tests/audit-remediation.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/native-offline-source.test.ts",
+        "tests/reviewed-current-source.test.ts",
+        "tests/wallet-topups-ui.test.ts"
       ],
       "evidence": [
         "docs/app-ux-audit-20261204/evidence/admin-browser-final.json",
         "docs/app-ux-audit-20261204/evidence/anonymous-browser.json",
+        "docs/app-ux-audit-20261204/evidence/approval-paged-read.json",
         "docs/app-ux-audit-20261204/evidence/auth-continuation.txt",
         "docs/app-ux-audit-20261204/evidence/browser-summary.json",
         "docs/app-ux-audit-20261204/evidence/build.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-status.json",
+        "docs/app-ux-audit-20261204/evidence/closing-traceability.txt",
+        "docs/app-ux-audit-20261204/evidence/corrected-final.txt",
+        "docs/app-ux-audit-20261204/evidence/current-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/customer-browser.json",
+        "docs/app-ux-audit-20261204/evidence/deployment-source.json",
         "docs/app-ux-audit-20261204/evidence/extra-browser.json",
         "docs/app-ux-audit-20261204/evidence/focused.txt",
+        "docs/app-ux-audit-20261204/evidence/full-regression-final.txt",
+        "docs/app-ux-audit-20261204/evidence/hosted-api.json",
+        "docs/app-ux-audit-20261204/evidence/hosted-browser.json",
+        "docs/app-ux-audit-20261204/evidence/inventory-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/modal-browser.json",
+        "docs/app-ux-audit-20261204/evidence/offline-source-correction.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-regression.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-remaining.txt",
+        "docs/app-ux-audit-20261204/evidence/preservation.json",
+        "docs/app-ux-audit-20261204/evidence/publication.json",
+        "docs/app-ux-audit-20261204/evidence/regression.json",
         "docs/app-ux-audit-20261204/evidence/role-browser.json",
+        "docs/app-ux-audit-20261204/evidence/root-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/root-types.txt",
         "docs/app-ux-audit-20261204/evidence/source-checks.txt",
         "docs/app-ux-audit-20261204/evidence/timezone-check.json",
-        "docs/app-ux-audit-20261204/evidence/types.txt"
+        "docs/app-ux-audit-20261204/evidence/traceability-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/types-release.txt",
+        "docs/app-ux-audit-20261204/evidence/types.txt",
+        "docs/app-ux-audit-20261204/evidence/wallet-ui-correction.txt"
       ],
       "acceptanceGate": "AUD04-G01",
-      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. Full-suite resolution and hosted publication/read-only verification pending.",
+      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. None for this bounded web audit/publication phase. Latest web CI remains IN_PROGRESS, recorded separately; no production GO. Legacy unpaged approval diagnostic can exceed25s; current paged web/primary native query and hosted page acceptance pass. No legacy bulk-reader performance claim.",
       "scope": "Existing web app, all routes/role workspaces; unchanged native source inventory only. No new native builds or physical/provider certification.",
       "uiReference": "User screenshots and app-wide audit request; docs/app-ux-audit-20261204/README.md",
       "route": "All existing web routes listed in admin-routes.json/public-routes.json and browser summary",
@@ -53,14 +78,14 @@
         "AUD04-SOURCE"
       ],
       "negativeTests": [],
-      "testResult": "PENDING: 16 new component regressions; source negative guard; auth/old regression corrections; build/types;168 route observations and desktop/mobile/dark modal checks. Final totals in evidence/regression.json when available."
+      "testResult": "PASS: 16 new component cases,38/38 complete corrective regression rerun; initial default1703 cases/1652pass/8fail/43skip retained, all8 failures resolved and all43 skipped cases executed within55/55 PostgreSQL-focused cases. Production build/types and168 route observations PASS; original suite is not relabelled passing. See evidence/regression.json."
     },
     {
       "id": "AUD04-02",
       "requirement": "Repair confirmed data-selection, validation and request-state defects without changing canonical business rules",
       "priority": "P0",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified.",
       "implementationFiles": [
         "apps/web/app/layout.tsx",
         "apps/web/components/admin-order-details.tsx",
@@ -94,7 +119,7 @@
         "apps/web/components/workflows.tsx",
         "apps/web/app/form-polish.css"
       ],
-      "dataSource": "Existing canonical server actions and role/branch-scoped records",
+      "dataSource": "customers.manage/detail/create/update users/account_addresses; showFormField/requiredFormField policy; existing quote/save/upload canonical actions; stored timestamps formatted in Africa/Lagos.",
       "securityControl": "Existing role/branch, sensitive verification, financial immutability and provider/physical gates retained",
       "testFiles": [
         "tests/app-ux-audit-20261204.test.ts",
@@ -102,25 +127,50 @@
         "tests/account-centre-source.test.ts",
         "tests/customer-orders.test.ts",
         "tests/audit-remediation.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/native-offline-source.test.ts",
+        "tests/reviewed-current-source.test.ts",
+        "tests/wallet-topups-ui.test.ts"
       ],
       "evidence": [
         "docs/app-ux-audit-20261204/evidence/admin-browser-final.json",
         "docs/app-ux-audit-20261204/evidence/anonymous-browser.json",
+        "docs/app-ux-audit-20261204/evidence/approval-paged-read.json",
         "docs/app-ux-audit-20261204/evidence/auth-continuation.txt",
         "docs/app-ux-audit-20261204/evidence/browser-summary.json",
         "docs/app-ux-audit-20261204/evidence/build.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-status.json",
+        "docs/app-ux-audit-20261204/evidence/closing-traceability.txt",
+        "docs/app-ux-audit-20261204/evidence/corrected-final.txt",
+        "docs/app-ux-audit-20261204/evidence/current-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/customer-browser.json",
+        "docs/app-ux-audit-20261204/evidence/deployment-source.json",
         "docs/app-ux-audit-20261204/evidence/extra-browser.json",
         "docs/app-ux-audit-20261204/evidence/focused.txt",
+        "docs/app-ux-audit-20261204/evidence/full-regression-final.txt",
+        "docs/app-ux-audit-20261204/evidence/hosted-api.json",
+        "docs/app-ux-audit-20261204/evidence/hosted-browser.json",
+        "docs/app-ux-audit-20261204/evidence/inventory-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/modal-browser.json",
+        "docs/app-ux-audit-20261204/evidence/offline-source-correction.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-regression.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-remaining.txt",
+        "docs/app-ux-audit-20261204/evidence/preservation.json",
+        "docs/app-ux-audit-20261204/evidence/publication.json",
+        "docs/app-ux-audit-20261204/evidence/regression.json",
         "docs/app-ux-audit-20261204/evidence/role-browser.json",
+        "docs/app-ux-audit-20261204/evidence/root-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/root-types.txt",
         "docs/app-ux-audit-20261204/evidence/source-checks.txt",
         "docs/app-ux-audit-20261204/evidence/timezone-check.json",
-        "docs/app-ux-audit-20261204/evidence/types.txt"
+        "docs/app-ux-audit-20261204/evidence/traceability-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/types-release.txt",
+        "docs/app-ux-audit-20261204/evidence/types.txt",
+        "docs/app-ux-audit-20261204/evidence/wallet-ui-correction.txt"
       ],
       "acceptanceGate": "AUD04-G02",
-      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. Full-suite resolution and hosted publication/read-only verification pending.",
+      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. None for this bounded web audit/publication phase. Latest web CI remains IN_PROGRESS, recorded separately; no production GO. Legacy unpaged approval diagnostic can exceed25s; current paged web/primary native query and hosted page acceptance pass. No legacy bulk-reader performance claim.",
       "scope": "Existing web app, all routes/role workspaces; unchanged native source inventory only. No new native builds or physical/provider certification.",
       "uiReference": "User screenshots and app-wide audit request; docs/app-ux-audit-20261204/README.md",
       "route": "All existing web routes listed in admin-routes.json/public-routes.json and browser summary",
@@ -135,14 +185,14 @@
         "AUD04-SNAPSHOT",
         "AUD04-CUSTOMER-LATE"
       ],
-      "testResult": "PENDING: 16 new component regressions; source negative guard; auth/old regression corrections; build/types;168 route observations and desktop/mobile/dark modal checks. Final totals in evidence/regression.json when available."
+      "testResult": "PASS: 16 new component cases,38/38 complete corrective regression rerun; initial default1703 cases/1652pass/8fail/43skip retained, all8 failures resolved and all43 skipped cases executed within55/55 PostgreSQL-focused cases. Production build/types and168 route observations PASS; original suite is not relabelled passing. See evidence/regression.json."
     },
     {
       "id": "AUD04-03",
       "requirement": "Repair confirmed search, table overflow and visual hierarchy defects with responsive themed controls",
       "priority": "P1",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified.",
       "implementationFiles": [
         "apps/web/app/layout.tsx",
         "apps/web/components/admin-order-details.tsx",
@@ -176,7 +226,7 @@
         "apps/web/components/workflows.tsx",
         "apps/web/app/form-polish.css"
       ],
-      "dataSource": "Existing canonical server actions and role/branch-scoped records",
+      "dataSource": "Shared ui.Modal; scoped form CSS; fleet vehicle records; approved legal policy documents; services.catalogue. No synthetic record counts or legal content used.",
       "securityControl": "Existing role/branch, sensitive verification, financial immutability and provider/physical gates retained",
       "testFiles": [
         "tests/app-ux-audit-20261204.test.ts",
@@ -184,25 +234,50 @@
         "tests/account-centre-source.test.ts",
         "tests/customer-orders.test.ts",
         "tests/audit-remediation.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/native-offline-source.test.ts",
+        "tests/reviewed-current-source.test.ts",
+        "tests/wallet-topups-ui.test.ts"
       ],
       "evidence": [
         "docs/app-ux-audit-20261204/evidence/admin-browser-final.json",
         "docs/app-ux-audit-20261204/evidence/anonymous-browser.json",
+        "docs/app-ux-audit-20261204/evidence/approval-paged-read.json",
         "docs/app-ux-audit-20261204/evidence/auth-continuation.txt",
         "docs/app-ux-audit-20261204/evidence/browser-summary.json",
         "docs/app-ux-audit-20261204/evidence/build.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-status.json",
+        "docs/app-ux-audit-20261204/evidence/closing-traceability.txt",
+        "docs/app-ux-audit-20261204/evidence/corrected-final.txt",
+        "docs/app-ux-audit-20261204/evidence/current-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/customer-browser.json",
+        "docs/app-ux-audit-20261204/evidence/deployment-source.json",
         "docs/app-ux-audit-20261204/evidence/extra-browser.json",
         "docs/app-ux-audit-20261204/evidence/focused.txt",
+        "docs/app-ux-audit-20261204/evidence/full-regression-final.txt",
+        "docs/app-ux-audit-20261204/evidence/hosted-api.json",
+        "docs/app-ux-audit-20261204/evidence/hosted-browser.json",
+        "docs/app-ux-audit-20261204/evidence/inventory-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/modal-browser.json",
+        "docs/app-ux-audit-20261204/evidence/offline-source-correction.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-regression.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-remaining.txt",
+        "docs/app-ux-audit-20261204/evidence/preservation.json",
+        "docs/app-ux-audit-20261204/evidence/publication.json",
+        "docs/app-ux-audit-20261204/evidence/regression.json",
         "docs/app-ux-audit-20261204/evidence/role-browser.json",
+        "docs/app-ux-audit-20261204/evidence/root-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/root-types.txt",
         "docs/app-ux-audit-20261204/evidence/source-checks.txt",
         "docs/app-ux-audit-20261204/evidence/timezone-check.json",
-        "docs/app-ux-audit-20261204/evidence/types.txt"
+        "docs/app-ux-audit-20261204/evidence/traceability-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/types-release.txt",
+        "docs/app-ux-audit-20261204/evidence/types.txt",
+        "docs/app-ux-audit-20261204/evidence/wallet-ui-correction.txt"
       ],
       "acceptanceGate": "AUD04-G03",
-      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. Full-suite resolution and hosted publication/read-only verification pending.",
+      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. None for this bounded web audit/publication phase. Latest web CI remains IN_PROGRESS, recorded separately; no production GO. Legacy unpaged approval diagnostic can exceed25s; current paged web/primary native query and hosted page acceptance pass. No legacy bulk-reader performance claim.",
       "scope": "Existing web app, all routes/role workspaces; unchanged native source inventory only. No new native builds or physical/provider certification.",
       "uiReference": "User screenshots and app-wide audit request; docs/app-ux-audit-20261204/README.md",
       "route": "All existing web routes listed in admin-routes.json/public-routes.json and browser summary",
@@ -212,14 +287,14 @@
         "AUD04-EMPTY-CATALOGUE"
       ],
       "negativeTests": [],
-      "testResult": "PENDING: 16 new component regressions; source negative guard; auth/old regression corrections; build/types;168 route observations and desktop/mobile/dark modal checks. Final totals in evidence/regression.json when available."
+      "testResult": "PASS: 16 new component cases,38/38 complete corrective regression rerun; initial default1703 cases/1652pass/8fail/43skip retained, all8 failures resolved and all43 skipped cases executed within55/55 PostgreSQL-focused cases. Production build/types and168 route observations PASS; original suite is not relabelled passing. See evidence/regression.json."
     },
     {
       "id": "AUD04-04",
       "requirement": "Repair modal form usability and preserve pending, dirty, keyboard and error feedback protections",
       "priority": "P0",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified.",
       "implementationFiles": [
         "apps/web/app/layout.tsx",
         "apps/web/components/admin-order-details.tsx",
@@ -253,7 +328,7 @@
         "apps/web/components/workflows.tsx",
         "apps/web/app/form-polish.css"
       ],
-      "dataSource": "Existing canonical server actions and role/branch-scoped records",
+      "dataSource": "Existing form action payloads and current request lifecycle, modal dirty/pending state; backend approval/verification/stock/payment rules remain authoritative.",
       "securityControl": "Existing role/branch, sensitive verification, financial immutability and provider/physical gates retained",
       "testFiles": [
         "tests/app-ux-audit-20261204.test.ts",
@@ -261,25 +336,50 @@
         "tests/account-centre-source.test.ts",
         "tests/customer-orders.test.ts",
         "tests/audit-remediation.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/native-offline-source.test.ts",
+        "tests/reviewed-current-source.test.ts",
+        "tests/wallet-topups-ui.test.ts"
       ],
       "evidence": [
         "docs/app-ux-audit-20261204/evidence/admin-browser-final.json",
         "docs/app-ux-audit-20261204/evidence/anonymous-browser.json",
+        "docs/app-ux-audit-20261204/evidence/approval-paged-read.json",
         "docs/app-ux-audit-20261204/evidence/auth-continuation.txt",
         "docs/app-ux-audit-20261204/evidence/browser-summary.json",
         "docs/app-ux-audit-20261204/evidence/build.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-status.json",
+        "docs/app-ux-audit-20261204/evidence/closing-traceability.txt",
+        "docs/app-ux-audit-20261204/evidence/corrected-final.txt",
+        "docs/app-ux-audit-20261204/evidence/current-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/customer-browser.json",
+        "docs/app-ux-audit-20261204/evidence/deployment-source.json",
         "docs/app-ux-audit-20261204/evidence/extra-browser.json",
         "docs/app-ux-audit-20261204/evidence/focused.txt",
+        "docs/app-ux-audit-20261204/evidence/full-regression-final.txt",
+        "docs/app-ux-audit-20261204/evidence/hosted-api.json",
+        "docs/app-ux-audit-20261204/evidence/hosted-browser.json",
+        "docs/app-ux-audit-20261204/evidence/inventory-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/modal-browser.json",
+        "docs/app-ux-audit-20261204/evidence/offline-source-correction.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-regression.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-remaining.txt",
+        "docs/app-ux-audit-20261204/evidence/preservation.json",
+        "docs/app-ux-audit-20261204/evidence/publication.json",
+        "docs/app-ux-audit-20261204/evidence/regression.json",
         "docs/app-ux-audit-20261204/evidence/role-browser.json",
+        "docs/app-ux-audit-20261204/evidence/root-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/root-types.txt",
         "docs/app-ux-audit-20261204/evidence/source-checks.txt",
         "docs/app-ux-audit-20261204/evidence/timezone-check.json",
-        "docs/app-ux-audit-20261204/evidence/types.txt"
+        "docs/app-ux-audit-20261204/evidence/traceability-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/types-release.txt",
+        "docs/app-ux-audit-20261204/evidence/types.txt",
+        "docs/app-ux-audit-20261204/evidence/wallet-ui-correction.txt"
       ],
       "acceptanceGate": "AUD04-G04",
-      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. Full-suite resolution and hosted publication/read-only verification pending.",
+      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. None for this bounded web audit/publication phase. Latest web CI remains IN_PROGRESS, recorded separately; no production GO. Legacy unpaged approval diagnostic can exceed25s; current paged web/primary native query and hosted page acceptance pass. No legacy bulk-reader performance claim.",
       "scope": "Existing web app, all routes/role workspaces; unchanged native source inventory only. No new native builds or physical/provider certification.",
       "uiReference": "User screenshots and app-wide audit request; docs/app-ux-audit-20261204/README.md",
       "route": "All existing web routes listed in admin-routes.json/public-routes.json and browser summary",
@@ -297,14 +397,14 @@
         "AUD04-CUSTOMER-SAVE",
         "AUD04-UPLOAD"
       ],
-      "testResult": "PENDING: 16 new component regressions; source negative guard; auth/old regression corrections; build/types;168 route observations and desktop/mobile/dark modal checks. Final totals in evidence/regression.json when available."
+      "testResult": "PASS: 16 new component cases,38/38 complete corrective regression rerun; initial default1703 cases/1652pass/8fail/43skip retained, all8 failures resolved and all43 skipped cases executed within55/55 PostgreSQL-focused cases. Production build/types and168 route observations PASS; original suite is not relabelled passing. See evidence/regression.json."
     },
     {
       "id": "AUD04-05",
       "requirement": "Execute regression and desktop/mobile browser acceptance against all audited web routes, recording blocked/untested cases",
       "priority": "P1",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified.",
       "implementationFiles": [
         "docs/app-ux-audit-20261204/README.md",
         "docs/app-ux-audit-20261204/current-surface-inventory.json",
@@ -314,7 +414,7 @@
         "scripts/audit-lagos-displays-20261204.mjs",
         "scripts/lib/reviewed-app-ux-audit-20261204-source.mjs"
       ],
-      "dataSource": "Existing canonical server actions and role/branch-scoped records",
+      "dataSource": "Disposable fixture-backed canonical dispatch, actual rendered web DOM, independent PostgreSQL connections, exact source guards and recorded executed logs.",
       "securityControl": "Existing role/branch, sensitive verification, financial immutability and provider/physical gates retained",
       "testFiles": [
         "tests/app-ux-audit-20261204.test.ts",
@@ -322,40 +422,67 @@
         "tests/account-centre-source.test.ts",
         "tests/customer-orders.test.ts",
         "tests/audit-remediation.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/native-offline-source.test.ts",
+        "tests/reviewed-current-source.test.ts",
+        "tests/wallet-topups-ui.test.ts"
       ],
       "evidence": [
         "docs/app-ux-audit-20261204/evidence/admin-browser-final.json",
         "docs/app-ux-audit-20261204/evidence/anonymous-browser.json",
+        "docs/app-ux-audit-20261204/evidence/approval-paged-read.json",
         "docs/app-ux-audit-20261204/evidence/auth-continuation.txt",
         "docs/app-ux-audit-20261204/evidence/browser-summary.json",
         "docs/app-ux-audit-20261204/evidence/build.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-status.json",
+        "docs/app-ux-audit-20261204/evidence/closing-traceability.txt",
+        "docs/app-ux-audit-20261204/evidence/corrected-final.txt",
+        "docs/app-ux-audit-20261204/evidence/current-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/customer-browser.json",
+        "docs/app-ux-audit-20261204/evidence/deployment-source.json",
         "docs/app-ux-audit-20261204/evidence/extra-browser.json",
         "docs/app-ux-audit-20261204/evidence/focused.txt",
+        "docs/app-ux-audit-20261204/evidence/full-regression-final.txt",
+        "docs/app-ux-audit-20261204/evidence/hosted-api.json",
+        "docs/app-ux-audit-20261204/evidence/hosted-browser.json",
+        "docs/app-ux-audit-20261204/evidence/inventory-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/modal-browser.json",
+        "docs/app-ux-audit-20261204/evidence/offline-source-correction.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-regression.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-remaining.txt",
+        "docs/app-ux-audit-20261204/evidence/preservation.json",
+        "docs/app-ux-audit-20261204/evidence/publication.json",
+        "docs/app-ux-audit-20261204/evidence/regression.json",
         "docs/app-ux-audit-20261204/evidence/role-browser.json",
+        "docs/app-ux-audit-20261204/evidence/root-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/root-types.txt",
         "docs/app-ux-audit-20261204/evidence/source-checks.txt",
         "docs/app-ux-audit-20261204/evidence/timezone-check.json",
-        "docs/app-ux-audit-20261204/evidence/types.txt"
+        "docs/app-ux-audit-20261204/evidence/traceability-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/types-release.txt",
+        "docs/app-ux-audit-20261204/evidence/types.txt",
+        "docs/app-ux-audit-20261204/evidence/wallet-ui-correction.txt"
       ],
       "acceptanceGate": "AUD04-G05",
-      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. Full-suite resolution and hosted publication/read-only verification pending.",
+      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. None for this bounded web audit/publication phase. Latest web CI remains IN_PROGRESS, recorded separately; no production GO. Legacy unpaged approval diagnostic can exceed25s; current paged web/primary native query and hosted page acceptance pass. No legacy bulk-reader performance claim.",
       "scope": "Existing web app, all routes/role workspaces; unchanged native source inventory only. No new native builds or physical/provider certification.",
       "uiReference": "User screenshots and app-wide audit request; docs/app-ux-audit-20261204/README.md",
       "route": "All existing web routes listed in admin-routes.json/public-routes.json and browser summary",
       "testIds": [
-        "AUD04-SOURCE"
+        "AUD04-REGRESSION-RESOLVED",
+        "AUD04-PG-RECHECK",
+        "AUD04-APPROVAL-PAGED"
       ],
       "negativeTests": [],
-      "testResult": "PENDING: 16 new component regressions; source negative guard; auth/old regression corrections; build/types;168 route observations and desktop/mobile/dark modal checks. Final totals in evidence/regression.json when available."
+      "testResult": "PASS: 16 new component cases,38/38 complete corrective regression rerun; initial default1703 cases/1652pass/8fail/43skip retained, all8 failures resolved and all43 skipped cases executed within55/55 PostgreSQL-focused cases. Production build/types and168 route observations PASS; original suite is not relabelled passing. See evidence/regression.json."
     },
     {
       "id": "AUD04-06",
       "requirement": "Preserve unrelated work and existing holds, push reviewed changes and verify existing-demo deployment",
       "priority": "P1",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified.",
       "implementationFiles": [
         "docs/app-ux-audit-20261204/README.md",
         "docs/app-ux-audit-20261204/current-surface-inventory.json",
@@ -365,7 +492,7 @@
         "scripts/audit-lagos-displays-20261204.mjs",
         "scripts/lib/reviewed-app-ux-audit-20261204-source.mjs"
       ],
-      "dataSource": "Existing canonical server actions and role/branch-scoped records",
+      "dataSource": "Git origin main and phase refs; Vercel stable deployment identity and downloaded source archive; hosted role-scoped reads;8794 preserved workspace inputs.",
       "securityControl": "Existing role/branch, sensitive verification, financial immutability and provider/physical gates retained",
       "testFiles": [
         "tests/app-ux-audit-20261204.test.ts",
@@ -373,99 +500,130 @@
         "tests/account-centre-source.test.ts",
         "tests/customer-orders.test.ts",
         "tests/audit-remediation.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/inventory-compact-source-20261203.test.ts",
+        "tests/native-offline-source.test.ts",
+        "tests/reviewed-current-source.test.ts",
+        "tests/wallet-topups-ui.test.ts"
       ],
       "evidence": [
         "docs/app-ux-audit-20261204/evidence/admin-browser-final.json",
         "docs/app-ux-audit-20261204/evidence/anonymous-browser.json",
+        "docs/app-ux-audit-20261204/evidence/approval-paged-read.json",
         "docs/app-ux-audit-20261204/evidence/auth-continuation.txt",
         "docs/app-ux-audit-20261204/evidence/browser-summary.json",
         "docs/app-ux-audit-20261204/evidence/build.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-status.json",
+        "docs/app-ux-audit-20261204/evidence/closing-traceability.txt",
+        "docs/app-ux-audit-20261204/evidence/corrected-final.txt",
+        "docs/app-ux-audit-20261204/evidence/current-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/customer-browser.json",
+        "docs/app-ux-audit-20261204/evidence/deployment-source.json",
         "docs/app-ux-audit-20261204/evidence/extra-browser.json",
         "docs/app-ux-audit-20261204/evidence/focused.txt",
+        "docs/app-ux-audit-20261204/evidence/full-regression-final.txt",
+        "docs/app-ux-audit-20261204/evidence/hosted-api.json",
+        "docs/app-ux-audit-20261204/evidence/hosted-browser.json",
+        "docs/app-ux-audit-20261204/evidence/inventory-source-correction.txt",
         "docs/app-ux-audit-20261204/evidence/modal-browser.json",
+        "docs/app-ux-audit-20261204/evidence/offline-source-correction.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-regression.txt",
+        "docs/app-ux-audit-20261204/evidence/postgres-remaining.txt",
+        "docs/app-ux-audit-20261204/evidence/preservation.json",
+        "docs/app-ux-audit-20261204/evidence/publication.json",
+        "docs/app-ux-audit-20261204/evidence/regression.json",
         "docs/app-ux-audit-20261204/evidence/role-browser.json",
+        "docs/app-ux-audit-20261204/evidence/root-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/root-types.txt",
         "docs/app-ux-audit-20261204/evidence/source-checks.txt",
         "docs/app-ux-audit-20261204/evidence/timezone-check.json",
-        "docs/app-ux-audit-20261204/evidence/types.txt"
+        "docs/app-ux-audit-20261204/evidence/traceability-checks.txt",
+        "docs/app-ux-audit-20261204/evidence/types-release.txt",
+        "docs/app-ux-audit-20261204/evidence/types.txt",
+        "docs/app-ux-audit-20261204/evidence/wallet-ui-correction.txt"
       ],
       "acceptanceGate": "AUD04-G06",
-      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. Full-suite resolution and hosted publication/read-only verification pending.",
+      "outstandingWork": "Existing production NO-GO and native/provider/physical/import/retention holds remain in prior matrices. Fresh native/device testing and live financial/physical workflows are not claimed. None for this bounded web audit/publication phase. Latest web CI remains IN_PROGRESS, recorded separately; no production GO. Legacy unpaged approval diagnostic can exceed25s; current paged web/primary native query and hosted page acceptance pass. No legacy bulk-reader performance claim.",
       "scope": "Existing web app, all routes/role workspaces; unchanged native source inventory only. No new native builds or physical/provider certification.",
       "uiReference": "User screenshots and app-wide audit request; docs/app-ux-audit-20261204/README.md",
       "route": "All existing web routes listed in admin-routes.json/public-routes.json and browser summary",
       "testIds": [
-        "AUD04-SOURCE"
+        "AUD04-DEPLOY-SOURCE",
+        "AUD04-PRESERVE",
+        "AUD04-PUBLISH"
       ],
       "negativeTests": [],
-      "testResult": "PENDING: 16 new component regressions; source negative guard; auth/old regression corrections; build/types;168 route observations and desktop/mobile/dark modal checks. Final totals in evidence/regression.json when available."
+      "testResult": "PASS: 16 new component cases,38/38 complete corrective regression rerun; initial default1703 cases/1652pass/8fail/43skip retained, all8 failures resolved and all43 skipped cases executed within55/55 PostgreSQL-focused cases. Production build/types and168 route observations PASS; original suite is not relabelled passing. See evidence/regression.json."
     }
   ],
   "gates": [
     {
       "id": "AUD04-G01",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "AUD04-01"
       ],
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed."
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified."
     },
     {
       "id": "AUD04-G02",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "AUD04-02"
       ],
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed."
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified."
     },
     {
       "id": "AUD04-G03",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "AUD04-03"
       ],
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed."
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified."
     },
     {
       "id": "AUD04-G04",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "AUD04-04"
       ],
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed."
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified."
     },
     {
       "id": "AUD04-G05",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "AUD04-05"
       ],
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed."
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified."
     },
     {
       "id": "AUD04-G06",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "AUD04-06"
       ],
-      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Full regression/publication gates pending; focused tests, build and browser checks executed."
+      "reason": "Confirmed similar web defects repaired; all80 form sites and168 rendered route observations retained. Executed local gates and published demo source/readback verified."
     }
   ],
   "changeLog": [
     {
       "date": "2026-12-04",
       "change": "User authorized whole-app similar-issue/design audit, repairs, push and deployment. Existing scope/denominators/NO-GO remain intact."
+    },
+    {
+      "date": "2026-12-04",
+      "change": "Retain a25s timeout from a legacy unpaged approvals diagnostic. Source inspection and actual hosted paged query (4979ms) plus desktop/mobile page prove current Approval Centre paging; no security/backend rewrite or legacy bulk performance certification is included. Existing requirements/denominators remain."
     }
   ],
   "coverage": {
     "implemented": 6,
     "implementationDenominator": 6,
-    "verified": 0,
+    "verified": 6,
     "requirementsDenominator": 6,
-    "criticalVerified": 0,
+    "criticalVerified": 2,
     "criticalDenominator": 2,
-    "passedGates": 0,
+    "passedGates": 6,
     "gateDenominator": 6,
     "webSourceFiles": 134,
     "nativeSourceFilesInventoried": 76,
@@ -475,5 +633,38 @@
     "renderedRouteObservationDenominator": 168,
     "excluded": 0,
     "freshPhysicalNative": "NOT_RUN; retained upstream hold"
+  },
+  "release": {
+    "status": "PASS",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "cases": [
+      {
+        "id": "AUD04-PUBLISH",
+        "status": "PASS",
+        "url": "https://easygas-client-demo.vercel.app",
+        "deploymentId": "dpl_EHQkuexJrHeXwsSsSugVaLTbEMDP",
+        "readyState": "READY",
+        "runtimeUploadCommit": "ec4abe48fc55197632079a8c945b6c255e33c957",
+        "reviewedRegressionCommit": "be1826968fc262ea147e4088dfcd8ba9c9879156",
+        "pushedRefs": [
+          "refs/heads/codex/app-ux-audit-20261204",
+          "refs/heads/main"
+        ],
+        "uploadedSourceFilesMatched": 555,
+        "changedApplicationPaths": 31,
+        "hostedReadAndDenialCases": 34,
+        "hostedBrowserCases": 15,
+        "rootFocusedCases": 17,
+        "rootTypes": "PASS",
+        "nativeBuilds": 0,
+        "databaseMigrations": 0,
+        "hostedBusinessWrites": 0,
+        "ciStatus": "Latest web jobs IN_PROGRESS; native source/type/dependency/audit jobs PASS with export SKIPPED. No clean-web-CI or production GO claim.",
+        "productionDecision": "Existing production NO-GO and native/provider/physical/import/retention holds preserved",
+        "knownDiagnostic": "Unpaged legacy approval bulk read exceeded25s on a diagnostic retry; actual web/primary native paged query passed4979ms and hosted desktop/mobile Approval Centre passed. Legacy bulk performance is not certified."
+      }
+    ]
   }
 }

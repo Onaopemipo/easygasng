@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "AUD04-REGRESSION-RESOLVED",
+      "status": "PASS",
+      "initialDefaultRun": {
+        "tests": 1703,
+        "pass": 1652,
+        "fail": 8,
+        "skipped": 43
+      },
+      "initialStatus": "FAIL \u2014 retained verbatim",
+      "failedCases": [
+        "AC01-AUTH-PRESERVED: original authentication release is retained; later required-only changes are restricted to QuickOrder and Cart",
+        "WEB-A04 and WEB-A07: expired meters and missing valuation are explained without inventing safe equipment or zero profit",
+        "tests/customer-orders.test.ts",
+        "RTM-01\u201307: every phase matrix has unique requirements, actual implementation and executed evidence, security negatives, gates and honest coverage",
+        "INV03-SOURCE: reviewed client-only changes retain committed predecessors and reject unknown hashes and altered styles",
+        "OFF02-SOURCE:11 exact source changes retain committed or immutable predecessor witnesses and refuse unknown incoming claims",
+        "SIMPLE29-SOURCE: sealed current source accepts witnessed predecessors, rejects unknown inputs, altered source and forged manifests; historical baselines retained",
+        "tests/wallet-topups-ui.test.ts"
+      ],
+      "correctionRun": {
+        "tests": 38,
+        "passed": 38,
+        "failed": 0
+      },
+      "method": "Every failed file rerun together, including all original assertions plus new component/source tests. Source guards follow exact sealed continuations; no business/security assertions removed. This is composite regression evidence, not a claim that the first default invocation passed.",
+      "unresolvedFailures": 0
+    },
+    {
+      "id": "AUD04-PG-RECHECK",
+      "status": "PASS",
+      "databaseFocusedRuns": {
+        "passed": 55,
+        "failed": 0,
+        "skipped": 0
+      },
+      "originalSkippedCases": [
+        "ASA-PG: concurrent final Admin decisions serialize one high-risk approval and activation",
+        "DAN-PG01: concurrent assignment retries commit one driver notification and rolled-back writes publish none",
+        "BULK-PG01: separate connections serialize duplicate vehicle loads and rollback preserves canonical reservations and custody history",
+        "CGP-PG: independent PostgreSQL transactions reject concurrent duplicate profiles and stale supply writes",
+        "DAYASSIGN-PG real concurrent reassign/retries and competing orders reserve once without oversubscribing measured gas",
+        "DAY-PG concurrent different-key refill requests debit physical stock once and same-key retries replay",
+        "DAYGPS-PG: concurrent consent is versioned once under real PostgreSQL and restricted driver GPS reaches office",
+        "DF29-PG: canonical queue and concurrent follow-ups on real PostgreSQL notify once without dispatching or completing orders",
+        "ROUTE-PG01: independent connections serialize destination revisions and preserve immutable history",
+        "TC-PG: concurrent end/change and replacement claims serialize; stale replacement never strands the driver or closes the old trip",
+        "DV-PG: independent admin/self-start, same-vehicle and identical-retry races create one active trip and one audited assignment",
+        "DOOR-PG01: independent connections serialize reservation, cash verification and metered supplement; forced abort preserves stock and custody",
+        "DRF-PG: independent incoming orders cannot oversell the last acknowledged tanker buffer",
+        "DUPTRIP-CONCURRENT: independent PostgreSQL starts serialize both driver and vehicle conflicts",
+        "ER-PG36: real PostgreSQL duplicate workers/refund approvals, encrypted backup and isolated restore preserve committed effects",
+        "ER-PGSEC: migrated private schema works under the restricted runtime role and rejects public ledger access",
+        "ER-11: independent PostgreSQL connections cannot spend the same points across simultaneous checkouts",
+        "LOCAL02-OPERATIONS: stopped/restarted worker preserves records; authenticated backup restores every canonical table and rejects wrong keys and active targets",
+        "OPS-PG01: independent connections serialize invoice decisions, request replay and vehicle trip ownership",
+        "ADD-PG: concurrent addition retries post once and assignment competes on the same locked order",
+        "TRK-17: independent PostgreSQL connections serialize final-capacity assignment and duplicate proof",
+        "OWNER-AUTO-PG: independent PostgreSQL owner submissions and repeated applications serialize one version and one authorisation",
+        "LOCAL02-PG: separate connections serialize refund recovery and payout allocation; a failed final commit rolls back every financial effect",
+        "PAY-PG-CONCURRENCY: separate connections post once; aborted posting rolls back wallet, audit and receipt",
+        "PPAY-MIGRATION: the exact operator packet applies additively after082, preserves existing rows, forces RLS and denies runtime DDL/delete",
+        "PPAY-PG: restricted server role honours forced RLS/minimum grants and independent retries initialize, confirm and post a phone payment once",
+        "PM-T47: independent PostgreSQL callers serialize provisional creation and invoice issuance without duplicate business effects",
+        "multi-connection PostgreSQL: independent approvals and duplicate activation",
+        "PR-03: encrypted PostgreSQL backup restores to an isolated empty target and rejects overwrite, tampering and wrong keys",
+        "PR-04: release audit rejects privileged owners and detects missing RLS and public grants under the actual runtime role",
+        "PR-08: supervised worker completes a real maintenance transaction and exits cleanly on SIGTERM",
+        "POS-PG01: independent connections serialize till opening, sale replay, stock deduction and cash-up",
+        "VISIT-PG: independent connections serialize duplicate extra-order creation and competing vehicle stock without duplicate charges or overselling",
+        "EO-PG: independent PostgreSQL connections serialize duplicate operations and final-slot competition",
+        "SINV-PG01: independent connections issue one immutable service invoice, replay one request and rollback aborted issue",
+        "STAFF-PRIV-PG: concurrent administrators cannot overwrite privilege revisions; committed revocation blocks an existing session",
+        "SUPPORT-C05: concurrent reply and attachment retries commit one record each in PostgreSQL",
+        "TECH-T56 independent PostgreSQL connections serialize one paid work authorisation",
+        "TAV-PG: independent PostgreSQL connections serialize competing availability without duplicate slots",
+        "TM-PG: independent PostgreSQL connections prevent duplicate/stale moderation and consent withdrawal wins publication races",
+        "VEH30-PG: concurrent edits cannot overwrite revisions and start-versus-delete keeps vehicle availability consistent",
+        "MANIFEST-PG01: independent connections serialize physical capacity and replay; forced abort preserves custody and canonical reservations",
+        "WALLET-ORDER-PG: independent cross-branch purchases cannot overdraw one wallet and concurrent retries debit once"
+      ],
+      "allOriginallySkippedCasesExecutedAndPassed": true,
+      "database": "Disposable loopback PostgreSQL; no production migration or data change"
+    },
+    {
+      "id": "AUD04-BUILD",
+      "status": "PASS",
+      "build": "Production webpack build PASS; exact application source identical to runtime upload",
+      "typecheck": "PASS; empty types-release.txt, exit0",
+      "files": "31 approved web application paths"
+    }
+  ],
+  "nativeBuilds": 0,
+  "nativePhysicalAcceptance": "NOT_RUN; original hold preserved"
+}
