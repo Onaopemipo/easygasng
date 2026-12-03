@@ -1,4 +1,5 @@
 import contractsJson from "./native-workflow-contracts.json";
+import { operationNoteMode } from "./operation-notes";
 export type NativeField = {
   name: string;
   type: string;
@@ -504,6 +505,8 @@ export function nativeRequest(action: string, values: Record<string, any>) {
     throw Error("This action has no reviewed native API contract.");
   function cast(f: NativeField, value: any, path: string): any {
     if (value === "" || value === undefined || value === null) {
+      // The server's shared conditional-note policy supersedes older required-note contracts.
+      if (operationNoteMode(action, f.name, values) === "optional") return undefined;
       if (f.nullable) return null;
       if (!f.required) return undefined;
       throw Error("Complete " + fieldLabel(path) + ".");

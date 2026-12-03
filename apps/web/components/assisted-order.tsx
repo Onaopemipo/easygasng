@@ -322,12 +322,7 @@ export default function AssistedOrder({
                     <FieldCaption required={true}>Name</FieldCaption>
                     <input required name="name" minLength={2} />
                   </label>
-                  <label>
-                    <FieldCaption required={false}>
-                      Email for the payment link
-                    </FieldCaption>
-                    <input name="email" type="email" maxLength={200} />
-                  </label>
+                  
                   <p>
                     If no email is available, use the customer’s requested
                     WhatsApp channel. They enter their email when completing the
@@ -526,12 +521,7 @@ export default function AssistedOrder({
                         ))}
                     </select>
                   </label>
-                  <label>
-                    <FieldCaption required={false}>
-                      Delivery instructions
-                    </FieldCaption>
-                    <textarea name="instructions" />
-                  </label>
+                  
                   {quote && (
                     <p>
                       Gas {money(quote.subtotalKobo)} + products{" "}

@@ -2,6 +2,7 @@
 import {refundMethodNotice,refundMethodConsent} from "../../../packages/business-rules/src/refund-method";
 import {clearSearchSelection} from "./search-selection";
 import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
+import { showFormField, preservedFormValue, requiredFormField } from "../../../packages/business-rules/src/form-simplicity";
 
 import { DialogDraft, RecordPages, WorkspaceDialog } from "./compact-workspace";
 import {
@@ -68,11 +69,15 @@ type Field = {
   value?: any;
   options?: { value: string; label: string }[];
   required?: boolean;
+  essential?: boolean;
+    visibleWhen?: (values: Record<string, any>) => boolean;
+    requiredWhen?: (values: Record<string, any>) => boolean;
   needsConsent?: boolean;
 };
 export function ServiceForm({
   title,
   action = "",
+  operationValues = {},
   fields,
   send,
   done,
@@ -86,6 +91,7 @@ export function ServiceForm({
 }: {
   title: string;
   action?: string;
+  operationValues?: Record<string, any>;
   fields: Field[];
   send: (v: any) => Promise<any>;
   done?: () => void;
@@ -100,8 +106,9 @@ export function ServiceForm({
   const [reviewValues, setReviewValues] = useState<Record<string, any> | null>(
     null,
   );
-  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : "")])));
-  const fieldRequired = (f: Field) => operationNoteRequired(action, f.name, fieldValues, f.required !== false);
+  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : f.options?.[0]?.value ?? "")])));
+  const policyValues = { ...operationValues, ...fieldValues };
+  const fieldRequired = (f: Field) => requiredFormField(action, f, policyValues, f.required !== false);
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -124,6 +131,11 @@ export function ServiceForm({
       v: Record<string, any> = {};
     try {
       for (const f of fields) {
+        if (!showFormField(action, f, policyValues)) {
+          const saved = preservedFormValue(f);
+          if (saved !== undefined) v[f.name] = saved;
+          continue;
+        }
         const raw = String(fd.get(f.name) ?? "");
         v[f.name] =
           f.type === "checkbox"
@@ -179,7 +191,7 @@ export function ServiceForm({
           gap: 16,
         }}
       >
-        {fields.map((f) =>
+        {fields.filter(f => showFormField(action, f, policyValues)).map((f) =>
           f.name === "street" && bookingAreas ? (
             <AddressAreaFields
               key={f.name}
@@ -1258,7 +1270,7 @@ function ScheduledBookingForm({
             </select>
           </label>
         )}
-        <ServiceForm
+        <ServiceForm action="booking.create"
           key={address?.id ?? "new"}
           title="Request your appointment"
           submit="Confirm booking request"
@@ -1489,7 +1501,7 @@ function ServiceEditor({
         <strong>{s.name}</strong> · {c.active ? "Open" : "Draft"} · version{" "}
         {s.version}
       </summary>
-      <ServiceForm
+      <ServiceForm action="services.propose"
         title="Propose service configuration"
         done={done}
         submit="Request independent approval"
@@ -1525,6 +1537,7 @@ function ServiceEditor({
             type: "text",
             value: c.priceKobo === null ? "" : c.priceKobo / 100,
             required: false,
+            essential: true,
           },
           {
             name: "callout",
@@ -1543,6 +1556,7 @@ function ServiceEditor({
             label: "Service areas, separated by commas",
             value: c.zones.join(", "),
             required: false,
+            essential: true,
           },
           {
             name: "qualification",
@@ -1793,7 +1807,7 @@ function Technicians({
         )}
       </div>
       <div>
-        <ServiceForm
+        <ServiceForm action="services.slot.create"
           title="Create an available technician appointment"
           done={reload}
           fields={[
@@ -2012,7 +2026,7 @@ export function BookingCard({
           <details>
             <summary>Change or cancel appointment</summary>
             <Reschedule b={b} done={done} />
-            <ServiceForm
+            <ServiceForm action="booking.cancel"
               title="Cancel appointment"
               fields={[{ name: "reason", label: "Cancellation reason" }]}
               done={done}
@@ -2286,7 +2300,7 @@ export function BookingCard({
               payment.
             </p>
             {q && (
-              <ServiceForm
+              <ServiceForm action="booking.quote.request_review"
                 title="Submit latest quote for business approval"
                 fields={[{ name: "reason", label: "Scope and review reason" }]}
                 done={done}
@@ -2299,7 +2313,7 @@ export function BookingCard({
                 }
               />
             )}
-            <ServiceForm
+            <ServiceForm action="booking.work.start"
               title="Start authorised service work"
               fields={[
                 {
@@ -2340,12 +2354,12 @@ export function BookingCard({
           ))}
         </div>
       )}
-      {(customer || tech) &&
+      {tech && b.status === "in_progress" &&
         !b.report &&
         !["cancelled", "failed", "completed"].includes(b.status) &&
         (compact ? (
           <details>
-            <summary>Add a photo (optional)</summary>
+            <summary>Required service evidence</summary>
             <ImageUpload bookingId={b.id} done={done} />
           </details>
         ) : (
@@ -2367,7 +2381,7 @@ export function BookingCard({
             reviewed charges.
           </p>
           {["owner", "manager"].includes(user.role) && (
-            <ServiceForm
+            <ServiceForm action="booking.settlement.propose"
               title="Propose an exception settlement"
               fields={[
                 {
@@ -2572,7 +2586,7 @@ export function BookingCard({
       {customer &&
         b.billing.paidKobo > b.billing.refundedKobo &&
         ["completed", "failed", "cancelled"].includes(b.status) && (
-          <ServiceForm
+          <ServiceForm action="booking.refund.request"
             title="Request a reviewed refund"
             fields={[
               {
@@ -2620,7 +2634,7 @@ export function BookingCard({
       )}
       {b.status === "completed" &&
         (manager || (tech && !user.technician_service_only)) && (
-          <ServiceForm
+          <ServiceForm action="service.followup.create"
             title="Record a documented follow-up"
             fields={[
               { name: "dueDate", label: "Follow-up date", type: "date" },
@@ -2800,7 +2814,7 @@ function QuoteForm({ b, done }: { b: any; done: () => void }) {
 }
 function ReportForm({ b, done }: { b: any; done: () => void }) {
   return (
-    <ServiceForm
+    <ServiceForm action="booking.report"
       title="Record findings and submit the service report"
       fields={[
         {

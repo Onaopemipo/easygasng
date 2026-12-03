@@ -1,0 +1,352 @@
+{
+  "phase": "Required-only form simplification",
+  "date": "2026-12-03",
+  "productionDecision": "Existing production NO-GO and no-new-native-build holds retained",
+  "requirements": [
+    {
+      "id": "FORM03-01",
+      "requirement": "Audit optional inputs across web and native forms and record each removal or required-context decision",
+      "priority": "P1",
+      "scope": "Whole-app optional form input simplification; prior holds and historical requirements retained",
+      "uiReference": "User request 3 December 2026",
+      "route": [
+        "/admin",
+        "/account",
+        "/driver",
+        "/technician"
+      ],
+      "implementationFiles": [
+        "scripts/audit-form-extras-20261203.mjs",
+        "docs/forms-required-only-20261203/decisions.json",
+        "packages/business-rules/src/form-simplicity.ts"
+      ],
+      "dataSource": "Canonical form/action definitions, scoped saved records and server schemas",
+      "securityControl": "No UI omission may fabricate consent, grant permission, change saved safety settings or bypass required backend evidence",
+      "testFiles": [
+        "tests/forms-required-only-20261203.test.ts",
+        "tests/forms-required-only-components.test.ts",
+        "tests/forms-required-only-audit.test.ts"
+      ],
+      "testIds": [
+        "FORM03-AUDIT"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/forms-required-only-20261203/evidence/focused-final-third.txt"
+      ],
+      "testResult": "Focused checks executed; final broad checks pending.",
+      "acceptanceGate": "FORM03-G01",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implementation and focused checks completed; broad regression, production build, browser and deployment acceptance pending.",
+      "outstandingWork": "Audit, implement, test, verify preservation and hosted behavior"
+    },
+    {
+      "id": "FORM03-02",
+      "requirement": "Present required-only operational/customer forms with correct server defaults and preserved saved values",
+      "priority": "P1",
+      "scope": "Whole-app optional form input simplification; prior holds and historical requirements retained",
+      "uiReference": "User request 3 December 2026",
+      "route": [
+        "/admin",
+        "/account",
+        "/driver",
+        "/technician"
+      ],
+      "implementationFiles": [
+        "apps/mobile/EasyRewards.tsx",
+        "apps/mobile/GasOrder.tsx",
+        "apps/mobile/NativeBusinessWorkspace.tsx",
+        "apps/mobile/OwnerApprovals.tsx",
+        "apps/mobile/Services.tsx",
+        "apps/mobile/Workflows.tsx",
+        "apps/mobile/typography.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/assisted-order.tsx",
+        "apps/web/components/catalogue-tools.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/easyrewards.tsx",
+        "apps/web/components/field-caption.tsx",
+        "apps/web/components/gas-order.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/components/professional-services.tsx",
+        "apps/web/components/service-request.tsx",
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/site.tsx",
+        "apps/web/components/workflows.tsx",
+        "apps/web/components/business-centre.tsx",
+        "apps/web/components/driver-trip-controls.tsx",
+        "apps/web/components/gas-delivery-admin.tsx",
+        "apps/web/components/same-visit-order.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "packages/business-rules/src/native-workspaces.ts",
+        "apps/web/components/admin-order-details.tsx",
+        "apps/web/components/doorstep-actions.tsx",
+        "apps/web/components/doorstep-product-actions.tsx",
+        "apps/web/components/vehicle-manifest-panel.tsx",
+        "apps/web/lib/vehicle-products.ts",
+        "packages/business-rules/src/form-simplicity.ts"
+      ],
+      "dataSource": "Canonical form/action definitions, scoped saved records and server schemas",
+      "securityControl": "No UI omission may fabricate consent, grant permission, change saved safety settings or bypass required backend evidence",
+      "testFiles": [
+        "tests/forms-required-only-20261203.test.ts",
+        "tests/forms-required-only-components.test.ts",
+        "tests/forms-required-only-audit.test.ts"
+      ],
+      "testIds": [
+        "FORM03-POLICY",
+        "FORM03-RENDER",
+        "FORM03-VEHICLE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/forms-required-only-20261203/evidence/focused-final-third.txt"
+      ],
+      "testResult": "Focused checks executed; final broad checks pending.",
+      "acceptanceGate": "FORM03-G02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implementation and focused checks completed; broad regression, production build, browser and deployment acceptance pending.",
+      "outstandingWork": "Audit, implement, test, verify preservation and hosted behavior"
+    },
+    {
+      "id": "FORM03-03",
+      "requirement": "Keep safety, consent, permissions, validation and transaction integrity enforceable",
+      "priority": "P0",
+      "scope": "Whole-app optional form input simplification; prior holds and historical requirements retained",
+      "uiReference": "User request 3 December 2026",
+      "route": [
+        "/admin",
+        "/account",
+        "/driver",
+        "/technician"
+      ],
+      "implementationFiles": [
+        "apps/mobile/EasyRewards.tsx",
+        "apps/mobile/GasOrder.tsx",
+        "apps/mobile/NativeBusinessWorkspace.tsx",
+        "apps/mobile/OwnerApprovals.tsx",
+        "apps/mobile/Services.tsx",
+        "apps/mobile/Workflows.tsx",
+        "apps/mobile/typography.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/assisted-order.tsx",
+        "apps/web/components/catalogue-tools.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/easyrewards.tsx",
+        "apps/web/components/field-caption.tsx",
+        "apps/web/components/gas-order.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/components/professional-services.tsx",
+        "apps/web/components/service-request.tsx",
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/site.tsx",
+        "apps/web/components/workflows.tsx",
+        "apps/web/components/business-centre.tsx",
+        "apps/web/components/driver-trip-controls.tsx",
+        "apps/web/components/gas-delivery-admin.tsx",
+        "apps/web/components/same-visit-order.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "packages/business-rules/src/native-workspaces.ts",
+        "apps/web/components/admin-order-details.tsx",
+        "apps/web/components/doorstep-actions.tsx",
+        "apps/web/components/doorstep-product-actions.tsx",
+        "apps/web/components/vehicle-manifest-panel.tsx",
+        "apps/web/lib/vehicle-products.ts",
+        "packages/business-rules/src/form-simplicity.ts"
+      ],
+      "dataSource": "Canonical form/action definitions, scoped saved records and server schemas",
+      "securityControl": "No UI omission may fabricate consent, grant permission, change saved safety settings or bypass required backend evidence",
+      "testFiles": [
+        "tests/forms-required-only-20261203.test.ts",
+        "tests/forms-required-only-components.test.ts",
+        "tests/forms-required-only-audit.test.ts"
+      ],
+      "testIds": [
+        "FORM03-SAFETY",
+        "FORM03-IDENTIFIERS",
+        "FORM03-VEHICLE"
+      ],
+      "negativeTests": [
+        "FORM03-SAFETY"
+      ],
+      "evidence": [
+        "docs/forms-required-only-20261203/evidence/focused-final-third.txt"
+      ],
+      "testResult": "Focused checks executed; final broad checks pending.",
+      "acceptanceGate": "FORM03-G03",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implementation and focused checks completed; broad regression, production build, browser and deployment acceptance pending.",
+      "outstandingWork": "Audit, implement, test, verify preservation and hosted behavior"
+    },
+    {
+      "id": "FORM03-04",
+      "requirement": "Align native source and responsive web interactions without creating native binaries",
+      "priority": "P1",
+      "scope": "Whole-app optional form input simplification; prior holds and historical requirements retained",
+      "uiReference": "User request 3 December 2026",
+      "route": [
+        "/admin",
+        "/account",
+        "/driver",
+        "/technician"
+      ],
+      "implementationFiles": [
+        "apps/mobile/EasyRewards.tsx",
+        "apps/mobile/GasOrder.tsx",
+        "apps/mobile/NativeBusinessWorkspace.tsx",
+        "apps/mobile/OwnerApprovals.tsx",
+        "apps/mobile/Services.tsx",
+        "apps/mobile/Workflows.tsx",
+        "apps/mobile/typography.tsx",
+        "packages/business-rules/src/native-workspaces.ts",
+        "packages/business-rules/src/form-simplicity.ts"
+      ],
+      "dataSource": "Canonical form/action definitions, scoped saved records and server schemas",
+      "securityControl": "No UI omission may fabricate consent, grant permission, change saved safety settings or bypass required backend evidence",
+      "testFiles": [
+        "tests/forms-required-only-20261203.test.ts",
+        "tests/forms-required-only-components.test.ts",
+        "tests/forms-required-only-audit.test.ts"
+      ],
+      "testIds": [
+        "FORM03-NATIVE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/forms-required-only-20261203/evidence/focused-final-third.txt"
+      ],
+      "testResult": "Focused checks executed; final broad checks pending.",
+      "acceptanceGate": "FORM03-G04",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implementation and focused checks completed; broad regression, production build, browser and deployment acceptance pending.",
+      "outstandingWork": "Audit, implement, test, verify preservation and hosted behavior"
+    },
+    {
+      "id": "FORM03-05",
+      "requirement": "Run meaningful local regression and publish the reviewed existing web demo with traceability",
+      "priority": "P1",
+      "scope": "Whole-app optional form input simplification; prior holds and historical requirements retained",
+      "uiReference": "User request 3 December 2026",
+      "route": [
+        "/admin",
+        "/account",
+        "/driver",
+        "/technician"
+      ],
+      "implementationFiles": [
+        "apps/mobile/EasyRewards.tsx",
+        "apps/mobile/GasOrder.tsx",
+        "apps/mobile/NativeBusinessWorkspace.tsx",
+        "apps/mobile/OwnerApprovals.tsx",
+        "apps/mobile/Services.tsx",
+        "apps/mobile/Workflows.tsx",
+        "apps/mobile/typography.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/assisted-order.tsx",
+        "apps/web/components/catalogue-tools.tsx",
+        "apps/web/components/daily-delivery.tsx",
+        "apps/web/components/easyrewards.tsx",
+        "apps/web/components/field-caption.tsx",
+        "apps/web/components/gas-order.tsx",
+        "apps/web/components/operations-completion.tsx",
+        "apps/web/components/professional-services.tsx",
+        "apps/web/components/service-request.tsx",
+        "apps/web/components/setting-change-form.tsx",
+        "apps/web/components/site.tsx",
+        "apps/web/components/workflows.tsx",
+        "apps/web/components/business-centre.tsx",
+        "apps/web/components/driver-trip-controls.tsx",
+        "apps/web/components/gas-delivery-admin.tsx",
+        "apps/web/components/same-visit-order.tsx",
+        "apps/web/components/fleet-workspace.tsx",
+        "packages/business-rules/src/native-workspaces.ts",
+        "apps/web/components/admin-order-details.tsx",
+        "apps/web/components/doorstep-actions.tsx",
+        "apps/web/components/doorstep-product-actions.tsx",
+        "apps/web/components/vehicle-manifest-panel.tsx",
+        "apps/web/lib/vehicle-products.ts",
+        "packages/business-rules/src/form-simplicity.ts"
+      ],
+      "dataSource": "Canonical form/action definitions, scoped saved records and server schemas",
+      "securityControl": "No UI omission may fabricate consent, grant permission, change saved safety settings or bypass required backend evidence",
+      "testFiles": [
+        "tests/forms-required-only-20261203.test.ts",
+        "tests/forms-required-only-components.test.ts",
+        "tests/forms-required-only-audit.test.ts"
+      ],
+      "testIds": [
+        "FORM03-AUDIT",
+        "FORM03-POLICY",
+        "FORM03-VEHICLE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/forms-required-only-20261203/evidence/focused-final-third.txt"
+      ],
+      "testResult": "Focused checks executed; final broad checks pending.",
+      "acceptanceGate": "FORM03-G05",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implementation and focused checks completed; broad regression, production build, browser and deployment acceptance pending.",
+      "outstandingWork": "Audit, implement, test, verify preservation and hosted behavior"
+    }
+  ],
+  "gates": [
+    {
+      "id": "FORM03-G01",
+      "status": "OPEN",
+      "requirementIds": [
+        "FORM03-01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FORM03-G02",
+      "status": "OPEN",
+      "requirementIds": [
+        "FORM03-02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FORM03-G03",
+      "status": "OPEN",
+      "requirementIds": [
+        "FORM03-03"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FORM03-G04",
+      "status": "OPEN",
+      "requirementIds": [
+        "FORM03-04"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FORM03-G05",
+      "status": "OPEN",
+      "requirementIds": [
+        "FORM03-05"
+      ],
+      "evidence": []
+    }
+  ],
+  "coverage": {
+    "requirementsDenominator": 5,
+    "gateDenominator": 5,
+    "excluded": 0,
+    "verified": 0,
+    "passedGates": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-03",
+      "change": "User authorises removal of optional fields across forms to simplify the app. Saved data must not be silently cleared; required transaction, security, safety and consent decisions remain explicit. Native source only; no new app binaries."
+    },
+    {
+      "date": "2026-12-03",
+      "change": "User clarified: keep essential decisions and remove optional extras. Existing 303 audit-site IDs retained; audit expanded to 414 sites, including unmarked controls. Contextual quantities, financial selection, record filters, privacy/consent and safety controls remain; optional commentary, landmarks, estimates and additional booking details are removed from entry forms."
+    }
+  ]
+}

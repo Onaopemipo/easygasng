@@ -1438,7 +1438,7 @@ export function Appointment({
               },
               {
                 name: c.id + "_notes",
-                required: false,
+                required: c.required,
                 label: "Evidence / notes for " + c.label,
               },
             ]),
@@ -1458,7 +1458,7 @@ export function Appointment({
         token={token}
         apiUrl={apiUrl}
         upload={
-          (customer || tech) &&
+          tech && b.status === "in_progress" &&
           !b.report &&
           !["cancelled", "failed", "completed"].includes(b.status)
         }

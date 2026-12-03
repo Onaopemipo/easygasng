@@ -204,8 +204,6 @@ export function ServiceRequestDialog({
         equipment: {
           type: String(fd.get("type")),
           concerns: String(fd.get("concerns")).trim(),
-          brand: String(fd.get("brand") ?? ""),
-          burners: Number(fd.get("burners") ?? 0),
           newEquipment: fd.has("newEquipment"),
           supplyPresent: fd.has("supplyPresent"),
         },
@@ -498,28 +496,9 @@ export function ServiceRequestDialog({
                 placeholder="Describe the installation, maintenance or issue."
               />
             </label>
-            <details className="sr-optional">
-              <summary>Additional equipment details (optional)</summary>
-              <div className="sr-grid">
-                <label>
-                  Brand
-                  <input
-                    name="brand"
-                    defaultValue={draft.current.brand ?? ""}
-                    maxLength={100}
-                  />
-                </label>
-                <label>
-                  Number of burners
-                  <input
-                    name="burners"
-                    type="number"
-                    min={0}
-                    max={20}
-                    defaultValue={draft.current.burners ?? 0}
-                  />
-                </label>
-              </div>
+            <fieldset className="sr-equipment-status">
+              <legend>Equipment status</legend>
+              
               <label className="sr-check">
                 <input
                   name="newEquipment"
@@ -536,7 +515,7 @@ export function ServiceRequestDialog({
                 />
                 Gas supply is present
               </label>
-            </details>
+            </fieldset>
             <div className="sr-footer">
               <span>Scheduling is confirmed by EasyGas.</span>
               <button className="button">

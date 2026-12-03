@@ -128,7 +128,6 @@ export default function GasOrder({
     [appointments, setAppointments] = useState<any[]>([]),
     [includeAppointments, setIncludeAppointments] = useState(linked),
     [rewardSelection, setRewardSelection] = useState<any>({}),
-    [optional, setOptional] = useState(false),
     [picker, setPicker] = useState<string | null>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -179,7 +178,6 @@ export default function GasOrder({
     date,
     window,
     method,
-    optional,
     key: key.current,
     includeAppointments,
     linked,
@@ -1021,41 +1019,8 @@ export default function GasOrder({
                 setContact((c: any) => ({ ...c, deliveryPin: pin }));
               }}
             />
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => setOptional(!optional)}
-              style={{
-                minHeight: 44,
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 8,
-              }}
-            >
-              <NextIcon name="plus" size={17} />
-              <NextText kind="label" style={{ color: colors.primary }}>
-                {optional ? "Hide" : "Add"} delivery instructions (optional)
-              </NextText>
-            </Pressable>
-            {optional && (
-              <View style={{ gap: 15 }}>
-                <NextField
-                  label="House / building number"
-                  value={contact.building || ""}
-                  onChange={(v) => patchContact("building", v)}
-                />
-                <NextField
-                  label="Estate / landmark"
-                  value={contact.landmark || ""}
-                  onChange={(v) => patchContact("landmark", v)}
-                />
-                <NextField
-                  label="Additional directions"
-                  value={contact.directions || ""}
-                  onChange={(v) => patchContact("directions", v)}
-                  multiline
-                />
-              </View>
-            )}
+            
+            
             <View style={{ flexDirection: "row", gap: 12 }}>
               <View style={{ flex: 1 }}>
                 <NextChoice
@@ -1294,7 +1259,7 @@ export default function GasOrder({
                 >
                   <NextIcon name="gift" />
                   <NextText kind="label" style={{ color: colors.primary }}>
-                    Rewards & credits (optional)
+                    Rewards & credits
                   </NextText>
                 </Pressable>
                 <NextText kind="small" style={{ color: colors.muted }}>

@@ -1,0 +1,69 @@
+✔ FORM03-POLICY: optional extras disappear, saved values survive and old removed draft values never replace canonical data (0.821667ms)
+✔ FORM03-SAFETY: required conditional explanations, consent, operational quantities, financial choices and hidden revisions are retained (0.104916ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✖ FORM03-RENDER: actual shared web forms omit extras, retain required consent and preserve canonical optional values on submission (7.79325ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✖ FORM03-VEHICLE: real fleet edit and handler change a name without clearing hidden payload/fuel values or bypassing capacity verification (1065.712708ms)
+✔ FORM03-NATIVE: native form removes extras, never invents zero acquisition cost, retains false decisions and blocks missing safety confirmation (16.7215ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1890.225459
+
+✖ failing tests:
+
+test at tests/forms-required-only-components.test.ts:2:2072
+✖ FORM03-RENDER: actual shared web forms omit extras, retain required consent and preserve canonical optional values on submission (7.79325ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '7' !== 7
+  
+      at TestContext.<anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/.data/fleet-search-20261203/source/tests/forms-required-only-components.test.ts:34:97)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '7',
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/forms-required-only-components.test.ts:2:3074
+✖ FORM03-VEHICLE: real fleet edit and handler change a name without clearing hidden payload/fuel values or bypassing capacity verification (1065.712708ms)
+  error: relation "vehicles" does not exist
+      at ye.Ve (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:17616)
+      at ye.nt (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:15003)
+      at ye.parse (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/chunk-3WWIVTCY.js:1:13755)
+      at <anonymous> (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:191801)
+      at wasm://wasm/021cbcb2:wasm-function[3707]:0x27cef1
+      at wasm://wasm/021cbcb2:wasm-function[3717]:0x27d268
+      at wasm://wasm/021cbcb2:wasm-function[9494]:0x509d72
+      at wasm://wasm/021cbcb2:wasm-function[175]:0x598a3
+      at invoke_v (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/node_modules/@electric-sql/pglite/dist/index.js:3:176458)
+      at wasm://wasm/021cbcb2:wasm-function[178]:0x5a0e8 {
+    length: 106,
+    severity: 'ERROR',
+    code: '42P01',
+    detail: undefined,
+    hint: undefined,
+    position: '8',
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_relation.c',
+    line: '1452',
+    routine: 'parserOpenTable',
+    query: 'UPDATE vehicles SET physical_capacity_grams=250000,estimated_litres_per_100km=7 WHERE id=$1',
+    params: [ 'fbe58aa0-1dc1-472a-9eb7-1828c80941ff' ],
+    queryOptions: undefined
+  }

@@ -784,6 +784,7 @@ export function OrderStatusAction({
           </div>
         </section>
       )}
+      {operationNoteRequired("order.transition", "note", { status }) && (
       <label>
         <FieldCaption
           required={operationNoteRequired("order.transition", "note", {
@@ -807,6 +808,7 @@ export function OrderStatusAction({
           maxLength={500}
         />
       </label>
+      )}
       {error && <Notice type="error" message={error} />}
       {order.daily_run &&
         status === "out_for_delivery" &&

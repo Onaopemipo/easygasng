@@ -715,7 +715,7 @@ export function RewardCheckoutField({
           min={data.policy.minimumPoints}
           max={data.availablePoints}
           step="1"
-          placeholder="Optional"
+          placeholder="0 for no points discount"
           onChange={(e) => {
             setPoints(e.target.value);
             onChange?.(Number(e.target.value) || 0);

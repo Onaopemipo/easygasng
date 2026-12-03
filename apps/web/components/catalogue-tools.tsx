@@ -82,7 +82,8 @@ export default function CatalogueTools({
                   { name: "sku", label: "Unique SKU", value: product.sku },
                   {
                     name: "parentId",
-                    label: "Variant of base product (optional)",
+                    label: "Base product or variant",
+                    essential: true,
                     value: product.parent_id ?? "",
                     options: [
                       { value: "", label: "Base product" },
@@ -149,6 +150,7 @@ export default function CatalogueTools({
                   },
                   {
                     name: "compatibilityEvidence",
+                    essential: true,
                     label: "Specification / incompatibility evidence",
                     type: "textarea",
                     value: attrs.compatibilityEvidence ?? "",

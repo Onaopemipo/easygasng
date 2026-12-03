@@ -1,4 +1,5 @@
 import { operationNoteRequired } from "../../packages/business-rules/src/operation-notes";
+import { showFormField, simpleFormValues, requiredFormField } from "../../packages/business-rules/src/form-simplicity";
 import { NextRow, NextList, NextIcon } from "./MobileNextUI";
 import { useTheme } from "./theme";
 import {
@@ -41,6 +42,9 @@ type Field = {
   label: string;
   value?: any;
   required?: boolean;
+  essential?: boolean;
+  preservedValue?: unknown;
+  booleanDecision?: boolean;
   type?:
     | "email"
     | "number"
@@ -96,7 +100,7 @@ export function NativeForm({
     );
   const { colors } = useTheme(),
     sheetTitle = useContext(ScreenTitleContext);
-  const [showOptionalDetails, setShowOptionalDetails] = useState(false);
+  const simpleFields = fields.map(f => collapsedFields.includes(f.name) ? { ...f, required: false } : f);
   const [values, setValues] = useState<Record<string, any>>(() =>
       Object.fromEntries(
         fields.map((f) => [
@@ -187,29 +191,15 @@ export function NativeForm({
           {title}
         </Text>
       )}
-      {!reviewed && collapsedFields.length > 0 && (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ expanded: showOptionalDetails }}
-          onPress={() => setShowOptionalDetails((v) => !v)}
-          style={{ minHeight: 48, justifyContent: "center" }}
-        >
-          <Text>
-            {showOptionalDetails
-              ? "Hide delivery instructions"
-              : "Add delivery instructions (optional)"}
-          </Text>
-        </Pressable>
-      )}
       {!reviewed &&
-        fields
+        simpleFields
           .filter(
             (f) =>
               f.type !== "hidden" &&
-              (showOptionalDetails || !collapsedFields.includes(f.name)),
+              showFormField(action, f, values),
           )
           .map((f) => {
-            const required = operationNoteRequired(action, f.name, values, f.required ?? f.type !== "checkbox");
+            const required = requiredFormField(action, f, values, f.required ?? f.type !== "checkbox");
             return (
               <View key={f.name}>
                 <FieldCaption style={s.label} required={required}>
@@ -377,9 +367,9 @@ export function NativeForm({
           setBusy(true);
           setMessage("");
           try {
-            const data = { ...values };
-            for (const f of fields.filter((field) => field.type !== "hidden")) {
-              const required = operationNoteRequired(action, f.name, values, f.required ?? f.type !== "checkbox");
+            const data = simpleFormValues(action, simpleFields, values);
+            for (const f of simpleFields.filter((field) => field.type !== "hidden" && showFormField(action, field, values))) {
+              const required = requiredFormField(action, f, values, f.required ?? f.type !== "checkbox");
               const value = data[f.name];
               const empty =
                 value === undefined ||
@@ -387,7 +377,7 @@ export function NativeForm({
                 (typeof value === "string" && value.trim() === "");
               if (
                 required &&
-                (empty || (f.type === "checkbox" && value !== true))
+                (empty || (f.type === "checkbox" && !f.booleanDecision && value !== true))
               )
                 throw new Error(
                   (f.options
@@ -408,9 +398,12 @@ export function NativeForm({
             for (const f of fields)
               if (
                 f.type === "number" &&
+                f.name in data &&
                 !(preserveBlankNumbers && data[f.name] === "")
-              )
-                data[f.name] = Number(data[f.name]);
+              ) {
+                if ((data[f.name] === "" || data[f.name] == null) && !requiredFormField(action, f, values, f.required ?? true)) delete data[f.name];
+                else data[f.name] = Number(data[f.name]);
+              }
             for (const key of Object.keys(data))
               if (key.startsWith("address.")) {
                 data.address ??= {};

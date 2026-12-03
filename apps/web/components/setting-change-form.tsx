@@ -478,7 +478,7 @@ export default function SettingForm({
         </div>
       ) : s.value_type === "document_identity" ? (
         <div className="stack">
-          <Notice message="Enter verified business details. Empty optional legal fields are omitted. Changes affect newly issued documents only." />
+          <Notice message="Use verified business details for newly issued documents." />
           {[
             ["legalName", "Legal business name", true],
             ["address", "Registered / business address", true],
@@ -492,7 +492,7 @@ export default function SettingForm({
             ],
             ["taxId", "Verified tax identifier (optional)", false],
             ["verificationReference", "Verification evidence reference", true],
-          ].map(([key, label, required]) => (
+          ].filter(([, , required]) => required).map(([key, label, required]) => (
             <label key={String(key)}>
               <FieldCaption required={Boolean(required)}>
                 {String(label)}
@@ -541,7 +541,7 @@ export default function SettingForm({
         </div>
       ) : s.value_type === "website_content" ? (
         <div className="testimonial-form">
-          {Object.entries(value).map(([key, v]) => (
+          {Object.entries(value).filter(([key]) => key !== "email").map(([key, v]) => (
             <label key={key}>
               <FieldCaption required={key !== "email"}>
                 {key.replace(/([A-Z])/g, " $1")}
@@ -833,11 +833,11 @@ export default function SettingForm({
       ) : s.value_type === "location" ? (
         <>
           <DeliveryMapBoundsFields value={value} onChange={changeValue}/>
-          {["name", "city", "state", "country", "coverage", "description"].map(
+          {["name", "city", "state", "country", "coverage"].map(
             (k) => (
               <label key={k}>
                 <FieldCaption
-                  required={k !== "description" && k !== "coverage"}
+                  required={k !== "coverage"}
                 >
                   {k === "coverage"
                     ? "Confirmed delivery boundary"
@@ -1114,7 +1114,7 @@ export default function SettingForm({
                 {effectiveAt
                   ? "Scheduled: " + effectiveAt
                   : "Schedule for later"}{" "}
-                <span>Optional</span>
+                <span>Timing</span>
               </summary>
               <label>
                 <FieldCaption required={false}>

@@ -800,7 +800,7 @@ export function BusinessCentre({
                     { name: "branchId", label: "Branch", value: branchId },
                     {
                       name: "category",
-                      label: "Product category (optional)",
+                      label: "Count scope",
                       required: false,
                       options: [
                         ...new Set<string>(

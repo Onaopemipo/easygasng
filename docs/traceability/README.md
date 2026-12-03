@@ -565,3 +565,5 @@ Fleet search layout published —3December2026: [FS03 matrix](fleet-search-20261
 Vehicle table actions (3 December 2026): [matrix](vehicle-actions-20261203-rtm.md). Dedicated Actions overflow column and clickable vehicle-name details popup; existing permitted forms and safety controls retained. Original production NO-GO and native/provider/import/retain-all holds preserved.
 
 Password-confirmation audit (3 December 2026): [matrix](password-confirmation-20261203-rtm.md),[complete sensitivity decisions](../password-confirmation-20261203/decisions.json) and [operating guide](../user-manual/sensitive-action-verification.md). User-approved routine-change exemptions replace blanket prompts;financial/access/privacy/safety and discrepancy confirmation remain. Existing production/native/provider/import/retention holds preserved.
+
+Required-only form simplification (3 December): [matrix](forms-required-only-20261203-rtm.md). Whole-app optional-input audit, preserved canonical values and explicit required consent/safety decisions; acceptance pending, prior holds retained.

@@ -17,16 +17,14 @@ const field = (html: string, name: string) =>
   html.match(
     new RegExp('<(?:input|textarea)[^>]*name="' + name + '"[^>]*>'),
   )?.[0] ?? "";
-test("ONOTE-WEB: actual admin and shared web forms label routine notes optional while cancellation, reassignment, safety evidence and rejected service concerns remain required", () => {
+test("ONOTE-WEB: actual admin and shared web forms omit routine notes while cancellation, reassignment, safety evidence and rejected service concerns remain required", () => {
   const base = {
     order: { id: "synthetic", status: "placed", tracking_version: 1 },
     drivers: [],
     onDone() {},
   };
   let html = render(OrderStatusAction, base);
-  assert(field(html, "note"));
-  assert.doesNotMatch(field(html, "note"), /required|minLength/i);
-  assert.match(html, /Operational note.*optional/);
+  assert.equal(field(html, "note"), "");
   html = render(OrderStatusAction, {
     ...base,
     order: { ...base.order, status: "delivered" },
@@ -38,8 +36,7 @@ test("ONOTE-WEB: actual admin and shared web forms label routine notes optional 
       action: "dispatch.assign",
       fields: [{ name: "reason", label: "Operational note" }],
     });
-    assert.doesNotMatch(field(html, "reason"), /required/);
-    assert.match(html, /optional/);
+    assert.equal(field(html, "reason"), "");
     html = render(Component, {
       title: "Reassign",
       action: "dispatch.reassign",
@@ -121,7 +118,7 @@ const press = async (tree: any) => {
   assert(button);
   await act(async () => button.props.onPress());
 };
-test("ONOTE-NATIVE: real mobile form submits blank routine notes, keeps other required fields and switches consent notes from required to optional only after acceptance", async () => {
+test("ONOTE-NATIVE: real mobile form omits routine notes, keeps other required fields and switches consent notes from required to absent only after acceptance", async () => {
   let tree: any;
   const calls: any[] = [];
   const api = async (a: string, d: any) => {
@@ -150,7 +147,7 @@ test("ONOTE-NATIVE: real mobile form submits blank routine notes, keeps other re
     );
     await press(tree);
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].d.reason, "");
+    assert.equal("reason" in calls[0].d, false);
     assert.match(calls[0].d.operationKey, /^[a-f0-9-]{36}$/);
     await act(async () => tree.unmount());
     await act(async () => {
@@ -175,7 +172,7 @@ test("ONOTE-NATIVE: real mobile form submits blank routine notes, keeps other re
     await press(tree);
     assert.equal(calls.length, 2);
     assert.equal(calls[1].d.accepted, true);
-    assert.equal(calls[1].d.notes, "");
+    assert.equal("notes" in calls[1].d, false);
   } finally {
     if (tree) await act(async () => tree.unmount());
   }

@@ -1157,7 +1157,7 @@ export default function GasOrder({
               }}
             />
             <details ref={details} className="gas-delivery-details">
-              <summary>Recipient and delivery notes</summary>
+              <summary>Recipient details</summary>
               <p className="muted">
                 You can edit these details for this order.
               </p>
@@ -1166,9 +1166,6 @@ export default function GasOrder({
                   [
                     ["name", "Recipient name"],
                     ["phone", "Recipient phone"],
-                    ["building", "Building / house number"],
-                    ["landmark", "Estate / landmark"],
-                    ["directions", "Additional directions"],
                   ] as const
                 ).map(([k, label]) => (
                   <label key={k}>

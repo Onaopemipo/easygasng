@@ -150,6 +150,8 @@ export function VehicleManifestPanel({
       },
       {
         name: "serialIds",
+        visibleWhen: (v: any) => products.find((p: any) => p.id === v.productId)?.category === "Empty cylinders",
+        requiredWhen: (v: any) => products.find((p: any) => p.id === v.productId)?.category === "Empty cylinders",
         label:
           "Exact cylinder IDs, separated by commas (leave blank for accessories)",
         type: "csv",
@@ -360,12 +362,16 @@ export function VehicleManifestPanel({
                         },
                         {
                           name: "foundSerialIds",
+                          visibleWhen: () => l.serialized === true,
+                          requiredWhen: (v: any) => l.serialized === true && Number(v.foundQuantity) > 0,
                           label: "Cylinder IDs found, separated by commas",
                           type: "csv",
                           optional: true,
                         },
                         {
                           name: "saleableSerialIds",
+                          visibleWhen: () => l.serialized === true,
+                          requiredWhen: (v: any) => l.serialized === true && Number(v.saleableQuantity) > 0,
                           label: "Safe cylinder IDs, separated by commas",
                           type: "csv",
                           optional: true,
@@ -449,6 +455,8 @@ export function VehicleManifestPanel({
                                       },
                                       {
                                         name: "serialIds",
+                                        visibleWhen: () => l.serialized === true,
+                                        requiredWhen: (v: any) => l.serialized === true && Number(v.quantity) > 0,
                                         label:
                                           "Cylinder IDs received, separated by commas",
                                         type: "csv",
@@ -483,6 +491,8 @@ export function VehicleManifestPanel({
                                         },
                                         {
                                           name: "serialIds",
+                                          visibleWhen: () => l.serialized === true,
+                                          requiredWhen: (v: any) => l.serialized === true && Number(v.quantity) > 0,
                                           label:
                                             "Cylinder IDs returned, separated by commas",
                                           type: "csv",

@@ -15,6 +15,7 @@ import {
   nativeReportRequest,
 } from "../../packages/business-rules/src/native-report-scope";
 import NativeCataloguePreview from "./NativeCataloguePreview";
+import { showFormField } from "../../packages/business-rules/src/form-simplicity";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, ScrollView } from "react-native";
 import { View, Pressable } from "./surfaces";
@@ -399,6 +400,12 @@ export function NativeContractForm({
   function fields(list: NativeField[], prefix = "", object: any = boundRecord) {
     for (const f of list) {
       const path = prefix + f.name;
+      if (["object", "array"].includes(f.type) && !showFormField(action, f, values)) {
+        // Preserve complete saved optional structures without exposing extra editors or clearing arrays.
+        const saved = object?.[f.name] ?? f.value;
+        if (saved !== undefined) formFields.push({ name: path, label: fieldLabel(f.name), type: "hidden", value: saved });
+        continue;
+      }
       if (f.type === "object") {
         if (!f.required) {
           optionalGroups.push(path);
@@ -459,6 +466,8 @@ export function NativeContractForm({
                   ? "textarea"
                   : "text",
           value: values[path] ?? defaultValue,
+          preservedValue: defaultValue,
+          booleanDecision: f.type === "checkbox" && ["gas", "includeGas", "draft", "lpgSuitable", "active", "archived", "published", "visible", "enabled", "imagesEnabled", "notificationsEnabled", "earningEnabled", "redemptionEnabled", "referralEnabled", "serviceEarningEnabled", "smartRefill", "installationRequired", "approve", "acceptWalletCredit", "accepted"].includes(f.name),
         };
       if (f.name === "privilege" && record?.privileges)
         field.options = record.privileges.map((p: any) => ({
@@ -489,6 +498,10 @@ export function NativeContractForm({
       }
       if (f.type === "json")
         field.label = fieldLabel(f.name) + " (structured value)";
+      if (f.name === "expectedRole") {
+        field.type = "hidden";
+        field.value = object?.role === "driver" ? "driver" : "";
+      }
       if (
         (f.name === "version" ||
           f.name === "revision" ||
@@ -500,9 +513,13 @@ export function NativeContractForm({
     }
   }
   fields(contract.fields);
+  if (contract.fields.some(f => f.name === "physicalCapacityGrams")) {
+    formFields.unshift({ name: "productTransport", label: "Carries physical products", type: "checkbox", required: false, value: values.productTransport ?? (boundRecord?.physical_capacity_grams != null) });
+  }
   // Empty arrays are explicit; absent optional groups remain absent even after being removed.
   const buildRequest = (values: any) => {
     const input = { ...values };
+    if (input.productTransport === false) delete input.physicalCapacityGrams;
     for (const { path } of arrayFields)
       if (
         !(path in input) &&

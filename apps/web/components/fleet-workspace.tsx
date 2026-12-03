@@ -32,8 +32,8 @@ const time = (value: any) =>
     : "—";
 const shortId = (value: string) => value?.slice(0, 8).toUpperCase() ?? "—";
 
-export function vehicleRegistrationRequest(data: Record<string, any>) {
-  const { capacityKg, physicalCapacityKg, ...rest } = data;
+export function vehicleRegistrationRequest(data: Record<string, any>): Record<string, any> & { capacityGrams: number; physicalCapacityGrams?: number | null } {
+  const { capacityKg, physicalCapacityKg, productTransport, ...rest } = data;
   const toGrams = (value: number) => {
     const grams = value * 1000;
     if (
@@ -48,7 +48,9 @@ export function vehicleRegistrationRequest(data: Record<string, any>) {
   return {
     ...rest,
     capacityGrams: toGrams(capacityKg),
-    ...(physicalCapacityKg === undefined
+    ...(productTransport === false
+      ? { physicalCapacityGrams: null }
+      : physicalCapacityKg === undefined
       ? {}
       : { physicalCapacityGrams: toGrams(physicalCapacityKg) }),
   };
@@ -789,7 +791,7 @@ export function FleetWorkspace({
                 mapRequest={(d: any) => ({
                   ...vehicleRegistrationRequest(d),
                   physicalCapacityGrams:
-                    d.physicalCapacityKg === undefined
+                    d.productTransport === false || d.physicalCapacityKg === undefined
                       ? null
                       : vehicleRegistrationRequest(d).physicalCapacityGrams,
                   estimatedLitresPer100km: d.estimatedLitresPer100km ?? null,
@@ -817,6 +819,12 @@ export function FleetWorkspace({
                     label: "Approved LPG capacity (kg)",
                     type: "number",
                     value: Number(vehicle.capacity_grams) / 1000,
+                  },
+                  {
+                    name: "productTransport",
+                    label: "Carries physical products",
+                    type: "checkbox",
+                    value: vehicle.physical_capacity_grams != null,
                   },
                   {
                     name: "physicalCapacityKg",
@@ -882,6 +890,12 @@ export function FleetWorkspace({
                 name: "capacityKg",
                 label: "Approved LPG capacity (kg)",
                 type: "number",
+              },
+              {
+                name: "productTransport",
+                label: "Carries physical products",
+                type: "checkbox",
+                value: false,
               },
               {
                 name: "physicalCapacityKg",

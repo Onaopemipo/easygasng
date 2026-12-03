@@ -225,7 +225,7 @@ export default function GasDeliveryAdmin({
               fields={[
                 {
                   name: "branchId",
-                  label: "Branch ID (optional)",
+                  label: "Branch scope",
                   required: false,
                 },
                 {

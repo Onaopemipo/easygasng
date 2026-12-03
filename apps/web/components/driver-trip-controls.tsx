@@ -272,7 +272,7 @@ export default function DriverTripControls({
             </label>
             <label data-field-type="checkbox">
               <input name="locationConsent" type="checkbox" />
-              <span>Allow location capture for this trip (optional)</span>
+              <span>Allow location capture for this trip</span>
             </label>
             <button className="button">
               {busy ? "Saving…" : "Start trip"}

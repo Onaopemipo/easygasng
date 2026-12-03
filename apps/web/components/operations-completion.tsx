@@ -1,5 +1,6 @@
 "use client";
 import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
+import { showFormField, preservedFormValue, requiredFormField } from "../../../packages/business-rules/src/form-simplicity";
 
 import { FieldCaption } from "./field-caption";
 import { FormInput } from "./password-input";
@@ -27,6 +28,9 @@ export function OperationForm({
     type?: string;
     value?: string | number | boolean;
     optional?: boolean;
+    essential?: boolean;
+    visibleWhen?: (values: Record<string, any>) => boolean;
+    requiredWhen?: (values: Record<string, any>) => boolean;
     options?: { value: string; label: string }[];
   }[];
   onDone?: (r: any) => void;
@@ -37,8 +41,8 @@ export function OperationForm({
   const [error, setError] = useState(""),
     [result, setResult] = useState<any>(null),
     [busy, setBusy] = useState(false);
-  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : "")])));
-  const fieldRequired = (f: typeof fields[number]) => operationNoteRequired(action, f.name, fieldValues, !f.optional);
+  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : f.options?.[0]?.value ?? "")])));
+  const fieldRequired = (f: typeof fields[number]) => requiredFormField(action, f, fieldValues, !f.optional);
   const [dirty, setDirty] = useState(false);
   const [needsVerification, setNeedsVerification] =
     useState(requireVerification);
@@ -56,7 +60,10 @@ export function OperationForm({
       data: any = {};
     try {
       for (const field of fields) {
-        const raw = String(f.get(field.name) ?? "");
+        const visible = showFormField(action, field, fieldValues);
+        const saved = preservedFormValue(field);
+        if (!visible && saved === undefined) continue;
+        const raw = visible ? String(f.get(field.name) ?? "") : field.type === "checkbox" ? (saved ? "on" : "") : String(saved);
         if (!fieldRequired(field) && raw === "") continue;
         data[field.name] =
           field.type === "csv"
@@ -114,7 +121,7 @@ export function OperationForm({
       data-submit-pending={busy ? "true" : undefined}
     >
       <h3>{title}</h3>
-      {fields.map((f) => (
+      {fields.filter(f => showFormField(action, f, fieldValues)).map((f) => (
         <label
           hidden={f.type === "hidden"}
           key={f.name}

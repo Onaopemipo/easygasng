@@ -88,7 +88,7 @@ export async function vehicleProducts(
           ? []
           : (
               await tx.query(
-                "SELECT p.id,p.name,i.branch_id,i.quantity-i.reserved AS available FROM products p JOIN inventory i ON i.product_id=p.id WHERE p.archived=false AND i.published=true AND p.category<>'Gas refills' AND ($1::boolean OR i.branch_id=$2) ORDER BY p.name,i.branch_id LIMIT 1000",
+                "SELECT p.id,p.name,p.category,i.branch_id,i.quantity-i.reserved AS available FROM products p JOIN inventory i ON i.product_id=p.id WHERE p.archived=false AND i.published=true AND p.category<>'Gas refills' AND ($1::boolean OR i.branch_id=$2) ORDER BY p.name,i.branch_id LIMIT 1000",
                 [user.role === "owner", user.branch_id],
               )
             ).rows,

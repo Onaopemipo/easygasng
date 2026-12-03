@@ -751,9 +751,6 @@ function QuickOrder() {
   const { catalogue, add, user } = useShop(),
     [tab, setTab] = useState("gas"),
     [selected, setSelected] = useState("refill-6"),
-    [address, setAddress] = useState(""),
-    [date, setDate] = useState(""),
-    [window, setWindow] = useState(""),
     [message, setMessage] = useState("");
   const router = useRouter();
   const products = catalogue.products.filter((p: any) =>
@@ -785,12 +782,6 @@ function QuickOrder() {
       return;
     }
     add(product);
-    try {
-      sessionStorage.setItem(
-        "easygas.deliveryDraft",
-        JSON.stringify({ address, date, window, customerId: user?.id }),
-      );
-    } catch {}
     analyticsNavigate(router, "/cart");
   }
   return (
@@ -839,45 +830,10 @@ function QuickOrder() {
           </button>
         ))}
       </div>
-      <div className="form-label-row">
-        <label htmlFor="quick-address"><FieldCaption required={false}>Delivery Address</FieldCaption></label>
-        <Link href="/delivery" className="orange-link">
-          <MapPin size={13} />
-          Service areas
-        </Link>
-      </div>
-      <div className="input-icon">
-        <MapPin size={18} />
-        <FormInput
-          id="quick-address"
-          placeholder="Enter your delivery address"
-          value={address}
-          onChange={(e) => setAddress(e.target.value)}
-        />
-      </div>
-      <label><FieldCaption required={false}>Preferred Delivery Time</FieldCaption></label>
-      <div className="form-columns">
-        <div className="input-icon">
-          <CalendarDays size={17} />
-          <FormInput
-            aria-label="Delivery date"
-            type="date"
-            value={date}
-            min={new Date().toISOString().slice(0, 10)}
-            onChange={(e) => setDate(e.target.value)}
-          />
-        </div>
-        <select
-          aria-label="Delivery window"
-          value={window}
-          onChange={(e) => setWindow(e.target.value)}
-        >
-          <option value="">Select a time</option>
-          {catalogue.windows.map((w: string) => (
-            <option key={w}>{w}</option>
-          ))}
-        </select>
-      </div>
+      
+      
+      
+      
       {message && (
         <p className="inline-message" role="status">
           {message}
@@ -1681,10 +1637,7 @@ function Cart({ checkout = false }: { checkout?: boolean }) {
                       </select>
                     </label>
                   </div>
-                  <label>
-                    <FieldCaption required={false}>Delivery instructions</FieldCaption>
-                    <textarea name="instructions" maxLength={500} />
-                  </label>
+                  
                   <RewardCheckoutField />
                   <h3>Payment</h3>
                   <CheckoutPaymentMethods userId={user?.id} locations={catalogue.gas?.locations} />

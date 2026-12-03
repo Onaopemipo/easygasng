@@ -58,7 +58,7 @@ export function OwnerApprovals({ api, branchId }: {
       if (verify) await api("reauth", { password });
       setPassword("");
       setVerify(false);
-      const response = await api("approval.decide", { id: selected.id, decision, reason: reason.trim() });
+      const response = await api("approval.decide", { id: selected.id, decision, reason: decision === "approve" ? "" : reason.trim() });
       setSelected(undefined);
       setDecision(undefined);
       setResult(undefined);
@@ -113,10 +113,11 @@ export function OwnerApprovals({ api, branchId }: {
     {selected.failure_reason && <Copy>{selected.failure_reason}</Copy>}
     {selected.decisions.map((item, index) => <Copy key={index}>{item.approver} · {item.decision.replaceAll("_", " ")} · {item.reason}</Copy>)}
     {selected.can_approve && <>
-      <FieldCaption required={decision !== undefined && decision !== "approve"}>Decision reason</FieldCaption>
-      {!decision && <Copy>Required when rejecting a request or asking for changes.</Copy>}
-      <TextInput accessibilityLabel={fieldAccessibilityLabel("Decision reason", decision !== undefined && decision !== "approve")} placeholder="Reason for decision" style={inputStyle}
-        value={reason} maxLength={1000} onChangeText={setReason} multiline />
+      {decision && decision !== "approve" && <>
+        <FieldCaption required>Decision reason</FieldCaption>
+        <TextInput accessibilityLabel={fieldAccessibilityLabel("Decision reason", true)} placeholder="Reason for decision" style={inputStyle}
+          value={reason} maxLength={1000} onChangeText={setReason} multiline />
+      </>}
       {!decision ? <>
         <Button label="Approve" onPress={() => setDecision("approve")} />
         <Button label="Reject" onPress={() => setDecision("reject")} />

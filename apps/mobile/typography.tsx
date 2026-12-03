@@ -128,12 +128,12 @@ export function FieldCaption({
     <Text style={style} accessibilityLabel={fieldAccessibilityLabel(children, required)}>
       {children}
       <Text preserveColor style={{ color: required ? colors.error : colors.muted }}>
-        {required ? " *" : " (optional)"}
+        {required ? " *" : ""}
       </Text>
     </Text>
   );
 }
 
 export function fieldAccessibilityLabel(label: string, required: boolean) {
-  return `${label}, ${required ? "required" : "optional"}`;
+  return required ? `${label}, required` : label;
 }

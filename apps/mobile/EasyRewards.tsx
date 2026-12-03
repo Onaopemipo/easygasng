@@ -757,7 +757,7 @@ export function NativeRewardSelector({
       ))}
       <FieldCaption required={false}>Reward points to use</FieldCaption>
       <TextInput
-        accessibilityLabel="Reward points to use, optional"
+        accessibilityLabel="Reward points to use"
         keyboardType="numeric"
         value={points}
         onChangeText={(v) => {

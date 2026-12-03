@@ -1,5 +1,6 @@
 "use client";
 import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
+import { showFormField, preservedFormValue, requiredFormField } from "../../../packages/business-rules/src/form-simplicity";
 
 import { RecoveryRequest } from "./auth-recovery-request";
 import { AuthShell } from "./auth-presentation";
@@ -37,6 +38,9 @@ type Field = {
   autoComplete?: string;
   value?: any;
   required?: boolean;
+  essential?: boolean;
+    visibleWhen?: (values: Record<string, any>) => boolean;
+    requiredWhen?: (values: Record<string, any>) => boolean;
   captionRequired?: boolean;
   needsConsent?: boolean;
   options?: { value: string; label: string }[];
@@ -65,8 +69,8 @@ export function ActionForm({
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [success, setSuccess] = useState("");
-  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : "")])));
-  const fieldRequired = (f: Field) => operationNoteRequired(action, f.name, fieldValues, f.required !== false);
+  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : f.options?.[0]?.value ?? "")])));
+  const fieldRequired = (f: Field) => requiredFormField(action, f, fieldValues, f.required !== false);
   const [dirty, setDirty] = useState(false);
   const lifecycle = useRef<AbortController|null>(null);
   useEffect(() => { lifecycle.current = new AbortController(); return () => lifecycle.current?.abort(); }, []);
@@ -82,7 +86,10 @@ export function ActionForm({
     const fd = new FormData(form),
       data: Record<string, any> = {};
     for (const f of fields) {
-      const raw = fd.get(f.name);
+      const visible = showFormField(action, f, fieldValues);
+      const saved = preservedFormValue(f);
+      if (!visible && saved === undefined) continue;
+      const raw = visible ? fd.get(f.name) : f.type === "checkbox" ? (saved ? "on" : "off") : String(saved);
       if (
         raw === "" &&
         !fieldRequired(f) &&
@@ -142,7 +149,7 @@ export function ActionForm({
   return (
     <form className={`surface workflow-form product-form ${contextual ? "support-dialog-form" : ""}`} onSubmit={send} onChange={(e) => { const target = e.target as HTMLInputElement; setFieldValues(v => ({...v, [target.name]: target.type === "checkbox" ? target.checked : target.value})); if (contextual) setDirty(true); }} data-unsaved={contextual && dirty ? "true" : undefined}>
       {!contextual && <h3>{title}</h3>}
-      {fields.map((f) =>
+      {fields.filter(f => showFormField(action, f, fieldValues)).map((f) =>
         action === "address.save" && f.name === "locationId" ? null : action ===
             "address.save" && f.name === "street" ? (
           <AddressAreaFields

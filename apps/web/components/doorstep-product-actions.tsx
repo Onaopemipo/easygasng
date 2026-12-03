@@ -138,6 +138,8 @@ export function DoorstepProductActions({
                 ...context,
                 {
                   name: "creditNoteId",
+                  visibleWhen: () => e.note_state === "approved",
+                  requiredWhen: () => e.note_state === "approved",
                   label:
                     "Exact approved later credit note ID (if debit approved)",
                   optional: true,

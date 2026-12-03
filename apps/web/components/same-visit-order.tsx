@@ -162,7 +162,7 @@ export default function SameVisitOrder({
                         )
                       }
                     >
-                      <option value="">Choose product (optional)</option>
+                      <option value="">Choose a product</option>
                       {context.products.map((p: any) => (
                         <option value={p.id} key={p.id}>
                           {p.name}

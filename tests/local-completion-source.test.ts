@@ -9,6 +9,6 @@ test('LOCAL02-SOURCE: every authorised application delta has an exact committed 
 });
 test('LOCAL02-TAMPER: altered application bytes or a forged scope manifest fail closed without rewriting any historical evidence',async()=>{
  const mpath='docs/completion-local-20261202/source-changes.json',manifest=await readFile(mpath),m=JSON.parse(manifest.toString()),file='apps/web/lib/payments/refunds.ts',original=await readFile(file);
- try{await writeFile(file,Buffer.concat([original,Buffer.from('\n// Isolated synthetic source tamper\n')]));await assert.rejects(()=>reviewedLocalCompletionSourceHash(file,m.sourceFiles[file].before),/unreviewed current source/);}finally{await writeFile(file,original);}
+ try{await writeFile(file,Buffer.concat([original,Buffer.from('\n// Isolated synthetic source tamper\n')]));await assert.rejects(()=>reviewedLocalCompletionSourceHash(file,m.sourceFiles[file].before),/unreviewed (current|required-only forms) source/);}finally{await writeFile(file,original);}
  try{await writeFile(mpath,JSON.stringify({...m,sourceFiles:{}}));await assert.rejects(()=>reviewedLocalCompletionSourceHash(file,m.sourceFiles[file].before),/manifest cannot be altered/);}finally{await writeFile(mpath,manifest);}
 });

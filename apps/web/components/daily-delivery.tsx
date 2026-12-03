@@ -38,10 +38,12 @@ export default function DailyDelivery({
     [busy, setBusy] = useState(false),
     [revision, setRevision] = useState(0),
     [mode, setMode] = useState(""),
+    [closingKg, setClosingKg] = useState(""),
     [dirty, setDirty] = useState(false);
   function openMode(next: string) {
     setError("");
     setDirty(false);
+    setClosingKg("");
     setMode(next);
   }
   const pending = useRef(false),
@@ -567,6 +569,7 @@ export default function DailyDelivery({
                       : "Measured remaining gas-only weight (kg)"}
                   <input
                     name="kg"
+                    onChange={e => setClosingKg(e.target.value)}
                     type="number"
                     min={!run || mode === "add" ? "0.001" : "0"}
                     step="0.001"
@@ -603,10 +606,12 @@ export default function DailyDelivery({
                     <input name="carryForward" type="checkbox" />
                     Carry forward orders that have not been filled
                   </label>
-                  <label>
-                    Explanation if weights differ
-                    <textarea name="reason" maxLength={1000} />
-                  </label>
+                  {closingKg.trim() !== "" && Math.round(Number(closingKg) * 1000) !== Math.round(expected * 1000) && (
+                    <label>
+                      Explanation for the weight difference *
+                      <textarea name="reason" required minLength={10} maxLength={1000} />
+                    </label>
+                  )}
                 </>
               )}
               {(!run || mode === "close") && (
@@ -620,15 +625,6 @@ export default function DailyDelivery({
                     required
                   />
                 </label>
-              )}
-              {!run && (
-                <details>
-                  <summary>Scale reference (optional)</summary>
-                  <label>
-                    Scale reference
-                    <input name="scale" maxLength={100} />
-                  </label>
-                </details>
               )}
               <div className="day-form-actions">
                 <CancelDayForm disabled={busy} />

@@ -1066,6 +1066,7 @@ function Approvals({
     [page, setPage] = useState(1),
     [pageSize, setPageSize] = useState(10),
     [reason, setReason] = useState(""),
+    [decisionIntent, setDecisionIntent] = useState(""),
     [failure, setFailure] = useState(""),
     [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -1093,7 +1094,7 @@ function Approvals({
     setBusy(true);
     setFailure("");
     try {
-      await api("approval.decide", { id: selected.id, decision, reason });
+      await api("approval.decide", { id: selected.id, decision, reason: decision === "approve" ? "" : reason });
       setSelected(null);
       onChange();
     } catch (e: any) {
@@ -1284,6 +1285,7 @@ function Approvals({
                         onClick={() => {
                           setSelected(r);
                           setReason("");
+                          setDecisionIntent("");
                           setFailure("");
                         }}
                       >
@@ -1660,16 +1662,18 @@ function Approvals({
           !selected.can_owner_apply &&
           selected.can_approve ? (
             <>
-              <label>
-                <FieldCaption required={false}>Review comments for approval</FieldCaption>
-                <textarea
-                  value={reason}
-                  onChange={(e) => setReason(e.target.value)}
-                  aria-describedby="approval-review-help"
-                />
-              </label>
-              <small id="approval-review-help">Enter a reason if you reject the request or ask for changes.</small>
-              <div className="decision-actions">
+              {decisionIntent ? (
+                <form onSubmit={e => { e.preventDefault(); void decide(decisionIntent); }} className="stack">
+                  <label>
+                    <FieldCaption required>Reason for {decisionIntent === "reject" ? "rejection" : "requesting changes"}</FieldCaption>
+                    <textarea required minLength={5} maxLength={1000} value={reason} onChange={e => setReason(e.target.value)} disabled={busy} />
+                  </label>
+                  <div className="decision-actions">
+                    <button type="button" className="button secondary" disabled={busy} onClick={() => setDecisionIntent("")}>Back</button>
+                    <button className="button" disabled={busy}>{decisionIntent === "reject" ? "Confirm rejection" : "Request changes"}</button>
+                  </div>
+                </form>
+              ) : <div className="decision-actions">
                 <button
                   className="button"
                   disabled={busy}
@@ -1681,19 +1685,19 @@ function Approvals({
                 <button
                   className="button secondary"
                   disabled={busy}
-                  onClick={() => decide("request_changes")}
+                  onClick={() => setDecisionIntent("request_changes")}
                 >
                   Request Changes
                 </button>
                 <button
                   className="button danger"
                   disabled={busy}
-                  onClick={() => decide("reject")}
+                  onClick={() => setDecisionIntent("reject")}
                 >
                   <X size={16} />
                   Reject
                 </button>
-              </div>
+              </div>}
             </>
           ) : selected.status === "scheduled" &&
             selected.approve_roles.includes(user.role) ? (

@@ -15,9 +15,7 @@ export function FieldCaption({
           <span className="field-required" aria-hidden="true"> *</span>
           <span className="field-required-announcement"> (required)</span>
         </>
-      ) : (
-        <span className="field-optional"> (optional)</span>
-      )}
+      ) : null}
     </span>
   );
 }
