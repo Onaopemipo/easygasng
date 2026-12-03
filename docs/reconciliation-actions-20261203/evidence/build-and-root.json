@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "failed": 0,
+  "total": 3,
+  "passed": 3,
+  "cases": [
+    {
+      "id": "REC03-BUILD",
+      "status": "PASS",
+      "command": "npm run build --workspace apps/web",
+      "exitCode": 0,
+      "log": "web-build-release.txt"
+    },
+    {
+      "id": "REC03-TYPES",
+      "status": "PASS",
+      "command": "tsc --noEmit --project apps/web/tsconfig.json",
+      "exitCode": 0,
+      "ownedCheckoutAndRoot": true
+    },
+    {
+      "id": "REC03-ROOT-CHECKS",
+      "status": "PASS",
+      "initialRootTestsPassed": 10,
+      "finalRootTestsPassed": 6,
+      "failures": 0
+    }
+  ]
+}

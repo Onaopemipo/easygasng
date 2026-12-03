@@ -1,6 +1,6 @@
 {
   "phase": "EasyGas merchant-issued payment receipts and invoices",
-  "releaseDecision": "NO-GO — Public Commercial Production",
+  "releaseDecision": "NO-GO \u2014 Public Commercial Production",
   "requirements": [
     {
       "id": "MERCHANT-DOC-R01",
@@ -79,10 +79,10 @@
     },
     {
       "id": "MERCHANT-DOC-R03",
-      "requirement": "Ensure customers do not receive Paystack’s separate automatic receipt email.",
+      "requirement": "Ensure customers do not receive Paystack\u2019s separate automatic receipt email.",
       "priority": "P1",
       "scope": "Paystack merchant dashboard and hosted merchant mail",
-      "uiReference": "Paystack Settings → Preferences",
+      "uiReference": "Paystack Settings \u2192 Preferences",
       "route": "Paystack merchant settings (external)",
       "dataSource": "Paystack merchant receipt recipient preference and merchant inbox validation.",
       "securityControl": "Apply merchant-only delivery after verifying the EasyGas receipt channel for the intended environment.",
@@ -111,8 +111,16 @@
     },
     {
       "id": "MERCHANT-DOC-G03",
-      "description": "Ensure customers do not receive Paystack’s separate automatic receipt email.",
+      "description": "Ensure customers do not receive Paystack\u2019s separate automatic receipt email.",
       "status": "OPEN"
+    }
+  ],
+  "scopeChanges": [
+    {
+      "date": "2026-12-03",
+      "phase": "REC03-01\u201304",
+      "change": "Reconciliation invoice-list recovery and visible source-based create/draft/correction/void actions. Incomplete immutable snapshots remain counted and visible without fabricated money/PDF; finance view/manage revocations retained. Prior coverage/status/production decisions unchanged.",
+      "matrix": "docs/traceability/reconciliation-actions-20261203-rtm.json"
     }
   ]
 }

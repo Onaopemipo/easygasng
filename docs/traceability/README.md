@@ -569,3 +569,5 @@ Password-confirmation audit (3 December 2026): [matrix](password-confirmation-20
 Required-only form simplification (3 December): [matrix](forms-required-only-20261203-rtm.md). Whole-app optional-input audit, preserved canonical values and explicit required consent/safety decisions; acceptance pending, prior holds retained.
 
 3 December compact inventory redesign: [matrix](inventory-compact-20261203-rtm.md). Separate stock/manifests/movements; focused modal detail/actions, truthful summaries and preserved authority. Existing release holds retained.
+
+Reconciliation repair and visible finance actions (3 December2026): [matrix](reconciliation-actions-20261203-rtm.md). REC03-01–04 registered; issued invoices/payment histories remain immutable, with existing draft/correction/void workflows. Prior NO-GO and native/provider/import/retention holds preserved.

@@ -21,3 +21,6 @@ Hosted rollout is not performed. Native parity/builds, physical/provider accepta
 ## Hosted release addendum
 
 Explicitly authorized demo rollout is now verified: [release matrix](admin-redesign-demo-release-rtm.md), [actual deployed acceptance and screenshots](../deployment/20261119-admin-redesign-release.md). Historical local-only rollout statements above are superseded for this bounded hosted web release. Stable IDs, coverage denominators and all wider gaps/NO-GO/import/retain-all decisions remain.
+
+
+3 December2026 continuation: [REC03-01–04](reconciliation-actions-20261203-rtm.md) records reconciliation recovery and governed finance actions. Existing requirement/gate denominators and production decisions remain unchanged.

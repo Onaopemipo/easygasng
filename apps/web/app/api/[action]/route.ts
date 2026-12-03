@@ -11,6 +11,7 @@ const reads = new Set([
   "finance.settlements",
   "finance.paystack",
   "documents.list",
+  "documents.sources",
   "wallet.funding",
   "inventory.workspace",
   "inventory.movements",
@@ -298,6 +299,7 @@ async function handle(
       {
         headers: [
           "documents.list",
+  "documents.sources",
           "orders",
           "dispatch.centre",
           "incidents",

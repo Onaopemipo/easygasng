@@ -2,16 +2,23 @@
 import { SectionLoadingFallback } from "./easygas-loader";
 import React, { useEffect, useRef, useState } from "react";
 import { api, Notice, Modal } from "./ui";
+import {InventoryActionMenu} from "./inventory-action-menu";
+import {ReconciliationInvoiceActions,type InvoiceTask} from "./reconciliation-invoice-actions";
+import "../app/inventory-compact.css";
 import { FinancialDocumentPreview } from "./financial-document";
 import { documentMoney } from "../../../packages/business-rules/src/financial-document";
 export function DocumentLibrary({
   initialType = "all",
   compact = false,
   pageSize = 20,
+  manage = false,
+  onFinancialChange,
 }: {
   initialType?: "all" | "invoice" | "receipt";
   compact?: boolean;
   pageSize?: 8 | 20;
+  manage?: boolean;
+  onFinancialChange?: () => void;
 }) {
   const [data, setData] = useState<any>(null),
     [error, setError] = useState(""),
@@ -28,6 +35,7 @@ export function DocumentLibrary({
     [selected, setSelected] = useState<any>(null),
     [busy, setBusy] = useState(false),
     [revision, setRevision] = useState(0);
+  const [task,setTask]=useState<InvoiceTask|null>(null);
   const generation = useRef(0);
   useEffect(() => {
     const current = ++generation.current;
@@ -47,6 +55,7 @@ export function DocumentLibrary({
         if (generation.current === current) {
           setData(null);
           setSelected(null);
+          setTask(null);
           setError(e.message);
         }
       })
@@ -129,7 +138,9 @@ export function DocumentLibrary({
       className={`surface stack document-library ${compact ? "co-documents" : ""}`}
       aria-label="Invoices and payment receipts"
     >
-      <h2>{compact ? "Invoices & receipts" : "Invoices & Payment Receipts"}</h2>
+      <div className="compact-toolbar"><h2>{compact ? "Invoices & receipts" : "Invoices & Payment Receipts"}</h2>
+        {manage && data?.canManage && <div className="inv-heading-actions"><button className="button secondary" disabled={busy} onClick={()=>setTask({mode:'draft'})}>Manage drafts</button><button className="button" disabled={busy} onClick={()=>setTask({mode:'create'})}>Create invoice</button></div>}
+      </div>
       <p>
         {compact
           ? "View and download your issued invoices and verified payment receipts."
@@ -197,6 +208,7 @@ export function DocumentLibrary({
           Refresh
         </button>
       </form>
+      {manage && <p className="muted">Create invoices from existing orders or bookings. Use each invoice’s actions to view, correct or void it; issued records and verified payments are retained.</p>}
       {error && <Notice type="error" message={error} />}{" "}
       {busy && <SectionLoadingFallback />}
       {data && !busy && (
@@ -219,35 +231,32 @@ export function DocumentLibrary({
                   {data.rows.map((r: any) => (
                     <tr key={r.id}>
                       <td data-label="Document">
-                        {r.model.title}{pageSize === 8 ? " · " : <br />}{r.number}
-                        <small>{r.model.issuedAt}</small>
+                        {r.model?.title ?? "Invoice"}{pageSize === 8 ? " · " : <br />}{r.number}
+                        <small>{r.model?.issuedAt ?? r.issuedAt}</small>
                       </td>
                       <td data-label="Status">
-                        {r.model.status}
-                        {r.model.sandbox && <strong> · SANDBOX</strong>}
+                        {r.status ?? r.model?.status}
+                        {r.issue && <small>Needs document review</small>}
+                        {r.model?.sandbox && <strong> · SANDBOX</strong>}
                       </td>
                       <td
                         data-label={
-                          compact && r.model.type === "invoice"
+                          compact && r.type === "invoice"
                             ? "Balance due"
                             : "Amount paid"
                         }
                       >
                         {documentMoney(
-                          r.model.totals.find((t: any) => t.emphasis)
+                          r.model?.totals.find((t: any) => t.emphasis)
                             ?.amountKobo ?? null,
                         )}
                       </td>
                       <td data-label="Actions">
-                        <button
-                          className="button secondary"
-                          onClick={() => setSelected(r)}
-                        >
-                          View document
-                        </button>{" "}
-                        <a className="button secondary" href={r.downloadUrl}>
-                          Download PDF
-                        </a>
+                        <InventoryActionMenu label={'Document actions for '+r.number}>
+                          <button type="button" role="menuitem" onClick={()=>setSelected(r)}>{r.issue?'View document issue':'View document'}</button>
+                          {r.downloadUrl && <button type="button" role="menuitem" onClick={()=>window.location.assign(r.downloadUrl)}>Download PDF</button>}
+                          {manage && data.canManage && r.source && <button type="button" role="menuitem" onClick={()=>setTask({mode:'correct',source:r.source})}>Correct / void invoice</button>}
+                        </InventoryActionMenu>
                       </td>
                     </tr>
                   ))}
@@ -276,16 +285,15 @@ export function DocumentLibrary({
           </nav>
         </>
       )}
+      {task && <ReconciliationInvoiceActions task={task} onClose={()=>{setTask(null);setRevision(v=>v+1);onFinancialChange?.()}}/>}
       {selected && (
-        <Modal title={selected.model.title} onClose={() => setSelected(null)}>
+        <Modal title={selected.model?.title ?? "Document needs review"} onClose={() => setSelected(null)}>
           <div className="issued-order-invoice">
-            <FinancialDocumentPreview model={selected.model} />
-            <a className="button" href={selected.downloadUrl}>
-              Download PDF
-            </a>
-            <button className="button secondary" onClick={() => window.print()}>
+            {selected.model ? <FinancialDocumentPreview model={selected.model} /> : <><h3>{selected.number}</h3><Notice type="error" message={selected.issue}/><p>Source: {selected.source?.reference ?? "Recorded invoice source"}</p></>}
+            {selected.downloadUrl && <a className="button" href={selected.downloadUrl}>Download PDF</a>}
+            {selected.model && <button className="button secondary" onClick={() => window.print()}>
               Print selected document
-            </button>
+            </button>}
           </div>
         </Modal>
       )}

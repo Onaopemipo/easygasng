@@ -1,0 +1,284 @@
+{
+  "phase": "Reconciliation loading repair and visible finance actions",
+  "date": "2026-12-03",
+  "productionDecision": "Existing production NO-GO and native/provider/import/retention holds retained",
+  "requirements": [
+    {
+      "id": "REC03-01",
+      "requirement": "Repair hosted invoice-list failure using canonical financial documents without rewriting issued records",
+      "priority": "P0",
+      "scope": "Reconciliation web and document adapters/actions; no native builds, live providers, deletion of issued records or new financial ledger",
+      "uiReference": "User reconciliation screenshot/error and request for CRUD actions,3 December2026",
+      "route": [
+        "/admin/reconciliation"
+      ],
+      "implementationFiles": [
+        "apps/web/app/api/[action]/route.ts",
+        "apps/web/components/document-library.tsx",
+        "apps/web/components/order-invoice.tsx",
+        "apps/web/components/reconciliation.tsx",
+        "apps/web/lib/financial-documents.ts",
+        "apps/web/lib/service.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/lib/invoice-sources.ts",
+        "apps/web/components/reconciliation-invoice-actions.tsx"
+      ],
+      "dataSource": "Existing invoices, service invoice drafts/corrections, verified ledger and canonical source orders/bookings",
+      "securityControl": "Existing role/branch, immutable invoice history and sensitive verification/independent decisions retained",
+      "testFiles": [
+        "tests/reconciliation-actions-20261203.test.ts",
+        "tests/reconciliation-actions-ui-20261203.test.ts",
+        "tests/reconciliation-source-20261203.test.ts",
+        "tests/financial-document-integration.test.ts",
+        "tests/service-invoice-drafts.test.ts",
+        "tests/cancelled-wallet-invoice.test.ts"
+      ],
+      "testIds": [
+        "REC03-DOCUMENTS",
+        "REC03-ROOT-CAUSE",
+        "REC03-UI-LIBRARY"
+      ],
+      "negativeTests": [
+        "REC03-DOCUMENTS",
+        "REC03-SOURCES",
+        "REC03-PRIVILEGE",
+        "REC03-UI-REVOKED"
+      ],
+      "evidence": [
+        "docs/reconciliation-actions-20261203/evidence/regression-final.txt",
+        "docs/reconciliation-actions-20261203/evidence/frozen-followups.txt",
+        "docs/reconciliation-actions-20261203/evidence/source-frozen.txt",
+        "docs/reconciliation-actions-20261203/evidence/root-cause.json",
+        "docs/reconciliation-actions-20261203/evidence/canonical-readback.json",
+        "docs/reconciliation-actions-20261203/evidence/local-browser-progress.json",
+        "docs/reconciliation-actions-20261203/evidence/source-release.txt",
+        "docs/reconciliation-actions-20261203/evidence/ui-phone-fix.txt",
+        "docs/reconciliation-actions-20261203/evidence/local-browser-final.json"
+      ],
+      "testResult": "84/84 focused regressions,14/14 frozen followups,6/6 final source/shared checks and5/5 final component cases PASS. Web types/production build PASS;11/11 local browser cases plus canonical readback PASS.",
+      "acceptanceGate": "REC03-G01",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Local bounded acceptance complete; existing demo publication and hosted read-only confirmation pending.",
+      "outstandingWork": "Final exact-money/responsive/browser checks, root preservation and existing demo rollout. Existing empty historical snapshots require finance review/recovery of original evidence; no reconstruction or financial-history deletion is included."
+    },
+    {
+      "id": "REC03-02",
+      "requirement": "Expose create/read/update/void workflows with source selection and record action menus in reconciliation",
+      "priority": "P1",
+      "scope": "Reconciliation web and document adapters/actions; no native builds, live providers, deletion of issued records or new financial ledger",
+      "uiReference": "User reconciliation screenshot/error and request for CRUD actions,3 December2026",
+      "route": [
+        "/admin/reconciliation"
+      ],
+      "implementationFiles": [
+        "apps/web/app/api/[action]/route.ts",
+        "apps/web/components/document-library.tsx",
+        "apps/web/components/order-invoice.tsx",
+        "apps/web/components/reconciliation.tsx",
+        "apps/web/lib/financial-documents.ts",
+        "apps/web/lib/service.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/lib/invoice-sources.ts",
+        "apps/web/components/reconciliation-invoice-actions.tsx"
+      ],
+      "dataSource": "Existing invoices, service invoice drafts/corrections, verified ledger and canonical source orders/bookings",
+      "securityControl": "Existing role/branch, immutable invoice history and sensitive verification/independent decisions retained",
+      "testFiles": [
+        "tests/reconciliation-actions-20261203.test.ts",
+        "tests/reconciliation-actions-ui-20261203.test.ts",
+        "tests/reconciliation-source-20261203.test.ts",
+        "tests/financial-document-integration.test.ts",
+        "tests/service-invoice-drafts.test.ts",
+        "tests/cancelled-wallet-invoice.test.ts"
+      ],
+      "testIds": [
+        "REC03-SOURCES",
+        "REC03-SERVICE",
+        "REC03-UI-SOURCE",
+        "REC03-UI-CORRECTION"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/reconciliation-actions-20261203/evidence/regression-final.txt",
+        "docs/reconciliation-actions-20261203/evidence/frozen-followups.txt",
+        "docs/reconciliation-actions-20261203/evidence/source-frozen.txt",
+        "docs/reconciliation-actions-20261203/evidence/root-cause.json",
+        "docs/reconciliation-actions-20261203/evidence/canonical-readback.json",
+        "docs/reconciliation-actions-20261203/evidence/local-browser-progress.json",
+        "docs/reconciliation-actions-20261203/evidence/source-release.txt",
+        "docs/reconciliation-actions-20261203/evidence/ui-phone-fix.txt",
+        "docs/reconciliation-actions-20261203/evidence/local-browser-final.json"
+      ],
+      "testResult": "84/84 focused regressions,14/14 frozen followups,6/6 final source/shared checks and5/5 final component cases PASS. Web types/production build PASS;11/11 local browser cases plus canonical readback PASS.",
+      "acceptanceGate": "REC03-G02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Local bounded acceptance complete; existing demo publication and hosted read-only confirmation pending.",
+      "outstandingWork": "Final exact-money/responsive/browser checks, root preservation and existing demo rollout. Existing empty historical snapshots require finance review/recovery of original evidence; no reconstruction or financial-history deletion is included."
+    },
+    {
+      "id": "REC03-03",
+      "requirement": "Preserve branch/role/verification/approval, immutable financial history and unsaved drafts",
+      "priority": "P0",
+      "scope": "Reconciliation web and document adapters/actions; no native builds, live providers, deletion of issued records or new financial ledger",
+      "uiReference": "User reconciliation screenshot/error and request for CRUD actions,3 December2026",
+      "route": [
+        "/admin/reconciliation"
+      ],
+      "implementationFiles": [
+        "apps/web/app/api/[action]/route.ts",
+        "apps/web/components/document-library.tsx",
+        "apps/web/components/order-invoice.tsx",
+        "apps/web/components/reconciliation.tsx",
+        "apps/web/lib/financial-documents.ts",
+        "apps/web/lib/service.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/lib/invoice-sources.ts",
+        "apps/web/components/reconciliation-invoice-actions.tsx"
+      ],
+      "dataSource": "Existing invoices, service invoice drafts/corrections, verified ledger and canonical source orders/bookings",
+      "securityControl": "Existing role/branch, immutable invoice history and sensitive verification/independent decisions retained",
+      "testFiles": [
+        "tests/reconciliation-actions-20261203.test.ts",
+        "tests/reconciliation-actions-ui-20261203.test.ts",
+        "tests/reconciliation-source-20261203.test.ts",
+        "tests/financial-document-integration.test.ts",
+        "tests/service-invoice-drafts.test.ts",
+        "tests/cancelled-wallet-invoice.test.ts"
+      ],
+      "testIds": [
+        "REC03-PRIVILEGE",
+        "REC03-UI-READONLY",
+        "REC03-UI-REVOKED",
+        "REC03-CANONICAL-READBACK"
+      ],
+      "negativeTests": [
+        "REC03-DOCUMENTS",
+        "REC03-SOURCES",
+        "REC03-PRIVILEGE",
+        "REC03-UI-REVOKED"
+      ],
+      "evidence": [
+        "docs/reconciliation-actions-20261203/evidence/regression-final.txt",
+        "docs/reconciliation-actions-20261203/evidence/frozen-followups.txt",
+        "docs/reconciliation-actions-20261203/evidence/source-frozen.txt",
+        "docs/reconciliation-actions-20261203/evidence/root-cause.json",
+        "docs/reconciliation-actions-20261203/evidence/canonical-readback.json",
+        "docs/reconciliation-actions-20261203/evidence/local-browser-progress.json",
+        "docs/reconciliation-actions-20261203/evidence/source-release.txt",
+        "docs/reconciliation-actions-20261203/evidence/ui-phone-fix.txt",
+        "docs/reconciliation-actions-20261203/evidence/local-browser-final.json"
+      ],
+      "testResult": "84/84 focused regressions,14/14 frozen followups,6/6 final source/shared checks and5/5 final component cases PASS. Web types/production build PASS;11/11 local browser cases plus canonical readback PASS.",
+      "acceptanceGate": "REC03-G03",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Local bounded acceptance complete; existing demo publication and hosted read-only confirmation pending.",
+      "outstandingWork": "Final exact-money/responsive/browser checks, root preservation and existing demo rollout. Existing empty historical snapshots require finance review/recovery of original evidence; no reconstruction or financial-history deletion is included."
+    },
+    {
+      "id": "REC03-04",
+      "requirement": "Test locally and publish the existing demo with hosted and source verification",
+      "priority": "P1",
+      "scope": "Reconciliation web and document adapters/actions; no native builds, live providers, deletion of issued records or new financial ledger",
+      "uiReference": "User reconciliation screenshot/error and request for CRUD actions,3 December2026",
+      "route": [
+        "/admin/reconciliation"
+      ],
+      "implementationFiles": [
+        "apps/web/app/api/[action]/route.ts",
+        "apps/web/components/document-library.tsx",
+        "apps/web/components/order-invoice.tsx",
+        "apps/web/components/reconciliation.tsx",
+        "apps/web/lib/financial-documents.ts",
+        "apps/web/lib/service.ts",
+        "packages/business-rules/src/staff-privileges.ts",
+        "apps/web/lib/invoice-sources.ts",
+        "apps/web/components/reconciliation-invoice-actions.tsx"
+      ],
+      "dataSource": "Existing invoices, service invoice drafts/corrections, verified ledger and canonical source orders/bookings",
+      "securityControl": "Existing role/branch, immutable invoice history and sensitive verification/independent decisions retained",
+      "testFiles": [
+        "tests/reconciliation-actions-20261203.test.ts",
+        "tests/reconciliation-actions-ui-20261203.test.ts",
+        "tests/reconciliation-source-20261203.test.ts",
+        "tests/financial-document-integration.test.ts",
+        "tests/service-invoice-drafts.test.ts",
+        "tests/cancelled-wallet-invoice.test.ts"
+      ],
+      "testIds": [
+        "REC03-SOURCE",
+        "REC03-LOCAL-RESPONSIVE",
+        "REC03-LOCAL-SENSITIVE-FLOW"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/reconciliation-actions-20261203/evidence/regression-final.txt",
+        "docs/reconciliation-actions-20261203/evidence/frozen-followups.txt",
+        "docs/reconciliation-actions-20261203/evidence/source-frozen.txt",
+        "docs/reconciliation-actions-20261203/evidence/root-cause.json",
+        "docs/reconciliation-actions-20261203/evidence/canonical-readback.json",
+        "docs/reconciliation-actions-20261203/evidence/local-browser-progress.json",
+        "docs/reconciliation-actions-20261203/evidence/source-release.txt",
+        "docs/reconciliation-actions-20261203/evidence/ui-phone-fix.txt",
+        "docs/reconciliation-actions-20261203/evidence/local-browser-final.json"
+      ],
+      "testResult": "84/84 focused regressions,14/14 frozen followups,6/6 final source/shared checks and5/5 final component cases PASS. Web types/production build PASS;11/11 local browser cases plus canonical readback PASS.",
+      "acceptanceGate": "REC03-G04",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Local bounded acceptance complete; existing demo publication and hosted read-only confirmation pending.",
+      "outstandingWork": "Final exact-money/responsive/browser checks, root preservation and existing demo rollout. Existing empty historical snapshots require finance review/recovery of original evidence; no reconstruction or financial-history deletion is included."
+    }
+  ],
+  "gates": [
+    {
+      "id": "REC03-G01",
+      "status": "OPEN",
+      "requirementIds": [
+        "REC03-01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "REC03-G02",
+      "status": "OPEN",
+      "requirementIds": [
+        "REC03-02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "REC03-G03",
+      "status": "OPEN",
+      "requirementIds": [
+        "REC03-03"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "REC03-G04",
+      "status": "OPEN",
+      "requirementIds": [
+        "REC03-04"
+      ],
+      "evidence": []
+    }
+  ],
+  "coverage": {
+    "requirementsDenominator": 4,
+    "gateDenominator": 4,
+    "excluded": 0,
+    "verified": 0,
+    "passedGates": 0,
+    "implemented": 4,
+    "implementationDenominator": 4,
+    "criticalDenominator": 2,
+    "criticalVerified": 0,
+    "routesDenominator": 1,
+    "routesVerified": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-03",
+      "change": "User requests repair of invoice-list500 and visible CRUD. Use existing issue/draft/correction/void workflows; issued invoices/verified ledger remain immutable rather than generic update/delete."
+    }
+  ]
+}

@@ -70,6 +70,7 @@ export default function OrderInvoice({
       {open && (
         <Container
           title={bookingId ? "Service invoice" : "Order invoice"}
+          data-submit-pending={busy ? "true" : undefined}
           onClose={() => setOpen(false)}
         >
           {error && <Notice message={error} />}
@@ -96,7 +97,7 @@ export default function OrderInvoice({
               Finance actions
             </button>
           )}
-          {canIssue && (!embedded || !invoice || financeActions) && (
+          {canIssue && !embedded && (
             <ActionForm
               action="reauth"
               title="Verify your password for invoice actions"
@@ -225,6 +226,7 @@ function ServiceInvoiceDraftEditor({
       <ActionForm
         key={revision}
         action="invoice.service.draft.save"
+        trackDraft
         title="Save invoice draft"
         fields={[
           { name: "bookingId", label: "", type: "hidden", value: bookingId },
@@ -246,8 +248,8 @@ function ServiceInvoiceDraftEditor({
           },
           {
             name: "customerNote",
-            label: "Customer-visible invoice note",
-            type: "textarea",
+            label: "",
+            type: "hidden",
             value: draft.savedRevision?.customer_note ?? "",
             required: false,
           },

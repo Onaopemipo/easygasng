@@ -1,3 +1,4 @@
+import{reviewedReconciliationSourceHash}from'./reviewed-reconciliation-actions-20261203-source.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -7,8 +8,8 @@ export async function reviewedInventoryCompactSourceHash(file,incoming){
  const bytes=await readFile('docs/inventory-compact-20261203/source-changes.json');assert.equal(hash(bytes),'d348be532f2589a16aa246f015c5ddfad70490b176b8eef4057b12700f6adea6','inventory compact manifest cannot be altered');
  const m=JSON.parse(bytes);for(const [f,h]of Object.entries(m.newFiles))assert.equal(hash(await readFile(f)),h,f+' unreviewed compact inventory source');
  if(m.newFiles[file]){assert(incoming==null||incoming===m.newFiles[file],file+' unknown compact inventory baseline');return m.newFiles[file];}
- const e=m.sourceFiles[file];if(!e)return incoming;
+ const e=m.sourceFiles[file];if(!e)return reviewedReconciliationSourceHash(file,incoming);
  assert(incoming===e.before||incoming===e.after,file+' unknown compact inventory historical baseline');
  assert.equal(hash(execFileSync('git',['show',m.baseCommit+':'+file],{maxBuffer:32*1024*1024})),e.before,file+' committed compact inventory predecessor');
- assert.equal(hash(await readFile(file)),e.after,file+' unreviewed compact inventory source');return e.after;
+ const expected=await reviewedReconciliationSourceHash(file,e.after);assert.equal(hash(await readFile(file)),expected,file+' unreviewed compact inventory source');return expected;
 }

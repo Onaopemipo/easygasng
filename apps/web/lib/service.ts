@@ -26,6 +26,7 @@ import { techniciansWorkspace } from "./technicians-availability";
 import { accountPassword } from "./password-policy";
 import { orderAdditions } from "./order-additions";
 import { sameVisitOrders } from "./same-visit-orders";
+import {invoiceSources} from "./invoice-sources";
 import { financialDocuments } from "./financial-documents";
 import { walletFundingAction } from "./wallet-funding";
 import { checkoutPaymentOptions } from "./checkout-payments";
@@ -867,6 +868,7 @@ export async function dispatch(
       if (action === "rewards.add.operation") return rewardAdditionOutcome(tx, user, input);
       const rewardsResult = await rewardsAction(tx, action, user, input);
       if (rewardsResult !== undefined) return rewardsResult;
+      if (action === "documents.sources") return invoiceSources(tx,user,input);
       if (action === "documents.list")
         return financialDocuments(tx, user, input);
       const fundingResult = await walletFundingAction(tx, action, user, input);

@@ -13,3 +13,6 @@ Implementation and local acceptance: 2/3 requirements, 2/2 critical local requir
 The Paystack Dashboard setting is under [Settings → Preferences](https://support.paystack.com/en/articles/2131010#payment-preferences). After verifying EasyGas receipt access and branded mail delivery in the intended environment, set Paystack’s transaction receipts to the business email only. Client demo email sending stays disabled. No SMTP or Paystack merchant preferences were changed here.
 
 Rollback: revert this phase’s app changes. No schema changes are required, and historical receipt downloads still use the legacy endpoint. If merchant preferences have been changed separately, restore the prior delivery choice in Paystack as needed to retain customer receipt delivery.
+
+
+3 December2026 continuation: [REC03-01–04](reconciliation-actions-20261203-rtm.md) records reconciliation recovery and governed finance actions. Existing requirement/gate denominators and production decisions remain unchanged.

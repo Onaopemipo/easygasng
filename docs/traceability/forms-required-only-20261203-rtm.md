@@ -22,3 +22,6 @@ Published to main and codex/forms-required-only-20261203 at 632bc9f0. GitHub pus
 
 
 3 December compact inventory scope continuation: [INV03 matrix](inventory-compact-20261203-rtm.md) records focused stock/manifests/movements views and modal detail/actions. Historical IDs, denominators, evidence and existing release holds remain retained.
+
+
+3 December2026 continuation: [REC03-01–04](reconciliation-actions-20261203-rtm.md) records reconciliation recovery and governed finance actions. Existing requirement/gate denominators and production decisions remain unchanged.

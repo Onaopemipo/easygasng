@@ -102,13 +102,14 @@ export default function Reconciliation({ user }: { user?: { id: string } }) {
           {data.limitations.map((l: string) => (
             <p key={l}>{l}</p>
           ))}
+          <p>Invoices can be created from orders or bookings, service drafts can be revised, and issued invoices can be corrected or voided through their action menus. Receipts and payment ledger entries come from verified payment workflows and retain their history.</p>
           <p>
             Verified payments exclude unverified cash. Payment collection alone
             is not a completed sale or bank settlement.
           </p>
         </WorkspaceDialog>
       </div>
-      {tab === "documents" && <DocumentLibrary compact pageSize={8} />}
+      {tab === "documents" && <DocumentLibrary compact pageSize={8} manage onFinancialChange={() => setRevision(v => v + 1)} />}
       {tab === "collections" && <PaystackReconciliation />}
       {tab === "cash" && <CashReconciliation user={user} refresh={revision} onChange={() => setRevision(v => v + 1)} />}
       {tab === "services" && (

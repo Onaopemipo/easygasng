@@ -4,10 +4,11 @@ import { type SQL, one } from "./db";
 import { invoiceAction } from "./invoices";
 import { serviceInvoiceAction } from "./service-invoices";
 import { paymentReceipt } from "./payments/documents";
-import { financialDocument, easyGasReceiptDownloadUrl } from "../../../packages/business-rules/src/financial-document";
+import { financialDocument, documentDate, easyGasReceiptDownloadUrl } from "../../../packages/business-rules/src/financial-document";
 import { audit } from "./governance";
 export async function financialDocuments(tx: SQL, user: Actor, input: unknown) {
   allow(user, ["customer", "commercial", "owner", "finance"]);
+  if (["owner", "finance"].includes(user.role) && user.privilege_overrides?.["finance.view"] === "deny") throw new AppError(403,"Financial document access has been revoked.");
   const d = z
     .object({
       search: z.string().trim().max(100).default(""),
@@ -95,14 +96,26 @@ export async function financialDocuments(tx: SQL, user: Actor, input: unknown) {
               })
             ).invoice;
     if (!invoice) continue;
-    const model = financialDocument(invoice);
+    // Keep incomplete historical records visible; never invent an issued snapshot.
+    let model = null;
+    let issue = null;
+    try { model = financialDocument(invoice); }
+    catch (error) {
+      const dataErrors = new Set(["Issued document snapshot required.", "Invalid financial amount.", "Invalid item quantity.", "Document line limit exceeded.", "Document content limit exceeded."]);
+      if (!(error instanceof Error) || !dataErrors.has(error.message)) throw error;
+      issue = "The original issued snapshot is incomplete or invalid. Finance must review the source record; no replacement amount or PDF has been generated.";
+    }
     rows.push({
       id: r.id,
       type: r.type,
       number: r.number,
       model,
+      issue,
+      status: model?.status ?? "Reconciliation required",
+      issuedAt: documentDate(r.issued_at),
+      source: r.type === "invoice" ? {kind:r.booking_id ? "service" : "order",id:r.booking_id ?? r.order_id,reference:r.reference} : null,
       downloadUrl:
-        r.type === "receipt"
+        !model ? null : r.type === "receipt"
           ? easyGasReceiptDownloadUrl(r.intent_id)
           : `/api/invoices/${r.booking_id ?? r.order_id}${r.booking_id ? "?source=service" : ""}`,
     });
@@ -113,7 +126,7 @@ export async function financialDocuments(tx: SQL, user: Actor, input: unknown) {
     page: d.page,
   });
   const filtered =
-    d.status === "all" ? rows : rows.filter((r) => r.model.status === d.status);
+    d.status === "all" ? rows : rows.filter((r) => r.status === d.status);
   return {
     rows:
       d.status === "all"
@@ -122,6 +135,7 @@ export async function financialDocuments(tx: SQL, user: Actor, input: unknown) {
     total: d.status === "all" ? count : filtered.length,
     page: d.page,
     pageSize: d.pageSize,
+    canManage: ["owner", "finance"].includes(user.role) && user.privilege_overrides?.["finance.manage"] !== "deny" && user.privilege_overrides?.["finance.view"] !== "deny",
     branches: customer
       ? []
       : (
