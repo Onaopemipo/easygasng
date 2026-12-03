@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "failed": 0,
+  "total": 1,
+  "passed": 1,
+  "cases": [
+    {
+      "id": "PWA03-NATIVE-CI",
+      "status": "PASS",
+      "sourceCommit": "f82cb8c32254b6764824b42a004308923feacc38",
+      "runId": 47003811706,
+      "job": {
+        "id": 143903359085,
+        "name": "native",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47003811706,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install shared workspace types",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run npm ci",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run npm run typecheck",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run npm run test:dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Run npx expo export --platform all --output-dir ../../artifacts/native",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 8
+          },
+          {
+            "name": "Run npm audit --omit=dev --audit-level=moderate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      },
+      "nativeExportSkipped": true,
+      "nativeBuilds": 0
+    }
+  ]
+}
