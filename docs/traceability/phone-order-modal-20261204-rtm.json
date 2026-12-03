@@ -1,0 +1,308 @@
+{
+  "phase": "Phone order identity repair and compact modal",
+  "date": "2026-12-04",
+  "productionDecision": "Existing production NO-GO and native/provider/import/retention holds retained",
+  "requirements": [
+    {
+      "id": "PHONE04-01",
+      "requirement": "Keep public customer IDs separate from recipient phone and use a valid saved address/profile phone, or a blank required phone field.",
+      "priority": "P0",
+      "scope": "Existing web phone-order modal only; no native builds, migrations, provider activation or hosted order creation",
+      "uiReference": "User phone-order screenshot,4 December2026",
+      "route": [
+        "/admin/orders"
+      ],
+      "implementationFiles": [
+        "apps/web/components/assisted-order.tsx",
+        "apps/web/components/assisted-order.css",
+        "packages/business-rules/src/assisted-customer.ts"
+      ],
+      "dataSource": "Canonical customers.lookup users/contact_phone and scoped account_addresses; catalogue; order.assisted.quote/create",
+      "securityControl": "Existing role/branch checks, confirmed coverage, server quote/version validation, idempotency and payment holds retained",
+      "testFiles": [
+        "tests/phone-order-modal-20261204.test.ts",
+        "tests/phone-order-modal-source-20261204.test.ts",
+        "tests/admin-address-modal.test.ts",
+        "tests/post-meeting-identity.test.ts",
+        "tests/phone-order-payments.test.ts"
+      ],
+      "evidence": [
+        "docs/phone-order-modal-20261204/evidence/build-and-types.json",
+        "docs/phone-order-modal-20261204/evidence/build.txt",
+        "docs/phone-order-modal-20261204/evidence/canonical-readback.json",
+        "docs/phone-order-modal-20261204/evidence/local-browser.json",
+        "docs/phone-order-modal-20261204/evidence/preservation.json",
+        "docs/phone-order-modal-20261204/evidence/regression.txt",
+        "docs/phone-order-modal-20261204/evidence/release-checks.txt",
+        "docs/phone-order-modal-20261204/evidence/root-checks.txt",
+        "docs/phone-order-modal-20261204/evidence/source.txt"
+      ],
+      "acceptanceGate": "PHONE04-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded repair/redesign verified with focused tests and local browser/canonical readback. Hosted rollout pending.",
+      "outstandingWork": "Existing whole-app web CI failure from runs47041519613/47041518952 remains separately recorded; this phase does not establish a production GO. Native/device/provider/physical/import/retention holds and larger matrices remain. No hosted orders, messages or payments created.",
+      "testIds": [
+        "PHONE04-PHONE",
+        "PHONE04-UI-ID",
+        "PHONE04-UI-NO-PHONE",
+        "PHONE04-UI-QUOTE",
+        "PHONE04-UI-PRODUCT",
+        "PHONE04-SOURCE",
+        "AORD-CANONICAL-JOURNEY",
+        "PM-T01",
+        "PM-T09",
+        "PM-T10",
+        "PPAY-JOURNEY",
+        "PPAY-SECURITY"
+      ],
+      "negativeTests": [
+        "ID never used as phone",
+        "No-match ID cannot provision a customer",
+        "Foreign branch/customer lookup denied",
+        "Invalid phone blocked before quote",
+        "Changed input clears quote",
+        "Tampered CSS/unknown source rejected"
+      ],
+      "testResult": "35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
+    },
+    {
+      "id": "PHONE04-02",
+      "requirement": "Redesign the phone-order modal with compact customer, delivery and order sections, responsive layout and visible quote review.",
+      "priority": "P1",
+      "scope": "Existing web phone-order modal only; no native builds, migrations, provider activation or hosted order creation",
+      "uiReference": "User phone-order screenshot,4 December2026",
+      "route": [
+        "/admin/orders"
+      ],
+      "implementationFiles": [
+        "apps/web/components/assisted-order.tsx",
+        "apps/web/components/assisted-order.css",
+        "packages/business-rules/src/assisted-customer.ts"
+      ],
+      "dataSource": "Canonical customers.lookup users/contact_phone and scoped account_addresses; catalogue; order.assisted.quote/create",
+      "securityControl": "Existing role/branch checks, confirmed coverage, server quote/version validation, idempotency and payment holds retained",
+      "testFiles": [
+        "tests/phone-order-modal-20261204.test.ts",
+        "tests/phone-order-modal-source-20261204.test.ts",
+        "tests/admin-address-modal.test.ts",
+        "tests/post-meeting-identity.test.ts",
+        "tests/phone-order-payments.test.ts"
+      ],
+      "evidence": [
+        "docs/phone-order-modal-20261204/evidence/build-and-types.json",
+        "docs/phone-order-modal-20261204/evidence/build.txt",
+        "docs/phone-order-modal-20261204/evidence/canonical-readback.json",
+        "docs/phone-order-modal-20261204/evidence/local-browser.json",
+        "docs/phone-order-modal-20261204/evidence/preservation.json",
+        "docs/phone-order-modal-20261204/evidence/regression.txt",
+        "docs/phone-order-modal-20261204/evidence/release-checks.txt",
+        "docs/phone-order-modal-20261204/evidence/root-checks.txt",
+        "docs/phone-order-modal-20261204/evidence/source.txt"
+      ],
+      "acceptanceGate": "PHONE04-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded repair/redesign verified with focused tests and local browser/canonical readback. Hosted rollout pending.",
+      "outstandingWork": "Existing whole-app web CI failure from runs47041519613/47041518952 remains separately recorded; this phase does not establish a production GO. Native/device/provider/physical/import/retention holds and larger matrices remain. No hosted orders, messages or payments created.",
+      "testIds": [
+        "PHONE04-PHONE",
+        "PHONE04-UI-ID",
+        "PHONE04-UI-NO-PHONE",
+        "PHONE04-UI-QUOTE",
+        "PHONE04-UI-PRODUCT",
+        "PHONE04-SOURCE",
+        "AORD-CANONICAL-JOURNEY",
+        "PM-T01",
+        "PM-T09",
+        "PM-T10",
+        "PPAY-JOURNEY",
+        "PPAY-SECURITY"
+      ],
+      "negativeTests": [
+        "ID never used as phone",
+        "No-match ID cannot provision a customer",
+        "Foreign branch/customer lookup denied",
+        "Invalid phone blocked before quote",
+        "Changed input clears quote",
+        "Tampered CSS/unknown source rejected"
+      ],
+      "testResult": "35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
+    },
+    {
+      "id": "PHONE04-03",
+      "requirement": "Preserve canonical customer scope, confirmed delivery coverage, server quotes, idempotency and payment-link controls; reject stale or invalid inputs.",
+      "priority": "P0",
+      "scope": "Existing web phone-order modal only; no native builds, migrations, provider activation or hosted order creation",
+      "uiReference": "User phone-order screenshot,4 December2026",
+      "route": [
+        "/admin/orders"
+      ],
+      "implementationFiles": [
+        "apps/web/components/assisted-order.tsx",
+        "apps/web/components/assisted-order.css",
+        "packages/business-rules/src/assisted-customer.ts"
+      ],
+      "dataSource": "Canonical customers.lookup users/contact_phone and scoped account_addresses; catalogue; order.assisted.quote/create",
+      "securityControl": "Existing role/branch checks, confirmed coverage, server quote/version validation, idempotency and payment holds retained",
+      "testFiles": [
+        "tests/phone-order-modal-20261204.test.ts",
+        "tests/phone-order-modal-source-20261204.test.ts",
+        "tests/admin-address-modal.test.ts",
+        "tests/post-meeting-identity.test.ts",
+        "tests/phone-order-payments.test.ts"
+      ],
+      "evidence": [
+        "docs/phone-order-modal-20261204/evidence/build-and-types.json",
+        "docs/phone-order-modal-20261204/evidence/build.txt",
+        "docs/phone-order-modal-20261204/evidence/canonical-readback.json",
+        "docs/phone-order-modal-20261204/evidence/local-browser.json",
+        "docs/phone-order-modal-20261204/evidence/preservation.json",
+        "docs/phone-order-modal-20261204/evidence/regression.txt",
+        "docs/phone-order-modal-20261204/evidence/release-checks.txt",
+        "docs/phone-order-modal-20261204/evidence/root-checks.txt",
+        "docs/phone-order-modal-20261204/evidence/source.txt"
+      ],
+      "acceptanceGate": "PHONE04-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded repair/redesign verified with focused tests and local browser/canonical readback. Hosted rollout pending.",
+      "outstandingWork": "Existing whole-app web CI failure from runs47041519613/47041518952 remains separately recorded; this phase does not establish a production GO. Native/device/provider/physical/import/retention holds and larger matrices remain. No hosted orders, messages or payments created.",
+      "testIds": [
+        "PHONE04-PHONE",
+        "PHONE04-UI-ID",
+        "PHONE04-UI-NO-PHONE",
+        "PHONE04-UI-QUOTE",
+        "PHONE04-UI-PRODUCT",
+        "PHONE04-SOURCE",
+        "AORD-CANONICAL-JOURNEY",
+        "PM-T01",
+        "PM-T09",
+        "PM-T10",
+        "PPAY-JOURNEY",
+        "PPAY-SECURITY"
+      ],
+      "negativeTests": [
+        "ID never used as phone",
+        "No-match ID cannot provision a customer",
+        "Foreign branch/customer lookup denied",
+        "Invalid phone blocked before quote",
+        "Changed input clears quote",
+        "Tampered CSS/unknown source rejected"
+      ],
+      "testResult": "35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
+    },
+    {
+      "id": "PHONE04-04",
+      "requirement": "Verify the reviewed change and preserve unrelated workspace inputs, existing production NO-GO and all prior holds.",
+      "priority": "P1",
+      "scope": "Existing web phone-order modal only; no native builds, migrations, provider activation or hosted order creation",
+      "uiReference": "User phone-order screenshot,4 December2026",
+      "route": [
+        "/admin/orders"
+      ],
+      "implementationFiles": [
+        "apps/web/components/assisted-order.tsx",
+        "apps/web/components/assisted-order.css",
+        "packages/business-rules/src/assisted-customer.ts"
+      ],
+      "dataSource": "Canonical customers.lookup users/contact_phone and scoped account_addresses; catalogue; order.assisted.quote/create",
+      "securityControl": "Existing role/branch checks, confirmed coverage, server quote/version validation, idempotency and payment holds retained",
+      "testFiles": [
+        "tests/phone-order-modal-20261204.test.ts",
+        "tests/phone-order-modal-source-20261204.test.ts",
+        "tests/admin-address-modal.test.ts",
+        "tests/post-meeting-identity.test.ts",
+        "tests/phone-order-payments.test.ts"
+      ],
+      "evidence": [
+        "docs/phone-order-modal-20261204/evidence/build-and-types.json",
+        "docs/phone-order-modal-20261204/evidence/build.txt",
+        "docs/phone-order-modal-20261204/evidence/canonical-readback.json",
+        "docs/phone-order-modal-20261204/evidence/local-browser.json",
+        "docs/phone-order-modal-20261204/evidence/preservation.json",
+        "docs/phone-order-modal-20261204/evidence/regression.txt",
+        "docs/phone-order-modal-20261204/evidence/release-checks.txt",
+        "docs/phone-order-modal-20261204/evidence/root-checks.txt",
+        "docs/phone-order-modal-20261204/evidence/source.txt"
+      ],
+      "acceptanceGate": "PHONE04-G04",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Bounded repair/redesign verified with focused tests and local browser/canonical readback. Hosted rollout pending.",
+      "outstandingWork": "Existing whole-app web CI failure from runs47041519613/47041518952 remains separately recorded; this phase does not establish a production GO. Native/device/provider/physical/import/retention holds and larger matrices remain. No hosted orders, messages or payments created.",
+      "testIds": [
+        "PHONE04-PHONE",
+        "PHONE04-UI-ID",
+        "PHONE04-UI-NO-PHONE",
+        "PHONE04-UI-QUOTE",
+        "PHONE04-UI-PRODUCT",
+        "PHONE04-SOURCE",
+        "AORD-CANONICAL-JOURNEY",
+        "PM-T01",
+        "PM-T09",
+        "PM-T10",
+        "PPAY-JOURNEY",
+        "PPAY-SECURITY"
+      ],
+      "negativeTests": [
+        "ID never used as phone",
+        "No-match ID cannot provision a customer",
+        "Foreign branch/customer lookup denied",
+        "Invalid phone blocked before quote",
+        "Changed input clears quote",
+        "Tampered CSS/unknown source rejected"
+      ],
+      "testResult": "35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
+    }
+  ],
+  "gates": [
+    {
+      "id": "PHONE04-G01",
+      "requirementIds": [
+        "PHONE04-01"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded repair/redesign verified with focused tests and local browser/canonical readback. Hosted rollout pending."
+    },
+    {
+      "id": "PHONE04-G02",
+      "requirementIds": [
+        "PHONE04-02"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded repair/redesign verified with focused tests and local browser/canonical readback. Hosted rollout pending."
+    },
+    {
+      "id": "PHONE04-G03",
+      "requirementIds": [
+        "PHONE04-03"
+      ],
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded repair/redesign verified with focused tests and local browser/canonical readback. Hosted rollout pending."
+    },
+    {
+      "id": "PHONE04-G04",
+      "requirementIds": [
+        "PHONE04-04"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Bounded repair/redesign verified with focused tests and local browser/canonical readback. Hosted rollout pending."
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-12-04",
+      "change": "Registered approved phone-order repair/redesign. Historical scope and denominators preserved."
+    }
+  ],
+  "coverage": {
+    "implemented": 4,
+    "implementationDenominator": 4,
+    "verified": 3,
+    "requirementsDenominator": 4,
+    "criticalVerified": 2,
+    "criticalDenominator": 2,
+    "routesVerified": 1,
+    "routesDenominator": 1,
+    "passedGates": 3,
+    "gateDenominator": 4,
+    "excluded": 0
+  }
+}

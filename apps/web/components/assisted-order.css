@@ -1,0 +1,292 @@
+.assisted-order-dialog .modal {
+  width: min(860px, calc(100vw - 32px));
+  max-width: 860px;
+  padding: 0;
+  overflow-x: hidden;
+}
+.assisted-order-dialog .modal > .section-heading {
+  padding: 20px 24px;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+.assisted-order-dialog .modal > .section-heading h2 {
+  font-size: 21px;
+}
+.assisted-order-dialog .modal > .notice {
+  margin: 16px 24px;
+}
+.phone-order-intro {
+  padding: 18px 24px 0;
+}
+.phone-order-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.phone-order-steps {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  padding: 16px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+.phone-order-steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.phone-order-steps li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.phone-order-steps li[data-active="true"] {
+  color: var(--foreground, var(--ink));
+  font-weight: 700;
+}
+.phone-order-steps li[data-active="true"] span {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.phone-customer-search {
+  padding: 20px 24px 24px;
+}
+.phone-search-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 7px;
+}
+.phone-search-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding-left: 12px;
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+}
+.phone-search-input:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.phone-search-input input {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  outline: none;
+  min-width: 0;
+}
+.phone-search-input input:focus {
+  outline: none;
+  box-shadow: none;
+}
+.phone-customer-results {
+  display: grid;
+  gap: 8px;
+}
+.phone-customer-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground, var(--ink));
+  cursor: pointer;
+  min-height: 60px;
+}
+.phone-customer-result:hover {
+  background: var(--raised, var(--soft));
+  border-color: var(--primary);
+}
+.phone-customer-result > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.phone-customer-result small,
+.phone-customer-selected small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.phone-customer-selected {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 24px 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: var(--raised, var(--soft));
+  border-radius: 10px;
+}
+.phone-customer-selected > div {
+  flex: 1;
+  min-width: 0;
+}
+.phone-customer-selected strong {
+  font-size: 14px;
+}
+.phone-customer-selected .button {
+  font-size: 12px;
+  padding: 8px 12px;
+  flex-shrink: 0;
+}
+.phone-order-form fieldset {
+  border: 0;
+  padding: 22px 24px 0;
+  margin: 0;
+  min-width: 0;
+}
+.phone-order-form legend {
+  float: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 14px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.phone-order-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 16px;
+  clear: both;
+}
+.phone-order-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+  font-size: 13px;
+}
+.assisted-order-dialog input,
+.assisted-order-dialog select,
+.assisted-order-dialog textarea {
+  width: 100%;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.assisted-order-dialog textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+.phone-full-width {
+  grid-column: 1/-1;
+}
+.phone-order-grid small,
+.phone-order-help {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.phone-new-caller {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.phone-new-caller h3 {
+  font-size: 16px;
+}
+.phone-order-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 16px 24px;
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  z-index: 1;
+}
+.phone-order-footer > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.phone-order-footer span,
+.phone-order-footer small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.phone-order-footer strong {
+  font-size: 16px;
+}
+.phone-order-footer .button {
+  flex-shrink: 0;
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  .assisted-order-dialog .modal {
+    width: calc(100vw - 20px);
+  }
+  .assisted-order-dialog .modal > .section-heading,
+  .phone-order-intro,
+  .phone-customer-search,
+  .phone-order-form fieldset,
+  .phone-order-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .phone-order-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .phone-order-steps {
+    gap: 12px;
+  }
+  .phone-order-steps li {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .phone-customer-selected {
+    margin-left: 16px;
+    margin-right: 16px;
+    flex-wrap: wrap;
+  }
+  .phone-customer-selected > div {
+    flex-basis: 75%;
+  }
+  .phone-customer-selected .button {
+    margin-left: 32px;
+  }
+  .phone-search-row {
+    flex-wrap: wrap;
+  }
+  .phone-search-input {
+    flex-basis: 100%;
+  }
+  .phone-search-row > .button {
+    width: 100%;
+  }
+  .phone-order-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+}

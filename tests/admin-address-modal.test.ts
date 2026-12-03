@@ -236,8 +236,8 @@ test('AORD-CANONICAL-JOURNEY: real phone-order creation, payment handlers, retai
   await act(async()=>button(tree,'New phone order').props.onClick());
   assert.equal(tree.root.findAllByProps({role:'dialog'}).length,1);
   await act(async()=>tree.root.findAllByType('input').find((n:any)=>n.props.value===''&&n.props.onChange).props.onChange({target:{value:'08012345678'}}));
-  await act(async()=>button(tree,'Find customer').props.onClick());
-  await act(async()=>tree.root.findAllByType('button').find((n:any)=>n.children.join('').startsWith('Synthetic modal customer')).props.onClick());
+  await act(async()=>tree.root.findAllByType('form')[0].props.onSubmit({preventDefault(){}}));
+  await act(async()=>tree.root.findAllByType('button').find((n:any)=>n.props.className==='phone-customer-result').props.onClick());
   await act(async()=>tree.root.findAllByType('select').find((n:any)=>n.props.name==='location').props.onChange({target:{value:'lekki'}}));
   const values={name:'Synthetic modal customer',phone:'08012345678',street:'12 Synthetic Modal Street',capacity:'6',kg:'6',product:'',quantity:'1',date:new Date(Date.now()+86400000).toISOString().slice(0,10),window:'14:00–18:00',instructions:''};
   await submitStatus(tree,values);assert.match(text(tree),/Confirm quoted order/);

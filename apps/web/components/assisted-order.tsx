@@ -2,6 +2,10 @@
 import PhoneOrderPaymentActions from "./phone-order-payment-actions";
 import { FieldCaption } from "./field-caption";
 import { useState } from "react";
+import { Search, Check, UserRound, MapPin, Package } from "lucide-react";
+import { normaliseCustomerPhone } from "../../../packages/business-rules/src/customer-identity";
+import { assistedRecipientPhone } from "../../../packages/business-rules/src/assisted-customer";
+import "./assisted-order.css";
 import { hasConfirmedDeliveryCoverage } from "../../../packages/business-rules/src/delivery-coverage";
 import { api, Modal, Notice, money } from "./ui";
 
@@ -25,6 +29,8 @@ export default function AssistedOrder({
   onOpenOrder?: (id: string) => void | Promise<void>;
 }) {
   const [open, setOpen] = useState(false),
+    [dirty, setDirty] = useState(false),
+    [orderKind, setOrderKind] = useState("gas"),
     [query, setQuery] = useState(""),
     [matches, setMatches] = useState<any[]>([]),
     [customer, setCustomer] = useState<any>(null),
@@ -59,6 +65,11 @@ export default function AssistedOrder({
 
   function start() {
     setOpen(true);
+    setQuery("");
+    setError("");
+    setMessage("");
+    setDirty(false);
+    setOrderKind("gas");
     setCreated(null);
     setCustomer(null);
     setMatches([]);
@@ -81,7 +92,9 @@ export default function AssistedOrder({
       setLoadingCatalogue(false);
     }
   }
-  async function lookup() {
+  async function lookup(event?: React.FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
+    setMessage("");
     setBusy(true);
     setError("");
     try {
@@ -94,12 +107,7 @@ export default function AssistedOrder({
         setMessage(
           "Multiple records match. Confirm the public customer ID; records have not been merged.",
         );
-      else
-        setMessage(
-          r.customers.length
-            ? "Select the caller’s record."
-            : "No matching record. Create a provisional customer below.",
-        );
+      else setMessage("");
     } catch (e: any) {
       setError(e.message);
     } finally {
@@ -112,13 +120,19 @@ export default function AssistedOrder({
     setError("");
     try {
       const f = new FormData(e.currentTarget);
+      const phone = normaliseCustomerPhone(query);
+      if (!phone)
+        throw new Error(
+          "Search by the caller’s phone number before adding a new customer.",
+        );
       const c = await api("customers.provisional", {
         name: f.get("name"),
-        phone: query,
+        phone,
         ...(f.get("email") ? { email: String(f.get("email")) } : {}),
         branchId: f.get("branch"),
       });
       setCustomer(c);
+      setDirty(false);
       setMatches([c]);
       setMessage(
         "Provisional record created. Phone ownership and account activation are not verified.",
@@ -132,6 +146,11 @@ export default function AssistedOrder({
   function checkoutData(form: HTMLFormElement) {
     const f = new FormData(form);
     const location = selectedLocation;
+    const phone = normaliseCustomerPhone(String(f.get("phone") ?? ""));
+    if (!phone)
+      throw new Error(
+        "Enter a valid Nigerian mobile number for the recipient.",
+      );
     if (!location || !locationConfirmed || coverageChanged) {
       throw new Error(coverageHelp);
     }
@@ -147,7 +166,7 @@ export default function AssistedOrder({
         gasLines: kg > 0 ? [{ capacityKg: Number(f.get("capacity")), kg }] : [],
         address: {
           name: String(f.get("name")),
-          phone: String(f.get("phone")),
+          phone,
           street: String(f.get("street")),
           zone: location.name,
           locationId: location.id,
@@ -155,7 +174,7 @@ export default function AssistedOrder({
         date: String(f.get("date")),
         window: String(f.get("window")),
         paymentMethod: "card",
-        instructions: String(f.get("instructions")),
+        instructions: "",
         idempotencyKey: key,
       },
     };
@@ -192,6 +211,7 @@ export default function AssistedOrder({
         },
       });
       setCreated(r);
+      setDirty(false);
       setMessage(
         "Phone order " +
           r.reference +
@@ -214,7 +234,7 @@ export default function AssistedOrder({
   }
   return (
     <>
-      {message && <Notice message={message} />}
+      {message && !open && <Notice message={message} />}
       {created && !open && (
         <>
           <PhoneOrderPaymentActions
@@ -232,15 +252,18 @@ export default function AssistedOrder({
           </a>
         </>
       )}
-      <button className="button" onClick={start}>
+      <button className="button" disabled={busy} onClick={start}>
         New phone order
       </button>
       {open && (
         <Modal
           title={created ? "Payment link ready" : "New phone order"}
+          className="assisted-order-dialog"
+          busy={busy}
           onClose={() => setOpen(false)}
         >
           {error && <Notice type="error" message={error} />}
+          {message && !created && <Notice message={message} />}
           {created ? (
             <>
               <Notice
@@ -254,301 +277,472 @@ export default function AssistedOrder({
                 orderId={created.id}
                 initialLink={created.paymentLink}
               />
-              {onOpenOrder && <button type="button" className="button" disabled={busy} onClick={async () => {
-                setBusy(true);
-                setError("");
-                try {
-                  await onOpenOrder(created.id);
-                  setOpen(false);
-                  setCreated(null);
-                  setMessage("");
-                } catch (e: any) {
-                  setError(e.message);
-                } finally {
-                  setBusy(false);
-                }
-              }}>{busy ? "Opening order…" : "Continue with order"}</button>}
+              {onOpenOrder && (
+                <button
+                  type="button"
+                  className="button"
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    setError("");
+                    try {
+                      await onOpenOrder(created.id);
+                      setOpen(false);
+                      setCreated(null);
+                      setMessage("");
+                    } catch (e: any) {
+                      setError(e.message);
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  {busy ? "Opening order…" : "Continue with order"}
+                </button>
+              )}
             </>
           ) : (
             <>
-              <p>
-                Find the customer, review their order, then share one secure
-                payment link.
-              </p>
-              <p role="status">
-                {customer
-                  ? "2. Order and delivery details"
-                  : "1. Find or add customer"}
-              </p>
-              <label>
-                <FieldCaption required={true}>
-                  Caller phone or public customer ID
-                </FieldCaption>
-                <input
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setLookedUp(false);
-                    setCustomer(null);
-                    setMatches([]);
-                    setQuote(null);
-                  }}
-                />
-              </label>
-              <button
-                className="button secondary"
-                disabled={busy}
-                onClick={lookup}
-              >
-                Find customer
-              </button>
-              {matches.map((c) => (
-                <button
-                  className="button secondary"
-                  key={c.id}
-                  onClick={() => {
-                    setCustomer(c);
-                    setLocationId(c.addresses?.[0]?.location_id ?? "");
-                    setQuote(null);
-                  }}
-                >
-                  {c.name} · {c.public_customer_id}
-                </button>
-              ))}
-              {!customer && lookedUp && matches.length === 0 && (
-                <form onSubmit={provision}>
-                  <h3>New caller</h3>
-                  <label>
-                    <FieldCaption required={true}>Name</FieldCaption>
-                    <input required name="name" minLength={2} />
-                  </label>
-                  
-                  <p>
-                    If no email is available, use the customer’s requested
-                    WhatsApp channel. They enter their email when completing the
-                    private payment form.
-                  </p>
-                  <label>
-                    <FieldCaption required={true}>Branch</FieldCaption>
-                    <select name="branch">
-                      {[
-                        ...new Set(
-                          locations.map((location) => location.branch_id),
-                        ),
-                      ].map((branch) => (
-                        <option key={branch} value={branch}>
-                          {branch}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <button className="button secondary" disabled={busy}>
-                    Create provisional customer
+              <div className="phone-order-intro">
+                <p>Find a customer, confirm delivery and review the total.</p>
+                <ol className="phone-order-steps" aria-label="Order progress">
+                  <li data-active={!customer}>
+                    <span>{customer ? <Check size={14} /> : "1"}</span>Customer
+                  </li>
+                  <li data-active={!!customer}>
+                    <span>2</span>Order details
+                  </li>
+                  <li data-active={!!quote}>
+                    <span>3</span>Review
+                  </li>
+                </ol>
+              </div>
+              {customer ? (
+                <div className="phone-customer-selected">
+                  <UserRound size={20} aria-hidden="true" />
+                  <div>
+                    <strong>{customer.name}</strong>
+                    <small>{customer.public_customer_id}</small>
+                  </div>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    disabled={busy}
+                    onClick={() => {
+                      setCustomer(null);
+                      setQuote(null);
+                      setError("");
+                      setMessage("");
+                      setDirty(false);
+                    }}
+                  >
+                    Change customer
                   </button>
-                </form>
+                </div>
+              ) : (
+                <section
+                  className="phone-customer-search"
+                  aria-label="Find customer"
+                >
+                  <form onSubmit={lookup}>
+                    <label htmlFor="phone-customer-query">
+                      <FieldCaption required>
+                        Phone number or customer ID
+                      </FieldCaption>
+                    </label>
+                    <div className="phone-search-row">
+                      <div className="phone-search-input">
+                        <Search size={18} aria-hidden="true" />
+                        <input
+                          id="phone-customer-query"
+                          required
+                          minLength={5}
+                          maxLength={100}
+                          disabled={busy}
+                          value={query}
+                          placeholder="080… or EGC-…"
+                          onChange={(e) => {
+                            setQuery(e.target.value);
+                            setLookedUp(false);
+                            setCustomer(null);
+                            setMatches([]);
+                            setQuote(null);
+                            setError("");
+                            setMessage("");
+                          }}
+                        />
+                      </div>
+                      <button
+                        className="button"
+                        disabled={busy || query.trim().length < 5}
+                      >
+                        {busy ? "Searching…" : "Find customer"}
+                      </button>
+                    </div>
+                  </form>
+                  {lookedUp && (
+                    <p role="status" className="phone-order-help">
+                      {matches.length
+                        ? "Select the customer to continue."
+                        : normaliseCustomerPhone(query)
+                          ? "No customer found. Add the caller below."
+                          : "No customer matches this ID. Check the ID or search by phone to add a new caller."}
+                    </p>
+                  )}
+                  <div className="phone-customer-results">
+                    {matches.map((c) => (
+                      <button
+                        type="button"
+                        className="phone-customer-result"
+                        key={c.id}
+                        disabled={busy}
+                        onClick={() => {
+                          setCustomer(c);
+                          setLocationId(c.addresses?.[0]?.location_id ?? "");
+                          setQuote(null);
+                          setError("");
+                          setMessage("");
+                          setDirty(false);
+                        }}
+                      >
+                        <UserRound size={18} aria-hidden="true" />
+                        <span>
+                          <strong>{c.name}</strong>
+                          <small>{c.public_customer_id}</small>
+                        </span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    ))}
+                  </div>
+                  {!customer &&
+                    lookedUp &&
+                    matches.length === 0 &&
+                    normaliseCustomerPhone(query) && (
+                      <form
+                        onSubmit={provision}
+                        data-unsaved={dirty || undefined}
+                        onChange={() => setDirty(true)}
+                        className="phone-new-caller"
+                      >
+                        <h3>New caller</h3>
+                        <div className="phone-order-grid">
+                          <label>
+                            <FieldCaption required>Name</FieldCaption>
+                            <input
+                              required
+                              name="name"
+                              minLength={2}
+                              disabled={busy}
+                            />
+                          </label>
+                          <label>
+                            <FieldCaption required>Branch</FieldCaption>
+                            <select name="branch" required disabled={busy}>
+                              {[
+                                ...new Set(
+                                  locations.map(
+                                    (location) => location.branch_id,
+                                  ),
+                                ),
+                              ].map((branch) => (
+                                <option key={branch} value={branch}>
+                                  {branch}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                        </div>
+                        <p className="phone-order-help">
+                          The customer confirms their details on the private
+                          payment form.
+                        </p>
+                        <button
+                          className="button secondary"
+                          disabled={
+                            busy || loadingCatalogue || !locations.length
+                          }
+                        >
+                          {busy ? "Adding…" : "Add customer"}
+                        </button>
+                      </form>
+                    )}
+                </section>
               )}
               {customer && (
                 <form
                   key={customer.id}
                   onSubmit={submit}
-                  onChange={() => setQuote(null)}
+                  data-unsaved={dirty || undefined}
+                  data-submit-pending={busy || undefined}
+                  onChange={() => {
+                    setQuote(null);
+                    setDirty(true);
+                  }}
+                  className="phone-order-form"
                 >
-                  <h3>
-                    {customer.name} · {customer.public_customer_id}
-                  </h3>
-                  <label>
-                    <FieldCaption required={true}>Recipient name</FieldCaption>
-                    <input required name="name" defaultValue={customer.name} />
-                  </label>
-                  <label>
-                    <FieldCaption required={true}>Recipient phone</FieldCaption>
-                    <input
-                      required
-                      name="phone"
-                      defaultValue={customer.contact_phone ?? query}
-                    />
-                  </label>
-                  <label>
-                    <FieldCaption required={true}>
-                      Complete house address
-                    </FieldCaption>
-                    <textarea
-                      name="street"
-                      required
-                      minLength={8}
-                      defaultValue={customer.addresses?.[0]?.street ?? ""}
-                    />
-                  </label>
-                  <label>
-                    <FieldCaption required={true}>
-                      Delivery location
-                    </FieldCaption>
-                    <select
-                      name="location"
-                      value={selectedLocation?.id ?? ""}
-                      disabled={busy || loadingCatalogue}
-                      onChange={(event) => {
-                        setLocationId(event.target.value);
-                        setCoverageChanged(false);
-                        setError("");
-                      }}
-                      aria-describedby={
-                        hasPendingLocations || coverageChanged
-                          ? "assisted-coverage-help"
-                          : undefined
-                      }
-                      required
-                    >
-                      <option value="">
-                        {loadingCatalogue
-                          ? "Loading delivery areas…"
-                          : "Choose a confirmed delivery area"}
-                      </option>
-                      {locations.map((location) => {
-                        const confirmed = hasConfirmedDeliveryCoverage(
-                          location.coverage,
-                        );
-                        return (
-                          <option
-                            key={location.id}
-                            value={location.id}
-                            disabled={!confirmed}
-                          >
-                            {location.name}
-                            {confirmed ? "" : " (coverage pending)"}
+                  <fieldset disabled={busy}>
+                    <legend>
+                      <MapPin size={17} aria-hidden="true" />
+                      Delivery details
+                    </legend>
+                    <div className="phone-order-grid">
+                      <label>
+                        <FieldCaption required>Recipient name</FieldCaption>
+                        <input
+                          required
+                          name="name"
+                          autoComplete="name"
+                          defaultValue={customer.name}
+                        />
+                      </label>
+                      <label>
+                        <FieldCaption required>Recipient phone</FieldCaption>
+                        <input
+                          required
+                          type="tel"
+                          name="phone"
+                          autoComplete="tel"
+                          placeholder="080… or +234…"
+                          defaultValue={assistedRecipientPhone(customer, query)}
+                          aria-describedby={
+                            !assistedRecipientPhone(customer, query)
+                              ? "phone-recipient-help"
+                              : undefined
+                          }
+                        />
+                        {!assistedRecipientPhone(customer, query) && (
+                          <small id="phone-recipient-help">
+                            No saved phone. Enter the recipient’s mobile number.
+                          </small>
+                        )}
+                      </label>
+                      <label className="phone-full-width">
+                        <FieldCaption required>House address</FieldCaption>
+                        <textarea
+                          name="street"
+                          required
+                          minLength={8}
+                          rows={2}
+                          defaultValue={customer.addresses?.[0]?.street ?? ""}
+                        />
+                      </label>
+                      <label className="phone-full-width">
+                        <FieldCaption required>Delivery area</FieldCaption>
+                        <select
+                          name="location"
+                          value={selectedLocation?.id ?? ""}
+                          disabled={busy || loadingCatalogue}
+                          onChange={(event) => {
+                            setLocationId(event.target.value);
+                            setCoverageChanged(false);
+                            setError("");
+                          }}
+                          aria-describedby={
+                            hasPendingLocations || coverageChanged
+                              ? "assisted-coverage-help"
+                              : undefined
+                          }
+                          required
+                        >
+                          <option value="">
+                            {loadingCatalogue
+                              ? "Loading delivery areas…"
+                              : "Choose a confirmed delivery area"}
                           </option>
-                        );
-                      })}
-                    </select>
-                  </label>
-                  {(hasPendingLocations || coverageChanged) && (
-                    <div id="assisted-coverage-help">
-                      <Notice
-                        type={coverageChanged ? "error" : undefined}
-                        message={
-                          coverageChanged
-                            ? `Coverage for this area has changed. Refresh the delivery areas. ${coverageHelp}`
-                            : coverageHelp
-                        }
-                      />
+                          {locations.map((location) => {
+                            const confirmed = hasConfirmedDeliveryCoverage(
+                              location.coverage,
+                            );
+                            return (
+                              <option
+                                key={location.id}
+                                value={location.id}
+                                disabled={!confirmed}
+                              >
+                                {location.name}
+                                {confirmed ? "" : " (coverage pending)"}
+                              </option>
+                            );
+                          })}
+                        </select>
+                      </label>
                     </div>
-                  )}
-                  {(!catalogue || hasPendingLocations || coverageChanged) && (
-                    <button
-                      type="button"
-                      className="button secondary"
-                      disabled={busy || loadingCatalogue}
-                      onClick={loadCatalogue}
-                    >
-                      Refresh delivery areas
-                    </button>
-                  )}
-                  <label>
-                    <FieldCaption required={false}>
-                      Cylinder capacity (kg)
-                    </FieldCaption>
-                    <input
-                      name="capacity"
-                      type="number"
-                      min="0.5"
-                      step="0.5"
-                      defaultValue="12.5"
-                    />
-                  </label>
-                  <label>
-                    <FieldCaption required={false}>
-                      Gas quantity (kg; 0 for products only)
-                    </FieldCaption>
-                    <input
-                      name="kg"
-                      type="number"
-                      min="0"
-                      step="0.5"
-                      defaultValue="6"
-                    />
-                  </label>
-                  <label>
-                    <FieldCaption required={false}>
-                      Additional product
-                    </FieldCaption>
-                    <select name="product">
-                      <option value="">None</option>
-                      {(catalogue?.products ?? [])
-                        .filter(
-                          (p: any) =>
-                            p.published && p.category !== "Gas refills",
-                        )
-                        .map((p: any) => (
-                          <option key={p.id} value={p.id}>
-                            {p.name} · {money(p.price_kobo)}
-                          </option>
-                        ))}
-                    </select>
-                  </label>
-                  <label>
-                    <FieldCaption required={false}>
-                      Product quantity
-                    </FieldCaption>
-                    <input
-                      name="quantity"
-                      type="number"
-                      min="1"
-                      max="20"
-                      defaultValue="1"
-                    />
-                  </label>
-                  <label>
-                    <FieldCaption required={true}>Date</FieldCaption>
-                    <input
-                      name="date"
-                      type="date"
-                      required
-                      defaultValue={new Intl.DateTimeFormat("en-CA", {
-                        timeZone: "Africa/Lagos",
-                        year: "numeric",
-                        month: "2-digit",
-                        day: "2-digit",
-                      }).format(new Date())}
-                    />
-                  </label>
-                  <label>
-                    <FieldCaption required={true}>Delivery window</FieldCaption>
-                    <select name="window">
-                      {String(catalogue?.windows ?? "")
-                        .split(",")
-                        .map((w) => (
-                          <option key={w}>{w.trim()}</option>
-                        ))}
-                    </select>
-                  </label>
-                  
-                  {quote && (
-                    <p>
-                      Gas {money(quote.subtotalKobo)} + products{" "}
-                      {money(quote.physicalSubtotalKobo)} + one delivery fee{" "}
-                      {money(quote.deliveryKobo)} ={" "}
-                      {money(
-                        quote.subtotalKobo +
-                          quote.physicalSubtotalKobo +
-                          quote.deliveryKobo,
+                    {(hasPendingLocations || coverageChanged) && (
+                      <div id="assisted-coverage-help">
+                        <Notice
+                          type={coverageChanged ? "error" : undefined}
+                          message={
+                            coverageChanged
+                              ? `Coverage for this area has changed. Refresh the delivery areas. ${coverageHelp}`
+                              : coverageHelp
+                          }
+                        />
+                      </div>
+                    )}
+                    {(!catalogue || hasPendingLocations || coverageChanged) && (
+                      <button
+                        type="button"
+                        className="button secondary"
+                        disabled={busy || loadingCatalogue}
+                        onClick={loadCatalogue}
+                      >
+                        Refresh delivery areas
+                      </button>
+                    )}
+                  </fieldset>
+                  <fieldset disabled={busy}>
+                    <legend>
+                      <Package size={17} aria-hidden="true" />
+                      Order details
+                    </legend>
+                    <div className="phone-order-grid">
+                      <label className="phone-full-width">
+                        <FieldCaption required>Order type</FieldCaption>
+                        <select
+                          value={orderKind}
+                          onChange={(e) => setOrderKind(e.target.value)}
+                        >
+                          <option value="gas">Gas refill</option>
+                          <option value="product">Products</option>
+                          <option value="both">Gas and products</option>
+                        </select>
+                      </label>
+                      {orderKind !== "product" && (
+                        <>
+                          <label>
+                            <FieldCaption required>
+                              Cylinder capacity (kg)
+                            </FieldCaption>
+                            <input
+                              required
+                              name="capacity"
+                              type="number"
+                              min="0.5"
+                              step="0.5"
+                              defaultValue="12.5"
+                            />
+                          </label>
+                          <label>
+                            <FieldCaption required>
+                              Gas quantity (kg)
+                            </FieldCaption>
+                            <input
+                              required
+                              name="kg"
+                              type="number"
+                              min="0.5"
+                              step="0.5"
+                              defaultValue="6"
+                            />
+                          </label>
+                        </>
                       )}
-                    </p>
-                  )}
-                  <button
-                    className="button"
-                    disabled={
-                      busy ||
-                      loadingCatalogue ||
-                      !locationConfirmed ||
-                      coverageChanged
-                    }
-                  >
-                    {busy
-                      ? "Checking…"
-                      : quote
-                        ? "Confirm quoted order"
-                        : "Review and create order"}
-                  </button>
+                      {orderKind !== "gas" && (
+                        <>
+                          <label>
+                            <FieldCaption required>Product</FieldCaption>
+                            <select name="product" required>
+                              <option value="">Choose a product</option>
+                              {(catalogue?.products ?? [])
+                                .filter(
+                                  (p: any) =>
+                                    p.published && p.category !== "Gas refills",
+                                )
+                                .map((p: any) => (
+                                  <option key={p.id} value={p.id}>
+                                    {p.name} · {money(p.price_kobo)}
+                                  </option>
+                                ))}
+                            </select>
+                          </label>
+                          <label>
+                            <FieldCaption required>
+                              Product quantity
+                            </FieldCaption>
+                            <input
+                              required
+                              name="quantity"
+                              type="number"
+                              min="1"
+                              max="20"
+                              defaultValue="1"
+                            />
+                          </label>
+                        </>
+                      )}
+                      <label>
+                        <FieldCaption required>Delivery date</FieldCaption>
+                        <input
+                          name="date"
+                          type="date"
+                          required
+                          defaultValue={new Intl.DateTimeFormat("en-CA", {
+                            timeZone: "Africa/Lagos",
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit",
+                          }).format(new Date())}
+                        />
+                      </label>
+                      <label>
+                        <FieldCaption required>Delivery window</FieldCaption>
+                        <select name="window" required>
+                          <option value="">Choose a window</option>
+                          {String(catalogue?.windows ?? "")
+                            .split(",")
+                            .map((w) => w.trim())
+                            .filter(Boolean)
+                            .map((w) => (
+                              <option key={w}>{w}</option>
+                            ))}
+                        </select>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <div className="phone-order-footer">
+                    <div aria-live="polite">
+                      {quote ? (
+                        <>
+                          <span>Quoted total</span>
+                          <strong>
+                            {money(
+                              quote.subtotalKobo +
+                                quote.physicalSubtotalKobo +
+                                quote.deliveryKobo,
+                            )}
+                          </strong>
+                          <small>
+                            Gas {money(quote.subtotalKobo)} · Products{" "}
+                            {money(quote.physicalSubtotalKobo)} · Delivery{" "}
+                            {money(quote.deliveryKobo)}
+                          </small>
+                        </>
+                      ) : (
+                        <>
+                          <strong>Review before creating</strong>
+                          <small>
+                            The total includes delivery. Payment is completed by
+                            the customer.
+                          </small>
+                        </>
+                      )}
+                    </div>
+                    <button
+                      className="button"
+                      disabled={
+                        busy ||
+                        loadingCatalogue ||
+                        !locationConfirmed ||
+                        coverageChanged
+                      }
+                    >
+                      {busy
+                        ? "Checking…"
+                        : quote
+                          ? "Confirm quoted order"
+                          : "Review order"}
+                    </button>
+                  </div>
                 </form>
               )}
             </>
