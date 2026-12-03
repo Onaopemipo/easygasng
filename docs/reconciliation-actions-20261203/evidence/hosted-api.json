@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "failed": 0,
+  "total": 1,
+  "passed": 1,
+  "cases": [
+    {
+      "id": "REC03-HOSTED-API",
+      "status": "PASS",
+      "endpoints": [
+        {
+          "action": "documents.list?type=all&pageSize=8",
+          "status": 200,
+          "rows": 8,
+          "total": 32
+        },
+        {
+          "action": "documents.list?type=invoice&pageSize=8",
+          "status": 200,
+          "rows": 8,
+          "total": 18
+        },
+        {
+          "action": "documents.list?type=receipt&pageSize=8",
+          "status": 200,
+          "rows": 8,
+          "total": 14
+        },
+        {
+          "action": "documents.sources",
+          "status": 200,
+          "rows": 8,
+          "total": 15
+        },
+        {
+          "action": "finance.summary",
+          "status": 200
+        }
+      ],
+      "visibleLegacyIssues": 2,
+      "canonicalPDFStatus": 200,
+      "anonymousSourcesStatus": 401,
+      "diagnosticLogoutStatus": 200,
+      "financialWrites": 0
+    }
+  ]
+}
