@@ -51,9 +51,9 @@ function InvoiceCorrectionEditor({source}:{source:InvoiceSource}){
         mapRequest={d=>({...context,kind:d.kind,amountKobo:d.kind==='void'?Number(data.totalKobo):nairaToKobo(d.amount),reason:d.reason})}/>
       }
       <h3>Invoice correction history</h3>
-      {!data.notes.length?<p>No correction notes recorded.</p>:data.notes.map((n:any)=><article className="panel stack" key={n.id}><p><strong>{n.kind} note #{n.sequence}</strong> · {money(n.amount_kobo)} · {n.state}</p><p>{n.reason}</p>{n.state==='pending'&&<OperationForm title={'Review note #'+n.sequence} action="invoice.correction.decide" onPendingChange={setPending} onDone={reload}
-        fields={[{name:'decision',label:'Decision',essential:true,options:[{value:'approve',label:'Approve correction'},{value:'reject',label:'Reject correction'}]},{name:'reason',label:'Review reason'}]}
-        mapRequest={d=>({...context,noteId:n.id,approve:d.decision==='approve',reason:d.reason})}/>}</article>)}
+      {!data.notes.length?<p>No correction notes recorded.</p>:data.notes.map((n:any)=><article className="panel stack" key={n.id}><p><strong>{n.kind} note #{n.sequence}</strong> · {money(n.amount_kobo)} · {n.state}</p><p>{n.reason}</p>{n.state==='pending'&&<OperationForm title={'Submit decision for note #'+n.sequence} action="invoice.correction.decide" onPendingChange={setPending} onDone={reload}
+        fields={[{name:'decision',label:'Decision',essential:true,options:[{value:'',label:'Choose a decision'},{value:'approve',label:'Approve correction'},{value:'reject',label:'Reject correction'}]},{name:'reason',label:'Review reason'}]}
+        mapRequest={d=>{if(!['approve','reject'].includes(d.decision))throw Error('Choose approve or reject.');return {...context,noteId:n.id,approve:d.decision==='approve',reason:d.reason}}}/>}</article>)}
     </>}
   </section>;
 }
