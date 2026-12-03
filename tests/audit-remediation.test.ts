@@ -176,7 +176,9 @@ test("WEB-A04 and WEB-A07: expired meters and missing valuation are explained wi
     "apps/web/components/inventory-workspace.tsx",
     "utf8",
   );
-  assert.match(inventory, /Cost evidence incomplete · not zero value/);
+  assert.match(inventory, /totalKobo == null\s+\? "Unavailable"/);
+  assert.match(inventory, /Needs verified costs/);
+  assert.match(inventory, /Acquisition-cost verification required/);
 });
 
 // WEB-A05-GUARD: the readiness test above asserts the production NO-GO is preserved.

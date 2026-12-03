@@ -324,7 +324,7 @@ export function FleetWorkspace({
       <header className="fleet-heading">
         <div>
           <span className="fleet-eyebrow">DELIVERY OPERATIONS</span>
-          <h2>{initialTab === "vehicles" ? "Vehicles" : "Fleet & trips"}</h2>
+          {initialTab === "vehicles" ? <h1>Vehicles</h1> : <h2>Fleet &amp; trips</h2>}
           <p>
             {initialTab === "vehicles"
               ? "Register new vehicles, update approved capacities and manage active vehicles."

@@ -442,6 +442,7 @@ function VerifyForm({ onDone }: { onDone: () => void }) {
     [busy, setBusy] = useState(false);
   return (
     <form
+      data-submit-pending={busy ? "true" : undefined}
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
@@ -1828,7 +1829,7 @@ function Inventory({
       <Notice message="Gas inventory and physical cylinders are separate records. Receiving product stock does not create or certify physical cylinders." />
       {receive && (
         <Modal title="Receive stock" onClose={() => setReceive(false)}>
-          <form onSubmit={submit}>
+          <form onSubmit={submit} data-submit-pending={busy ? "true" : undefined}>
             <label>
               <FieldCaption required={true}>Product</FieldCaption>
               <select name="productId" required>
@@ -2146,7 +2147,7 @@ function Records({
                         </td>
                         <td>{r.email}</td>
                         <td>{r.orders}</td>
-                        <td>{new Date(r.created_at).toLocaleDateString()}</td>
+                        <td>{new Date(r.created_at).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}</td>
                       </>
                     ) : section === "staff" ? (
                       <>
@@ -2180,7 +2181,7 @@ function Records({
                         <td>
                           <code className="small-code">{r.target}</code>
                         </td>
-                        <td>{new Date(r.created_at).toLocaleString()}</td>
+                        <td>{new Date(r.created_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</td>
                       </>
                     ) : section === "cylinders" ? (
                       <>
@@ -2194,7 +2195,7 @@ function Records({
                             {r.status.replaceAll("_", " ")}
                           </span>
                         </td>
-                        <td>{new Date(r.test_due).toLocaleDateString()}</td>
+                        <td>{new Date(r.test_due).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}</td>
                       </>
                     ) : (
                       <>
@@ -2263,10 +2264,14 @@ function Records({
 }
 function CylinderForm({ user, onDone }: { user: any; onDone: () => void }) {
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false), [dirty, setDirty] = useState(false);
+  const submitting = useRef(false);
   return (
-    <form
+    <form className="workflow-form product-form" data-submit-pending={busy ? "true" : undefined} data-unsaved={dirty ? "true" : undefined} onChange={() => setDirty(true)}
       onSubmit={async (e) => {
         e.preventDefault();
+        if (submitting.current) return;
+        submitting.current = true; setBusy(true); setError("");
         const d = Object.fromEntries(new FormData(e.currentTarget));
         try {
           await api("cylinder.create", {
@@ -2274,12 +2279,14 @@ function CylinderForm({ user, onDone }: { user: any; onDone: () => void }) {
             sizeKg: Number(d.sizeKg),
             branchId: user.branchId ?? "lagos",
           });
+          setDirty(false);
           onDone();
         } catch (e: any) {
           setError(e.message);
-        }
+        } finally { submitting.current = false; setBusy(false); }
       }}
     >
+      <fieldset disabled={busy} className="action-form-fields">
       <label>
         <FieldCaption required={true}>Unique cylinder serial</FieldCaption>
         <FormInput name="serial" required minLength={4} />
@@ -2316,9 +2323,10 @@ function CylinderForm({ user, onDone }: { user: any; onDone: () => void }) {
         <FieldCaption required={true}>Next test due</FieldCaption>
         <FormInput name="testDue" type="date" required />
       </label>
+      </fieldset>
       {error && <Notice type="error" message={error} />}
       <Notice message="Cylinder registration does not add gas inventory or certify its safety. Record stock separately and verify inspection documents." />
-      <button className="button full">Register Cylinder</button>
+      <button className="button full" disabled={busy}>{busy ? "Registering…" : "Register Cylinder"}</button>
     </form>
   );
 }

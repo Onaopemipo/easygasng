@@ -47,7 +47,7 @@
         "docs/forms-required-only-20261203/evidence/root-behavior.txt",
         "docs/forms-required-only-20261203/evidence/root-web-types.txt"
       ],
-      "testResult": "Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
+      "testResult": "PASS for the recorded bounded phase gates; retained historical full-suite result: Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
       "acceptanceGate": "FORM03-G01",
       "status": "VERIFIED_COMPLETE",
       "reason": "Approved bounded source/UX scope implemented and exercised; essential decisions and saved data retained. Existing commercial/native/provider holds remain.",
@@ -128,7 +128,7 @@
         "docs/forms-required-only-20261203/evidence/root-behavior.txt",
         "docs/forms-required-only-20261203/evidence/root-web-types.txt"
       ],
-      "testResult": "Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
+      "testResult": "PASS for the recorded bounded phase gates; retained historical full-suite result: Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
       "acceptanceGate": "FORM03-G02",
       "status": "VERIFIED_COMPLETE",
       "reason": "Approved bounded source/UX scope implemented and exercised; essential decisions and saved data retained. Existing commercial/native/provider holds remain.",
@@ -205,9 +205,7 @@
       "negativeTests": [
         "FORM03-SAFETY",
         "FORM03-IDENTIFIERS",
-        "FORM03-VEHICLE",
-        "FORM03-HOSTED-ACTIVE",
-        "FORM03-HOSTED-SECURITY"
+        "FORM03-VEHICLE"
       ],
       "evidence": [
         "docs/forms-required-only-20261203/evidence/reviewed-source-final.txt",
@@ -225,11 +223,15 @@
         "docs/forms-required-only-20261203/evidence/root-behavior.txt",
         "docs/forms-required-only-20261203/evidence/root-web-types.txt"
       ],
-      "testResult": "Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
+      "testResult": "PASS for the recorded bounded phase gates; retained historical full-suite result: Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
       "acceptanceGate": "FORM03-G03",
       "status": "VERIFIED_COMPLETE",
       "reason": "Approved bounded source/UX scope implemented and exercised; essential decisions and saved data retained. Existing commercial/native/provider holds remain.",
-      "outstandingWork": "None for the approved form/source and existing-demo scope. Existing commercial production NO-GO, live-provider/physical-safety/import/retention and signed-device distribution gates remain outside this phase; no native binary built."
+      "outstandingWork": "None for the approved form/source and existing-demo scope. Existing commercial production NO-GO, live-provider/physical-safety/import/retention and signed-device distribution gates remain outside this phase; no native binary built.",
+      "hostedNegativeChecks": [
+        "FORM03-HOSTED-ACTIVE",
+        "FORM03-HOSTED-SECURITY"
+      ]
     },
     {
       "id": "FORM03-04",
@@ -283,7 +285,7 @@
         "docs/forms-required-only-20261203/evidence/root-behavior.txt",
         "docs/forms-required-only-20261203/evidence/root-web-types.txt"
       ],
-      "testResult": "Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
+      "testResult": "PASS for the recorded bounded phase gates; retained historical full-suite result: Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
       "acceptanceGate": "FORM03-G04",
       "status": "VERIFIED_COMPLETE",
       "reason": "Approved bounded source/UX scope implemented and exercised; essential decisions and saved data retained. Existing commercial/native/provider holds remain.",
@@ -368,7 +370,7 @@
         "docs/forms-required-only-20261203/evidence/root-behavior.txt",
         "docs/forms-required-only-20261203/evidence/root-web-types.txt"
       ],
-      "testResult": "Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
+      "testResult": "PASS for the recorded bounded phase gates; retained historical full-suite result: Full regression: 1665 executed, 1664 passed and 1 historical response assertion failed; updated assertion verifies new canonical category plus every unchanged field and clean rerun passed 2/2. Final source/forms suite 19/19, root 7/7, local browser 8/8, hosted browser 9/9; web/native types and production web build passed.",
       "acceptanceGate": "FORM03-G05",
       "status": "VERIFIED_COMPLETE",
       "reason": "Approved bounded source/UX scope implemented and exercised; essential decisions and saved data retained. Existing commercial/native/provider holds remain.",
@@ -565,6 +567,22 @@
       "phase": "PHONE04-01\u201304",
       "change": "Phone-order lookup identifiers are separate from recipient phone; explicit gas/products/mixed choice displays only required relevant inputs. Existing saved contacts, coverage, quotes, idempotency and secure payment-link controls retained. Prior statuses and denominators unchanged.",
       "matrix": "docs/traceability/phone-order-modal-20261204-rtm.json"
+    },
+    {
+      "date": "2026-12-04",
+      "phase": "AUD04-01\u201306",
+      "change": "Application-wide web audit: responsive form spacing, request-state/dirty/duplicate guards, explicit consent and blank choices,34 Lagos date displays, headings and honest empty states. Original requirements/statuses/coverage and production/native/provider/physical holds retained.",
+      "matrix": "docs/traceability/app-ux-audit-20261204-rtm.json"
+    },
+    {
+      "date": "2026-12-04",
+      "phase": "AUD04 regression maintenance",
+      "change": "Clarify testResult PASS prefix refers to recorded bounded phase gates; preserve verbatim historical full-suite failure and corrected rerun details. No requirement status, denominator, evidence or production decision changed."
+    },
+    {
+      "date": "2026-12-04",
+      "phase": "AUD04 traceability repair",
+      "change": "Retain FORM03-HOSTED-ACTIVE/SECURITY in hostedNegativeChecks, testIds and executed browser evidence; negativeTests names executable source tests. This corrects classification of manual hosted checks, removes no requirement/check/denominator and changes no acceptance status."
     }
   ]
 }

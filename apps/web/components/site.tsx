@@ -1815,7 +1815,7 @@ function Account({ section }: { section: string }) {
                   <h3>{s.product_name}</h3>
                   <p>
                     Every {s.interval_days} days · Next:{" "}
-                    {new Date(s.next_date).toLocaleDateString("en-NG")} ·{" "}
+                    {new Date(s.next_date).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })} ·{" "}
                     {s.status}
                   </p>
                 </div>

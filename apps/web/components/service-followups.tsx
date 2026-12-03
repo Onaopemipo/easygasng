@@ -56,7 +56,7 @@ export function ServiceFollowups() {
       {rows.map((f) => (
         <article className="quote-card" key={f.id}>
           <h3>
-            {f.name} · {new Date(f.due_date).toLocaleDateString()}
+            {f.name} · {new Date(f.due_date).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}
           </h3>
           <p>{f.reason}</p>
           {f.dismissed_at ? (

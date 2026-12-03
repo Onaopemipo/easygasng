@@ -155,7 +155,7 @@ export function HostedPayment({
             </dd>
           </dl>
           <p>
-            Quote expires {new Date(quote.expiresAt).toLocaleString()}. Wallet
+            Quote expires {new Date(quote.expiresAt).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}. Wallet
             funding credits only the requested principal.
           </p>
           <label>
@@ -456,7 +456,7 @@ export function WalletFunding() {
               <span>
                 {r.receipt_reference}
                 <small>
-                  {new Date(r.created_at).toLocaleString()} · {r.status}
+                  {new Date(r.created_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })} · {r.status}
                 </small>
               </span>
               <strong>{paymentMoney(r.amount_kobo)}</strong>

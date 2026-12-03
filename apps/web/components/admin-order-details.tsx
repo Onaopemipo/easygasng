@@ -664,6 +664,7 @@ export function OrderStatusAction({
     ),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const submitting = useRef(false);
   const [selectedDriver, setSelectedDriver] = useState("");
   const candidates = useAssignmentCandidates(
     order.id,
@@ -678,11 +679,13 @@ export function OrderStatusAction({
   );
   return (
     <form
-      className="stack"
+      className="stack" data-submit-pending={busy ? "true" : undefined}
       onSubmit={async (e) => {
         e.preventDefault();
+        if (submitting.current) return;
         if (status === "assigned" && (!driverReady || candidates.loading))
           return;
+        submitting.current = true;
         setBusy(true);
         setError("");
         const f = new FormData(e.currentTarget);
@@ -711,10 +714,12 @@ export function OrderStatusAction({
             await candidates.refresh();
           }
         } finally {
+          submitting.current = false;
           setBusy(false);
         }
       }}
     >
+      <fieldset disabled={busy} className="image-upload-fields">
       <label>
         <FieldCaption required>Next status</FieldCaption>
         <select
@@ -809,6 +814,7 @@ export function OrderStatusAction({
         />
       </label>
       )}
+      </fieldset>
       {error && <Notice type="error" message={error} />}
       {order.daily_run &&
         status === "out_for_delivery" &&
@@ -840,11 +846,14 @@ function DeliveryCompletion({
   const refill = isDoorstepRefillOrder(order);
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const submitting = useRef(false);
   return (
     <form
-      className="proposal-context"
+      className="proposal-context" data-submit-pending={busy ? "true" : undefined}
       onSubmit={async (e) => {
         e.preventDefault();
+        if (submitting.current) return;
+        submitting.current = true; setError("");
         setBusy(true);
         const d = Object.fromEntries(new FormData(e.currentTarget));
         try {
@@ -862,6 +871,7 @@ function DeliveryCompletion({
         } catch (e: any) {
           setError(e.message);
         } finally {
+          submitting.current = false;
           setBusy(false);
         }
       }}
@@ -877,6 +887,7 @@ function DeliveryCompletion({
       <Link className="button secondary" href="/admin/deliveries">
         Open dispatch and pickup verification
       </Link>
+      <fieldset disabled={busy} className="image-upload-fields">
       <label>
         <FormInput type="checkbox" name="handover" required />
         <FieldCaption required={true}>
@@ -920,6 +931,7 @@ function DeliveryCompletion({
           required
         />
       </label>
+      </fieldset>
       {error && <Notice message={error} type="error" />}
       <button className="button full" disabled={busy}>
         {["wallet", "card"].includes(order.payment_method)

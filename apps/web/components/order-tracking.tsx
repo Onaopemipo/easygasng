@@ -114,7 +114,7 @@ export function TrackingConnection({
       <span role="status">
         {tracking.connection}
         {tracking.observed
-          ? ` · Last checked ${new Date(tracking.observed).toLocaleTimeString("en-NG")}`
+          ? ` · Last checked ${new Date(tracking.observed).toLocaleTimeString("en-NG", { timeZone: "Africa/Lagos" })}`
           : ""}
       </span>
       <button className="button secondary" onClick={tracking.refresh}>
@@ -393,7 +393,7 @@ export default function DispatchTracking({ user, orderId = "" }: { user: any; or
                 {o.events.map((e: any, i: number) => (
                   <p key={i}>
                     {trackingEventLabel(e)} ·{" "}
-                    {new Date(e.created_at).toLocaleString("en-NG")} · {e.note}
+                    {new Date(e.created_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })} · {e.note}
                   </p>
                 ))}
               </details>

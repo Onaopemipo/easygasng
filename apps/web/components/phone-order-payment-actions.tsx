@@ -70,7 +70,7 @@ export default function PhoneOrderPaymentActions({
           </label>
           <p>
             Keep this link private. Expires{" "}
-            {new Date(link.expiresAt).toLocaleString()}.
+            {new Date(link.expiresAt).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}.
           </p>
           {shareLinks && (shareLinks.whatsapp || shareLinks.email) && (
             <>

@@ -106,7 +106,7 @@ export function ServiceForm({
   const [reviewValues, setReviewValues] = useState<Record<string, any> | null>(
     null,
   );
-  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : f.options?.[0]?.value ?? "")])));
+  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : "")])));
   const policyValues = { ...operationValues, ...fieldValues };
   const fieldRequired = (f: Field) => requiredFormField(action, f, policyValues, f.required !== false);
   const [dirty, setDirty] = useState(false);
@@ -176,11 +176,13 @@ export function ServiceForm({
     <form
       className="surface workflow-form service-form product-form"
       data-unsaved={dirty ? "true" : undefined}
+      data-submit-pending={busy ? "true" : undefined}
       onChange={(e) => { const target = e.target as HTMLInputElement; setFieldValues(v => ({...v, [target.name]: target.type === "checkbox" ? target.checked : target.value})); setDirty(true); }}
       onSubmit={save}
     >
       <h3>{title}</h3>
       <fieldset
+        disabled={busy}
         hidden={!!reviewValues}
         style={{
           border: 0,
@@ -264,7 +266,7 @@ export function ServiceForm({
                   defaultChecked={
                     f.type === "checkbox" ? Boolean(f.value) : undefined
                   }
-                  required={f.type !== "checkbox" && fieldRequired(f)}
+                  required={f.type === "checkbox" ? f.needsConsent === true : fieldRequired(f)}
                   min={f.type === "number" ? 0 : undefined}
                   maxLength={2000}
                 />
@@ -279,6 +281,7 @@ export function ServiceForm({
           <button
             className="button secondary"
             type="button"
+            disabled={busy}
             onClick={() => setReviewValues(null)}
           >
             Back to details
@@ -1654,11 +1657,15 @@ function ChecklistEditor({
     ),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const submitting = useRef(false);
+  const [dirty, setDirty] = useState(false);
   return (
     <form
-      className="surface workflow-form"
+      className="surface workflow-form" data-submit-pending={busy ? "true" : undefined} data-unsaved={dirty ? "true" : undefined} onChange={() => setDirty(true)}
       onSubmit={async (e) => {
         e.preventDefault();
+        if (submitting.current) return;
+        submitting.current = true;
         setBusy(true);
         setError("");
         try {
@@ -1669,10 +1676,12 @@ function ChecklistEditor({
             checks,
             reason: "Qualified review requested for inspection requirements",
           });
+          setDirty(false);
           done();
         } catch (e: any) {
           setError(e.message);
         } finally {
+          submitting.current = false;
           setBusy(false);
         }
       }}
@@ -1682,6 +1691,7 @@ function ChecklistEditor({
         Only qualified personnel should define the actual inspection
         requirements. No checklist is pre-approved.
       </p>
+      <fieldset disabled={busy} className="image-upload-fields">
       {checks.map((c, i) => (
         <div key={c.id}>
           <label>
@@ -1718,7 +1728,7 @@ function ChecklistEditor({
             type="button"
             className="text-link"
             disabled={checks.length === 1}
-            onClick={() => setChecks(checks.filter((_, j) => j !== i))}
+            onClick={() => { setDirty(true); setChecks(checks.filter((_, j) => j !== i)); }}
           >
             Remove step
           </button>
@@ -1728,7 +1738,7 @@ function ChecklistEditor({
         type="button"
         className="button secondary"
         disabled={checks.length >= 40}
-        onClick={() =>
+        onClick={() => { setDirty(true);
           setChecks([
             ...checks,
             {
@@ -1736,11 +1746,11 @@ function ChecklistEditor({
               label: "",
               required: true,
             },
-          ])
-        }
+          ]); }}
       >
         Add inspection step
       </button>
+      </fieldset>
       {error && <Notice type="error" message={error} />}
       <button className="button" disabled={busy}>
         Request owner and safety review
@@ -1768,7 +1778,7 @@ function Technicians({
                 q.user_id}
             </strong>
             <p>
-              {q.code} · expires {new Date(q.expires_at).toLocaleDateString()}
+              {q.code} · expires {new Date(q.expires_at).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}
             </p>
             <p>{q.evidence}</p>
           </div>

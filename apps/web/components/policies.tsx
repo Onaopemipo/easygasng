@@ -18,12 +18,14 @@ export function LegalDocument({
       .then(setRows)
       .catch((e) => setError(e.message));
   }, []);
-  if (error) return <Notice type="error" message={error} />;
-  if (!rows) return <Loading />;
+  const Heading = compact ? "h2" : "h1";
+  const title = kind ? kind.replaceAll("-", " ").replace(/^./, c => c.toUpperCase()) + " policy" : "Customer policies";
+  if (error || !rows) return <section><Heading>{title}</Heading>{error ? <Notice type="error" message={error} /> : <Loading />}</section>;
   const doc = rows.find((r) => r.kind === kind);
   if (kind && !doc)
     return (
       <section className="surface">
+        <Heading>{title}</Heading>
         <h2>Policy awaiting business publication</h2>
         <p>
           EasyGas must publish its reviewed {kind.replaceAll("-", " ")} policy
@@ -35,7 +37,7 @@ export function LegalDocument({
   if (!kind)
     return (
       <section>
-        <h1>Customer policies</h1>
+        <Heading>Customer policies</Heading>
         {!rows.length && (
           <Notice message="Reviewed customer policies have not been published. The platform remains in pre-launch preparation." />
         )}

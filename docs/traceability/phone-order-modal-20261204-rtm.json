@@ -60,6 +60,14 @@
         "PPAY-SECURITY"
       ],
       "negativeTests": [
+        "PHONE04-PHONE",
+        "PHONE04-UI-NO-PHONE",
+        "PM-T01",
+        "PHONE04-UI-QUOTE",
+        "PHONE04-SOURCE"
+      ],
+      "testResult": "PASS: 35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS.",
+      "negativeTestDescriptions": [
         "ID never used as phone",
         "No-match ID cannot provision a customer",
         "Foreign branch/customer lookup denied",
@@ -67,7 +75,32 @@
         "Changed input clears quote",
         "Tampered CSS/unknown source rejected"
       ],
-      "testResult": "35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
+      "negativeTestMappings": [
+        {
+          "check": "ID never used as phone",
+          "executableTestId": "PHONE04-PHONE"
+        },
+        {
+          "check": "No-match ID cannot provision a customer",
+          "executableTestId": "PHONE04-UI-NO-PHONE"
+        },
+        {
+          "check": "Foreign branch/customer lookup denied",
+          "executableTestId": "PM-T01"
+        },
+        {
+          "check": "Invalid phone blocked before quote",
+          "executableTestId": "PHONE04-UI-QUOTE"
+        },
+        {
+          "check": "Changed input clears quote",
+          "executableTestId": "PHONE04-UI-QUOTE"
+        },
+        {
+          "check": "Tampered CSS/unknown source rejected",
+          "executableTestId": "PHONE04-SOURCE"
+        }
+      ]
     },
     {
       "id": "PHONE04-02",
@@ -133,7 +166,7 @@
         "Changed input clears quote",
         "Tampered CSS/unknown source rejected"
       ],
-      "testResult": "35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
+      "testResult": "PASS: 35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
     },
     {
       "id": "PHONE04-03",
@@ -192,6 +225,14 @@
         "PPAY-SECURITY"
       ],
       "negativeTests": [
+        "PHONE04-PHONE",
+        "PHONE04-UI-NO-PHONE",
+        "PM-T01",
+        "PHONE04-UI-QUOTE",
+        "PHONE04-SOURCE"
+      ],
+      "testResult": "PASS: 35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS.",
+      "negativeTestDescriptions": [
         "ID never used as phone",
         "No-match ID cannot provision a customer",
         "Foreign branch/customer lookup denied",
@@ -199,7 +240,32 @@
         "Changed input clears quote",
         "Tampered CSS/unknown source rejected"
       ],
-      "testResult": "35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
+      "negativeTestMappings": [
+        {
+          "check": "ID never used as phone",
+          "executableTestId": "PHONE04-PHONE"
+        },
+        {
+          "check": "No-match ID cannot provision a customer",
+          "executableTestId": "PHONE04-UI-NO-PHONE"
+        },
+        {
+          "check": "Foreign branch/customer lookup denied",
+          "executableTestId": "PM-T01"
+        },
+        {
+          "check": "Invalid phone blocked before quote",
+          "executableTestId": "PHONE04-UI-QUOTE"
+        },
+        {
+          "check": "Changed input clears quote",
+          "executableTestId": "PHONE04-UI-QUOTE"
+        },
+        {
+          "check": "Tampered CSS/unknown source rejected",
+          "executableTestId": "PHONE04-SOURCE"
+        }
+      ]
     },
     {
       "id": "PHONE04-04",
@@ -265,7 +331,7 @@
         "Changed input clears quote",
         "Tampered CSS/unknown source rejected"
       ],
-      "testResult": "35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
+      "testResult": "PASS: 35/35 focused regression tests and5/5 required-form/source checks PASS; production build/types PASS; browser cases and disposable canonical order readback PASS."
     }
   ],
   "gates": [
@@ -339,5 +405,12 @@
       47152782665
     ],
     "ciStatus": "IN_PROGRESS at final verification; native type/dependency/audit job passed, export skipped. Prior whole-app web failures47041519613/47041518952 remain recorded; no production GO."
-  }
+  },
+  "scopeChanges": [
+    {
+      "date": "2026-12-04",
+      "phase": "AUD04 traceability maintenance",
+      "change": "Normalise PASS prefix for already-recorded passing bounded gates; preserve all original result text/status/coverage/evidence. Phone negative descriptions are retained and explicitly mapped to their executable test IDs. No new acceptance or production GO is inferred."
+    }
+  ]
 }

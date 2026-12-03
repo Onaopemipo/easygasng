@@ -398,6 +398,7 @@ export function CustomerTestimonials({
                 key={editing?.id ?? "new"}
                 onSubmit={save}
                 className="testimonial-form"
+                data-submit-pending={busy ? "true" : undefined}
                 onChange={() => setDirty(true)}
                 data-unsaved={dirty ? "true" : undefined}
               >

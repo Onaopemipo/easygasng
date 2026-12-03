@@ -1,6 +1,6 @@
 "use client";
 import { FieldCaption } from "./field-caption";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Notice } from "./ui";
 export function ImageUpload({
   testimonialId,
@@ -17,11 +17,14 @@ export function ImageUpload({
   branchId?: string;
   done: () => void;
 }) {
+  const submitting = useRef(false);
+  const [dirty, setDirty] = useState(false);
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   async function upload(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
+    if (submitting.current) return;
+    submitting.current = true;
     setBusy(true);
     setError("");
     const fd = new FormData(e.currentTarget);
@@ -36,15 +39,17 @@ export function ImageUpload({
       const r = await fetch("/api/media", { method: "POST", body: fd });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error);
+      setDirty(false);
       done();
     } catch (e: any) {
       setError(e.message);
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   }
   return (
-    <form className="surface workflow-form" onSubmit={upload}>
+    <form className="surface workflow-form" onSubmit={upload} data-submit-pending={busy ? "true" : undefined} data-unsaved={dirty ? "true" : undefined} onChange={() => setDirty(true)}>
       <h3>
         {testimonialId
           ? "Add your testimonial photo"
@@ -59,6 +64,7 @@ export function ImageUpload({
         stripped of embedded metadata. Booking evidence is private and locked
         when the report is submitted.
       </p>
+      <fieldset disabled={busy} className="image-upload-fields">
       {bookingId && (
         <label className="testimonial-consent">
           <input type="checkbox" name="photoConsent" required /><FieldCaption required={true}>I have consent
@@ -86,6 +92,7 @@ export function ImageUpload({
         <FieldCaption required={true}>Description</FieldCaption>
         <input name="alt" required minLength={3} maxLength={250} />
       </label>
+      </fieldset>
       {error && <Notice type="error" message={error} />}
       <button className="button secondary" disabled={busy}>
         {busy ? "Uploading…" : "Upload image"}

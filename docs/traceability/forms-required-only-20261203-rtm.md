@@ -27,3 +27,9 @@ Published to main and codex/forms-required-only-20261203 at 632bc9f0. GitHub pus
 3 December2026 continuation: [REC03-01–04](reconciliation-actions-20261203-rtm.md) records reconciliation recovery and governed finance actions. Existing requirement/gate denominators and production decisions remain unchanged.
 
 4 December2026 scope continuation: [PHONE04](phone-order-modal-20261204-rtm.md) repairs ID/phone separation and compact conditional essential inputs; prior coverage/status/holds remain unchanged.
+
+4 December2026 continuation: [AUD04 matrix](app-ux-audit-20261204-rtm.md) records whole-web similar-defect repairs. Original statuses, denominators and release holds remain unchanged.
+
+AUD04 regression maintenance: the JSON result prefix identifies the recorded passing bounded gates; the historical full-suite failure and corrected rerun remain verbatim. No status or coverage change.
+
+Traceability repair: FORM03-HOSTED-ACTIVE and FORM03-HOSTED-SECURITY remain counted in hostedNegativeChecks, testIds and browser evidence; executable negativeTests are listed separately. Nothing is excluded.

@@ -152,7 +152,7 @@ export default function LPGLoadIssue({
                 {meters.map((m: any) => (
                   <option value={m.id} key={m.id}>
                     {m.serial} · calibration valid until{" "}
-                    {new Date(m.calibration_expires_at).toLocaleDateString()}
+                    {new Date(m.calibration_expires_at).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}
                   </option>
                 ))}
               </select>

@@ -191,6 +191,7 @@ function RefundRequest({ order }: { order: any }) {
   return (
     <form
       className="co-refund"
+      data-submit-pending={busy ? "true" : undefined}
       onSubmit={submit}
       data-unsaved={Boolean(
         reason || consent || Object.values(quantities).some(Boolean),

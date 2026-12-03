@@ -105,6 +105,7 @@ function DriverManagement({
       onSubmit={submit}
       onChange={() => setDirty(true)}
       data-unsaved={dirty ? "true" : undefined}
+      data-submit-pending={busy ? "true" : undefined}
     >
       <p className="muted">
         {driver.name} · {driver.branch ?? "No assigned branch"}

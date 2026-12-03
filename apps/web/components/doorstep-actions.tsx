@@ -43,7 +43,7 @@ export function DoorstepActions({
           <p>
             Reserved: {Number(e.grams) / 1000} kg · Supplementary obligation:{" "}
             {money(Number(e.amount_kobo))} · Expires{" "}
-            {new Date(e.expires_at).toLocaleString()}. Original invoice and
+            {new Date(e.expires_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}. Original invoice and
             delivery fee remain unchanged.
           </p>
           {finance && e.note_state === "pending" && (

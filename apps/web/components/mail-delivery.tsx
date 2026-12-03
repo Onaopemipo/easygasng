@@ -54,7 +54,7 @@ export function MailDeliveryControls() {
                 {m.status === "sent" ? "Accepted by SMTP" : m.status} ·{" "}
                 {m.attempts} attempts
               </p>
-              <p>{new Date(m.created_at).toLocaleString()}</p>
+              <p>{new Date(m.created_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</p>
               {m.delivery_status === "sending" && (
                 <>
                   <p>

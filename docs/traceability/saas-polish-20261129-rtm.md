@@ -13,3 +13,5 @@ All seven requirements retained: five verified, two partial, none excluded. The 
 | UX29-07 | Deliver reviewable source, executed tests/browser evidence and stable traceability; retain historical production and signed-device holds. | VERIFIED_COMPLETE |
 
 [Machine matrix](saas-polish-20261129-rtm.json) · [Evidence/report](../saas-polish-20261129/README.md) · [Executed validation](../saas-polish-20261129/traceability-validation.txt).
+
+4 December2026 continuation: [AUD04 matrix](app-ux-audit-20261204-rtm.md) records whole-web similar-defect repairs. Original statuses, denominators and release holds remain unchanged.

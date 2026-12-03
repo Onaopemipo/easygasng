@@ -86,3 +86,5 @@ Outstanding: Existing whole-app web CI failure from runs47041519613/47041518952 
 ## Scope changes
 
 2026-12-04: Registered approved phone-order repair/redesign. Historical scope and denominators preserved.
+
+4 December2026 audit metadata maintenance: JSON result prefixes identify recorded passing bounded gates; every prior result/status/coverage/hold remains. Phone negative descriptions retain explicit executable-ID mappings.

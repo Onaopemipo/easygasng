@@ -39,7 +39,7 @@ export default function Readiness() {
         not authorise deployment or certify safety, compliance or financial
         operations.
       </p>
-      <p>Checked {new Date(data.checkedAt).toLocaleString()}</p>
+      <p>Checked {new Date(data.checkedAt).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</p>
       {data.recordedRelease && (
         <aside
           className="surface readiness-gate"

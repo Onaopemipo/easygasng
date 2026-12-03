@@ -1,0 +1,209 @@
+{
+  "scope": "Web Date display calls without an explicit timezone; numeric formatting, stored dates and native binaries unchanged",
+  "sites": [
+    {
+      "file": "apps/web/components/admin.tsx",
+      "line": 2150,
+      "before": "new Date(r.created_at).toLocaleDateString()",
+      "after": "new Date(r.created_at).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/admin.tsx",
+      "line": 2184,
+      "before": "new Date(r.created_at).toLocaleString()",
+      "after": "new Date(r.created_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/admin.tsx",
+      "line": 2198,
+      "before": "new Date(r.test_due).toLocaleDateString()",
+      "after": "new Date(r.test_due).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/business-centre.tsx",
+      "line": 405,
+      "before": "new Date(updated).toLocaleTimeString()",
+      "after": "new Date(updated).toLocaleTimeString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/business-centre.tsx",
+      "line": 490,
+      "before": "new Date(a.created_at).toLocaleString()",
+      "after": "new Date(a.created_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/business-centre.tsx",
+      "line": 1635,
+      "before": "new Date(result.generatedAt).toLocaleString()",
+      "after": "new Date(result.generatedAt).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/business-centre.tsx",
+      "line": 1691,
+      "before": "new Date(d.scheduled_for).toLocaleDateString()",
+      "after": "new Date(d.scheduled_for).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/customer-account.tsx",
+      "line": 439,
+      "before": "new Date(r.created_at).toLocaleDateString(\"en-NG\")",
+      "after": "new Date(r.created_at).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/customer-management.tsx",
+      "line": 441,
+      "before": "new Date(c.created_at).toLocaleDateString(\"en-GB\")",
+      "after": "new Date(c.created_at).toLocaleDateString(\"en-GB\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/doorstep-actions.tsx",
+      "line": 46,
+      "before": "new Date(e.expires_at).toLocaleString()",
+      "after": "new Date(e.expires_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/easyrewards.tsx",
+      "line": 853,
+      "before": "new Date(o.expiresAt).toLocaleDateString()",
+      "after": "new Date(o.expiresAt).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/hosted-payment.tsx",
+      "line": 158,
+      "before": "new Date(quote.expiresAt).toLocaleString()",
+      "after": "new Date(quote.expiresAt).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/hosted-payment.tsx",
+      "line": 459,
+      "before": "new Date(r.created_at).toLocaleString()",
+      "after": "new Date(r.created_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/lpg-load-issue.tsx",
+      "line": 155,
+      "before": "new Date(m.calibration_expires_at).toLocaleDateString()",
+      "after": "new Date(m.calibration_expires_at).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/mail-delivery.tsx",
+      "line": 57,
+      "before": "new Date(m.created_at).toLocaleString()",
+      "after": "new Date(m.created_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/operations-completion.tsx",
+      "line": 392,
+      "before": "new Date(meter.calibration_expires_at).toLocaleString()",
+      "after": "new Date(meter.calibration_expires_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/operations-completion.tsx",
+      "line": 757,
+      "before": "new Date(e.expires_at).toLocaleTimeString()",
+      "after": "new Date(e.expires_at).toLocaleTimeString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/operations-completion.tsx",
+      "line": 958,
+      "before": "new Date(f.due_at).toLocaleString()",
+      "after": "new Date(f.due_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/order-operations.tsx",
+      "line": 254,
+      "before": "new Date(p.created_at).toLocaleString()",
+      "after": "new Date(p.created_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/order-operations.tsx",
+      "line": 255,
+      "before": "new Date(p.retain_until).toLocaleDateString()",
+      "after": "new Date(p.retain_until).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/order-operations.tsx",
+      "line": 309,
+      "before": "new Date(m.created_at).toLocaleString()",
+      "after": "new Date(m.created_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/order-tracking.tsx",
+      "line": 117,
+      "before": "new Date(tracking.observed).toLocaleTimeString(\"en-NG\")",
+      "after": "new Date(tracking.observed).toLocaleTimeString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/order-tracking.tsx",
+      "line": 396,
+      "before": "new Date(e.created_at).toLocaleString(\"en-NG\")",
+      "after": "new Date(e.created_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/phone-order-payment-actions.tsx",
+      "line": 73,
+      "before": "new Date(link.expiresAt).toLocaleString()",
+      "after": "new Date(link.expiresAt).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/professional-services.tsx",
+      "line": 1773,
+      "before": "new Date(q.expires_at).toLocaleDateString()",
+      "after": "new Date(q.expires_at).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/readiness.tsx",
+      "line": 42,
+      "before": "new Date(data.checkedAt).toLocaleString()",
+      "after": "new Date(data.checkedAt).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/service-followups.tsx",
+      "line": 59,
+      "before": "new Date(f.due_date).toLocaleDateString()",
+      "after": "new Date(f.due_date).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/setting-version-history.tsx",
+      "line": 54,
+      "before": "new Date(v.created_at).toLocaleString()",
+      "after": "new Date(v.created_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/site.tsx",
+      "line": 1818,
+      "before": "new Date(s.next_date).toLocaleDateString(\"en-NG\")",
+      "after": "new Date(s.next_date).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/workflows.tsx",
+      "line": 976,
+      "before": "new Date(r.started_at).toLocaleString()",
+      "after": "new Date(r.started_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1041,
+      "before": "new Date(e.created_at).toLocaleString()",
+      "after": "new Date(e.created_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1439,
+      "before": "new Date(a.next_date).toLocaleDateString()",
+      "after": "new Date(a.next_date).toLocaleDateString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1762,
+      "before": "new Date(d.starts_at).toLocaleString()",
+      "after": "new Date(d.starts_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    },
+    {
+      "file": "apps/web/components/workflows.tsx",
+      "line": 1763,
+      "before": "new Date(d.expires_at).toLocaleString()",
+      "after": "new Date(d.expires_at).toLocaleString(\"en-NG\", { timeZone: \"Africa/Lagos\" })"
+    }
+  ]
+}

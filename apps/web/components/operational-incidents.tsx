@@ -640,6 +640,7 @@ function IncidentResponse({
       onSubmit={save}
       onChange={() => setDirty(true)}
       data-unsaved={dirty ? "true" : undefined}
+      data-submit-pending={busy ? "true" : undefined}
     >
       <label>
         <FieldCaption required>Status</FieldCaption>

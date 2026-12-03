@@ -573,3 +573,5 @@ Required-only form simplification (3 December): [matrix](forms-required-only-202
 Reconciliation repair and visible finance actions (3 December2026): [matrix](reconciliation-actions-20261203-rtm.md). REC03-01–04 registered; issued invoices/payment histories remain immutable, with existing draft/correction/void workflows. Prior NO-GO and native/provider/import/retention holds preserved.
 
 Phone-order identity repair and compact modal (4 December2026): [PHONE04 matrix](phone-order-modal-20261204-rtm.md). Four bounded requirements/gates registered; existing production/native/provider/import/retention holds preserved.
+
+Application-wide UX audit (4 December2026): [AUD04 matrix](app-ux-audit-20261204-rtm.md). All web surfaces and role workspaces audited; defects, blocked/untested checks retained. Existing production/native/provider/import/retention holds preserved.

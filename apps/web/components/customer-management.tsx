@@ -43,6 +43,11 @@ function positionActions(panel: HTMLElement) {
 
 export default function CustomerManagement({searchTarget}:{searchTarget?:string}={}) {
   const openActions = useRef<HTMLElement | null>(null);
+  const detailSequence = useRef(0);
+  const saving = useRef(false);
+  const [dirty, setDirty] = useState(false);
+  const [formError, setFormError] = useState("");
+  useEffect(() => () => { detailSequence.current++; }, []);
   const [data, setData] = useState<any>(null),
     [error, setError] = useState(""),
     [query, setQuery] = useState(""),
@@ -68,11 +73,11 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
   useEffect(() => {
     const customerId = searchTarget ?? new URLSearchParams(window.location.search).get("customerId");
     if (!customerId) {setBusy(false);return;}
-    let live=true;const controller=new AbortController();setModal(null);setBusy(true);
+    const sequence=++detailSequence.current;let live=true;const controller=new AbortController();setModal({loading:true});setBusy(true);
     api("customers.detail?id="+encodeURIComponent(customerId),undefined,{signal:controller.signal})
-      .then(detail=>{if(live)setModal({detail});})
-      .catch(e=>{if(live)setMessage(e.message);})
-      .finally(()=>{if(live)setBusy(false);});
+      .then(detail=>{if(live && sequence===detailSequence.current)setModal({detail});})
+      .catch(e=>{if(live && sequence===detailSequence.current){setModal(null);setMessage(e.message);}})
+      .finally(()=>{if(live && sequence===detailSequence.current)setBusy(false);});
     return()=>{live=false;controller.abort();};
   }, [searchTarget]);
   useEffect(() => {
@@ -157,20 +162,32 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
     a.click();
     URL.revokeObjectURL(url);
   }
+  function closeCustomer() {
+    detailSequence.current++;
+    setModal(null); setBusy(false); setDirty(false); setFormError("");
+    clearSearchSelection("customerId");
+  }
+  function editCustomer(value: any) {
+    detailSequence.current++;
+    setBusy(false); setDirty(false); setFormError(""); setMessage(""); setModal(value);
+  }
   async function detail(id: string) {
-    setBusy(true);
+    const sequence = ++detailSequence.current;
+    setBusy(true); setFormError(""); setMessage(""); setModal({loading:true});
     try {
-      setModal({
-        detail: await api("customers.detail?id=" + encodeURIComponent(id)),
-      });
+      const record = await api("customers.detail?id=" + encodeURIComponent(id));
+      if (sequence === detailSequence.current) setModal({detail:record});
     } catch (e: any) {
-      setMessage(e.message);
+      if (sequence === detailSequence.current) {setModal(null);setMessage(e.message);}
     } finally {
-      setBusy(false);
+      if (sequence === detailSequence.current) setBusy(false);
     }
   }
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (saving.current) return;
+    saving.current = true;
+    setFormError("");
     const f = new FormData(e.currentTarget);
     setBusy(true);
     try {
@@ -189,11 +206,13 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
             },
       );
       setMessage(result.message ?? "Customer updated.");
+      setDirty(false);
       setModal(null);
       await load();
     } catch (e: any) {
-      setMessage(e.message);
+      setFormError(e.message);
     } finally {
+      saving.current = false;
       setBusy(false);
     }
   }
@@ -210,8 +229,7 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
         <button
           className="button"
           onClick={() => {
-            setMessage("");
-            setModal({ create: true });
+            editCustomer({ create: true });
           }}
         >
           <Plus size={19} />
@@ -420,7 +438,7 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
                       <strong>{money(c.spent_kobo)}</strong>
                     </td>
                     <td>
-                      {new Date(c.created_at).toLocaleDateString("en-GB")}
+                      {new Date(c.created_at).toLocaleDateString("en-GB", { timeZone: "Africa/Lagos" })}
                       <small>{c.location || "No assigned branch"}</small>
                     </td>
                     <td>
@@ -466,7 +484,7 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
                           onClick={(event) => {
                             event.currentTarget.parentElement?.hidePopover();
                             setMessage("");
-                            setModal(c);
+                            editCustomer(c);
                           }}
                         >
                           Edit customer
@@ -577,13 +595,17 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
           title={
             modal.detail
               ? "Customer details"
-              : modal.id
+              : modal.loading
+                ? "Customer details"
+                : modal.id
                 ? "Edit customer"
                 : "Add Customer"
           }
-          onClose={() => {setModal(null);clearSearchSelection("customerId");}}
+          busy={busy && !modal.loading}
+          className="customer-edit-dialog"
+          onClose={closeCustomer}
         >
-          {modal.detail ? (
+          {modal.loading ? <Loading label="Loading customer details" /> : modal.detail ? (
             <>
               <h3>{modal.detail.customer.name}</h3>
               <p>{modal.detail.customer.email}</p>
@@ -628,7 +650,8 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
               </Link>
             </>
           ) : (
-            <form onSubmit={save} className="cm-form">
+            <form onSubmit={save} className="cm-form" data-submit-pending={busy ? "true" : undefined} data-unsaved={dirty ? "true" : undefined} onChange={() => setDirty(true)}>
+              <fieldset disabled={busy} className="cm-form-fields">
               <label>
                 <FieldCaption required={true}>Full name</FieldCaption>
                 <input
@@ -682,7 +705,8 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
                   </select>
                 </label>
               )}
-              {message && <Notice type="error" message={message} />}
+              </fieldset>
+              {formError && <Notice type="error" message={formError} />}
               <button disabled={busy} className="button">
                 {busy ? "Saving…" : "Save customer"}
               </button>

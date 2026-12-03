@@ -1,0 +1,31 @@
+/* Compact existing form families; payloads and specialised dialog layouts stay in their components. */
+.modal form.product-form { padding: 0; border: 0; box-shadow: none; border-radius: 0; gap: 14px; }
+.modal :is(form.product-form, .cm-form, .incident-response, form.workflow-form) label { margin-block: 0; gap: 6px; min-width: 0; }
+.modal :is(form.product-form, .cm-form, .incident-response, form.workflow-form) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { margin-top: 0; min-width: 0; width: 100%; min-height: 44px; font-size: 14px; }
+.modal form.product-form > fieldset { gap: 14px; }
+.modal form.product-form > fieldset:disabled { opacity: .75; }
+.modal :is(form.product-form,.cm-form,form.workflow-form) > .button { margin-top: 0; }
+.modal form.workflow-form { gap: 14px; }
+.customer-edit-dialog .modal { width: min(680px,100%); }
+.customer-edit-dialog .cm-form { gap: 16px; }
+.cm-form-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 16px; min-width: 0; padding: 0; margin: 0; border: 0; }
+.cm-form-fields > :is(p,section,div),.cm-form-fields > label:has(select) { grid-column: 1/-1; }
+.customer-edit-dialog .cm-form p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.customer-edit-dialog .cm-form label { font-size: 13px; }
+.customer-edit-dialog .cm-form > button { justify-self: end; min-width: 140px; }
+@media(max-width:600px) {
+ .cm-form-fields { grid-template-columns: minmax(0,1fr); }
+ .customer-edit-dialog .cm-form > button { width: 100%; }
+}
+
+.action-form-fields,.image-upload-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; min-width: 0; padding: 0; margin: 0; border: 0; }
+.image-upload-fields,.action-form-fields > :is(div,section,p),.action-form-fields > label:has(textarea),.action-form-fields > label[data-field-type="checkbox"] { grid-column: 1/-1; }
+.image-upload-fields { grid-template-columns: minmax(0,1fr); }
+@media(max-width:760px) { .action-form-fields { grid-template-columns: minmax(0,1fr); } }
+
+.fleet-heading h1 { margin: 4px 0 6px; font-size: 26px; line-height: 1.25; letter-spacing: -.03em; }
+
+form.product-form .action-form-fields > [hidden] { display: none; }
+.csc-empty { padding: 24px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface); margin-bottom: 24px; }
+.csc-empty h2 { margin: 0 0 8px; font-size: 20px; }
+.csc-empty p { margin: 0 0 16px; color: var(--muted); max-width: 65ch; }

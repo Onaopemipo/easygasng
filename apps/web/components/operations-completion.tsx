@@ -389,7 +389,7 @@ export function BulkLPGPanel({
             </summary>
             <p>
               {meter.active ? "Active" : "Retired"} · Calibration expires{" "}
-              {new Date(meter.calibration_expires_at).toLocaleString()}
+              {new Date(meter.calibration_expires_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}
             </p>
             {meter.active &&
               Date.parse(meter.calibration_expires_at) <= Date.now() && (
@@ -754,7 +754,7 @@ export function DispatchPanel({
                 {Math.ceil(Number(e.seconds) / 60)} minutes driving · ₦
                 {(Number(e.operating_kobo) / 100).toLocaleString()} planned
                 operating cost · {e.plan.lateStops} late stops · expires{" "}
-                {new Date(e.expires_at).toLocaleTimeString()}. Revalidated on
+                {new Date(e.expires_at).toLocaleTimeString("en-NG", { timeZone: "Africa/Lagos" })}. Revalidated on
                 assignment.
               </p>
             ))}
@@ -955,7 +955,7 @@ export function CRMPanel({ user }: { user: any }) {
         <article key={f.id} className="panel">
           <h3>{f.customer_name}</h3>
           <p>
-            {f.next_action} · {new Date(f.due_at).toLocaleString()}
+            {f.next_action} · {new Date(f.due_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}
           </p>
           {f.outcome ? (
             <p>{f.outcome}</p>

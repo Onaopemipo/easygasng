@@ -1,0 +1,64 @@
+✔ ASA-PG: concurrent final Admin decisions serialize one high-risk approval and activation (740.987167ms)
+EasyGas incident diagnostic {
+  reference: 'b1de4644-97da-4474-af44-d8f2fe400a74',
+  action: 'order.transition'
+}
+✔ DAN-PG01: concurrent assignment retries commit one driver notification and rolled-back writes publish none (712.297625ms)
+✔ BULK-PG01: separate connections serialize duplicate vehicle loads and rollback preserves canonical reservations and custody history (914.785667ms)
+✔ CGP-PG: independent PostgreSQL transactions reject concurrent duplicate profiles and stale supply writes (646.881042ms)
+✔ DAYASSIGN-PG real concurrent reassign/retries and competing orders reserve once without oversubscribing measured gas (1148.686375ms)
+✔ DAY-PG concurrent different-key refill requests debit physical stock once and same-key retries replay (789.034916ms)
+✔ DAYGPS-PG: concurrent consent is versioned once under real PostgreSQL and restricted driver GPS reaches office (688.784333ms)
+✔ DF29-PG: canonical queue and concurrent follow-ups on real PostgreSQL notify once without dispatching or completing orders (1161.106166ms)
+✔ ROUTE-PG01: independent connections serialize destination revisions and preserve immutable history (692.065708ms)
+✔ TC-END: owner/manager end a reconciled driver trip with their own audited identity and password; GPS stops, availability stays and exact replay creates no duplicate (1242.360875ms)
+✔ TC-CHANGE: vehicle replacement atomically closes the old trip and starts one new trip with separate odometers, no GPS consent and unchanged availability (924.453875ms)
+✔ TC-CUSTODY: every unreconciled product/LPG state and assigned/outbound/held failed delivery blocks both admin actions without clearing custody; driver baseline still blocks physical loads (1017.517875ms)
+✔ TC-RECEIVE: actual qualified manifest return and independent receipt clears the existing reconciliation gate before admin closure (956.891916ms)
+✔ TC-AUTH: all roles, branch/revoked/release/version/odometer/replacement exceptions fail closed and preserve the original trip (997.151ms)
+✔ TC-PG: concurrent end/change and replacement claims serialize; stale replacement never strands the driver or closes the old trip (690.432875ms)
+✔ DOOR-PG01: independent connections serialize reservation, cash verification and metered supplement; forced abort preserves stock and custody (747.569083ms)
+✔ DRF-PG: independent incoming orders cannot oversell the last acknowledged tanker buffer (811.815375ms)
+✔ DUPTRIP-SOURCE: reviewed trip and phone-dialog corrections retain historical and native baselines and rejects tampered incoming proof (221.577625ms)
+✔ DUPTRIP-ACTIVE: a second driver trip has an actionable409 and preserves the original trip and idempotent replay (1106.44575ms)
+✔ DUPTRIP-CONCURRENT: independent PostgreSQL starts serialize both driver and vehicle conflicts (683.947042ms)
+✔ DUPTRIP-VEHICLE: a vehicle already on another active trip gives409 without exposing the other driver or changing custody (925.596167ms)
+✔ ER-PG36: real PostgreSQL duplicate workers/refund approvals, encrypted backup and isolated restore preserve committed effects (1946.437625ms)
+✔ ER-PGSEC: migrated private schema works under the restricted runtime role and rejects public ledger access (845.872208ms)
+✔ ER-11: independent PostgreSQL connections cannot spend the same points across simultaneous checkouts (814.108125ms)
+✔ LOCAL02-OPERATIONS: stopped/restarted worker preserves records; authenticated backup restores every canonical table and rejects wrong keys and active targets (2380.920083ms)
+✔ OPS-PG01: independent connections serialize invoice decisions, request replay and vehicle trip ownership (646.014708ms)
+✔ ADD-PG: concurrent addition retries post once and assignment competes on the same locked order (703.367208ms)
+✔ TRK-17: independent PostgreSQL connections serialize final-capacity assignment and duplicate proof (793.561542ms)
+✔ OWNER-AUTO-PG: independent PostgreSQL owner submissions and repeated applications serialize one version and one authorisation (695.611ms)
+✔ LOCAL02-PG: separate connections serialize refund recovery and payout allocation; a failed final commit rolls back every financial effect (728.177709ms)
+✔ PAY-PG-CONCURRENCY: separate connections post once; aborted posting rolls back wallet, audit and receipt (547.110875ms)
+✔ PPAY-PG: restricted server role honours forced RLS/minimum grants and independent retries initialize, confirm and post a phone payment once (859.538541ms)
+✔ PM-T47: independent PostgreSQL callers serialize provisional creation and invoice issuance without duplicate business effects (653.838708ms)
+✔ multi-connection PostgreSQL: independent approvals and duplicate activation (673.821333ms)
+✔ PR-03: encrypted PostgreSQL backup restores to an isolated empty target and rejects overwrite, tampering and wrong keys (965.466875ms)
+✔ PR-04: release audit rejects privileged owners and detects missing RLS and public grants under the actual runtime role (399.889333ms)
+✔ PR-08: supervised worker completes a real maintenance transaction and exits cleanly on SIGTERM (925.736833ms)
+✔ POS-PG01: independent connections serialize till opening, sale replay, stock deduction and cash-up (654.106959ms)
+✔ VISIT-PG: independent connections serialize duplicate extra-order creation and competing vehicle stock without duplicate charges or overselling (867.204709ms)
+✔ EO-PG: independent PostgreSQL connections serialize duplicate operations and final-slot competition (807.3985ms)
+✔ SINV-PG01: independent connections issue one immutable service invoice, replay one request and rollback aborted issue (914.386042ms)
+✔ STAFF-PRIV-PG: concurrent administrators cannot overwrite privilege revisions; committed revocation blocks an existing session (885.604375ms)
+✔ SUPPORT-C01: list scans all scoped pages; search reaches beyond 100 requests (1032.69225ms)
+✔ SUPPORT-C02: immutable reply idempotency, message pagination and private-note isolation (32.122542ms)
+✔ SUPPORT-C03: authenticated image upload, private reads, validation, replay and limits (68.214625ms)
+✔ SUPPORT-C04: Lagos work windows, governed SLA policy, snapshots and one-time escalation (28.21725ms)
+✔ SUPPORT-C05: concurrent reply and attachment retries commit one record each in PostgreSQL (527.618084ms)
+✔ TECH-T56 independent PostgreSQL connections serialize one paid work authorisation (1024.384834ms)
+✔ TAV-PG: independent PostgreSQL connections serialize competing availability without duplicate slots (892.630292ms)
+✔ TM-PG: independent PostgreSQL connections prevent duplicate/stale moderation and consent withdrawal wins publication races (831.827292ms)
+✔ VEH30-PG: concurrent edits cannot overwrite revisions and start-versus-delete keeps vehicle availability consistent (681.507875ms)
+✔ MANIFEST-PG01: independent connections serialize physical capacity and replay; forced abort preserves custody and canonical reservations (807.355667ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62954.95625

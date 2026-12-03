@@ -445,7 +445,7 @@ function ProfileCard({
           </p>
         )}
         {profile.active && (
-          <form className={styles.editor} onSubmit={save}>
+          <form className={styles.editor} onSubmit={save} data-submit-pending={saving ? "true" : undefined} data-unsaved={draft ? "true" : undefined}>
             <div>
               {!smart && <h3>Tell us how much gas is left</h3>}
               <label>

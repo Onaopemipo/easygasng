@@ -103,3 +103,5 @@ Outstanding: Existing historical invoices with empty snapshots require finance r
 
 2026-12-03: User requests repair of invoice-list500 and visible CRUD. Use existing issue/draft/correction/void workflows; issued invoices/verified ledger remain immutable rather than generic update/delete.
 2026-12-03: REC03-01–04 verified for bounded web repair/actions. Runtime73da936 deployed,552source files matched,10hosted browser cases and read-only API/PDF checks passed. Legacy data deficiencies remain visible and counted; existing coverage/production decisions and historical PDFs preserved.
+
+4 December2026 audit metadata maintenance: JSON result prefixes identify recorded passing bounded gates; every prior result/status/coverage/hold remains. Phone negative descriptions retain explicit executable-ID mappings.

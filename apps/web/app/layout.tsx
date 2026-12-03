@@ -19,6 +19,7 @@ import "./admin-compact.css";
 import "./auth.css";
 import "./saas-ui.css";
 import "./simple-settings.css";
+import "./form-polish.css";
 
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };

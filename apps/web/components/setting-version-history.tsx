@@ -51,7 +51,7 @@ export default function SettingVersionHistory({
               {format(v.previous_value)} <ArrowRight size={14} />{" "}
               {format(v.value)}
             </p>
-            <small>{new Date(v.created_at).toLocaleString()}</small>
+            <small>{new Date(v.created_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</small>
             {canRestore && (
               <button
                 type="button"

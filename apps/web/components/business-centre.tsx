@@ -402,7 +402,7 @@ export function BusinessCentre({
       <div className="business-live" role="status">
         <span className="status-dot" />
         {live} · {data.scope} ·{" "}
-        {updated ? new Date(updated).toLocaleTimeString() : ""}
+        {updated ? new Date(updated).toLocaleTimeString("en-NG", { timeZone: "Africa/Lagos" }) : ""}
       </div>
       {(!data.completeness.orders ||
         !data.completeness.services ||
@@ -487,7 +487,7 @@ export function BusinessCentre({
                 <div className="business-activity" key={a.id}>
                   <strong>{title(a.event_type)}</strong>
                   <Link href={a.href}>{a.reference ?? "View record"} →</Link>
-                  <time>{new Date(a.created_at).toLocaleString()}</time>
+                  <time>{new Date(a.created_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</time>
                 </div>
               ))}
               {!data.activity.length && <p>No activity yet.</p>}
@@ -1632,7 +1632,7 @@ export function BusinessCentre({
               <h3>{labels[result.report]}</h3>
               <p>
                 {result.scope} · Generated{" "}
-                {new Date(result.generatedAt).toLocaleString()}
+                {new Date(result.generatedAt).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}
               </p>
               <RecordPages key={result.generatedAt} rows={result.rows}>{rows => <Table rows={rows} columns={Object.keys(result.rows[0] ?? {}).filter(key => key !== "id")} />}</RecordPages>
               <details><summary>Report scope &amp; limitations</summary>{result.limitations.map((l: string) => (
@@ -1688,7 +1688,7 @@ export function BusinessCentre({
                 }}
               >
                 Open scheduled report ·{" "}
-                {new Date(d.scheduled_for).toLocaleDateString()}
+                {new Date(d.scheduled_for).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}
               </button>
             ))}</RecordPages></WorkspaceDialog>}
           {data.schedules.some((s: any) => s.active) && (
@@ -1763,6 +1763,7 @@ function StocktakeCounter({
   session: any;
   onDone: () => void;
 }) {
+  const [dirty, setDirty] = useState(false);
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   async function print() {
@@ -1794,8 +1795,12 @@ function StocktakeCounter({
       </button>
       {error && <Notice type="error" message={error} />}
       <form
+        data-submit-pending={busy ? "true" : undefined}
+        data-unsaved={dirty ? "true" : undefined}
+        onChange={() => setDirty(true)}
         onSubmit={async (e) => {
           e.preventDefault();
+          if (busy) return;
           setBusy(true);
           setError("");
           const fd = new FormData(e.currentTarget);

@@ -436,7 +436,7 @@ export function AccountSettingsView({
                         </span>
                         <span>
                           {r.status} ·{" "}
-                          {new Date(r.created_at).toLocaleDateString("en-NG")}
+                          {new Date(r.created_at).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}
                         </span>
                       </div>
                     ))}

@@ -850,7 +850,7 @@ export function SmartRewardOffers() {
             <Link href="/rewards">
               {o.title} · {o.points} points
             </Link>{" "}
-            · expires {new Date(o.expiresAt).toLocaleDateString()}
+            · expires {new Date(o.expiresAt).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}
           </p>
         ))
       ) : (

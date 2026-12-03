@@ -254,6 +254,7 @@ export function ServiceRequestDialog({
             : "Book a service"
       }
       className="service-request-overlay"
+      busy={busy}
       onClose={onClose}
     >
       <div ref={content}>
@@ -550,6 +551,11 @@ export function CustomerServiceCatalogue({
           <ArrowRight size={15} />
         </a>
       </header>
+      {!catalogue.length && <section className="csc-empty" role="status">
+        <h2>No services available right now</h2>
+        <p>Contact EasyGas if you need help arranging a service. You can still review your existing bookings.</p>
+        <a className="button secondary" href="/contact">Contact EasyGas</a>
+      </section>}
       <div className="csc-grid">
         {catalogue.map((s) => (
           <article key={s.id}>

@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { OrderOperations } from "../apps/web/components/order-operations";
-import { CustomerOrders } from "../apps/web/components/customer-orders";
+import {after} from 'node:test';import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {createRequire} from 'node:module';import {build} from 'esbuild';
+const temp=await fs.mkdtemp(path.join(os.tmpdir(),'easygas-customer-orders-'));after(()=>fs.rm(temp,{recursive:true,force:true}));const req=createRequire(import.meta.url);
+await build({stdin:{contents:"export{OrderOperations}from'./apps/web/components/order-operations';export{CustomerOrders}from'./apps/web/components/customer-orders';",resolveDir:process.cwd(),loader:'tsx'},outfile:path.join(temp,'ui.cjs'),bundle:true,format:'cjs',platform:'node',jsx:'automatic',loader:{'.css':'empty'},plugins:[{name:'runtime-dependencies',setup(b){b.onResolve({filter:/^(react|react-dom|next)(\/.*)?$/},a=>({path:req.resolve(a.path),external:true}))}}]});
+const {OrderOperations,CustomerOrders}=req(path.join(temp,'ui.cjs'));
 import {
   orderMatches,
   orderSummary,

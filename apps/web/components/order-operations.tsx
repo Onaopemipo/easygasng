@@ -251,8 +251,8 @@ export function OrderOperations({
               style={{ maxWidth: 240 }}
             />
             <figcaption>
-              {new Date(p.created_at).toLocaleString()} · retained until{" "}
-              {new Date(p.retain_until).toLocaleDateString()}
+              {new Date(p.created_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })} · retained until{" "}
+              {new Date(p.retain_until).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}
             </figcaption>
           </figure>
         ))}
@@ -306,7 +306,7 @@ export function OrderOperations({
       {amendments.map((m) => (
         <article key={m.id} className="panel">
           <p>
-            {m.state} · Proposed {new Date(m.created_at).toLocaleString()}
+            {m.state} · Proposed {new Date(m.created_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}
           </p>
           <p>
             Added gas subtotal: {money(m.price_snapshot.quote.subtotalKobo)} ·

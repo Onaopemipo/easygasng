@@ -71,22 +71,22 @@ export function ActionForm({
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [success, setSuccess] = useState("");
-  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : f.options?.[0]?.value ?? "")])));
+  const [fieldValues, setFieldValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map(f => [f.name, f.value ?? (f.type === "checkbox" ? false : "")])));
   const fieldRequired = (f: Field) => requiredFormField(action, f, fieldValues, f.required !== false);
   const [dirty, setDirty] = useState(false);
   const lifecycle = useRef<AbortController|null>(null);
   useEffect(() => { lifecycle.current = new AbortController(); return () => lifecycle.current?.abort(); }, []);
+  const submitting = useRef(false);
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     const form = e.currentTarget;
-    if (busy) return;
-    setBusy(true);
-    if (confirm && !(await confirmAction(confirm, { title: title, confirmLabel: submit === "Save" ? title : submit, signal: lifecycle.current?.signal }))) { setBusy(false); return; }
-    setBusy(true);
-    setError("");
-    setSuccess("");
-    const fd = new FormData(form),
-      data: Record<string, any> = {};
+    const fd = new FormData(form);
+    setBusy(true); setError(""); setSuccess("");
+    try {
+      if (confirm && !(await confirmAction(confirm, {title, confirmLabel: submit === "Save" ? title : submit, signal: lifecycle.current?.signal}))) return;
+    const data: Record<string, any> = {};
     for (const f of fields) {
       const visible = showFormField(action, f, fieldValues);
       const saved = preservedFormValue(f);
@@ -128,7 +128,6 @@ export function ActionForm({
         delete data[key];
       }
     }
-    try {
       if (typeof data.config === "string")
         data.config = JSON.parse(data.config);
       if (action.startsWith("approval.") && typeof data.value === "string")
@@ -145,12 +144,15 @@ export function ActionForm({
     } catch (e: any) {
       setError(e.message);
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   }
+
   return (
     <form className={`surface workflow-form product-form ${contextual ? "support-dialog-form" : ""}`} onSubmit={send} onChange={(e) => { const target = e.target as HTMLInputElement; setFieldValues(v => ({...v, [target.name]: target.type === "checkbox" ? target.checked : target.value})); if (contextual || trackDraft) setDirty(true); }} data-unsaved={(contextual || trackDraft) && dirty ? "true" : undefined} data-submit-pending={busy ? "true" : undefined}>
       {!contextual && <h3>{title}</h3>}
+      <fieldset disabled={busy} className="action-form-fields">
       {fields.filter(f => showFormField(action, f, fieldValues)).map((f) =>
         action === "address.save" && f.name === "locationId" ? null : action ===
             "address.save" && f.name === "street" ? (
@@ -164,7 +166,7 @@ export function ActionForm({
             ).map((o) => ({ id: o.value, name: o.label }))}
           />
         ) : (
-          <label key={f.name} data-field-type={f.type ?? "text"}>
+          <label key={f.name} hidden={["hidden", "boolean-hidden", "number-hidden"].includes(f.type ?? "")} data-field-type={f.type ?? "text"}>
             {!["hidden", "boolean-hidden", "number-hidden"].includes(f.type ?? "") && (
               <FieldCaption required={f.captionRequired ?? (f.type === "checkbox" ? f.needsConsent === true : fieldRequired(f))}>
                 {f.label}
@@ -173,6 +175,7 @@ export function ActionForm({
             {f.options ? (
               <select
                 name={f.name}
+                disabled={busy}
                 defaultValue={f.value ?? ""}
                 required={fieldRequired(f)}
               >
@@ -186,6 +189,7 @@ export function ActionForm({
             ) : f.type === "textarea" ? (
               <textarea
                 name={f.name}
+                disabled={busy}
                 defaultValue={f.value ?? ""}
                 required={fieldRequired(f)}
                 minLength={f.minLength}
@@ -194,6 +198,7 @@ export function ActionForm({
             ) : (
               <FormInput
                 name={f.name}
+                disabled={busy}
                 type={
                   ["nullable-number", "money"].includes(f.type ?? "")
                     ? "number"
@@ -208,7 +213,7 @@ export function ActionForm({
                 defaultChecked={
                   f.type === "checkbox" ? Boolean(f.value) : undefined
                 }
-                required={f.type !== "checkbox" && fieldRequired(f)}
+                required={f.type === "checkbox" ? f.needsConsent === true : fieldRequired(f)}
                 min={
                   f.min ??
                   (["number", "money"].includes(f.type ?? "") ? 0 : undefined)
@@ -225,6 +230,7 @@ export function ActionForm({
           </label>
         ),
       )}
+      </fieldset>
       {error && <Notice type="error" message={error} />}{" "}
       {success && <Notice type="success" message={success} />}
       <button className="button" disabled={busy}>
@@ -968,7 +974,7 @@ function Maintenance() {
           <strong>
             {r.job} · {r.status}
           </strong>
-          <small>{new Date(r.started_at).toLocaleString()}</small>
+          <small>{new Date(r.started_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</small>
           <p>
             {Object.entries(r.detail)
               .map(([k, v]) => `${k}: ${v}`)
@@ -1033,7 +1039,7 @@ export function CreditWallet() {
           <strong>
             {money(e.amount_kobo)} · {e.kind.replaceAll("_", " ")}
           </strong>
-          <small>{new Date(e.created_at).toLocaleString()}</small>
+          <small>{new Date(e.created_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</small>
         </section>
       ))}
       <p className="muted">
@@ -1208,13 +1214,14 @@ export function PointOfSale() {
   const [lines, setLines] = useState([{ productId: "", quantity: "1" }]);
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
+  const [saleDirty, setSaleDirty] = useState(false);
   const committing = useRef(false);
   const receipts = useRef<HTMLElement>(null);
   if (!data) return error ? <><Notice type="error" message={error} /><button className="button secondary" onClick={reload}>Retry POS</button></> : <Loading />;
   const shift = data.ownShift;
   const canRecord = data.canSell && shift?.branch_active === true;
   const products = data.products.filter((p: any) => p.published && !p.archived && Number(p.available) > 0 && Number(p.price_kobo) > 0);
-  const startSale = () => { setSaleError(""); setForm("sale"); };
+  const startSale = () => { setSaleDirty(false); setSaleError(""); setForm("sale"); };
   const closeForm = () => { if (!committing.current) setForm(null); };
   async function sell(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -1230,6 +1237,7 @@ export function PointOfSale() {
         tenderedKobo: nairaToKobo(tender),
         idempotencyKey: saleKey,
       });
+      setSaleDirty(false);
       setReceipt(r);
       setSaleKey(crypto.randomUUID());
       setLines([{ productId: "", quantity: "1" }]);
@@ -1297,17 +1305,17 @@ export function PointOfSale() {
         <strong>{r.reference}</strong><span>{supportDate.format(new Date(r.created_at))} WAT · {r.cashier}</span><span>Cash · {r.shift_status === "verified" ? "Cash-up verified" : "Collected"}</span><strong>{gasMoney(r.total_kobo)}</strong>
       </button>)}</div>}
     </section>
-    {form === "sale" && <Modal title="New cash sale" onClose={closeForm}>
-      <form className="surface workflow-form product-form support-dialog-form" onSubmit={sell}>
+    {form === "sale" && <Modal title="New cash sale" busy={busy} onClose={closeForm}>
+      <form className="surface workflow-form product-form support-dialog-form" onSubmit={sell} onChange={() => setSaleDirty(true)} data-unsaved={saleDirty ? "true" : undefined} data-submit-pending={busy ? "true" : undefined}>
         {lines.map((line, i) => <fieldset key={i} disabled={busy}>
           <legend>Item {i + 1}</legend>
           <label><FieldCaption required={true}>Product</FieldCaption><select required value={line.productId} onChange={e => setLines(lines.map((l, n) => n === i ? { ...l, productId: e.target.value } : l))}>
             <option value="">Choose a product</option>{products.map((p: any) => <option key={p.id} value={p.id}>{p.name} · {gasMoney(p.price_kobo)}</option>)}
           </select></label>
           <label><FieldCaption required={true}>Quantity</FieldCaption><FormInput required type="number" min={1} max={100} value={line.quantity} onChange={e => setLines(lines.map((l,n) => n === i ? { ...l, quantity: e.target.value } : l))} /></label>
-          {lines.length > 1 && <button type="button" className="button secondary" onClick={() => setLines(lines.filter((_, n) => n !== i))}>Remove item</button>}
+          {lines.length > 1 && <button type="button" className="button secondary" disabled={busy} onClick={() => { setSaleDirty(true); setLines(lines.filter((_, n) => n !== i)); }}>Remove item</button>}
         </fieldset>)}
-        {lines.length < 30 && <button type="button" className="button secondary" disabled={busy} onClick={() => setLines([...lines, { productId: "", quantity: "1" }])}>Add item</button>}
+        {lines.length < 30 && <button type="button" className="button secondary" disabled={busy} onClick={() => { setSaleDirty(true); setLines([...lines, { productId: "", quantity: "1" }]); }}>Add item</button>}
         <p aria-live="polite">Estimated total: {gasMoney(estimate)}. The server confirms prices and stock.</p>
         <label><FieldCaption required={true}>Cash tendered (₦)</FieldCaption><FormInput required name="tender" inputMode="decimal" disabled={busy} /></label>
         {saleError && <Notice type="error" message={saleError} />}
@@ -1431,7 +1439,7 @@ export function RecurringOrders() {
           </h3>
           <p>
             {a.quantity} per order · maximum {money(a.maximum_total_kobo)} ·
-            next date {new Date(a.next_date).toLocaleDateString()}
+            next date {new Date(a.next_date).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" })}
           </p>
           <p>{a.consent_text}</p>
           {a.active && (
@@ -1754,8 +1762,8 @@ function Delegations() {
             {d.grantor} → {d.delegate} · {d.scope}
           </p>
           <p>
-            {new Date(d.starts_at).toLocaleString()} –{" "}
-            {new Date(d.expires_at).toLocaleString()}
+            {new Date(d.starts_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })} –{" "}
+            {new Date(d.expires_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}
           </p>
           <p>{d.reason}</p>
           {d.status === "pending" && (
