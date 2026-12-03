@@ -17,3 +17,5 @@ The source-change manifest and predecessor chain are sealed. Earlier historical 
 Native changes are TypeScript/component source only. No Expo export, EAS build, Xcode/Gradle build, installer or store submission is part of this phase. Existing signed-device acceptance remains outstanding.
 
 Verification and deployment results are recorded in the [requirements matrix](../traceability/forms-required-only-20261203-rtm.md) and evidence directory as each check completes. Earlier failed attempts are retained alongside successful corrections; no unexecuted check is a pass.
+
+Executed acceptance: full regression 1665 cases (1664 passed; one historical manifest contract assertion corrected and rerun 2/2), final source/forms 19/19, shared-workspace 7/7, local browser 8/8, hosted browser 9/9, web/native types and production web build passed. Failed first attempts remain in evidence. All 548 uploaded files match reviewed source 411d79a, with exactly 25 approved deployed paths changed. The stable demo is READY at https://easygas-client-demo.vercel.app. No database migrations or native builds.

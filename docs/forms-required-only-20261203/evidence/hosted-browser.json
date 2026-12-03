@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "url": "https://easygas-client-demo.vercel.app",
+  "deploymentId": "dpl_6RRkmjF7uBXzp9QU7dpHLEFLxAtP",
+  "cases": [
+    {
+      "id": "FORM03-HOSTED-SERVICE",
+      "status": "PASS",
+      "detail": "Actual service request retains scheduling/address/contact/equipment/concern and explicit equipment status; no brand/burner/extra-details entry. No request submitted."
+    },
+    {
+      "id": "FORM03-HOSTED-REGISTER",
+      "status": "PASS",
+      "detail": "New vehicle form defaults to LPG-only without fuel estimate or product payload; suitability and product transport stay explicit."
+    },
+    {
+      "id": "FORM03-HOSTED-PAYLOAD",
+      "status": "PASS",
+      "detail": "Product transport selection reveals required approved payload; no vehicle created."
+    },
+    {
+      "id": "FORM03-HOSTED-PHONE",
+      "status": "PASS",
+      "detail": "Actual hosted registration fits a 390×844 viewport without horizontal overflow.",
+      "bounds": {
+        "clientWidth": 349,
+        "right": 378,
+        "scrollWidth": 349,
+        "viewport": 390,
+        "x": 12
+      }
+    },
+    {
+      "id": "FORM03-HOSTED-EDIT",
+      "status": "PASS",
+      "detail": "Existing LPG-only vehicle edit has no fuel estimate, irrelevant payload or initial password field; saved capacity and essential decisions present."
+    },
+    {
+      "id": "FORM03-HOSTED-ACTIVE",
+      "status": "PASS",
+      "detail": "In-use capacity change was rejected before mutation, with entries retained."
+    },
+    {
+      "id": "FORM03-HOSTED-SECURITY",
+      "status": "PASS",
+      "detail": "An unused vehicle capacity change triggers password verification before mutation; no credential supplied and change cancelled."
+    },
+    {
+      "id": "FORM03-HOSTED-READBACK",
+      "status": "PASS",
+      "detail": "Fresh hosted fleet read shows the tested vehicle still at 2kg after cancellation; no business change committed."
+    },
+    {
+      "id": "FORM03-HOSTED-SIGNOUT",
+      "status": "PASS",
+      "detail": "Customer and owner QA sessions signed out, viewport restored; no financial, stock, service or vehicle business mutation committed."
+    }
+  ]
+}

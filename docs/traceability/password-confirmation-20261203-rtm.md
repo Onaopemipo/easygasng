@@ -17,3 +17,6 @@ The complete local regression ran 1,659 cases with zero skips. All 14 initial fa
 Published runtime: `f82cb8c32254b6764824b42a004308923feacc38`, deployment `dpl_2rRiqDNJZMVnVjeN8hsDKhLperRa`, [existing client demo](https://easygas-client-demo.vercel.app). All 547 uploaded files match the reviewed commit; only the 27 approved web/shared paths changed. Refresh an existing browser tab to load the new forms.
 
 Native acceptance is limited to source/type and shared API checks. No new iOS/Android binary, bundle export or installation was performed. Distributed native UI updates remain deferred to a separately authorised build. Original commercial production NO-GO and provider, physical-device, actual-import and retain-all gates remain unchanged.
+
+
+3 December 2026 form-simplification scope continuation: ancillary entry and routine note controls are removed while essential/conditional decisions remain. Current source and executed evidence are in [FORM03](forms-required-only-20261203-rtm.md). Historical IDs, denominators, results and production/native/provider holds are preserved.

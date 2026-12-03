@@ -22,3 +22,6 @@ Delete removes active use by setting the existing active flag; Edit can restore 
 User-approved scope revision on 3 December 2026: password confirmation is now risk based. Routine vehicle metadata, reversible status, eligible dispatch, reconciled trips and other routine changes no longer require step-up. Safety/capacity, financial/access/privacy changes and discrepancy overrides retain confirmation. PWA03-01–05 and docs/password-confirmation-20261203/decisions.json map all original sites to implementation and executed evidence. Stable IDs, historical evidence, denominators and unrelated NO-GO/acceptance holds remain unchanged.
 
 [Current risk-based matrix](password-confirmation-20261203-rtm.md). Historical rows above describe the original phase; this revision controls the current password policy.
+
+
+3 December 2026 form-simplification scope continuation: ancillary entry and routine note controls are removed while essential/conditional decisions remain. Current source and executed evidence are in [FORM03](forms-required-only-20261203-rtm.md). Historical IDs, denominators, results and production/native/provider holds are preserved.

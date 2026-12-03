@@ -8,3 +8,6 @@
 Implementation: **2/2**. Verified requirements: **1/2**. Critical requirements: no P0 requirements added. Route coverage: **3/3** web routes exercised and **0/3** native runtime journeys verified. Gates: **2/3** passed. Scope covers delivery fields only, including product delivery in linked checkout. The Vercel demo deployment passed G03. Hosted Chrome verified signed-in checkout with the existing test account and a saved address supplied to the browser for testing. The local cash-on-delivery check covers order submission. Commercial production remains NO-GO.
 
 [Detailed matrix](checkout-delivery-rtm.json) · [Executed evidence](checkout-delivery-evidence.txt)
+
+
+3 December 2026 form-simplification scope continuation: ancillary entry and routine note controls are removed while essential/conditional decisions remain. Current source and executed evidence are in [FORM03](forms-required-only-20261203-rtm.md). Historical IDs, denominators, results and production/native/provider holds are preserved.

@@ -314,6 +314,14 @@ test("LOAD-CUSTODY: fleet and manifest batches retain published data, serials, c
           }
           const compared = action === "fleet.summary" ? {...actual, vehicles:actual.vehicles.map(({editToken,...v}:any)=>v)} : actual;
           if(action === "fleet.summary")delete compared.canManageVehicles;
+          if(action === "manifest.summary") {
+            // FORM03 adds only canonical category for conditional serialized-cylinder inputs.
+            for(const product of actual.products) {
+              const canonical = (await f.db.query('SELECT category FROM products WHERE id=$1',[product.id])).rows[0];
+              assert.equal(product.category,canonical.category);
+            }
+            compared.products = actual.products.map(({category,...product}:any)=>product);
+          }
           assert.deepEqual(
             json(legacyContract(compared)),
             json(expected),

@@ -14,3 +14,6 @@ Implementation4/4; verification4/4; critical3/3; gates4/4; no exclusions. Five r
 Stable earlier requirement IDs, original production NO-GO, import hold, retain-all and unrelated incomplete work are preserved. See JSON for exact files, sources, controls, negative test names and executed logs. Published deployment: `dpl_ByyHAgSKU3j3JfmWzre9nx5bQaK9`; rollback: `dpl_JA8aQDSH6UWRYGCookYBLZRbj8wQ`, preserving data/settings. Whole-suite results are recorded separately in the report.
 
 Broader validation:1,386-case initial full run retained3 metadata failures, all now corrected/rechecked with13 passing related cases; final added consent/release checks bring unique passing cases to1,355, with35 disposable-PostgreSQL cases still untested. These35 are retained rather than excluded. The original raw run and [reconciled evidence](../optional-operation-notes/evidence/verification-summary.json) remain distinct.
+
+
+3 December 2026 form-simplification scope continuation: ancillary entry and routine note controls are removed while essential/conditional decisions remain. Current source and executed evidence are in [FORM03](forms-required-only-20261203-rtm.md). Historical IDs, denominators, results and production/native/provider holds are preserved.
