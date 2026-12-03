@@ -46,7 +46,7 @@ Network-idle waits initially timed out on polling/SSE pages. Final checks wait f
 
 The full regression run discovered stale test assumptions from prior phases: the authentication source guard now allows exactly the reviewed one-line Lagos schedule-date continuation while retaining the earlier QuickOrder/Cart boundaries; customer-order SSR tests bundle CSS as the app build does; and the unavailable inventory-value check follows the compact UI's current caption/modal without treating missing value as zero. The earlier inventory source test now follows the exact sealed audit continuation while retaining its unknown-baseline and CSS-tampering negatives. Earlier matrix metadata is normalised to the existing validator schema, retaining every original status/result, hosted negative observation and denominator. Existing business/security assertions remain. Initial failures and corrected reruns are recorded in executed evidence; they are not silently omitted.
 
-Publication and final test totals are recorded in the matrix and `evidence/` before completion. Existing legacy CI failures/cancelled runs are retained as history; a current passing run does not certify physical/provider/native production acceptance.
+Completed publication and test totals are recorded in the matrix and `evidence/`. Existing legacy CI failures/cancelled runs are retained as history; a current passing run does not certify physical/provider/native production acceptance.
 
 ## Completed release evidence
 
@@ -54,6 +54,10 @@ The existing [client demo](https://easygas-client-demo.vercel.app) points to Rea
 
 The original default regression invocation is retained with1703 cases:1652passed,8failed and43skipped. All eight failed harness/metadata/source expectations are corrected in the38/38 passing rerun. All43 skipped cases were then executed and passed within55/55 disposable PostgreSQL-focused cases. This is composite evidence, not a relabelled clean first invocation. [Regression disposition](evidence/regression.json) retains the original failures and skipped names. Root acceptance passed17/17 new component/source checks and TypeScript. Hosted acceptance passed34 canonical read/denial cases and15 desktop/mobile/theme/modal observations.
 
-Current web GitHub CI jobs remain **IN_PROGRESS** in the recorded snapshot. Native source/type/dependency/audit jobs pass; binary export is **SKIPPED**. These facts do not change the existing production NO-GO or physical/provider/native-device holds.
+At initial publication, web GitHub CI jobs were **IN_PROGRESS**; that snapshot is retained. The completed main run now passes1708/1708,with no failures or skips,plus production build,TypeScript and dependency audit (0 vulnerabilities). Native source/type/dependency/audit jobs pass; binary export is **SKIPPED**. These facts do not change the existing production NO-GO or physical/provider/native-device holds.
 
 One extra diagnostic invoked legacy `approvals` without the UI's paging parameters and exceeded25seconds on a repeat. The current web and primary native owner screens already use paging. The actual hosted paged request passed in4979ms, and desktop/mobile Approval Centre rendered ten rows without error or root overflow. [Paged-read proof](evidence/approval-paged-read.json) retains the diagnostic; legacy bulk-reader performance is not certified by this UI release.
+
+## Web CI completed
+
+[Main CI run47163897701](https://github.com/Onaopemipo/easygasng/actions/runs/47163897701) is green:1708 tests passed,0failed,0skipped;production build,TypeScript and dependency audit pass. No additional application repair was needed in this continuation. The cancelled duplicate is retained separately. [CI/deployment proof](evidence/ci-final-verification.json) and [verified artifact](evidence/ci-final-artifact.json) bind this result to the exact tested commit and555 matching live application files. Documentation after the tested commit changes no application,test,workflow or build code. Existing production holds and the legacy unpaged-read diagnostic remain.

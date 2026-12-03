@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "AUD04-CI-WEB",
+      "status": "PASS",
+      "runId": 47163897701,
+      "branch": "main",
+      "testedCommit": "be1826968fc262ea147e4088dfcd8ba9c9879156",
+      "tests": 1708,
+      "passed": 1708,
+      "failed": 0,
+      "skipped": 0,
+      "build": "PASS",
+      "types": "PASS",
+      "dependencyAudit": "PASS \u2014 0 vulnerabilities",
+      "artifactId": 15756906764,
+      "artifactSha256": "sha256:0b97523016525d28593deca0ce0fc8e278c9231243a3b3e4fc3745836be54988",
+      "duplicateRun": {
+        "id": 47163897238,
+        "conclusion": "cancelled",
+        "notCountedAsPassing": true
+      },
+      "nativeSourceChecks": "PASS; binary export SKIPPED"
+    },
+    {
+      "id": "AUD04-CI-DEPLOY",
+      "status": "PASS",
+      "deploymentId": "dpl_EHQkuexJrHeXwsSsSugVaLTbEMDP",
+      "readyState": "READY",
+      "url": "https://easygas-client-demo.vercel.app",
+      "applicationFilesMatched": 555,
+      "testedCommit": "be1826968fc262ea147e4088dfcd8ba9c9879156",
+      "publishedCommitAtCheck": "010e6ce0f09b9d7c85c1d0742a82f09c5a4b443e",
+      "applicationDeltaSinceCI": [],
+      "pushedRefs": [
+        "refs/heads/codex/app-ux-audit-20261204",
+        "refs/heads/main"
+      ],
+      "health": [
+        {
+          "path": "/api/status",
+          "status": 200,
+          "jsonResponse": true,
+          "elapsedMs": 2290
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200,
+          "jsonResponse": true,
+          "elapsedMs": 1744
+        }
+      ],
+      "redeploymentRequired": false,
+      "reason": "Only release evidence/documentation differs after the successful tested application commit; every uploaded application file matches both commits."
+    },
+    {
+      "id": "AUD04-CI-PRESERVE",
+      "status": "PASS",
+      "rootHeadUnchanged": true,
+      "rootStagingUnchanged": true,
+      "scope": "Only reviewed release/traceability documents copied; original overlapping inputs checked against this task baseline or previous owned copy",
+      "applicationFilesChanged": 0,
+      "paths": [
+        "docs/app-ux-audit-20261204/README.md",
+        "docs/app-ux-audit-20261204/evidence/ci-final-artifact.json",
+        "docs/app-ux-audit-20261204/evidence/ci-final-build.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-final-dependency-audit.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-final-github.json",
+        "docs/app-ux-audit-20261204/evidence/ci-final-tests.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-final-types.txt",
+        "docs/app-ux-audit-20261204/evidence/ci-final-verification.json",
+        "docs/app-ux-audit-20261204/evidence/publication.json",
+        "docs/traceability/README.md",
+        "docs/traceability/app-ux-audit-20261204-rtm.json",
+        "docs/traceability/app-ux-audit-20261204-rtm.md"
+      ]
+    }
+  ],
+  "productionDecision": "Existing production NO-GO and native/provider/physical/import/retention holds preserved"
+}
