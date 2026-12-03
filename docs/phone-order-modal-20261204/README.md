@@ -7,3 +7,5 @@ The existing modal now has a focused customer search, one selected-customer card
 Authoritative lookup, branch scope, confirmed coverage, canonical quote versions, idempotency and prepayment/link/dispatch guards are unchanged. No new database schema, credentials, provider activation, messages or native builds. One disposable local order was created for acceptance; hosted acceptance is read-only.
 
 See [matrix](../traceability/phone-order-modal-20261204-rtm.md) and evidence. Existing whole-app web CI failure, historical invoice recovery, production NO-GO, native/device/provider/physical/import and retention holds remain separate and unchanged.
+
+Published runtime5dc00c82 to the existing client demo, deployment dpl_7j4gU5rBfqxvnZWxqJ9stnRKC3ZP. All554 uploaded source files matched; only three approved application paths changed. Hosted ID/no-phone/phone-search and responsive acceptance passed without creating hosted orders or sending messages. Current full CI is still running; prior whole-app NO-GO is unchanged.
