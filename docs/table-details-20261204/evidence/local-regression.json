@@ -1,5 +1,5 @@
 {
-  "status": "REPAIRED_PENDING_CI",
+  "status": "REPAIRED_FULL_CI_PASS",
   "initialFullRun": {
     "tests": 1717,
     "passed": 1714,
@@ -21,5 +21,31 @@
     "evidence": "docs/table-details-20261204/evidence/final-compatibility-tests.txt"
   },
   "scope": "Only test transport mocks and latest exact guard error expectation changed. No production/source guard negative was removed. Canonical backend and app source are unchanged by this repair.",
-  "completeCIRerun": "PENDING"
+  "completeCIRerun": {
+    "status": "PASS",
+    "runId": 47283324847,
+    "testedCommit": "0289f6f78b7edc5451125dde155621f259ee2dfd",
+    "tests": 1724,
+    "pass": 1724,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "secondFullRun": {
+    "tests": 1724,
+    "passed": 1723,
+    "failed": 1,
+    "skipped": 0,
+    "durationMs": 1168975.430334,
+    "remainingFailure": "dispatch-journey-components cleanup race, executed before the repair was committed",
+    "repairCommit": "0289f6f78b7edc5451125dde155621f259ee2dfd",
+    "focusedRepairTests": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "evidence": "docs/table-details-20261204/evidence/setup-race-tests.txt"
+    },
+    "assertionsRetainedExactly": true
+  }
 }
