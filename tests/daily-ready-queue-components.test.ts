@@ -13,7 +13,7 @@ const temp = await fs.mkdtemp(path.join(os.tmpdir(), "daily-queue-"));
 after(() => fs.rm(temp, { recursive: true, force: true }));
 await fs.writeFile(
   path.join(temp, "ui.tsx"),
-  `import React from'react';export const api=(...args)=>globalThis.dailyQueueAPI(...args);export const Notice=p=><notice {...p}/>;export const Modal=p=><section role="dialog" aria-label={p.title}>{p.children}</section>;`,
+  `import React from'react';export const api=(...args)=>globalThis.dailyQueueAPI(...args);export const Loading=()=>null;export const money=n=>String(n);export const Notice=p=><notice {...p}/>;export const Modal=p=><section role="dialog" aria-label={p.title}>{p.children}</section>;`,
 );
 await build({
   entryPoints: ["apps/web/components/daily-ready-queue.tsx"],

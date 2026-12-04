@@ -21,7 +21,7 @@ await fs.writeFile(
 );
 await fs.writeFile(
   path.join(dir, "link.tsx"),
-  `import React from 'react';export default p=><a {...p}/>;`,
+  `import React from 'react';export const WorkspaceAccess=React.createContext(null);export default p=><a {...p}/>;`,
 );
 await build({
   stdin: {
