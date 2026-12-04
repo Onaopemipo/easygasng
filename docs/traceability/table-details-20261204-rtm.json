@@ -217,7 +217,8 @@
         "scripts/lib/reviewed-table-details-20261204-source.mjs",
         "docs/table-details-20261204/source-changes.json",
         "scripts/lib/reviewed-table-portal-fix-20261204-source.mjs",
-        "docs/table-details-20261204/portal-fix-source.json"
+        "docs/table-details-20261204/portal-fix-source.json",
+        ".github/workflows/release-validation.yml"
       ],
       "testFiles": [
         "tests/table-details-20261204.test.ts",
@@ -301,6 +302,10 @@
     {
       "date": "2026-12-04",
       "change": "Main CI run47278444735 exceeded its25-minute web job allowance after1346 successful cases and zero failed cases. Raise web allowance to40 minutes so the unchanged complete serial regression/build/types/audit gates can finish. Timed-out and superseded runs are not counted as passing evidence."
+    },
+    {
+      "date": "2026-12-04",
+      "change": "The latest local full run exposed a temporary-file cleanup race in dispatch-journey-components: first registered test could finish before a second asynchronous bundle setup. Move all async bundle setup before registering tests there and in native-offline-ux, whose same pattern was reproduced by the compile-only diagnostic. All12 existing test bodies/names/assertions are retained exactly; actual12-case rerun and cleanup-race diagnostic pass. No native app source or binary changed."
     }
   ],
   "coverage": {

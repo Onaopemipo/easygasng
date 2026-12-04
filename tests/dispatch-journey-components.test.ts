@@ -65,6 +65,52 @@ const handover = (t: any) =>
   t.root
     .findAllByType("fieldset")
     .find((f: any) => f.findAllByProps({ name: "code" }).length > 0);
+// Finish all async bundle setup before tests can run the shared cleanup hook.
+
+await fs.writeFile(
+  path.join(tmp, "stubs.tsx"),
+  `import React from 'react';export default function Probe(p){return React.createElement('JobControls',p)};export const ActionForm=()=>null;export const useTheme=()=>({theme:'light',resolvedTheme:'light',setTheme(){}});export const lpgReadiness=()=>({pickupReady:true,handoverReady:true});`,
+);
+await build({
+  stdin: {
+    contents: `export {default as Experience} from './apps/web/components/driver-experience';`,
+    resolveDir: process.cwd(),
+    loader: "tsx",
+  },
+  outfile: path.join(tmp, "experience.cjs"),
+  bundle: true,
+  format: "cjs",
+  platform: "node",
+  jsx: "automatic",
+  plugins: [
+    {
+      name: "experience-transport",
+      setup(b) {
+        b.onResolve({ filter: /^react(\/.*)?$/ }, (a) => ({
+          path: req.resolve(a.path),
+          external: true,
+        }));
+        b.onResolve({ filter: /^\.\/ui$/ }, () => ({
+          path: path.join(tmp, "ui.tsx"),
+        }));
+        b.onResolve(
+          {
+            filter:
+              /^\.\/(theme-provider|workflows|driver-trip-controls|driver-delivery-controls|driver-lpg-controls)$/,
+          },
+          () => ({ path: path.join(tmp, "stubs.tsx") }),
+        );
+        b.onLoad({ filter: /\.css$/ }, () => ({
+          contents: "export default {}",
+          loader: "js",
+        }));
+      },
+    },
+  ],
+});
+const { Experience } = createRequire(import.meta.url)(
+  path.join(tmp, "experience.cjs"),
+);
 test("DJ-PROOF-UI: handover stays disabled for missing/unavailable current-attempt proof; retry restores only authoritative proof and late reads cannot undo a confirmed upload", async () => {
   let t: any;
   const pending: any[] = [];
@@ -129,50 +175,6 @@ test("DJ-PROOF-UI: handover stays disabled for missing/unavailable current-attem
   }
 });
 
-await fs.writeFile(
-  path.join(tmp, "stubs.tsx"),
-  `import React from 'react';export default function Probe(p){return React.createElement('JobControls',p)};export const ActionForm=()=>null;export const useTheme=()=>({theme:'light',resolvedTheme:'light',setTheme(){}});export const lpgReadiness=()=>({pickupReady:true,handoverReady:true});`,
-);
-await build({
-  stdin: {
-    contents: `export {default as Experience} from './apps/web/components/driver-experience';`,
-    resolveDir: process.cwd(),
-    loader: "tsx",
-  },
-  outfile: path.join(tmp, "experience.cjs"),
-  bundle: true,
-  format: "cjs",
-  platform: "node",
-  jsx: "automatic",
-  plugins: [
-    {
-      name: "experience-transport",
-      setup(b) {
-        b.onResolve({ filter: /^react(\/.*)?$/ }, (a) => ({
-          path: req.resolve(a.path),
-          external: true,
-        }));
-        b.onResolve({ filter: /^\.\/ui$/ }, () => ({
-          path: path.join(tmp, "ui.tsx"),
-        }));
-        b.onResolve(
-          {
-            filter:
-              /^\.\/(theme-provider|workflows|driver-trip-controls|driver-delivery-controls|driver-lpg-controls)$/,
-          },
-          () => ({ path: path.join(tmp, "stubs.tsx") }),
-        );
-        b.onLoad({ filter: /\.css$/ }, () => ({
-          contents: "export default {}",
-          loader: "js",
-        }));
-      },
-    },
-  ],
-});
-const { Experience } = createRequire(import.meta.url)(
-  path.join(tmp, "experience.cjs"),
-);
 test("DJ-COMPLETION-UI: confirmed driver handover opens completed History and a clear success notice rather than an obsolete active assignment", async () => {
   const saved = {
     window: (globalThis as any).window,
