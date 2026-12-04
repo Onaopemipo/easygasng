@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   ChevronLeft,
@@ -523,7 +524,7 @@ export function FleetWorkspace({
                 }
               >
                 {tab === "trips" ? (
-                  <table>
+                  <RecordTable>
                     <thead>
                       <tr>
                         <th scope="col">Vehicle / trip</th>
@@ -576,7 +577,7 @@ export function FleetWorkspace({
                             <button
                               type="button"
                               className="fleet-text-button"
-                              onClick={() => setDialog(t.id)}
+                              data-record-open="true" onClick={() => setDialog(t.id)}
                               aria-label={`View trip ${shortId(t.id)} for ${t.label}`}
                             >
                               View details
@@ -585,9 +586,9 @@ export function FleetWorkspace({
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </RecordTable>
                 ) : (
-                  <table>
+                  <RecordTable>
                     <thead>
                       <tr>
                         <th scope="col">Vehicle</th>
@@ -607,7 +608,7 @@ export function FleetWorkspace({
                           <td>
                             <button
                               type="button"
-                              className="fleet-vehicle-link"
+                              data-record-open="true" className="fleet-vehicle-link"
                               aria-label={`View vehicle ${v.label}`}
                               onClick={() => setDialog(`vehicle:${v.id}`)}
                             >
@@ -642,7 +643,7 @@ export function FleetWorkspace({
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </RecordTable>
                 )}
               </div>
             )}

@@ -1,4 +1,6 @@
 "use client";
+import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
+import { RecordTable } from "./record-table";
 import {clearSearchSelection} from "./search-selection";
 import { initialUserBranch } from "../../../packages/business-rules/src/user-branch";
 import PhoneOrderPaymentActions from "./phone-order-payment-actions";
@@ -346,7 +348,7 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
             </button>
           </div>
           <div className="table-scroll">
-            <table>
+            <RecordTable detailTitle="Customer details" onRowOpen={index => void detail(visible[index].id)}>
               <thead>
                 <tr>
                   <th>
@@ -413,7 +415,7 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
                             .join("")}
                         </span>
                         <div>
-                          <strong>{c.name}</strong>
+                          <button type="button" className="record-name-link" onClick={() => void detail(c.id)}>{c.name}</button>
                           <small>{c.public_customer_id ?? c.id}</small>
                         </div>
                       </div>
@@ -494,7 +496,7 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </RecordTable>
             {!visible.length && (
               <p className="cm-empty">No customers match these filters.</p>
             )}
@@ -632,7 +634,7 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
                 modal.detail.orders.map((o: any) => (
                   <div key={o.reference}>
                     <p>
-                      {o.reference} · {o.status} · {o.payment_status} ·{" "}
+                      <RelatedOrderButton id={o.id}>{o.reference}</RelatedOrderButton> · {o.status} · {o.payment_status} ·{" "}
                       {money(o.total_kobo)}
                     </p>
                     {o.order_source === "PHONE_ASSISTED" &&

@@ -37,7 +37,7 @@ await build({entryPoints:['apps/web/components/admin.tsx'],outfile:path.join(dir
  b.onResolve({filter:/^lucide-react$/},()=>({path:empty}));
  b.onResolve({filter:/^\.\//},a=>{
   if(!a.resolveDir.endsWith('/apps/web/components'))return;
-  if(['./admin-order-details','./confirm-delivery-address','./use-records-data','./driver-assignment','./assisted-order','./phone-order-payment-actions'].includes(a.path))return;
+  if(['./record-table','./admin-order-details','./confirm-delivery-address','./use-records-data','./driver-assignment','./assisted-order','./phone-order-payment-actions'].includes(a.path))return;
   return {path:['./ui','./compact-workspace'].includes(a.path)?host:empty};
  });
  b.onLoad({filter:/\/apps\/web\/components\/admin\.tsx$/},async a=>({contents:(await fs.readFile(a.path,'utf8'))+'\nexport {Records};',loader:'tsx'}));

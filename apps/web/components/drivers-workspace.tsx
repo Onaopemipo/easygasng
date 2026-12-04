@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
@@ -352,7 +353,7 @@ export default function DriversWorkspace({ refresh }: { refresh: number }) {
             {filtered.length ? (
               <>
                 <div className="staff-table-scroll">
-                  <table className="staff-table">
+                  <RecordTable detailTitle="Driver details" className="staff-table">
                     <thead>
                       <tr>
                         <th scope="col">Driver</th>
@@ -394,7 +395,7 @@ export default function DriversWorkspace({ refresh }: { refresh: number }) {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </RecordTable>
                 </div>
                 <footer className="staff-pagination">
                   <span>

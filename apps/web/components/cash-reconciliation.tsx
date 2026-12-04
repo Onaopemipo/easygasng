@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import React, { useEffect, useState } from "react";
 import { api, Empty, Loading, Modal, money, Notice } from "./ui";
 import { RecordPages } from "./compact-workspace";
@@ -17,7 +18,7 @@ export function CashCollectionTable({
 }) {
   return (
     <div className="table-scroll">
-      <table>
+      <RecordTable detailTitle="Cash collection details">
         <thead>
           <tr>
             <th>Order</th>
@@ -47,7 +48,7 @@ export function CashCollectionTable({
                       type="button"
                       className="text-link"
                       disabled={!userId}
-                      onClick={() => onReview(row)}
+                      data-record-open="true" onClick={() => onReview(row)}
                     >
                       Review cash receipt
                     </button>
@@ -56,7 +57,7 @@ export function CashCollectionTable({
             </tr>
           ))}
         </tbody>
-      </table>
+      </RecordTable>
     </div>
   );
 }

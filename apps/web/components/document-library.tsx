@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import { SectionLoadingFallback } from "./easygas-loader";
 import React, { useEffect, useRef, useState } from "react";
 import { api, Notice, Modal } from "./ui";
@@ -216,7 +217,7 @@ export function DocumentLibrary({
           <p>{data.total} matching documents</p>
           {data.rows.length ? (
             <div className="table-scroll">
-              <table>
+              <RecordTable>
                 <thead>
                   <tr>
                     <th scope="col">Document</th>
@@ -253,7 +254,7 @@ export function DocumentLibrary({
                       </td>
                       <td data-label="Actions">
                         <InventoryActionMenu label={'Document actions for '+r.number}>
-                          <button type="button" role="menuitem" onClick={()=>setSelected(r)}>{r.issue?'View document issue':'View document'}</button>
+                          <button type="button" role="menuitem" data-record-open="true" onClick={()=>setSelected(r)}>{r.issue?'View document issue':'View document'}</button>
                           {r.downloadUrl && <button type="button" role="menuitem" onClick={()=>window.location.assign(r.downloadUrl)}>Download PDF</button>}
                           {manage && data.canManage && r.source && <button type="button" role="menuitem" onClick={()=>setTask({mode:'correct',source:r.source})}>Correct / void invoice</button>}
                         </InventoryActionMenu>
@@ -261,7 +262,7 @@ export function DocumentLibrary({
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </RecordTable>
             </div>
           ) : (
             <p>No matching issued documents.</p>

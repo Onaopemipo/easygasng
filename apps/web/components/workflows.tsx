@@ -1,4 +1,6 @@
 "use client";
+import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
+import { RecordTable } from "./record-table";
 import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
 import { showFormField, preservedFormValue, requiredFormField } from "../../../packages/business-rules/src/form-simplicity";
 
@@ -1115,9 +1117,9 @@ export function CreditManagement() {
         </div>
         <label>Search requests<FormInput type="search" maxLength={100} value={search} placeholder="Customer, reference or request ID" onChange={event => { setSearch(event.target.value); setPage(1); }} /></label>
         {pending && data ? <Loading /> : data && <>
-          {data.rows.length ? <div className="table-scroll"><table><thead><tr><th>Customer / reference</th><th>Type</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-            {data.rows.map((row: any) => <tr key={row.id}><td><strong>{row.customer_name}</strong><small>{row.order_reference ?? row.receipt_reference ?? row.id}</small></td><td>{row.kind.replaceAll("_", " ")}</td><td>{amount(String(row.amount_kobo))}</td><td>{row.status === "approved" ? "Credited to wallet" : row.status}</td><td><button type="button" className="button secondary" onClick={() => setSelectedId(row.id)}>Review</button></td></tr>)}
-          </tbody></table>
+          {data.rows.length ? <div className="table-scroll"><RecordTable><thead><tr><th>Customer / reference</th><th>Type</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+            {data.rows.map((row: any) => <tr key={row.id}><td><RelatedCustomerButton id={row.customer_id}>{row.customer_name}</RelatedCustomerButton><small>{row.order_reference ?? row.receipt_reference ?? row.id}</small></td><td>{row.kind.replaceAll("_", " ")}</td><td>{amount(String(row.amount_kobo))}</td><td>{row.status === "approved" ? "Credited to wallet" : row.status}</td><td><button type="button" className="button secondary" data-record-open="true" onClick={() => setSelectedId(row.id)}>Review</button></td></tr>)}
+          </tbody></RecordTable>
           </div> : <Empty title={data.summary.all ? "No matching requests" : "No credit or refund requests yet"}>Requests appear here when they are submitted for verification.</Empty>}
           <SupportPagination page={page} pages={Math.max(page, Math.ceil(data.total / data.pageSize))} change={setPage} label="Request pages" />
         </>}

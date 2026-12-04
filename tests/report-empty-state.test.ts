@@ -9,5 +9,5 @@ test('REPORT-EMPTY01: empty schedule and delivery lists show one helpful state a
  const schedule={id:'schedule-fixture',report:'sales',frequency:'weekly',next_run:'2026-11-11',active:true},delivery={id:'delivery-fixture',status:'available_in_app'};
  const schedules=render([schedule],[]);assert.ok(schedules.includes('schedule-fixture'));assert.ok(schedules.includes('No scheduled reports are ready yet.'));assert.ok(!schedules.includes('No scheduled reports yet'));
  const deliveries=render([],[delivery]);assert.ok(deliveries.includes('delivery-fixture'));assert.ok(deliveries.includes('No report schedules have been created.'));
- const both=render([schedule],[delivery]);assert.equal((both.match(/<table>/g)||[]).length,2);assert.ok(both.includes('Report schedules'));assert.ok(both.includes('Generated reports'));assert.ok(!both.includes('No recorded activity'));
+ const both=render([schedule],[delivery]);assert.equal((both.match(/<table(?:\s[^>]*)?>/g)||[]).length,2);assert.ok(both.includes('Report schedules'));assert.ok(both.includes('Generated reports'));assert.ok(!both.includes('No recorded activity'));
 });

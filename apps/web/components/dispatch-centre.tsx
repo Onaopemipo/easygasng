@@ -1,4 +1,6 @@
 "use client";
+import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
+import { RecordTable } from "./record-table";
 import setupStyles from "./branch-setup.module.css";
 import DailyReadyQueue from "./daily-ready-queue";
 import DailyDelivery from "./daily-delivery";
@@ -790,7 +792,7 @@ export default function DispatchCentre({ user }: { user: any }) {
                       </div>
                       <>
                         <div className="dc-table-scroll">
-                          <table>
+                          <RecordTable detailTitle="Order details">
                             <thead>
                               <tr>
                                 <th>Order ID</th>
@@ -806,13 +808,13 @@ export default function DispatchCentre({ user }: { user: any }) {
                               {data.rows.map((o: any) => (
                                 <tr key={o.id}>
                                   <td>
-                                    <strong>{o.reference}</strong>
+                                    <RelatedOrderButton id={o.id}>{o.reference}</RelatedOrderButton>
                                     <small>{o.delivery_window}</small>
                                     <small>
                                       {o.status.replaceAll("_", " ")}
                                     </small>
                                   </td>
-                                  <td>{o.customer_name}</td>
+                                  <td><RelatedCustomerButton id={o.customer_id} orderId={o.id}>{o.customer_name}</RelatedCustomerButton></td>
                                   <td>
                                     <MapPin size={15} />
                                     {o.address?.street}
@@ -964,7 +966,7 @@ export default function DispatchCentre({ user }: { user: any }) {
                                 </tr>
                               ))}
                             </tbody>
-                          </table>
+                          </RecordTable>
                           {!data.rows.length && (
                             <div className="dc-empty">
                               No deliveries match this date and filters.

@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import "../app/inventory-compact.css";
 import { InventoryActionMenu } from "./inventory-action-menu";
 import { VehicleManifestPanel } from "./vehicle-manifest-panel";
@@ -740,7 +741,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                   aria-label="Stock table, scroll for more records"
                   tabIndex={0}
                 >
-                  <table>
+                  <RecordTable>
                     <caption className="sr-only">
                       Authoritative branch stock. Gas in kg; physical goods in
                       units.
@@ -773,7 +774,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                                 <div>
                                   <button
                                     type="button"
-                                    className="inv-record-link"
+                                    data-record-open="true" className="inv-record-link"
                                     onClick={() =>
                                       openDialog(
                                         "stock",
@@ -873,7 +874,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                         );
                       })}
                     </tbody>
-                  </table>
+                  </RecordTable>
                 </div>
                 {!data.rows.length && (
                   <div className="inv-empty">
@@ -894,7 +895,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                   aria-label="Movement table, scroll for more records"
                   tabIndex={0}
                 >
-                  <table>
+                  <RecordTable>
                     <thead>
                       <tr>
                         {[
@@ -922,7 +923,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                           <td>
                             <button
                               type="button"
-                              className="inv-record-link"
+                              data-record-open="true" className="inv-record-link"
                               onClick={() =>
                                 openDialog("movement", r.id + ":" + r.unit)
                               }
@@ -944,7 +945,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                           <td>
                             <button
                               type="button"
-                              className="inv-record-link"
+                              data-record-open="true" className="inv-record-link"
                               aria-label={"View movement " + r.reference}
                               onClick={() =>
                                 openDialog("movement", r.id + ":" + r.unit)
@@ -956,7 +957,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </RecordTable>
                 </div>
                 {moves && !moves.rows.length && (
                   <div className="inv-empty">
@@ -1091,7 +1092,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
             <>
               <p>Current selected branch scope · kilograms.</p>
               <div className="table-scroll">
-                <table>
+                <RecordTable>
                   <thead>
                     <tr>
                       {[
@@ -1126,7 +1127,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </RecordTable>
               </div>
             </>
           ) : activeDialog.mode === "value" ? (

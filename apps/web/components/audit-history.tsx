@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import React, { useEffect, useRef, useState } from "react";
 import { FormInput } from "./password-input";
 import { ProductHeading } from "./product-workspace";
@@ -138,7 +139,7 @@ export default function AuditHistory({ refresh = 0 }: { refresh?: number }) {
           <Loading label="Loading audit history" />
         ) : data?.rows.length ? (
           <div className="table-scroll">
-            <table>
+            <RecordTable detailTitle="Audit event details">
               <thead>
                 <tr>
                   {["Action", "Actor", "Outcome", "Target", "Time"].map(
@@ -184,7 +185,7 @@ export default function AuditHistory({ refresh = 0 }: { refresh?: number }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </RecordTable>
           </div>
         ) : (
           <Empty

@@ -1,4 +1,6 @@
 "use client";
+import { RelatedCustomerButton } from "./related-record-details";
+import { RecordTable } from "./record-table";
 import { RefreshCw, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api, Notice, Modal } from "./ui";
@@ -265,7 +267,7 @@ export default function DailyReadyQueue({
         data && (
           <>
             <div className="dispatch-ready-table">
-              <table>
+              <RecordTable>
                 <thead>
                   <tr>
                     <th>Order / customer</th>
@@ -281,13 +283,13 @@ export default function DailyReadyQueue({
                     <tr key={o.id}>
                       <td>
                         <button
-                          className="dispatch-order-link"
+                          data-record-open="true" className="dispatch-order-link"
                           onClick={() => onReview(o.id)}
                           aria-label={`View order ${o.reference}`}
                         >
                           <strong>{o.reference}</strong>
-                          <span>{o.customerName}</span>
-                        </button>
+                          </button>
+                        <small><RelatedCustomerButton orderId={o.id}>{o.customerName}</RelatedCustomerButton></small>
                       </td>
                       <td>{o.area || "Address on order"}</td>
                       <td className="dispatch-gas-cell">{o.kg} kg</td>
@@ -308,7 +310,7 @@ export default function DailyReadyQueue({
                               {o.reasons.join(". ")}
                             </span>
                             <button
-                              className="dispatch-order-link"
+                              data-record-open="true" className="dispatch-order-link"
                               onClick={() => onReview(o.id)}
                             >
                               Review order
@@ -319,7 +321,7 @@ export default function DailyReadyQueue({
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </RecordTable>
             </div>
             {!visible.length && (
               <div className="dispatch-queue-empty">

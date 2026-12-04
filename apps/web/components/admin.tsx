@@ -1,4 +1,6 @@
 "use client";
+import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
+import { RecordTable } from "./record-table";
 import {clearSearchSelection} from "./search-selection";
 import {simpleGasGroups} from "../../../packages/business-rules/src/simple-gas-settings";
 import SimpleSettingsSetup from "./simple-settings-setup";
@@ -667,7 +669,7 @@ function Dashboard({ user, refresh }: { user: any; refresh: number }) {
         </div>
         {inventory.data && (
           <div className="table-scroll">
-            <table>
+            <RecordTable>
               <thead>
                 <tr>
                   <th>Product</th>
@@ -696,7 +698,7 @@ function Dashboard({ user, refresh }: { user: any; refresh: number }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </RecordTable>
           </div>
         )}
       </section>
@@ -1242,7 +1244,7 @@ function Approvals({
           </Empty>
         ) : (
           <div className="table-scroll">
-            <table>
+            <RecordTable>
               <thead>
                 <tr>
                   <th>Requested change</th>
@@ -1282,7 +1284,7 @@ function Approvals({
                     </td>
                     <td>
                       <button
-                        className="button secondary approval-review-action"
+                        data-record-open="true" className="button secondary approval-review-action"
                         onClick={() => {
                           setSelected(r);
                           setReason("");
@@ -1297,7 +1299,7 @@ function Approvals({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </RecordTable>
           </div>
         )}
         <footer
@@ -1788,7 +1790,7 @@ function Inventory({
         <Loading />
       ) : (
         <div className="surface table-scroll">
-          <table>
+          <RecordTable>
             <thead>
               <tr>
                 <th>Product</th>
@@ -1823,7 +1825,7 @@ function Inventory({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </RecordTable>
         </div>
       )}
       <Notice message="Gas inventory and physical cylinders are separate records. Receiving product stock does not create or certify physical cylinders." />
@@ -2087,7 +2089,7 @@ function Records({
           </Empty>
         ) : (
           <div className="table-scroll">
-            <table>
+            <RecordTable>
               <thead>
                 <tr>
                   {section === "customers" ? (
@@ -2143,7 +2145,7 @@ function Records({
                     {section === "customers" ? (
                       <>
                         <td>
-                          <strong>{r.name}</strong>
+                          <RelatedCustomerButton primary id={r.id}>{r.name}</RelatedCustomerButton>
                         </td>
                         <td>{r.email}</td>
                         <td>{r.orders}</td>
@@ -2200,11 +2202,10 @@ function Records({
                     ) : (
                       <>
                         <td>
-                          <strong>{r.reference}</strong>
+                          <button type="button" className="record-name-link" onClick={() => setSelected(r)}>{r.reference}</button>
                         </td>
                         <td>
-                          {r.customer_name ??
-                            r.payment_method?.replaceAll("_", " ")}
+                          <RelatedCustomerButton id={r.customer_id}>{r.customer_name ?? r.payment_method?.replaceAll("_", " ")}</RelatedCustomerButton>
                         </td>
                         <td>{money(r.total_kobo)}</td>
                         <td>
@@ -2217,7 +2218,7 @@ function Records({
                           {r.id && (
                             <button
                               className="button secondary row-action"
-                              aria-label={`View ${r.reference ?? "record"} details`}
+                              data-record-open="true" aria-label={`View ${r.reference ?? "record"} details`}
                               onClick={() => setSelected(r)}
                             >
                               Details <ArrowRight size={14} />
@@ -2229,7 +2230,7 @@ function Records({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </RecordTable>
           </div>
         )}
       </div>
@@ -2353,7 +2354,7 @@ function CashReconciliation({
       {failure && <Notice message={failure} type="error" />}
       {data?.length ? (
         <div className="table-scroll">
-          <table>
+          <RecordTable>
             <thead>
               <tr>
                 <th>Order</th>
@@ -2398,7 +2399,7 @@ function CashReconciliation({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </RecordTable>
         </div>
       ) : (
         <p className="muted">No driver cash collections have been recorded.</p>

@@ -37,7 +37,7 @@ test("GROW-CAMPAIGN: summary list is bounded, retains real delivery counts and k
     returning_customers_30d: 9,
   }));
   const html = render(CampaignRecords, { rows, open() {} });
-  assert.equal((html.match(/<tr>/g) || []).length, 9);
+  assert.equal((html.match(/<tr(?:\s[^>]*)?>/g) || []).length, 9);
   assert.match(html, /Campaign 7/);
   assert.doesNotMatch(
     html,
@@ -61,7 +61,7 @@ test("GROW-RULE: compact rule list distinguishes incompatible and unreviewed rul
     evidence: "PRIVATE RULE EVIDENCE",
   }));
   const html = render(RecommendationRecords, { rows, open() {} });
-  assert.equal((html.match(/<tr>/g) || []).length, 9);
+  assert.equal((html.match(/<tr(?:\s[^>]*)?>/g) || []).length, 9);
   assert.match(html, /Do not recommend/);
   assert.match(html, /Awaiting review/);
   assert.doesNotMatch(html, /PRIVATE RULE EVIDENCE|<form/);

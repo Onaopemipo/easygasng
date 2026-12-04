@@ -1,0 +1,58 @@
+{
+  "environment": "Disposable loopback PGlite synthetic fixtures, notifications/jobs disabled",
+  "date": "2026-12-04",
+  "method": "CUA mouse/keyboard, DOM and visual inspection of actual Next application",
+  "observations": [
+    {
+      "id": "TBL04-B01",
+      "workspace": "Dashboard orders",
+      "result": "PASS",
+      "interaction": "Enter on populated row opens canonical order modal without navigation; zero/no private-code rendering also tested automatically",
+      "viewport": "408 \u00d7 900 mobile"
+    },
+    {
+      "id": "TBL04-B02",
+      "workspace": "Related customer",
+      "result": "PASS",
+      "interaction": "Customer name opens scoped customer modal; recent order reference is clickable; Escape returns focus to underlying customer button"
+    },
+    {
+      "id": "TBL04-B03",
+      "workspace": "Customers",
+      "result": "PASS",
+      "interaction": "Checkbox selects without opening dialog; Enter on row opens existing customer detail modal"
+    },
+    {
+      "id": "TBL04-B04",
+      "workspace": "Inventory",
+      "result": "PASS",
+      "interaction": "Enter on stock row opens existing stock detail modal; stock quantities and movement action retained",
+      "viewport": "1440 \u00d7 1000"
+    },
+    {
+      "id": "TBL04-B05",
+      "workspace": "Staff",
+      "result": "PASS",
+      "interaction": "Space/Enter opens read-only summary with name/email on separate lines; selection/menu omitted; no horizontal overflow",
+      "desktopDialogWidth": 720,
+      "mobileDialogWidth": 384,
+      "mobileViewportWidth": 408
+    },
+    {
+      "id": "TBL04-B06",
+      "workspace": "Technicians ARIA table",
+      "result": "PASS",
+      "interaction": "Enter on technician row opens existing qualification/schedule modal with protected actions intact"
+    },
+    {
+      "id": "TBL04-B07",
+      "workspace": "Audit history",
+      "result": "PASS",
+      "interaction": "Read-only modal includes business Action, Actor, Outcome, Target and Lagos time; dark modal has readable foreground/background and no overflow",
+      "darkBackground": "rgb(16, 53, 42)",
+      "darkForeground": "rgb(244, 248, 245)"
+    }
+  ],
+  "coverageLimit": "Representative browser checks, not a separate populated manual check of each of the 38 sites. Structural coverage of all 38 plus shared behavior and existing regressions are separate evidence.",
+  "hosted": "PENDING"
+}

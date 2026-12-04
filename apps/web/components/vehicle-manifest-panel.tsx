@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import { InventoryActionMenu } from "./inventory-action-menu";
 import React, { useEffect, useState } from "react";
 import {
@@ -322,7 +323,7 @@ export function VehicleManifestPanel({
                 aria-label="Manifest records, scroll horizontally if needed"
                 tabIndex={0}
               >
-                <table className="fleet-table manifest-table">
+                <RecordTable className="fleet-table manifest-table">
                   <thead>
                     <tr>
                       <th>Product / vehicle</th>
@@ -528,7 +529,7 @@ export function VehicleManifestPanel({
                       return (
                         <tr key={`${l.id}:${l.version}`}>
                           <td>
-                            {compact ? <button type="button" className="inv-record-link" aria-label={`View manifest ${shortId(l.id)}`} onClick={()=>open({title:"Manifest details",action:"details",fields:[],description:l.id})}>{l.name}</button> : <strong>{l.name}</strong>}
+                            {compact ? <button type="button" data-record-open="true" className="inv-record-link" aria-label={`View manifest ${shortId(l.id)}`} onClick={()=>open({title:"Manifest details",action:"details",fields:[],description:l.id})}>{l.name}</button> : <strong>{l.name}</strong>}
                             <small>
                               {l.label} · {l.branch_id}
                               <br />
@@ -559,7 +560,7 @@ export function VehicleManifestPanel({
                       );
                     })}
                   </tbody>
-                </table>
+                </RecordTable>
               </div>
             ) : (
               <div className="fleet-empty">

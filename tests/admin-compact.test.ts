@@ -64,7 +64,7 @@ test("ACMP-PAGE: record windows retain every loaded record without duplicates or
 });
 test("ACMP-BOOK: staff booking list bounds rows and excludes private details and unselected action forms", () => {
   const html = render(StaffServiceWorkspace, base);
-  assert.equal((html.match(/<tr>/g) || []).length, 9);
+  assert.equal((html.match(/<tr(?:\s[^>]*)?>/g) || []).length, 9);
   assert.match(html, /BOOKING-07/);
   assert.doesNotMatch(
     html,
@@ -96,7 +96,7 @@ test("ACMP-CAT: one catalogue table shows draft state and no public booking card
       config: { active: false, priceKobo: null, durationMinutes: 60 },
     })),
   });
-  assert.equal((html.match(/<tr>/g) || []).length, 9);
+  assert.equal((html.match(/<tr(?:\s[^>]*)?>/g) || []).length, 9);
   assert.match(html, /Draft/);
   assert.match(html, /Quotation required/);
   assert.doesNotMatch(

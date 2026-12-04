@@ -1,3 +1,4 @@
+import {reviewedTableDetailsSourceHash} from "../scripts/lib/reviewed-table-details-20261204-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
@@ -25,7 +26,7 @@ test("BS03-SOURCE: exact three-path presentation delta preserves committed prede
       );
     assert.equal(
       await reviewedBranchSetupDesignSourceHash(f, e.before),
-      e.after,
+      await reviewedTableDetailsSourceHash(f, e.after),
     );
     await assert.rejects(
       () => reviewedBranchSetupDesignSourceHash(f, "0".repeat(64)),

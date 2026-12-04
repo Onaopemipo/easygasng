@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import {gasMoney as money} from "../../../packages/business-rules/src/gas-pricing";
 import PaymentSettlementReview from "./payment-settlement-review";
 import { RecordPages, WorkspaceDialog } from "./compact-workspace";
@@ -170,7 +171,7 @@ export default function PaystackReconciliation() {
           <WorkspaceDialog title="Compare a payout" trigger="Compare a payout"><PaymentSettlementReview rows={report.rows} branches={report.branches??[]}/></WorkspaceDialog>
           </div>
           <RecordPages key={`${from}:${to}:${purpose}:${report.rows[0]?.id}`} rows={report.rows}>{visible => <div className="table-scroll">
-            <table>
+            <RecordTable detailTitle="Collection details">
               <thead>
                 <tr>
                   {[
@@ -203,7 +204,7 @@ export default function PaystackReconciliation() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </RecordTable>
           </div>}</RecordPages>
           <WorkspaceDialog title="Collection exceptions & unmatched events" trigger={`Exceptions (${report.exceptions.length})${report.unmatchedEvents?.length ? " · Unmatched events (" + report.unmatchedEvents.length + ")" : ""}`}>
           <h3>Exceptions (up to 200)</h3>

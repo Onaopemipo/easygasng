@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
@@ -347,7 +348,7 @@ export default function OperationalIncidents({ refresh }: { refresh: number }) {
           data && (
             <>
               <div>
-                <table
+                <RecordTable detailTitle="Incident details"
                   className="incidents-table"
                   role="table"
                   aria-labelledby="incident-list-title"
@@ -408,7 +409,7 @@ export default function OperationalIncidents({ refresh }: { refresh: number }) {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </RecordTable>
               </div>
               <footer
                 className="incidents-pagination"

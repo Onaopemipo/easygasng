@@ -1,6 +1,8 @@
 "use client";
+import { RecordTable } from "./record-table";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "./workspace-link";
+import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
 import {
   ShoppingCart,
   Wrench,
@@ -591,7 +593,7 @@ export default function AdminOverview({ user }: { user: any }) {
               {data.recent?.rows.length ? (
                 <>
                   <div className="ac-table-scroll">
-                    <table>
+                    <RecordTable detailTitle="Order details">
                       <thead>
                         <tr>
                           <th>Order ID</th>
@@ -606,11 +608,11 @@ export default function AdminOverview({ user }: { user: any }) {
                         {data.recent.rows.map((o: any) => (
                           <tr key={o.id}>
                             <td>
-                              <Link href={"/admin/orders?orderId=" + o.id}>
+                              <RelatedOrderButton id={o.id}>
                                 {o.reference}
-                              </Link>
+                              </RelatedOrderButton>
                             </td>
-                            <td>{o.customer}</td>
+                            <td><RelatedCustomerButton orderId={o.id}>{o.customer}</RelatedCustomerButton></td>
                             <td>{o.items}</td>
                             <td>{money(o.total_kobo)}</td>
                             <td>
@@ -622,7 +624,7 @@ export default function AdminOverview({ user }: { user: any }) {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </RecordTable>
                   </div>
                   <div className="ac-pagination">
                     <button

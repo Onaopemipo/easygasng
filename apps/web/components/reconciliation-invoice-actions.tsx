@@ -1,4 +1,6 @@
 "use client";
+import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
+import { RecordTable } from "./record-table";
 import React,{useEffect,useState} from 'react';
 import {api,Modal,Notice,Loading} from './ui';
 import {documentMoney as money} from '../../../packages/business-rules/src/financial-document';
@@ -27,7 +29,7 @@ function InvoiceSourcePicker({kind,onSelect}:{kind:'all'|'service';onSelect:(s:I
     <p>Choose an existing order or service booking. Invoice amounts come from that record. Already invoiced and cancelled sources are excluded; service approval checks still apply before issue.</p>
     <form className="compact-toolbar" onSubmit={e=>{e.preventDefault();setPage(1);setQuery(search)}}><label style={{flex:"1 1 240px",minWidth:0}}>Find order or booking<input value={search} onChange={e=>setSearch(e.target.value)} maxLength={100} placeholder="Reference or customer name"/></label><button className="button secondary">Search sources</button></form>
     {error?<><Notice type="error" message={error}/><button className="button secondary" onClick={()=>setRevision(v=>v+1)}>Retry source search</button></>:!data?<Loading label="Loading invoice sources"/>:<>
-      {!data.rows.length?<p>No matching uninvoiced sources. Create an order or service booking first, or change the search.</p>:<div className="table-scroll"><table><thead><tr><th>Source</th><th>Customer</th><th>Status</th><th>Action</th></tr></thead><tbody>{data.rows.map((r:any)=><tr key={r.kind+':'+r.id}><td>{r.reference}<small>{r.kind==='service'?'Service':'Order'}</small></td><td>{r.customer_name}</td><td>{r.status.replaceAll('_',' ')}</td><td><button className="button secondary" style={{whiteSpace:"nowrap"}} aria-label={"Select "+r.reference} onClick={()=>onSelect(r)}>Select</button></td></tr>)}</tbody></table></div>}
+      {!data.rows.length?<p>No matching uninvoiced sources. Create an order or service booking first, or change the search.</p>:<div className="table-scroll"><RecordTable detailTitle="Invoice source details"><thead><tr><th>Source</th><th>Customer</th><th>Status</th><th>Action</th></tr></thead><tbody>{data.rows.map((r:any)=><tr key={r.kind+':'+r.id}><td>{r.kind==='order'?<RelatedOrderButton id={r.id}>{r.reference}</RelatedOrderButton>:r.reference}<small>{r.kind==='service'?'Service':'Order'}</small></td><td><RelatedCustomerButton id={r.customer_id} orderId={r.kind==='order'?r.id:undefined}>{r.customer_name}</RelatedCustomerButton></td><td>{r.status.replaceAll('_',' ')}</td><td><button className="button secondary" style={{whiteSpace:"nowrap"}} aria-label={"Select "+r.reference} onClick={()=>onSelect(r)}>Select</button></td></tr>)}</tbody></RecordTable></div>}
       <nav className="compact-pagination" aria-label="Invoice source pages"><span>{data.total} sources · Page {page}</span><button className="button secondary" disabled={page<=1} onClick={()=>setPage(v=>v-1)}>Previous sources</button><button className="button secondary" disabled={page*8>=data.total} onClick={()=>setPage(v=>v+1)}>Next sources</button></nav>
     </>}
   </section>;

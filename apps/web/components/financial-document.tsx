@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import React from "react";
 import { documentBrand } from "../lib/document-brand";
 import {
@@ -91,7 +92,7 @@ export function FinancialDocumentPreview({
             ? "Invoice Details"
             : "Adjustment Details"}
       </h3>
-      <table>
+      <RecordTable detailTitle="Invoice item details">
         <thead>
           <tr>
             <th scope="col">Description</th>
@@ -106,7 +107,7 @@ export function FinancialDocumentPreview({
             </tr>
           ))}
         </tbody>
-      </table>
+      </RecordTable>
       <dl className="document-totals">
         {d.totals.map((t, i) => (
           <div key={i} className={t.emphasis ? "document-total-emphasis" : ""}>

@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import { RecordPages, WorkspaceDialog, WorkspaceTabs } from "./compact-workspace";
 import { FieldCaption } from "./field-caption";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -78,7 +79,7 @@ function Table({
   const cols = columns ?? Object.keys(rows[0] ?? {});
   return rows.length ? (
     <div className="table-wrap">
-      <table>
+      <RecordTable>
         <thead>
           <tr>
             {cols.map((c) => (
@@ -95,7 +96,7 @@ function Table({
                     <button
                       type="button"
                       className="text-link"
-                      onClick={() => onDetail(r)}
+                      data-record-open="true" onClick={() => onDetail(r)}
                     >
                       {cell(r[c])} →
                     </button>
@@ -109,7 +110,7 @@ function Table({
             </tr>
           ))}
         </tbody>
-      </table>
+      </RecordTable>
     </div>
   ) : (
     <Empty title="No recorded activity">

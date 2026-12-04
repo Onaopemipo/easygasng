@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import {clearSearchSelection} from "./search-selection";
 import { useEffect, useState, useRef } from "react";
 import Link from "./workspace-link";
@@ -332,7 +333,7 @@ export default function StaffManagement({
       )}
       <div className="staff-table-card">
         <div className="staff-table-scroll">
-          <table className="staff-table">
+          <RecordTable detailTitle="Staff details" className="staff-table">
             <thead>
               <tr>
                 <th>
@@ -381,6 +382,7 @@ export default function StaffManagement({
                   <td>
                     <div className="staff-person">
                       <span
+                        aria-hidden="true"
                         className={
                           "staff-avatar " +
                           (p.status === "suspended" ? "red" : "")
@@ -494,7 +496,7 @@ export default function StaffManagement({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </RecordTable>
           {!visible.length && (
             <div className="staff-empty">
               No staff match your filters.

@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import {refundMethodNotice,refundMethodConsent} from "../../../packages/business-rules/src/refund-method";
 import {clearSearchSelection} from "./search-selection";
 import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
@@ -791,7 +792,7 @@ export function StaffServiceWorkspace({
           <RecordPages key={`${mode}:${query}:${status}`} rows={rows}>
             {(visible) => (
               <div className="table-scroll">
-                <table>
+                <RecordTable>
                   <thead>
                     <tr>
                       <th>{isCatalogue ? "Service" : "Booking"}</th>
@@ -849,7 +850,7 @@ export function StaffServiceWorkspace({
                         <td>
                           <button
                             className="button secondary"
-                            onClick={() => setSelectedId(r.id)}
+                            data-record-open="true" onClick={() => setSelectedId(r.id)}
                           >
                             {isCatalogue && manager ? "Manage" : "View details"}
                           </button>
@@ -857,7 +858,7 @@ export function StaffServiceWorkspace({
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </RecordTable>
               </div>
             )}
           </RecordPages>

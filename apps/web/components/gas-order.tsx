@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import { publicGasCache, loadPublicGas } from "./public-gas-cache";
 import { deliveryPinAreaError } from "../../../packages/business-rules/src/delivery-pin-area";
 import DeliveryPinPicker from "./delivery-pin-picker";
@@ -1415,7 +1416,7 @@ export default function GasOrder({
         <summary>Cylinder size guide</summary>
         {priceReady && feeReady ? (
           <div className="table-scroll">
-            <table>
+            <RecordTable detailTitle="Price details">
               <thead>
                 <tr>
                   <th>Capacity</th>
@@ -1435,7 +1436,7 @@ export default function GasOrder({
                   );
                 })}
               </tbody>
-            </table>
+            </RecordTable>
           </div>
         ) : (
           <p>Current price estimates are unavailable.</p>

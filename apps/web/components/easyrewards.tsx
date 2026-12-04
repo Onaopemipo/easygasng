@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import {refundMethodNotice,refundMethodConsent} from "../../../packages/business-rules/src/refund-method";
 import { FieldCaption } from "./field-caption";
 import { EasyGasLoader } from "./easygas-loader";
@@ -523,7 +524,7 @@ export function EasyRewardsReport() {
           <p>{data.legacyAttribution}</p>
           {data.ledger.length ? (
             <div className="table-scroll">
-              <table>
+              <RecordTable detailTitle="Reward record details">
                 <thead>
                   <tr>
                     <th>Customer reference</th>
@@ -546,7 +547,7 @@ export function EasyRewardsReport() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </RecordTable>
             </div>
           ) : (
             <p>No recorded point movements in your scope.</p>

@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import React from "react";
 import { Empty } from "./ui";
 import { RecordPages } from "./compact-workspace";
@@ -20,7 +21,7 @@ export function CampaignRecords({
     <RecordPages rows={rows}>
       {(visible) => (
         <div className="table-scroll">
-          <table>
+          <RecordTable>
             <thead>
               <tr>
                 <th>Campaign</th>
@@ -43,7 +44,7 @@ export function CampaignRecords({
                   <td>
                     <button
                       className="button secondary"
-                      onClick={() => open(r)}
+                      data-record-open="true" onClick={() => open(r)}
                     >
                       View campaign
                     </button>
@@ -51,7 +52,7 @@ export function CampaignRecords({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </RecordTable>
         </div>
       )}
     </RecordPages>
@@ -79,7 +80,7 @@ export function RecommendationRecords({
     <RecordPages rows={rows}>
       {(visible) => (
         <div className="table-scroll">
-          <table>
+          <RecordTable>
             <thead>
               <tr>
                 <th>Product / service</th>
@@ -108,7 +109,7 @@ export function RecommendationRecords({
                   <td>
                     <button
                       className="button secondary"
-                      onClick={() => open(r)}
+                      data-record-open="true" onClick={() => open(r)}
                     >
                       Review rule
                     </button>
@@ -116,7 +117,7 @@ export function RecommendationRecords({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </RecordTable>
         </div>
       )}
     </RecordPages>
@@ -152,7 +153,7 @@ export function TestimonialRecords({
     );
   return (
     <div className="table-scroll">
-      <table>
+      <RecordTable>
         <thead>
           <tr>
             <th>Select</th>
@@ -185,14 +186,14 @@ export function TestimonialRecords({
               <td>{testimonialStatuses[r.status]}</td>
               <td>{r.consent ? "Granted" : "Not granted"}</td>
               <td>
-                <button className="button secondary" onClick={() => open(r)}>
+                <button className="button secondary" data-record-open="true" onClick={() => open(r)}>
                   Review feedback
                 </button>
               </td>
             </tr>
           ))}
         </tbody>
-      </table>
+      </RecordTable>
     </div>
   );
 }

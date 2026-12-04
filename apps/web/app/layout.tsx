@@ -1,3 +1,4 @@
+import "./record-details.css";
 import { AppDialogProvider } from "../components/app-dialog";
 import GoogleAnalytics from "../components/google-analytics";
 import { analyticsSettings } from "../../../packages/business-rules/src/analytics";

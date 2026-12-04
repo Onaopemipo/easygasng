@@ -1,4 +1,5 @@
 "use client";
+import { RecordTable } from "./record-table";
 import { useEffect, useState } from "react";
 import { api, Notice, money } from "./ui";
 import {
@@ -168,7 +169,7 @@ export default function GasDeliveryAdmin({
           />
         )}
         <div className="table-scroll">
-          <table>
+          <RecordTable detailTitle="Gas stock details">
             <thead>
               <tr>
                 <th>Location</th>
@@ -214,7 +215,7 @@ export default function GasDeliveryAdmin({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </RecordTable>
         </div>
         {["owner", "finance", "manager"].includes(user.role) && (
           <>
@@ -345,7 +346,7 @@ export default function GasDeliveryAdmin({
                   </button>
                 </div>
                 <div className="table-scroll">
-                  <table>
+                  <RecordTable detailTitle="Gas stock details">
                     <tbody>
                       {gasReportRows(report).map((row, i) => (
                         <tr key={i}>
@@ -359,7 +360,7 @@ export default function GasDeliveryAdmin({
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </RecordTable>
                 </div>
               </>
             )}

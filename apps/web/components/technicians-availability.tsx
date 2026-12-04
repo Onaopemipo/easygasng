@@ -1,4 +1,5 @@
 "use client";
+import { recordRowActivation } from "./record-table";
 import { useEffect, useRef, useState } from "react";
 import Link from "./workspace-link";
 import { navigationItems } from "../../../packages/business-rules/src/admin-navigation";
@@ -342,6 +343,7 @@ export default function TechniciansAvailability({ user }: { user: any }) {
           </div>
           <div
             className="technicians-table"
+            data-record-table="true"
             role="table"
             aria-label="Technicians"
           >
@@ -352,7 +354,7 @@ export default function TechniciansAvailability({ user }: { user: any }) {
               <span role="columnheader">Actions</span>
             </div>
             {data.people.map((p) => (
-              <div className="technicians-row" role="row" key={p.id}>
+              <div className="technicians-row" role="row" key={p.id} data-record-row="true" tabIndex={0} aria-haspopup="dialog" aria-label={`View technician ${p.name}`} onClick={event => recordRowActivation(event, () => { setTarget(p); setModal("details"); })} onKeyDown={event => recordRowActivation(event, () => { setTarget(p); setModal("details"); })}>
                 <div role="cell">
                   <strong>{p.name}</strong>
                   <small title={p.id}>ID: {p.id.slice(0, 8)}</small>

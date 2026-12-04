@@ -1,4 +1,6 @@
 "use client";
+import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
+import { RecordTable } from "./record-table";
 import React, { useEffect, useState } from "react";
 import { ProductHeading } from "./product-workspace";
 import { DocumentLibrary } from "./document-library";
@@ -123,7 +125,7 @@ export default function Reconciliation({ user }: { user?: { id: string } }) {
             <RecordPages rows={data.services}>
               {(visible) => (
                 <div className="table-scroll">
-                  <table>
+                  <RecordTable detailTitle="Financial record details">
                     <thead>
                       <tr>
                         {[
@@ -150,7 +152,7 @@ export default function Reconciliation({ user }: { user?: { id: string } }) {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </RecordTable>
                 </div>
               )}
             </RecordPages>
@@ -171,7 +173,7 @@ export default function Reconciliation({ user }: { user?: { id: string } }) {
             <RecordPages rows={rows}>
               {(visible) => (
                 <div className="table-scroll">
-                  <table>
+                  <RecordTable detailTitle="Financial record details">
                     <thead>
                       <tr>
                         {[
@@ -190,7 +192,7 @@ export default function Reconciliation({ user }: { user?: { id: string } }) {
                         <tr key={r.id}>
                           <td>{r.reference}</td>
                           <td>
-                            {r.order_reference ?? r.booking_reference ?? "—"}
+                            {r.order_id ? <RelatedOrderButton id={r.order_id}>{r.order_reference ?? "Order details"}</RelatedOrderButton> : r.booking_reference ?? "—"}
                           </td>
                           <td>{r.method.replaceAll("_", " ")}</td>
                           <td>{money(r.amount_kobo)}</td>
@@ -204,7 +206,7 @@ export default function Reconciliation({ user }: { user?: { id: string } }) {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </RecordTable>
                 </div>
               )}
             </RecordPages>

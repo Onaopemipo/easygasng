@@ -1,4 +1,6 @@
 "use client";
+import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
+import { RecordTable } from "./record-table";
 import Link from "./workspace-link";
 import {
   ArrowRight,
@@ -404,7 +406,7 @@ export default function CustomerDashboard({ user }: { user: any }) {
                     </div>
                     <details className="customer-history-table">
                       <summary>Purchase history data</summary>
-                      <table>
+                      <RecordTable detailTitle="Purchase details">
                         <caption>Verified gas purchases</caption>
                         <thead>
                           <tr>
@@ -417,12 +419,12 @@ export default function CustomerDashboard({ user }: { user: any }) {
                           {historyRows.map((r: any) => (
                             <tr key={r.id}>
                               <td>{date(r.date)}</td>
-                              <td>{r.reference}</td>
+                              <td><RelatedOrderButton id={r.id}>{r.reference}</RelatedOrderButton></td>
                               <td>{Number(r.kg)}</td>
                             </tr>
                           ))}
                         </tbody>
-                      </table>
+                      </RecordTable>
                     </details>
                   </>
                 ) : (
