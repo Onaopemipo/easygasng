@@ -264,6 +264,117 @@
       "acceptanceGate": "TBL04-G05",
       "testResult": "PASS — targeted interaction/security tests, representative browser checks and full 1724/1724 CI regression; build/types/audits pass.",
       "outstandingWork": "None for this bounded web phase; broader existing production/native/provider/physical/import/retention holds are unchanged."
+    },
+    {
+      "id": "TBL04-06",
+      "requirement": "Test populated clickable records, canonical order/customer details, nested dismissal and independent controls across the live demo workspaces",
+      "priority": "P1",
+      "scope": "All 38 tabulated web surfaces (37 HTML tables plus one ARIA technician table), including order/customer references. No native binary changes.",
+      "uiReference": "User request for every tabulated record to open modal details",
+      "route": "All table sites in docs/table-details-20261204/baseline-inventory.json",
+      "dataSource": "Existing role/branch-scoped table endpoints and currently rendered authorised cell values; each of the 38 sites is mapped in surface-coverage.json",
+      "securityControl": "Existing API/branch permissions, verification and financial/custody guards retained",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Live core table interactions pass. Reproduced compact campaign/recommendation/testimonial modal header horizontal overflow. Bounded CSS repair and17 targeted/source tests/build/types pass; deployed repair and complete live acceptance remain pending.",
+      "implementationFiles": [
+        "apps/web/app/record-details.css",
+        "apps/web/components/record-table.tsx",
+        "apps/web/components/ui.tsx",
+        "docs/table-live-qa-20261204/source-changes.json"
+      ],
+      "testFiles": [
+        "tests/table-details-20261204.test.ts",
+        "tests/table-details-source-20261204.test.ts",
+        "tests/financial-document.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [
+        "TBL04-ACTIVATION",
+        "TBL04-FOREIGN-RECORD"
+      ],
+      "evidence": [
+        "docs/table-live-qa-20261204/evidence/live-before.json",
+        "docs/table-live-qa-20261204/evidence/targeted-tests.txt",
+        "docs/table-live-qa-20261204/evidence/build.txt",
+        "docs/table-live-qa-20261204/evidence/types.txt"
+      ],
+      "acceptanceGate": "TBL04-G06",
+      "testResult": "TARGETED_PASS_LIVE_RETEST_PENDING",
+      "outstandingWork": "Execute live desktop/mobile checks, retain empty/unavailable surfaces, repair reproduced issues and record post-fix evidence."
+    },
+    {
+      "id": "TBL04-07",
+      "requirement": "Test live detail dialogs at mobile and tablet widths for reachable controls, readable fields, scroll containment and keyboard dismissal",
+      "priority": "P1",
+      "scope": "All 38 tabulated web surfaces (37 HTML tables plus one ARIA technician table), including order/customer references. No native binary changes.",
+      "uiReference": "User request for every tabulated record to open modal details",
+      "route": "All table sites in docs/table-details-20261204/baseline-inventory.json",
+      "dataSource": "Existing role/branch-scoped table endpoints and currently rendered authorised cell values; each of the 38 sites is mapped in surface-coverage.json",
+      "securityControl": "Existing API/branch permissions, verification and financial/custody guards retained",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Live core table interactions pass. Reproduced compact campaign/recommendation/testimonial modal header horizontal overflow. Bounded CSS repair and17 targeted/source tests/build/types pass; deployed repair and complete live acceptance remain pending.",
+      "implementationFiles": [
+        "apps/web/app/record-details.css",
+        "apps/web/components/record-table.tsx",
+        "apps/web/components/ui.tsx",
+        "docs/table-live-qa-20261204/source-changes.json"
+      ],
+      "testFiles": [
+        "tests/table-details-20261204.test.ts",
+        "tests/table-details-source-20261204.test.ts",
+        "tests/financial-document.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [
+        "TBL04-ACTIVATION",
+        "TBL04-FOREIGN-RECORD"
+      ],
+      "evidence": [
+        "docs/table-live-qa-20261204/evidence/live-before.json",
+        "docs/table-live-qa-20261204/evidence/targeted-tests.txt",
+        "docs/table-live-qa-20261204/evidence/build.txt",
+        "docs/table-live-qa-20261204/evidence/types.txt"
+      ],
+      "acceptanceGate": "TBL04-G07",
+      "testResult": "TARGETED_PASS_LIVE_RETEST_PENDING",
+      "outstandingWork": "Execute live desktop/mobile checks, retain empty/unavailable surfaces, repair reproduced issues and record post-fix evidence."
+    },
+    {
+      "id": "TBL04-08",
+      "requirement": "Repair reproduced live defects, rerun affected acceptance and regression checks, and publish verified fixes while preserving existing data and release holds",
+      "priority": "P1",
+      "scope": "All 38 tabulated web surfaces (37 HTML tables plus one ARIA technician table), including order/customer references. No native binary changes.",
+      "uiReference": "User request for every tabulated record to open modal details",
+      "route": "All table sites in docs/table-details-20261204/baseline-inventory.json",
+      "dataSource": "Existing role/branch-scoped table endpoints and currently rendered authorised cell values; each of the 38 sites is mapped in surface-coverage.json",
+      "securityControl": "Existing API/branch permissions, verification and financial/custody guards retained",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Live core table interactions pass. Reproduced compact campaign/recommendation/testimonial modal header horizontal overflow. Bounded CSS repair and17 targeted/source tests/build/types pass; deployed repair and complete live acceptance remain pending.",
+      "implementationFiles": [
+        "apps/web/app/record-details.css",
+        "apps/web/components/record-table.tsx",
+        "apps/web/components/ui.tsx",
+        "docs/table-live-qa-20261204/source-changes.json"
+      ],
+      "testFiles": [
+        "tests/table-details-20261204.test.ts",
+        "tests/table-details-source-20261204.test.ts",
+        "tests/financial-document.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [
+        "TBL04-ACTIVATION",
+        "TBL04-FOREIGN-RECORD"
+      ],
+      "evidence": [
+        "docs/table-live-qa-20261204/evidence/live-before.json",
+        "docs/table-live-qa-20261204/evidence/targeted-tests.txt",
+        "docs/table-live-qa-20261204/evidence/build.txt",
+        "docs/table-live-qa-20261204/evidence/types.txt"
+      ],
+      "acceptanceGate": "TBL04-G08",
+      "testResult": "TARGETED_PASS_LIVE_RETEST_PENDING",
+      "outstandingWork": "Execute live desktop/mobile checks, retain empty/unavailable surfaces, repair reproduced issues and record post-fix evidence."
     }
   ],
   "gates": [
@@ -301,6 +412,27 @@
       "requirementIds": [
         "TBL04-05"
       ]
+    },
+    {
+      "id": "TBL04-G06",
+      "status": "PENDING",
+      "requirementIds": [
+        "TBL04-06"
+      ]
+    },
+    {
+      "id": "TBL04-G07",
+      "status": "PENDING",
+      "requirementIds": [
+        "TBL04-07"
+      ]
+    },
+    {
+      "id": "TBL04-G08",
+      "status": "PENDING",
+      "requirementIds": [
+        "TBL04-08"
+      ]
     }
   ],
   "changeLog": [
@@ -327,11 +459,19 @@
     {
       "date": "2026-12-04",
       "change": "Release closure: main CI47283324847 at0289f6f passes1724/1724 regressions,0 failures/cancellations/skips, production build/web types and zero-vulnerability audits; native type/3 dependency tests pass with export skipped. Stable synthetic demo dpl_2EjehZEgUEQwbV2kwwjNxBn4CHqb is Ready; all558 uploaded app files match tested source. Six representative browser workspaces and three hosted canonical/denial checks pass. Retain failed/timed-out/superseded run histories and original NO-GO/holds."
+    },
+    {
+      "date": "2026-12-04",
+      "change": "User requests actual live desktop/mobile table-modal testing and repairs. Add stable TBL04-06–08/G06–08 without dropping prior38 table sites or earlier evidence. Empty/unavailable live data stays in the denominator; synthetic fixtures are not counted as populated live acceptance."
+    },
+    {
+      "date": "2026-12-04",
+      "change": "Live320/390px campaign/recommendation/testimonial dialog reproduction exposed generic header flex wrapping and compact padding24/16px conflicting with shared --dialog-padding24/20px. Repair only record-details.css: shrinkable long title, fixed44px close control, nowrap header and matching compact padding. Preserve prior source manifests; sealed one-file follow-up and tamper negatives added. No business mutation, permission or API change."
     }
   ],
   "coverage": {
-    "requirements": 5,
-    "implemented": 5,
+    "requirements": 8,
+    "implemented": 8,
     "verified": 5,
     "critical": 3,
     "tables": 38,

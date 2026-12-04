@@ -90,3 +90,25 @@
 .record-item-list li + li {
   margin-top: 8px;
 }
+
+/* A long record name shares one header row with a reachable close control. */
+.modal-backdrop .modal > .section-heading {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  min-width: 0;
+}
+.modal-backdrop .modal > .section-heading > h2 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.modal-backdrop .modal > .section-heading > .icon-button {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+/* Match the inset used by the shared sticky header's negative margins. */
+.modal-backdrop.compact-dialog .modal {
+  padding: var(--dialog-padding);
+}

@@ -1,0 +1,351 @@
+[
+  {
+    "id": "LIVE-TBL-DASHBOARD-DESKTOP",
+    "status": "PASS",
+    "viewport": "1440x900",
+    "checks": [
+      "row Enter opens canonical order",
+      "customer opens nested dialog",
+      "Escape dismisses child and returns focus to customer trigger",
+      "order fields loaded, no horizontal overflow"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-ORDERS-MOBILE",
+    "status": "PARTIAL",
+    "viewport": "390x844",
+    "checks": [
+      "Space opens existing order detail",
+      "Items/Payment/History switch",
+      "dialog fits, close is44px, no dialog horizontal overflow"
+    ],
+    "defect": "Underlying page overflows viewport horizontally"
+  },
+  {
+    "id": "LIVE-TBL-CUSTOMERS",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "360x800"
+    ],
+    "checks": [
+      "checkbox independent and restored",
+      "row Enter opens existing customer",
+      "long name/email wraps",
+      "recent order opens nested canonical details",
+      "Escape preserves parent and restores focus"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-FLEET-VEHICLES",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "overflow menu independent",
+      "row Enter reuses vehicle detail",
+      "approved capacity/suitability displayed",
+      "mobile modal fits",
+      "outside click dismisses without reopening"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-FLEET-TRIPS",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "768x1024"
+    ],
+    "checks": [
+      "row Space opens existing trip detail",
+      "ended trip readings visible",
+      "tablet bounds fit without horizontal overflow"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-INVENTORY-STOCK-MOVEMENT",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "stock row opens existing stock detail",
+      "zeros retained",
+      "View movement history correctly changes filtered tab and closes detail",
+      "movement row opens readonly details",
+      "mobile dialogs fit"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-MANIFEST",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "360x800"
+    ],
+    "checks": [
+      "row Enter reuses manifest details",
+      "stock reconciliation data displays",
+      "phone dialog fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-FINANCIAL-DOCUMENT",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "360x800"
+    ],
+    "checks": [
+      "invoice row reuses issued document preview",
+      "mobile content wraps and scrolls",
+      "invoice item row opens nested readonly detail",
+      "Escape preserves invoice parent"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-PAYMENT-LEDGER",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "row opens ledger summary",
+      "long reference wraps",
+      "missing association remains em dash",
+      "mobile fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-CASH",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "verified cash filter displays existing records",
+      "row opens safe detail without verification mutation",
+      "mobile summary fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-SERVICE-COSTS",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "service cost row opens rendered values",
+      "zero refund/material cost retained",
+      "mobile fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-PAYSTACK",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "320x740"
+    ],
+    "checks": [
+      "click on a non-action cell opens summary",
+      "long collection reference wraps",
+      "320px modal fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-STAFF",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "row Space opens safe readonly staff summary",
+      "name/email separate, avatar excluded",
+      "sensitive action controls absent from summary",
+      "mobile fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-AUDIT",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "audit Action field preserved as business data",
+      "row Enter opens readonly summary",
+      "mobile fits",
+      "Escape restores row focus"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-TECHNICIANS",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "ARIA technician row Enter reuses qualification modal",
+      "verified qualification displayed",
+      "mobile fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-DRIVERS",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "driver row opens existing manage/detail view",
+      "mobile fits",
+      "no availability mutation invoked"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-READY-QUEUE",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "queue row Enter opens canonical order",
+      "assignment not triggered",
+      "mobile details fit"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-DISPATCH-HISTORY",
+    "status": "EMPTY_DATA",
+    "checks": [
+      "tracking empty state is not interactive",
+      "history card detail expands without business mutation"
+    ],
+    "outstanding": "Populated tracking and serial allocation/return sub-tables not yet exercised live"
+  },
+  {
+    "id": "LIVE-TBL-APPROVALS",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "row opens existing review dialog",
+      "read without identity challenge or decision",
+      "mobile dialog fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-INCIDENTS",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "incident row opens existing detail",
+      "long diagnostic text wraps",
+      "mobile fits",
+      "no follow-up submitted"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-CAMPAIGNS",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "campaign row reuses existing draft detail",
+      "mobile fits",
+      "no campaign publication"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-CAMPAIGN-HEADER",
+    "status": "FAIL",
+    "viewports": [
+      "390x844",
+      "320x740"
+    ],
+    "defect": "Long campaign title makes generic section-heading wrap close control below the title and extend horizontally beyond its dialog content; dialog reports horizontal overflow"
+  },
+  {
+    "id": "LIVE-TBL-REWARDS",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "reward row opens readonly reconciliation summary",
+      "zero negative points retained",
+      "long reference wraps",
+      "mobile fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-RECOMMENDATIONS",
+    "status": "FAIL",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "rule row reuses review dialog",
+      "mobile fits",
+      "no recommendation approval"
+    ],
+    "defect": "Same compact-modal inset mismatch causes horizontal overflow"
+  },
+  {
+    "id": "LIVE-TBL-TESTIMONIALS",
+    "status": "FAIL",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "feedback row reuses moderation detail",
+      "consent information displayed",
+      "mobile fits",
+      "no publication or moderation mutation"
+    ],
+    "defect": "Shared compact-modal header overflow reproduced; loaded detail needs post-fix retest"
+  },
+  {
+    "id": "LIVE-TBL-REPORT",
+    "status": "PASS",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "checks": [
+      "read-only generated report row opens summary",
+      "timestamps and long references wrap",
+      "mobile fits"
+    ]
+  },
+  {
+    "id": "LIVE-TBL-SCHEDULED-REPORTS",
+    "status": "EMPTY_DATA",
+    "checks": [
+      "empty schedule state displayed; no fake clickable records"
+    ],
+    "outstanding": "No existing scheduled report/delivery rows to activate live"
+  }
+]
