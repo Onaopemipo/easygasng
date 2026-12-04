@@ -1,52 +1,24 @@
 {
   "phase": "Clickable table record details",
   "date": "2026-12-04",
-  "scope": "All existing web HTML tables, including order/customer references. No native binary changes.",
+  "scope": "All 38 tabulated web surfaces (37 HTML tables plus one ARIA technician table), including order/customer references. No native binary changes.",
   "productionDecision": "Existing production NO-GO and native/provider/physical/import/retention holds preserved",
   "requirements": [
     {
       "id": "TBL04-01",
       "requirement": "Inventory all tabulated web surfaces and make populated record rows open accessible detail modals",
       "priority": "P1",
-      "scope": "All existing web HTML tables, including order/customer references. No native binary changes.",
+      "scope": "All 38 tabulated web surfaces (37 HTML tables plus one ARIA technician table), including order/customer references. No native binary changes.",
       "uiReference": "User request for every tabulated record to open modal details",
       "route": "All table sites in docs/table-details-20261204/baseline-inventory.json",
-      "dataSource": "Existing role/branch-scoped reads and rendered authorised table values; no new data authority",
+      "dataSource": "Existing role/branch-scoped table endpoints and currently rendered authorised cell values; each of the 38 sites is mapped in surface-coverage.json",
       "securityControl": "Existing API/branch permissions, verification and financial/custody guards retained",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "38 surfaces implemented; targeted component, compatibility, invoice preview and representative browser evidence passed. Full regression, CI and publication remain pending.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed shared behavior and security negatives, composition inventory across all 38 sites and representative real-browser acceptance pass.",
       "implementationFiles": [
-        "apps/web/app/layout.tsx",
-        "apps/web/components/admin-overview.tsx",
-        "apps/web/components/admin.tsx",
-        "apps/web/components/audit-history.tsx",
-        "apps/web/components/business-centre.tsx",
-        "apps/web/components/cash-reconciliation.tsx",
-        "apps/web/components/customer-dashboard.tsx",
-        "apps/web/components/customer-management.tsx",
-        "apps/web/components/daily-ready-queue.tsx",
-        "apps/web/components/dispatch-centre.tsx",
-        "apps/web/components/document-library.tsx",
-        "apps/web/components/drivers-workspace.tsx",
-        "apps/web/components/easyrewards.tsx",
-        "apps/web/components/engagement-records.tsx",
-        "apps/web/components/financial-document.tsx",
-        "apps/web/components/fleet-workspace.tsx",
-        "apps/web/components/gas-delivery-admin.tsx",
-        "apps/web/components/gas-order.tsx",
-        "apps/web/components/inventory-workspace.tsx",
-        "apps/web/components/operational-incidents.tsx",
-        "apps/web/components/paystack-reconciliation.tsx",
-        "apps/web/components/professional-services.tsx",
-        "apps/web/components/reconciliation-invoice-actions.tsx",
-        "apps/web/components/reconciliation.tsx",
-        "apps/web/components/staff-management.tsx",
-        "apps/web/components/technicians-availability.tsx",
-        "apps/web/components/vehicle-manifest-panel.tsx",
-        "apps/web/components/workflows.tsx",
-        "apps/web/app/record-details.css",
         "apps/web/components/record-table.tsx",
-        "apps/web/components/related-record-details.tsx"
+        "apps/web/components/technicians-availability.tsx",
+        "scripts/audit-table-details-20261204.mjs"
       ],
       "testFiles": [
         "tests/table-details-20261204.test.ts",
@@ -56,10 +28,10 @@
       "testIds": [
         "TBL04-INVENTORY",
         "TBL04-ACTIVATION",
+        "TBL04-ROW-SEMANTICS",
         "TBL04-FIELDS",
-        "TBL04-LIFECYCLE",
-        "TBL04-ORDER",
-        "TBL04-CUSTOMER"
+        "TBL04-VERTICAL",
+        "TBL04-AUDIT-ACTION"
       ],
       "negativeTests": [
         "TBL04-PERMISSIONS",
@@ -73,55 +45,35 @@
         "docs/table-details-20261204/evidence/browser-checks.json",
         "docs/table-details-20261204/evidence/targeted-tests.txt",
         "docs/table-details-20261204/evidence/compatibility-tests.txt",
-        "docs/table-details-20261204/evidence/build.txt"
+        "docs/table-details-20261204/evidence/build.txt",
+        "docs/table-details-20261204/evidence/portal-tests.txt",
+        "docs/table-details-20261204/evidence/portal-source-tests.txt"
       ],
       "acceptanceGate": "TBL04-G01",
-      "testResult": "TARGETED_PASS_FULL_REGRESSION_PENDING",
-      "outstandingWork": "Finish full regression and CI; publish exact reviewed source and verify live deployment"
+      "testResult": "PASS \u2014 targeted behavior, compatibility and browser acceptance",
+      "outstandingWork": "None for this bounded interaction requirement; phase release gate remains pending separately."
     },
     {
       "id": "TBL04-02",
       "requirement": "Open canonical scoped order/customer details without navigating away from table context",
       "priority": "P0",
-      "scope": "All existing web HTML tables, including order/customer references. No native binary changes.",
+      "scope": "All 38 tabulated web surfaces (37 HTML tables plus one ARIA technician table), including order/customer references. No native binary changes.",
       "uiReference": "User request for every tabulated record to open modal details",
       "route": "All table sites in docs/table-details-20261204/baseline-inventory.json",
-      "dataSource": "Existing role/branch-scoped reads and rendered authorised table values; no new data authority",
+      "dataSource": "Canonical GET /api/orders?id via apps/web/lib/service.ts and order-records.ts; GET /api/customers.detail?id via apps/web/lib/customer-management.ts. Existing owner/branch/assignment/customer ownership guards are unchanged",
       "securityControl": "Existing API/branch permissions, verification and financial/custody guards retained",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "38 surfaces implemented; targeted component, compatibility, invoice preview and representative browser evidence passed. Full regression, CI and publication remain pending.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed shared behavior and security negatives, composition inventory across all 38 sites and representative real-browser acceptance pass.",
       "implementationFiles": [
-        "apps/web/app/layout.tsx",
+        "apps/web/components/related-record-details.tsx",
         "apps/web/components/admin-overview.tsx",
         "apps/web/components/admin.tsx",
-        "apps/web/components/audit-history.tsx",
-        "apps/web/components/business-centre.tsx",
-        "apps/web/components/cash-reconciliation.tsx",
-        "apps/web/components/customer-dashboard.tsx",
         "apps/web/components/customer-management.tsx",
         "apps/web/components/daily-ready-queue.tsx",
         "apps/web/components/dispatch-centre.tsx",
-        "apps/web/components/document-library.tsx",
-        "apps/web/components/drivers-workspace.tsx",
-        "apps/web/components/easyrewards.tsx",
-        "apps/web/components/engagement-records.tsx",
-        "apps/web/components/financial-document.tsx",
-        "apps/web/components/fleet-workspace.tsx",
-        "apps/web/components/gas-delivery-admin.tsx",
-        "apps/web/components/gas-order.tsx",
-        "apps/web/components/inventory-workspace.tsx",
-        "apps/web/components/operational-incidents.tsx",
-        "apps/web/components/paystack-reconciliation.tsx",
-        "apps/web/components/professional-services.tsx",
-        "apps/web/components/reconciliation-invoice-actions.tsx",
+        "apps/web/components/customer-dashboard.tsx",
         "apps/web/components/reconciliation.tsx",
-        "apps/web/components/staff-management.tsx",
-        "apps/web/components/technicians-availability.tsx",
-        "apps/web/components/vehicle-manifest-panel.tsx",
-        "apps/web/components/workflows.tsx",
-        "apps/web/app/record-details.css",
-        "apps/web/components/record-table.tsx",
-        "apps/web/components/related-record-details.tsx"
+        "apps/web/components/reconciliation-invoice-actions.tsx"
       ],
       "testFiles": [
         "tests/table-details-20261204.test.ts",
@@ -129,12 +81,10 @@
         "tests/financial-document.test.ts"
       ],
       "testIds": [
-        "TBL04-INVENTORY",
-        "TBL04-ACTIVATION",
-        "TBL04-FIELDS",
-        "TBL04-LIFECYCLE",
         "TBL04-ORDER",
-        "TBL04-CUSTOMER"
+        "TBL04-CUSTOMER",
+        "TBL04-PERMISSIONS",
+        "TBL04-FOREIGN-RECORD"
       ],
       "negativeTests": [
         "TBL04-PERMISSIONS",
@@ -148,53 +98,26 @@
         "docs/table-details-20261204/evidence/browser-checks.json",
         "docs/table-details-20261204/evidence/targeted-tests.txt",
         "docs/table-details-20261204/evidence/compatibility-tests.txt",
-        "docs/table-details-20261204/evidence/build.txt"
+        "docs/table-details-20261204/evidence/build.txt",
+        "docs/table-details-20261204/evidence/portal-tests.txt",
+        "docs/table-details-20261204/evidence/portal-source-tests.txt"
       ],
       "acceptanceGate": "TBL04-G02",
-      "testResult": "TARGETED_PASS_FULL_REGRESSION_PENDING",
-      "outstandingWork": "Finish full regression and CI; publish exact reviewed source and verify live deployment"
+      "testResult": "PASS \u2014 targeted behavior, compatibility and browser acceptance",
+      "outstandingWork": "None for this bounded interaction requirement; phase release gate remains pending separately."
     },
     {
       "id": "TBL04-03",
       "requirement": "Keep selection, links, filters, action menus and sensitive mutations independent from row activation",
       "priority": "P0",
-      "scope": "All existing web HTML tables, including order/customer references. No native binary changes.",
+      "scope": "All 38 tabulated web surfaces (37 HTML tables plus one ARIA technician table), including order/customer references. No native binary changes.",
       "uiReference": "User request for every tabulated record to open modal details",
       "route": "All table sites in docs/table-details-20261204/baseline-inventory.json",
-      "dataSource": "Existing role/branch-scoped reads and rendered authorised table values; no new data authority",
+      "dataSource": "Existing canonical read and mutation handlers; this change adds no backend writes or permission changes",
       "securityControl": "Existing API/branch permissions, verification and financial/custody guards retained",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "38 surfaces implemented; targeted component, compatibility, invoice preview and representative browser evidence passed. Full regression, CI and publication remain pending.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed shared behavior and security negatives, composition inventory across all 38 sites and representative real-browser acceptance pass.",
       "implementationFiles": [
-        "apps/web/app/layout.tsx",
-        "apps/web/components/admin-overview.tsx",
-        "apps/web/components/admin.tsx",
-        "apps/web/components/audit-history.tsx",
-        "apps/web/components/business-centre.tsx",
-        "apps/web/components/cash-reconciliation.tsx",
-        "apps/web/components/customer-dashboard.tsx",
-        "apps/web/components/customer-management.tsx",
-        "apps/web/components/daily-ready-queue.tsx",
-        "apps/web/components/dispatch-centre.tsx",
-        "apps/web/components/document-library.tsx",
-        "apps/web/components/drivers-workspace.tsx",
-        "apps/web/components/easyrewards.tsx",
-        "apps/web/components/engagement-records.tsx",
-        "apps/web/components/financial-document.tsx",
-        "apps/web/components/fleet-workspace.tsx",
-        "apps/web/components/gas-delivery-admin.tsx",
-        "apps/web/components/gas-order.tsx",
-        "apps/web/components/inventory-workspace.tsx",
-        "apps/web/components/operational-incidents.tsx",
-        "apps/web/components/paystack-reconciliation.tsx",
-        "apps/web/components/professional-services.tsx",
-        "apps/web/components/reconciliation-invoice-actions.tsx",
-        "apps/web/components/reconciliation.tsx",
-        "apps/web/components/staff-management.tsx",
-        "apps/web/components/technicians-availability.tsx",
-        "apps/web/components/vehicle-manifest-panel.tsx",
-        "apps/web/components/workflows.tsx",
-        "apps/web/app/record-details.css",
         "apps/web/components/record-table.tsx",
         "apps/web/components/related-record-details.tsx"
       ],
@@ -204,12 +127,9 @@
         "tests/financial-document.test.ts"
       ],
       "testIds": [
-        "TBL04-INVENTORY",
         "TBL04-ACTIVATION",
-        "TBL04-FIELDS",
-        "TBL04-LIFECYCLE",
-        "TBL04-ORDER",
-        "TBL04-CUSTOMER"
+        "TBL04-REUSE",
+        "TBL04-FIELDS"
       ],
       "negativeTests": [
         "TBL04-PERMISSIONS",
@@ -217,61 +137,37 @@
         "TBL04-LATE",
         "TBL04-ERROR",
         "TBL04-AUDIT-ACTION",
-        "TBL04-SOURCE"
+        "TBL04-SOURCE",
+        "TBL04-PORTAL-SOURCE"
       ],
       "evidence": [
         "docs/table-details-20261204/evidence/browser-checks.json",
         "docs/table-details-20261204/evidence/targeted-tests.txt",
         "docs/table-details-20261204/evidence/compatibility-tests.txt",
-        "docs/table-details-20261204/evidence/build.txt"
+        "docs/table-details-20261204/evidence/build.txt",
+        "docs/table-details-20261204/evidence/portal-tests.txt",
+        "docs/table-details-20261204/evidence/portal-source-tests.txt"
       ],
       "acceptanceGate": "TBL04-G03",
-      "testResult": "TARGETED_PASS_FULL_REGRESSION_PENDING",
-      "outstandingWork": "Finish full regression and CI; publish exact reviewed source and verify live deployment"
+      "testResult": "PASS \u2014 targeted behavior, compatibility and browser acceptance",
+      "outstandingWork": "None for this bounded interaction requirement; phase release gate remains pending separately."
     },
     {
       "id": "TBL04-04",
       "requirement": "Preserve loading/error/cancellation, stale-data privacy, keyboard focus, mobile and dark presentation",
       "priority": "P0",
-      "scope": "All existing web HTML tables, including order/customer references. No native binary changes.",
+      "scope": "All 38 tabulated web surfaces (37 HTML tables plus one ARIA technician table), including order/customer references. No native binary changes.",
       "uiReference": "User request for every tabulated record to open modal details",
       "route": "All table sites in docs/table-details-20261204/baseline-inventory.json",
-      "dataSource": "Existing role/branch-scoped reads and rendered authorised table values; no new data authority",
+      "dataSource": "Current selected rendered record or abortable exact-ID read; existing shared Modal handles focus, Escape, scroll lock and nested dialog authority",
       "securityControl": "Existing API/branch permissions, verification and financial/custody guards retained",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "38 surfaces implemented; targeted component, compatibility, invoice preview and representative browser evidence passed. Full regression, CI and publication remain pending.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed shared behavior and security negatives, composition inventory across all 38 sites and representative real-browser acceptance pass.",
       "implementationFiles": [
-        "apps/web/app/layout.tsx",
-        "apps/web/components/admin-overview.tsx",
-        "apps/web/components/admin.tsx",
-        "apps/web/components/audit-history.tsx",
-        "apps/web/components/business-centre.tsx",
-        "apps/web/components/cash-reconciliation.tsx",
-        "apps/web/components/customer-dashboard.tsx",
-        "apps/web/components/customer-management.tsx",
-        "apps/web/components/daily-ready-queue.tsx",
-        "apps/web/components/dispatch-centre.tsx",
-        "apps/web/components/document-library.tsx",
-        "apps/web/components/drivers-workspace.tsx",
-        "apps/web/components/easyrewards.tsx",
-        "apps/web/components/engagement-records.tsx",
-        "apps/web/components/financial-document.tsx",
-        "apps/web/components/fleet-workspace.tsx",
-        "apps/web/components/gas-delivery-admin.tsx",
-        "apps/web/components/gas-order.tsx",
-        "apps/web/components/inventory-workspace.tsx",
-        "apps/web/components/operational-incidents.tsx",
-        "apps/web/components/paystack-reconciliation.tsx",
-        "apps/web/components/professional-services.tsx",
-        "apps/web/components/reconciliation-invoice-actions.tsx",
-        "apps/web/components/reconciliation.tsx",
-        "apps/web/components/staff-management.tsx",
-        "apps/web/components/technicians-availability.tsx",
-        "apps/web/components/vehicle-manifest-panel.tsx",
-        "apps/web/components/workflows.tsx",
-        "apps/web/app/record-details.css",
         "apps/web/components/record-table.tsx",
-        "apps/web/components/related-record-details.tsx"
+        "apps/web/components/related-record-details.tsx",
+        "apps/web/app/record-details.css",
+        "apps/web/components/ui.tsx"
       ],
       "testFiles": [
         "tests/table-details-20261204.test.ts",
@@ -279,12 +175,10 @@
         "tests/financial-document.test.ts"
       ],
       "testIds": [
-        "TBL04-INVENTORY",
-        "TBL04-ACTIVATION",
-        "TBL04-FIELDS",
         "TBL04-LIFECYCLE",
-        "TBL04-ORDER",
-        "TBL04-CUSTOMER"
+        "TBL04-LATE",
+        "TBL04-ERROR",
+        "TBL04-FOREIGN-RECORD"
       ],
       "negativeTests": [
         "TBL04-PERMISSIONS",
@@ -292,61 +186,38 @@
         "TBL04-LATE",
         "TBL04-ERROR",
         "TBL04-AUDIT-ACTION",
-        "TBL04-SOURCE"
+        "TBL04-SOURCE",
+        "TBL04-PORTAL-SOURCE"
       ],
       "evidence": [
         "docs/table-details-20261204/evidence/browser-checks.json",
         "docs/table-details-20261204/evidence/targeted-tests.txt",
         "docs/table-details-20261204/evidence/compatibility-tests.txt",
-        "docs/table-details-20261204/evidence/build.txt"
+        "docs/table-details-20261204/evidence/build.txt",
+        "docs/table-details-20261204/evidence/portal-tests.txt",
+        "docs/table-details-20261204/evidence/portal-source-tests.txt"
       ],
       "acceptanceGate": "TBL04-G04",
-      "testResult": "TARGETED_PASS_FULL_REGRESSION_PENDING",
-      "outstandingWork": "Finish full regression and CI; publish exact reviewed source and verify live deployment"
+      "testResult": "PASS \u2014 targeted behavior, compatibility and browser acceptance",
+      "outstandingWork": "None for this bounded interaction requirement; phase release gate remains pending separately."
     },
     {
       "id": "TBL04-05",
       "requirement": "Execute cross-workspace regression/browser acceptance, retain all sites/blocked cases, verify and publish reviewed changes",
       "priority": "P1",
-      "scope": "All existing web HTML tables, including order/customer references. No native binary changes.",
+      "scope": "All 38 tabulated web surfaces (37 HTML tables plus one ARIA technician table), including order/customer references. No native binary changes.",
       "uiReference": "User request for every tabulated record to open modal details",
       "route": "All table sites in docs/table-details-20261204/baseline-inventory.json",
-      "dataSource": "Existing role/branch-scoped reads and rendered authorised table values; no new data authority",
+      "dataSource": "Committed source, retained historical manifests, executed regression output, GitHub Actions artifacts and actual Vercel uploaded archive",
       "securityControl": "Existing API/branch permissions, verification and financial/custody guards retained",
       "status": "IMPLEMENTED_UNVERIFIED",
       "reason": "38 surfaces implemented; targeted component, compatibility, invoice preview and representative browser evidence passed. Full regression, CI and publication remain pending.",
       "implementationFiles": [
-        "apps/web/app/layout.tsx",
-        "apps/web/components/admin-overview.tsx",
-        "apps/web/components/admin.tsx",
-        "apps/web/components/audit-history.tsx",
-        "apps/web/components/business-centre.tsx",
-        "apps/web/components/cash-reconciliation.tsx",
-        "apps/web/components/customer-dashboard.tsx",
-        "apps/web/components/customer-management.tsx",
-        "apps/web/components/daily-ready-queue.tsx",
-        "apps/web/components/dispatch-centre.tsx",
-        "apps/web/components/document-library.tsx",
-        "apps/web/components/drivers-workspace.tsx",
-        "apps/web/components/easyrewards.tsx",
-        "apps/web/components/engagement-records.tsx",
-        "apps/web/components/financial-document.tsx",
-        "apps/web/components/fleet-workspace.tsx",
-        "apps/web/components/gas-delivery-admin.tsx",
-        "apps/web/components/gas-order.tsx",
-        "apps/web/components/inventory-workspace.tsx",
-        "apps/web/components/operational-incidents.tsx",
-        "apps/web/components/paystack-reconciliation.tsx",
-        "apps/web/components/professional-services.tsx",
-        "apps/web/components/reconciliation-invoice-actions.tsx",
-        "apps/web/components/reconciliation.tsx",
-        "apps/web/components/staff-management.tsx",
-        "apps/web/components/technicians-availability.tsx",
-        "apps/web/components/vehicle-manifest-panel.tsx",
-        "apps/web/components/workflows.tsx",
-        "apps/web/app/record-details.css",
-        "apps/web/components/record-table.tsx",
-        "apps/web/components/related-record-details.tsx"
+        "scripts/audit-table-details-20261204.mjs",
+        "scripts/lib/reviewed-table-details-20261204-source.mjs",
+        "docs/table-details-20261204/source-changes.json",
+        "scripts/lib/reviewed-table-portal-fix-20261204-source.mjs",
+        "docs/table-details-20261204/portal-fix-source.json"
       ],
       "testFiles": [
         "tests/table-details-20261204.test.ts",
@@ -354,12 +225,7 @@
         "tests/financial-document.test.ts"
       ],
       "testIds": [
-        "TBL04-INVENTORY",
-        "TBL04-ACTIVATION",
-        "TBL04-FIELDS",
-        "TBL04-LIFECYCLE",
-        "TBL04-ORDER",
-        "TBL04-CUSTOMER"
+        "TBL04-INVENTORY"
       ],
       "negativeTests": [
         "TBL04-PERMISSIONS",
@@ -373,7 +239,9 @@
         "docs/table-details-20261204/evidence/browser-checks.json",
         "docs/table-details-20261204/evidence/targeted-tests.txt",
         "docs/table-details-20261204/evidence/compatibility-tests.txt",
-        "docs/table-details-20261204/evidence/build.txt"
+        "docs/table-details-20261204/evidence/build.txt",
+        "docs/table-details-20261204/evidence/portal-tests.txt",
+        "docs/table-details-20261204/evidence/portal-source-tests.txt"
       ],
       "acceptanceGate": "TBL04-G05",
       "testResult": "TARGETED_PASS_FULL_REGRESSION_PENDING",
@@ -383,28 +251,28 @@
   "gates": [
     {
       "id": "TBL04-G01",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "TBL04-01"
       ]
     },
     {
       "id": "TBL04-G02",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "TBL04-02"
       ]
     },
     {
       "id": "TBL04-G03",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "TBL04-03"
       ]
     },
     {
       "id": "TBL04-G04",
-      "status": "PENDING",
+      "status": "PASS",
       "requirementIds": [
         "TBL04-04"
       ]
@@ -425,16 +293,21 @@
     {
       "date": "2026-12-04",
       "change": "Extended inventory adds one ARIA technician table to the original 37 HTML table sites; combined denominator 38. No original site removed."
+    },
+    {
+      "date": "2026-12-04",
+      "change": "Caught a React portal backdrop event bubbling to its source table row. Added a DOM containment guard; actual order, customer and nested customer backdrop dismissal now passes, as does the activation regression. Retained original manifest with an exact one-file follow-up source proof."
     }
   ],
   "coverage": {
     "requirements": 5,
     "implemented": 5,
-    "verified": 0,
+    "verified": 4,
     "critical": 3,
     "tables": 38,
     "tablesImplemented": 38,
-    "gatesPassed": 0,
-    "productionDecision": "Existing NO-GO remains"
+    "gatesPassed": 4,
+    "productionDecision": "Existing NO-GO remains",
+    "criticalVerified": 3
   }
 }

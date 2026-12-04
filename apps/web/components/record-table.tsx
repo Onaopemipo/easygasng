@@ -30,7 +30,8 @@ function readable(node: Node): string {
   if (el.tagName === "BR") return "\n";
   if (el.tagName === "IMG") return el.getAttribute("alt") ?? "";
   const value = Array.from(el.childNodes).map(readable).join("");
-  return ["DIV", "P", "SMALL", "LI"].includes(el.tagName) || ["block", "flex", "grid"].includes(style.display)
+  return ["DIV", "P", "SMALL", "LI"].includes(el.tagName) ||
+    ["block", "flex", "grid"].includes(style.display)
     ? "\n" + value + "\n"
     : value;
 }
@@ -76,8 +77,10 @@ export function recordRowActivation(
   open: (row: HTMLTableRowElement) => void,
 ) {
   const row = event.currentTarget as HTMLTableRowElement;
+  // Portaled dialogs belong to the React row tree, but their backdrop is outside the DOM row.
+  if (event.defaultPrevented || !row.contains(event.target as Node)) return;
   const control = (event.target as Element).closest(interactive);
-  if (event.defaultPrevented || (control && row.contains(control))) return;
+  if (control && row.contains(control)) return;
   if ("key" in event) {
     if (
       event.target !== event.currentTarget ||

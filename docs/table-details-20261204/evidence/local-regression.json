@@ -1,0 +1,25 @@
+{
+  "status": "REPAIRED_PENDING_CI",
+  "initialFullRun": {
+    "tests": 1717,
+    "passed": 1714,
+    "failed": 3,
+    "skipped": 0,
+    "durationMs": 911280.84225,
+    "failures": [
+      "branch-setup-design-components: missing WorkspaceAccess in isolated host",
+      "daily-ready-queue-components: missing Loading/money in isolated host",
+      "delivery-queue-tamper: historical rejection assertion did not include new exact table source guard"
+    ]
+  },
+  "repairCommit": "84b1e731164971d97f02c69277a893c43c03eb08",
+  "focusedRerun": {
+    "tests": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "docs/table-details-20261204/evidence/final-compatibility-tests.txt"
+  },
+  "scope": "Only test transport mocks and latest exact guard error expectation changed. No production/source guard negative was removed. Canonical backend and app source are unchanged by this repair.",
+  "completeCIRerun": "PENDING"
+}
