@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "TBL04-LIVE-ACTIVE-TABLES",
+      "status": "PASS",
+      "compositionSites": 33,
+      "originalDenominator": 38,
+      "unmountedStillUnverified": 5,
+      "evidence": "docs/table-live-qa-20261204/surface-acceptance.json"
+    },
+    {
+      "id": "TBL04-LIVE-MOBILE-REPAIR",
+      "status": "PASS",
+      "reproductions": [
+        "LIVE-TBL-CAMPAIGN-HEADER",
+        "LIVE-TBL-RECOMMENDATIONS",
+        "LIVE-TBL-TESTIMONIALS",
+        "LIVE-TBL-SERVICE-BOOKINGS",
+        "LIVE-TBL-CREDITS"
+      ],
+      "postFixSamples": 20,
+      "allSamplesPassed": true,
+      "viewports": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "closeControlMinimum": 44,
+      "horizontalOverflowAfterFix": false
+    },
+    {
+      "id": "TBL04-LIVE-SESSION-CLEANUP",
+      "status": "PASS",
+      "viewportsReset": true,
+      "ownOwnerSessionSignedOut": true,
+      "ownCustomerSessionSignedOut": true,
+      "customerProtectedRouteRedirect": "login?returnTo=/account",
+      "createdTabsClosed": true,
+      "businessMutations": 0,
+      "notes": "Ordinary read audits and normal sign-in/sign-out events were expected. User-owned tabs were not closed."
+    }
+  ],
+  "retainedFindings": {
+    "sharedDefect": "Wrapped modal close control and4px horizontal scroll from compact/shared header padding mismatch. Fixed by one stylesheet.",
+    "orderPageOverflowInquiry": "Initial body-lock measurement flagged page width; after dismissal restored document width375 within390 viewport and dialog itself had no overflow. No uncontained table/page overflow reproduced.",
+    "trackingEmptyState": "Initially empty on today; existing29November records were selected through native date keyboard controls and populated row activation passed.",
+    "console": "Chrome logged browser messaging/channel errors during extension-driven testing. No modal failure accompanied them; isolated in-app browser checks logged zero console errors. The source of the Chrome messages was not established."
+  },
+  "limits": "33 current composition sites have populated live activation examples. Five retained unmounted legacy sites remain unverified. Schedules/quotation modes were empty; report variants, native devices and all possible role/status combinations are not claimed. Width coverage is per recorded example, not a full every-site-by-every-width matrix; per-site shared versus direct checks are labelled."
+}
