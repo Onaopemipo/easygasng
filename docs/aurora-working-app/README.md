@@ -23,3 +23,9 @@ Targeted preservation tests, the production build, typecheck and zero-vulnerabil
 Deploy command: `vercel deploy --prod --skip-domain --yes --archive=tgz --scope onaopemipos-projects`. Candidate source is checked before promoting the existing stable alias. Rollback baseline: Ready deployment `dpl_5BTeVZcERP1nMykTwvYdsRZuXJzY`. Promotion must not change project environment, database contents, feature flags or provider modes.
 
 The original workspace’s unrelated changes remain untouched in its original checkout. All production business-activation **NO-GO**, historical-import and record-retention decisions remain unchanged. This release changes the working web presentation, not those operational approvals.
+
+## Mandatory CI dependency repair
+
+The first CI run found transitive native dependency advisories. The repair pins css-what8.1.0 and semver6.3.2/7.8.6 while preserving every direct Expo/React Native dependency and the existing integrity-pinned picomatch override. The parser patch is checked against actual SVG descendant/child/attribute/structural selectors, CSS-delimiter injection, deep nesting and bounded crafted version ranges. See [CSS parser advisory](https://github.com/advisories/GHSA-4x64-245j-54h4) and [semver advisory](https://github.com/advisories/GHSA-rfgr-cjwv-66j6). Fresh-install native typecheck, five dependency compatibility tests and audit pass with zero vulnerabilities. No native bundle or binary is released. AURAPP-09 records this scope addition without dropping any prior requirement.
+
+The full local run recorded1730 tests:1683 passed,43 skipped and4 environment failures. Three failures came from a cross-checkout dependency symlink; fresh installation passes all three. The fourth came from Next development regeneration of the historical type file; restoration passes its exact-source test. Initial failures remain retained alongside passing reruns; CI supplies the complete PostgreSQL-backed acceptance run.

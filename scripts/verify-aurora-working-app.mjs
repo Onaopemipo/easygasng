@@ -24,7 +24,8 @@ async function transport(route,options){
   if(options.body){const request=path.join(temp,'request');await fs.writeFile(request,options.body,{mode:0o600});lines.push('data-binary = '+JSON.stringify('@'+request));}
   await fs.writeFile(config,lines.join('\n'),{mode:0o600});
   const response=await exec('vercel',['curl',route,'--deployment',base,'--scope','onaopemipos-projects','--','--config',config],{timeout:60000,maxBuffer:2**22});
-  return{status:Number(response.stdout.trim().match(/(\d{3})$/)?.[1]),text:()=>fs.readFile(body,'utf8')};
+  const responseBody=await fs.readFile(body,'utf8');
+  return{status:Number(response.stdout.trim().match(/(\d{3})$/)?.[1]),text:async()=>responseBody};
  }finally{await fs.rm(temp,{recursive:true,force:true});}
 }
 async function call(role,action,data){const response=await transport('/api/'+action,{method:data===undefined?'GET':'POST',headers:{origin,'content-type':'application/json','x-easygas-client':'native',...(sessions[role]?{authorization:'Bearer '+sessions[role]}:{})},...(data===undefined?{}:{body:JSON.stringify(data)})});return{status:response.status,data:JSON.parse(await response.text())};}

@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const seal='e30a9278891dba576aedb6c39b41d96a9333420066123c5e295bdeb7741ce7fa';
+const seal='9873493e9383387d26d4835aca4bb109c34b15b9f5916298c1b159a32e2adcb3';
 /** Explicit continuation of the immutable review chain, not a new historical baseline. */
 export async function reviewedAuroraSourceHash(file,incoming){
   const raw=await readFile('docs/aurora-working-app/source-changes.json');

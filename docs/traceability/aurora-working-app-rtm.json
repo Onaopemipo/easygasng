@@ -292,6 +292,40 @@
         "docs/aurora-working-app/evidence/targeted-tests.txt"
       ],
       "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+    },
+    {
+      "id": "AURAPP-09",
+      "requirement": "Repair mandatory dependency audit CI failures while retaining native direct dependencies and selector/range matching compatibility",
+      "priority": "P1",
+      "scope": "Working web application and existing linked deployment. Production business-activation/import/retention holds preserved.",
+      "uiReference": "https://aurora.themewagon.com/dashboard/crm",
+      "route": "All46 canonical admin/customer routes in docs/aurora-working-app/menu-map.json",
+      "dataSource": "Existing authenticated EasyGas APIs and canonical database; no template mock runtime or fake production totals",
+      "securityControl": "Existing permission, branch, session, CSRF, validation and sensitive-action controls retained; backend hash baseline compared to released code",
+      "implementationFiles": [
+        "apps/mobile/package.json",
+        "apps/mobile/package-lock.json"
+      ],
+      "testFiles": [
+        "tests/mobile-dependencies.test.ts",
+        "tests/aurora-native-audit.test.ts"
+      ],
+      "testIds": [
+        "MOBILE-DEP-01",
+        "MOBILE-DEP-02",
+        "MOBILE-DEP-03",
+        "AURAPP-DEPS-CSS",
+        "AURAPP-DEPS-SEMVER"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AURAPP-G09",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
+      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "evidence": [
+        "docs/aurora-working-app/evidence/targeted-tests.txt"
+      ],
+      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
     }
   ],
   "gates": [
@@ -342,18 +376,28 @@
       "name": "Live release",
       "status": "OPEN",
       "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AURAPP-G09",
+      "name": "Dependency security and compatibility",
+      "status": "OPEN",
+      "reason": "Fresh installation, audit and CI acceptance pending"
     }
   ],
   "changeLog": [
     {
       "date": "2026-12-16",
       "change": "User explicitly supersedes isolated prototype-only scope: apply the approved design to actual components, preserve all functionality, push and deploy. AUR16 prototype history is retained; this phase tracks real-app migration separately. Existing released commit ebbad225 is the preservation baseline; unrelated original-workspace changes are preserved."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Mandatory CI found css-what and semver transitive advisories. Scope explicitly records native lockfile patches (8.1.0, 6.3.2, 7.8.6); direct Expo/React Native dependencies, pinned picomatch and native functionality retained. All 9 requirements remain in the denominator."
     }
   ],
   "coverage": {
-    "requirements": 8,
+    "requirements": 9,
     "verified": 0,
-    "denominator": 8,
+    "denominator": 9,
     "excluded": 0,
     "canonicalRoutes": {
       "denominator": 46,
@@ -364,7 +408,7 @@
       "unchanged": 347
     },
     "gates": {
-      "denominator": 8,
+      "denominator": 9,
       "passed": 0
     }
   }
