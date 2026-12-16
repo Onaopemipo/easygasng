@@ -140,24 +140,36 @@
         "tests/homepage-task-register.test.ts",
         "tests/mobile-orders-text.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/native-colour-contexts.test.ts"
+        "tests/native-colour-contexts.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/native-startup-appearance.test.ts",
+        "tests/ios-launch-colour.test.ts",
+        "tests/global-colours-traceability.test.ts"
       ],
       "testIds": [
-        "COL16-CONTRACTS"
+        "COL16-CONTRACTS",
+        "COL16-FU-SOURCE",
+        "COL16-FU-STARTUP",
+        "COL16-FU-IOS-LAUNCH",
+        "COL16-RTM"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G04",
-      "status": "PARTIAL",
-      "reason": "Web Dark/Light/System reload evidence passes; existing native SecureStore and preference/OS functions remain byte-identical. Native restart acceptance is NOT RUN.",
-      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual web reloads and Android/iOS Light/Dark/System app termination/restart retain the selected existing preference. SecureStore key, parser, stored values and failure semantics retained; provider deferred-read/failed-write tests pass.",
+      "testResult": "PASS \u2014 bounded executed gate; exact inputs and limitations in follow-up execution report.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
-        "docs/design-system/route-coverage.json"
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/completion-followup/execution-summary.json",
+        "docs/design-system/completion-followup/executed/evidence-files.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
-      "outstandingWork": "Run native Light/Dark/System restart persistence on supported devices.",
+      "outstandingWork": "No further work for this bounded persistence gate; complete assistive/visual acceptance is separately retained.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -178,24 +190,36 @@
         "tests/homepage-task-register.test.ts",
         "tests/mobile-orders-text.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/native-colour-contexts.test.ts"
+        "tests/native-colour-contexts.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/native-startup-appearance.test.ts",
+        "tests/ios-launch-colour.test.ts",
+        "tests/global-colours-traceability.test.ts"
       ],
       "testIds": [
-        "COL16-CONTRACTS"
+        "COL16-CONTRACTS",
+        "COL16-FU-SOURCE",
+        "COL16-FU-STARTUP",
+        "COL16-FU-IOS-LAUNCH",
+        "COL16-RTM"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G05",
-      "status": "PARTIAL",
-      "reason": "Existing matchMedia/useColorScheme subscriptions and pure resolution retained. System-dark reload observed; live OS changes and native device follow-up NOT RUN.",
-      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual System-selected web follows macOS Dark\u2192Light\u2192Dark; Android follows OS yes/no/yes; separate iOS simulator follows actual Light/Dark. Source OS subscriptions preserved; host Dark and QA settings restored.",
+      "testResult": "PASS \u2014 bounded executed gate; exact inputs and limitations in follow-up execution report.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
-        "docs/design-system/route-coverage.json"
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/completion-followup/execution-summary.json",
+        "docs/design-system/completion-followup/executed/evidence-files.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
-      "outstandingWork": "Change OS appearance while web/native System mode is active and record real device evidence.",
+      "outstandingWork": "No further work for this bounded System-mode gate; production and assistive acceptance remain separate.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -209,7 +233,8 @@
       "implementationFiles": [
         "apps/web/app/layout.tsx",
         "apps/web/components/theme-provider.tsx",
-        "apps/mobile/theme.tsx"
+        "apps/mobile/theme.tsx",
+        "apps/mobile/app.config.js"
       ],
       "testFiles": [
         "tests/global-colours.test.ts",
@@ -217,24 +242,36 @@
         "tests/homepage-task-register.test.ts",
         "tests/mobile-orders-text.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/native-colour-contexts.test.ts"
+        "tests/native-colour-contexts.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/native-startup-appearance.test.ts",
+        "tests/ios-launch-colour.test.ts",
+        "tests/global-colours-traceability.test.ts"
       ],
       "testIds": [
-        "COL16-CONTRACTS"
+        "COL16-CONTRACTS",
+        "COL16-FU-SOURCE",
+        "COL16-FU-STARTUP",
+        "COL16-FU-IOS-LAUNCH",
+        "COL16-RTM"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G06",
       "status": "PARTIAL",
-      "reason": "Actual web dark/light/system bootstrap/reload checks show matching browser theme colour and no observed hydration warning; native first-frame visual acceptance NOT RUN.",
-      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "reason": "Android startup white blank and iOS image-free launch storyboard defects repaired. Actual recorded corrected iOS689frames and Android123/121/119frames retain branded launch/resolved content; all preference relaunches pass. Clean browser hydration and remaining bootstrap states remain open.",
+      "testResult": "PARTIAL \u2014 executed bounded cases recorded; listed acceptance remains open.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
-        "docs/design-system/route-coverage.json"
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/completion-followup/execution-summary.json",
+        "docs/design-system/completion-followup/executed/evidence-files.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
-      "outstandingWork": "Record native cold-start light/dark/system frames and complete browser flash/hydration checks on remaining route states.",
+      "outstandingWork": "Complete clean browser hydration/remaining bootstrap-state verification; device cold-start evidence is now executed.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -328,7 +365,8 @@
         "apps/web/app/colours.css",
         "apps/web/app/colours.generated.css",
         "apps/mobile/typography.tsx",
-        "apps/mobile/surfaces.tsx"
+        "apps/mobile/surfaces.tsx",
+        "apps/mobile/app.config.js"
       ],
       "testFiles": [
         "tests/global-colours.test.ts",
@@ -336,26 +374,38 @@
         "tests/homepage-task-register.test.ts",
         "tests/mobile-orders-text.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/native-colour-contexts.test.ts"
+        "tests/native-colour-contexts.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/native-startup-appearance.test.ts",
+        "tests/ios-launch-colour.test.ts",
+        "tests/global-colours-traceability.test.ts"
       ],
       "testIds": [
         "COL16-CONTRACTS",
         "COL16-NATIVE-BADGES",
-        "COL16-NATIVE-WALLET"
+        "COL16-NATIVE-WALLET",
+        "COL16-FU-SOURCE",
+        "COL16-FU-STARTUP",
+        "COL16-FU-IOS-LAUNCH",
+        "COL16-RTM"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G09",
       "status": "PARTIAL",
-      "reason": "All inventoried raw UI colours migrated, shared control/focus/invalid/disabled/placeholder states themed; full native/device and every state variation remain unrun.",
-      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "reason": "Visible default/focus/invalid/disabled controls measured on actual web forms, checkout, wallet and native appearance; corrected 1.203:1 input boundary, browser-native invalid border, booking counts and native appearance dependency. All 210 default customer route/theme/width cells and 62 bounded owner admin cells checked.",
+      "testResult": "PARTIAL \u2014 executed bounded cases recorded; listed acceptance remains open.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
-        "docs/design-system/route-coverage.json"
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/completion-followup/execution-summary.json",
+        "docs/design-system/completion-followup/executed/evidence-files.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
-      "outstandingWork": "Exercise every control interaction state on native devices and remaining web forms.",
+      "outstandingWork": "Remaining native form keyboard/pressed/loading/error control-state combinations and role-specific native workflows need executed acceptance; do not substitute route existence.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -377,24 +427,36 @@
         "tests/homepage-task-register.test.ts",
         "tests/mobile-orders-text.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/native-colour-contexts.test.ts"
+        "tests/native-colour-contexts.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/native-startup-appearance.test.ts",
+        "tests/ios-launch-colour.test.ts",
+        "tests/global-colours-traceability.test.ts"
       ],
       "testIds": [
-        "COL16-CONTRACTS"
+        "COL16-CONTRACTS",
+        "COL16-FU-SOURCE",
+        "COL16-FU-STARTUP",
+        "COL16-FU-IOS-LAUNCH",
+        "COL16-RTM"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G10",
       "status": "PARTIAL",
-      "reason": "Themed order\u2192customer nested dialogs, overlay, Escape and parent-focus return observed. Shared menus/sheets/toasts source migrated; exhaustive variants/native visuals NOT RUN.",
-      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "reason": "Actual web profile/refill sheets, customer order history/tracking, mobile drawer, nested staff order/customer dialogs and cart toast checked; nested Escape focus return and invalid-field focus verified. Actual iOS auth password-save alert dismissed without saving.",
+      "testResult": "PARTIAL \u2014 executed bounded cases recorded; listed acceptance remains open.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
-        "docs/design-system/route-coverage.json"
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/completion-followup/execution-summary.json",
+        "docs/design-system/completion-followup/executed/evidence-files.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
-      "outstandingWork": "Complete remaining menus/sheets/toasts and native dialog visual/keyboard/assistive checks.",
+      "outstandingWork": "Complete remaining native menus/dialogs/sheets/toasts, native form keyboard and assistive focus traversal; web default routes are not every overlay state.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -417,24 +479,36 @@
         "tests/homepage-task-register.test.ts",
         "tests/mobile-orders-text.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/native-colour-contexts.test.ts"
+        "tests/native-colour-contexts.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/native-startup-appearance.test.ts",
+        "tests/ios-launch-colour.test.ts",
+        "tests/global-colours-traceability.test.ts"
       ],
       "testIds": [
-        "COL16-CONTRACTS"
+        "COL16-CONTRACTS",
+        "COL16-FU-SOURCE",
+        "COL16-FU-STARTUP",
+        "COL16-FU-IOS-LAUNCH",
+        "COL16-RTM"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G11",
       "status": "PARTIAL",
-      "reason": "Both themes render all31 admin pages; accessible chart series/labels and unchanged chart-data identity tested. Full tooltip/non-text/assistive-state acceptance remains open.",
-      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "reason": "Actual dashboard SVG strokes/text/aria labels/count legend inspected in both themes; actual native order labels/payment/status and customer wallet render. Existing data/status semantics and chart caller/data contracts pass.",
+      "testResult": "PARTIAL \u2014 executed bounded cases recorded; listed acceptance remains open.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
-        "docs/design-system/route-coverage.json"
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/completion-followup/execution-summary.json",
+        "docs/design-system/completion-followup/executed/evidence-files.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
-      "outstandingWork": "Complete chart tooltip/grid/control-state and assistive-technology rendering, native tables/badges.",
+      "outstandingWork": "Remaining interactive chart tooltip/grid states and native staff table/badge/assistive contexts are not fully exercised.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -448,7 +522,8 @@
       "implementationFiles": [
         "packages/design-system/colours.ts",
         "scripts/check-colour-contrast.ts",
-        "apps/web/app/colours.css"
+        "apps/web/app/colours.css",
+        "apps/mobile/app.config.js"
       ],
       "testFiles": [
         "tests/global-colours.test.ts",
@@ -456,27 +531,39 @@
         "tests/homepage-task-register.test.ts",
         "tests/mobile-orders-text.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/native-colour-contexts.test.ts"
+        "tests/native-colour-contexts.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/native-startup-appearance.test.ts",
+        "tests/ios-launch-colour.test.ts",
+        "tests/global-colours-traceability.test.ts"
       ],
       "testIds": [
         "COL16-CONTRACTS",
         "COL16-NATIVE-BADGES",
-        "COL16-NATIVE-WALLET"
+        "COL16-NATIVE-WALLET",
+        "COL16-FU-SOURCE",
+        "COL16-FU-STARTUP",
+        "COL16-FU-IOS-LAUNCH",
+        "COL16-RTM"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G12",
       "status": "PARTIAL",
-      "reason": "88 canonical contrast pairs and280 settled browser observations pass their defined checks; flat visible text only. Gradient/artwork/native/device/control-state exhaustive acceptance remains open. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial.",
-      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "reason": "88 canonical pairs retained; actual native hero white-on-ring rises from1.261:1 to8.149:1 and white-on-hero5.323:1. Actual wallet1.078:1, count badges3.353/3.862:1 and small gradient eyebrows3.993/4.167:1 repaired. Final visible responsive customer/checkout/admin text scans pass bounded alpha/gradient checks. Apple audits pass bounded native screens.",
+      "testResult": "PARTIAL \u2014 executed bounded cases recorded; listed acceptance remains open.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
         "docs/design-system/route-coverage.json",
-        "docs/design-system/evidence/focus-executed.json"
+        "docs/design-system/evidence/focus-executed.json",
+        "docs/design-system/completion-followup/execution-summary.json",
+        "docs/design-system/completion-followup/executed/evidence-files.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
-      "outstandingWork": "Complete gradient/artwork/non-text/state contrast review and native device AA measurements; current scans are bounded evidence.",
+      "outstandingWork": "Complete remaining image/artwork/non-text/interactive native and role/state contrast acceptance; automated scans/audits do not certify every rendered state.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -498,25 +585,37 @@
         "tests/homepage-task-register.test.ts",
         "tests/mobile-orders-text.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/native-colour-contexts.test.ts"
+        "tests/native-colour-contexts.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/native-startup-appearance.test.ts",
+        "tests/ios-launch-colour.test.ts",
+        "tests/global-colours-traceability.test.ts"
       ],
       "testIds": [
-        "COL16-CONTRACTS"
+        "COL16-CONTRACTS",
+        "COL16-FU-SOURCE",
+        "COL16-FU-STARTUP",
+        "COL16-FU-IOS-LAUNCH",
+        "COL16-RTM"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G13",
       "status": "PARTIAL",
-      "reason": "Focus tokens and preserved outline widths, font scaling and accessibility attributes checked. Nested dialog keyboard return observed; VoiceOver/TalkBack and native keyboard NOT RUN. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial.",
-      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "reason": "Actual web nested detail/refill/profile keyboard focus verified; TalkBack actual focus/speech HUD and checked radio announcements checked on disposable Android. Android200% and iOSmaximum Dynamic Type audited, reduced motion exercised. Full semantic labels remain; maximum-size visual truncation recorded.",
+      "testResult": "PARTIAL \u2014 executed bounded cases recorded; listed acceptance remains open.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
         "docs/design-system/route-coverage.json",
-        "docs/design-system/evidence/focus-executed.json"
+        "docs/design-system/evidence/focus-executed.json",
+        "docs/design-system/completion-followup/execution-summary.json",
+        "docs/design-system/completion-followup/executed/evidence-files.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
-      "outstandingWork": "Run VoiceOver/TalkBack, native keyboard, large text/reduced motion and remaining visible keyboard-focus states.",
+      "outstandingWork": "User explicitly requested simulator checks only and to keep spoken VoiceOver acceptance open. Remaining reliable continuous TalkBack traversal/native keyboard and large-text visual review also remain; no exclusion from denominator.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -905,25 +1004,37 @@
         "tests/homepage-task-register.test.ts",
         "tests/mobile-orders-text.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/native-colour-contexts.test.ts"
+        "tests/native-colour-contexts.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/native-startup-appearance.test.ts",
+        "tests/ios-launch-colour.test.ts",
+        "tests/global-colours-traceability.test.ts"
       ],
       "testIds": [
-        "COL16-CONTRACTS"
+        "COL16-CONTRACTS",
+        "COL16-FU-SOURCE",
+        "COL16-FU-STARTUP",
+        "COL16-FU-IOS-LAUNCH",
+        "COL16-RTM"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G23",
       "status": "PARTIAL",
-      "reason": "490 saved before/after/responsive/state screenshots,280 successful structured observations. Complete native, recovery/token/checkout state and remaining final customer-route/overlay acceptance stays open; no excluded rows. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial.",
-      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "reason": "Added hashed actual web/Android/iOS captures, native installed APK/source binding, cold-start recordings and 210 customer+62 admin+14 checkout+4 linked-checkout bounded cells. Valid reset/verify and missing-token/error/policy states observed. Original and rejected results retained. Corrected iOS startup and42native customer workspace captures/audits now pass.",
+      "testResult": "PARTIAL \u2014 executed bounded cases recorded; listed acceptance remains open.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
         "docs/design-system/route-coverage.json",
-        "docs/design-system/evidence/focus-executed.json"
+        "docs/design-system/evidence/focus-executed.json",
+        "docs/design-system/completion-followup/execution-summary.json",
+        "docs/design-system/completion-followup/executed/evidence-files.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
-      "outstandingWork": "Complete remaining route/state/overlay baseline and final visuals and native/device coverage; browser recovery was used only for the final public focus follow-up.",
+      "outstandingWork": "Finish remaining native role/workflow/overlay states and valid invitation/pending-approval/phone-payment-token state visuals. VoiceOver remains open by explicit user direction.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -992,14 +1103,16 @@
       "negativeTests": [],
       "acceptanceGate": "COL16-G25",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Reversible source-only rollback documented; no deployment or push performed. Source implementation delivered with partial visual/device acceptance and unchanged production NO-GO.",
+      "reason": "Reversible source-only rollback and immutable prior manifests retained; user now explicitly authorised existing-demo web push/deployment with no further mobile build. Candidate/CI/stable release verification is tracked separately and is still pending.",
       "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
-        "docs/design-system/route-coverage.json"
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/completion-followup/execution-report.md",
+        "docs/design-system/web-release-20261217/README.md"
       ],
       "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
@@ -1009,152 +1122,152 @@
     {
       "id": "COL16-G01",
       "name": "Route/role/state inventory and complete coverage denominator",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "All79 web route patterns,46 canonical menus, existing native screen branches, shared overlays and7 actual roles inventoried; missing policy routes added and /track discovery corrected without dropping original records. Visual gaps are retained separately."
     },
     {
       "id": "COL16-G02",
       "name": "Exact approved canonical brand palette",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Exact six approved brand primitives and six operational primitives asserted; accessible variants remain semantic aliases."
     },
     {
       "id": "COL16-G03",
       "name": "Web/native semantic parity",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Native aliases and generated web CSS match the single canonical typed palette in both themes; no second provider/store/dependency."
     },
     {
       "id": "COL16-G04",
       "name": "Existing preference storage and reload/restart persistence",
-      "status": "PARTIAL",
-      "reason": "Web Dark/Light/System reload evidence passes; existing native SecureStore and preference/OS functions remain byte-identical. Native restart acceptance is NOT RUN."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual web reloads and Android/iOS Light/Dark/System app termination/restart retain the selected existing preference. SecureStore key, parser, stored values and failure semantics retained; provider deferred-read/failed-write tests pass."
     },
     {
       "id": "COL16-G05",
       "name": "System appearance and OS change handling",
-      "status": "PARTIAL",
-      "reason": "Existing matchMedia/useColorScheme subscriptions and pure resolution retained. System-dark reload observed; live OS changes and native device follow-up NOT RUN."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual System-selected web follows macOS Dark\u2192Light\u2192Dark; Android follows OS yes/no/yes; separate iOS simulator follows actual Light/Dark. Source OS subscriptions preserved; host Dark and QA settings restored."
     },
     {
       "id": "COL16-G06",
       "name": "Theme bootstrap without wrong-theme flash/hydration mismatch",
       "status": "PARTIAL",
-      "reason": "Actual web dark/light/system bootstrap/reload checks show matching browser theme colour and no observed hydration warning; native first-frame visual acceptance NOT RUN."
+      "reason": "Android startup white blank and iOS image-free launch storyboard defects repaired. Actual recorded corrected iOS689frames and Android123/121/119frames retain branded launch/resolved content; all preference relaunches pass. Clean browser hydration and remaining bootstrap states remain open."
     },
     {
       "id": "COL16-G07",
       "name": "Original logo and imagery preservation",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Original public/native imagery and logos are byte-identical to baseline; only existing-size colour backing/template tint behaviour changed."
     },
     {
       "id": "COL16-G08",
       "name": "Approved public1440px width and all layouts preserved",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "All reviewed CSS dimensions/selectors/motion and native dimensions/API/event contracts preserved; public1440px stylesheet byte-identical. Seven-width web samples retain layouts."
     },
     {
       "id": "COL16-G09",
       "name": "Button/input interaction-state migration",
       "status": "PARTIAL",
-      "reason": "All inventoried raw UI colours migrated, shared control/focus/invalid/disabled/placeholder states themed; full native/device and every state variation remain unrun."
+      "reason": "Visible default/focus/invalid/disabled controls measured on actual web forms, checkout, wallet and native appearance; corrected 1.203:1 input boundary, browser-native invalid border, booking counts and native appearance dependency. All 210 default customer route/theme/width cells and 62 bounded owner admin cells checked."
     },
     {
       "id": "COL16-G10",
       "name": "Menu/dialog/sheet/toast theme inheritance",
       "status": "PARTIAL",
-      "reason": "Themed order\u2192customer nested dialogs, overlay, Escape and parent-focus return observed. Shared menus/sheets/toasts source migrated; exhaustive variants/native visuals NOT RUN."
+      "reason": "Actual web profile/refill sheets, customer order history/tracking, mobile drawer, nested staff order/customer dialogs and cart toast checked; nested Escape focus return and invalid-field focus verified. Actual iOS auth password-save alert dismissed without saving."
     },
     {
       "id": "COL16-G11",
       "name": "Readable themed tables/charts/status badges",
       "status": "PARTIAL",
-      "reason": "Both themes render all31 admin pages; accessible chart series/labels and unchanged chart-data identity tested. Full tooltip/non-text/assistive-state acceptance remains open."
+      "reason": "Actual dashboard SVG strokes/text/aria labels/count legend inspected in both themes; actual native order labels/payment/status and customer wallet render. Existing data/status semantics and chart caller/data contracts pass."
     },
     {
       "id": "COL16-G12",
       "name": "Measured AA text and control contrast",
       "status": "PARTIAL",
-      "reason": "88 canonical contrast pairs and280 settled browser observations pass their defined checks; flat visible text only. Gradient/artwork/native/device/control-state exhaustive acceptance remains open. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial."
+      "reason": "88 canonical pairs retained; actual native hero white-on-ring rises from1.261:1 to8.149:1 and white-on-hero5.323:1. Actual wallet1.078:1, count badges3.353/3.862:1 and small gradient eyebrows3.993/4.167:1 repaired. Final visible responsive customer/checkout/admin text scans pass bounded alpha/gradient checks. Apple audits pass bounded native screens."
     },
     {
       "id": "COL16-G13",
       "name": "Keyboard focus and non-colour status cues",
       "status": "PARTIAL",
-      "reason": "Focus tokens and preserved outline widths, font scaling and accessibility attributes checked. Nested dialog keyboard return observed; VoiceOver/TalkBack and native keyboard NOT RUN. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial."
+      "reason": "Actual web nested detail/refill/profile keyboard focus verified; TalkBack actual focus/speech HUD and checked radio announcements checked on disposable Android. Android200% and iOSmaximum Dynamic Type audited, reduced motion exercised. Full semantic labels remain; maximum-size visual truncation recorded."
     },
     {
       "id": "COL16-G14",
       "name": "Raw-colour scan with reviewed exceptions",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Remaining362 raw colour literals are339 canonical/generated definitions and23 protected loader/art/document exceptions. No undocumented legacy raw UI colour remains."
     },
     {
       "id": "COL16-G15",
       "name": "Customer/staff permission preservation",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "All347 released backend/business/database files unchanged and UI API/navigation/event contracts preserved; unknown historical/current/manifest mutations fail closed. Driver Finance URL retains its404 denial."
     },
     {
       "id": "COL16-G16",
       "name": "Authentication/recovery unchanged",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Authentication/recovery source, calls, storage and handlers unchanged; compact sign-in/create-account client navigation observed. Provider delivery/physical acceptance is not newly certified."
     },
     {
       "id": "COL16-G17",
       "name": "Orders/pricing/checkout/Paystack unchanged",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Ordering/pricing/checkout/payment business source and UI calls remain unchanged; no new provider or payment capability introduced."
     },
     {
       "id": "COL16-G18",
       "name": "Inventory/custody/dispatch unchanged",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Stock, custody and dispatch authority remain unchanged; inventory/driver colour-only contracts and relevant rendering checked."
     },
     {
       "id": "COL16-G19",
       "name": "Service/qualification/safety unchanged",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Service booking, qualification and safety authority remain unchanged; technician colours migrated and14 settled role viewport samples pass."
     },
     {
       "id": "COL16-G20",
       "name": "Finance/approvals/refunds/audit unchanged",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Finance, approvals, refunds and audit authority remain unchanged; financial pages render both themes. No financial calculations or mutations changed."
     },
     {
       "id": "COL16-G21",
       "name": "Sandbox/readiness restrictions preserved",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Original production NO-GO, sandbox warning wording, permissions and readiness controls preserved; readiness page observed in both themes."
     },
     {
       "id": "COL16-G22",
       "name": "Executed web/native build and test evidence",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Final exact frozen-source web production build and web/native typechecks pass; iOS/Android Hermes exports pass. Baseline native binary prebuild passes, pod/Hermes setup explicitly BLOCKED by ENOSPC. Device checks are not certified."
     },
     {
       "id": "COL16-G23",
       "name": "Before/after visual/route/role evidence",
       "status": "PARTIAL",
-      "reason": "490 saved before/after/responsive/state screenshots,280 successful structured observations. Complete native, recovery/token/checkout state and remaining final customer-route/overlay acceptance stays open; no excluded rows. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial."
+      "reason": "Added hashed actual web/Android/iOS captures, native installed APK/source binding, cold-start recordings and 210 customer+62 admin+14 checkout+4 linked-checkout bounded cells. Valid reset/verify and missing-token/error/policy states observed. Original and rejected results retained. Corrected iOS startup and42native customer workspace captures/audits now pass."
     },
     {
       "id": "COL16-G24",
       "name": "Source contracts confirm colour-only changes",
-      "status": "PASS",
+      "status": "VERIFIED_COMPLETE",
       "reason": "Exact64 reviewed existing files+4 additions sealed;347 backend/business/database pins, original artwork, CSS/native dimensions, handlers/API/storage/navigation and chart-data preservation checks pass."
     },
     {
       "id": "COL16-G25",
       "name": "Rollback and honest GO/NO-GO handoff",
-      "status": "PASS",
-      "reason": "Reversible source-only rollback documented; no deployment or push performed. Source implementation delivered with partial visual/device acceptance and unchanged production NO-GO."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Reversible source-only rollback and immutable prior manifests retained; user now explicitly authorised existing-demo web push/deployment with no further mobile build. Candidate/CI/stable release verification is tracked separately and is still pending."
     }
   ],
   "changeLog": [
@@ -1165,19 +1278,47 @@
     {
       "date": "2026-12-16",
       "change": "Final colour source sealed, original artwork/layout/business authority preserved; executed focused/browser/build/export evidence recorded. All25 IDs retained;16 bounded obligations verified,9 partial visual/device/state gates remain. No deployment."
+    },
+    {
+      "date": "2026-12-17",
+      "change": "Actual device/web acceptance fixes and evidence: persistence/System gates verified (18/25); 7 partial retained including user-deferred VoiceOver. iOS white launch found by frame review, colour-only SDK mod/rebuild/recheck in progress. No deployment."
+    },
+    {
+      "date": "2026-12-17",
+      "change": "Corrected iOS launch frame recheck and42native customer workspace navigations/audits completed before release redirect. User explicitly authorises web push/deploy and prohibits new mobile build.18verified/7partial retained; release verification pending."
     }
   ],
   "coverage": {
     "requirements": 25,
     "denominator": 25,
-    "verified": 16,
-    "partial": 9,
+    "verified": 18,
+    "partial": 7,
     "excluded": 0,
     "gates": {
       "denominator": 25,
-      "passed": 16,
-      "partial": 9
+      "passed": 18,
+      "partial": 7
     }
   },
-  "releaseDecision": "NO-GO \u2014 deployment not authorised; existing production and native/provider/physical/import/retention/legacy-table holds preserved."
+  "releaseDecision": "Operational production NO-GO retained. User explicitly authorised existing EasyGas demo web push/deployment on17December2026, with no new mobile build. Candidate/CI/stable verification pending; all unrelated production/provider/physical/import/retention/legacy-table holds preserved.",
+  "completionFollowup": {
+    "status": "BOUNDED_ACCEPTANCE_RECORDED_WEB_RELEASE_IN_PROGRESS",
+    "request": "User explicitly requested completion of all nine partial requirements and actual missing device/accessibility/visual checks.",
+    "plan": "docs/design-system/completion-followup/plan.json",
+    "requirements": [
+      "COL16-04",
+      "COL16-05",
+      "COL16-06",
+      "COL16-09",
+      "COL16-10",
+      "COL16-11",
+      "COL16-12",
+      "COL16-13",
+      "COL16-23"
+    ],
+    "noExclusions": true,
+    "execution": "docs/design-system/completion-followup/execution-summary.json",
+    "voiceOverDecision": "2026-12-17 user chose simulator-only; keep VoiceOver acceptance open, COL16-13 retained PARTIAL.",
+    "webRelease": "docs/design-system/web-release-20261217/README.md"
+  }
 }

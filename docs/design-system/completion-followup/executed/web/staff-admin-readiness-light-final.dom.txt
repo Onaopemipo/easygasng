@@ -1,0 +1,232 @@
+- note: Client demo · Synthetic test data · No real orders, payments or messages
+- complementary "Business workspace navigation":
+  - link "EasyGas workspace home":
+    - /url: /admin
+    - img "EasyGas Energy Solutions"
+  - button "Collapse sidebar" [expanded]:
+  - navigation "Administration":
+    - region "Overview":
+      - link "Dashboard":
+        - /url: /admin
+        - generic: Dashboard
+    - region "Sales & Customers":
+      - button "Sales & Customers" [expanded]:
+        - generic: Sales & Customers
+      - link "Orders, 2 New orders awaiting acceptance":
+        - /url: /admin/orders
+        - generic: Orders
+        - generic: "2"
+      - link "Retail POS":
+        - /url: /admin/pos
+        - generic: Retail POS
+      - link "Customers":
+        - /url: /admin/customers
+        - generic: Customers
+      - link "Support Desk":
+        - /url: /admin/support
+        - generic: Support Desk
+    - region "Products & Stock":
+      - button "Products & Stock" [expanded]:
+        - generic: Products & Stock
+      - link "Products":
+        - /url: /admin/products
+        - generic: Products
+      - link "Inventory, 7 Physical product and bulk gas balances at or below configured thresholds":
+        - /url: /admin/inventory
+        - generic: Inventory
+        - generic: "7"
+      - link "Cylinders":
+        - /url: /admin/cylinders
+        - generic: Cylinders
+      - link "Product & Service Bundles":
+        - /url: /admin/bundles
+        - generic: Product & Service Bundles
+    - region "Delivery & Services":
+      - button "Delivery & Services" [expanded]:
+        - generic: Delivery & Services
+      - link "Deliveries":
+        - /url: /admin/deliveries
+        - generic: Deliveries
+      - link "Vehicles":
+        - /url: /admin/vehicles
+        - generic: Vehicles
+      - link "Service Bookings":
+        - /url: /admin/bookings
+        - generic: Service Bookings
+      - link "Professional Services":
+        - /url: /admin/services
+        - generic: Professional Services
+      - link "Technicians":
+        - /url: /admin/technicians
+        - generic: Technicians
+      - link "Drivers":
+        - /url: /admin/drivers
+        - generic: Drivers
+      - link "Quotations":
+        - /url: /admin/quotations
+        - generic: Quotations
+    - region "Finance & Performance":
+      - button "Finance & Performance" [expanded]:
+        - generic: Finance & Performance
+      - link "Wallet & Payments":
+        - /url: /admin/finance
+        - generic: Wallet & Payments
+      - link "Financial Reconciliation":
+        - /url: /admin/reconciliation
+        - generic: Financial Reconciliation
+      - link "Credits & Refunds":
+        - /url: /admin/credits
+        - generic: Credits & Refunds
+      - link "Reports & Analytics":
+        - /url: /admin/reports
+        - generic: Reports & Analytics
+    - region "Growth & Engagement":
+      - button "Growth & Engagement" [expanded]:
+        - generic: Growth & Engagement
+      - link "Campaigns":
+        - /url: /admin/campaigns
+        - generic: Campaigns
+      - link "Recommendations":
+        - /url: /admin/recommendations
+        - generic: Recommendations
+      - link "Customer Testimonials":
+        - /url: /admin/testimonials
+        - generic: Customer Testimonials
+    - region "Administration & Control":
+      - button "Administration & Control" [expanded]:
+        - generic: Administration & Control
+      - link "Staff Management":
+        - /url: /admin/staff
+        - generic: Staff Management
+      - link "Approval Centre":
+        - /url: /admin/approvals
+        - generic: Approval Centre
+      - link "Settings":
+        - /url: /admin/settings
+        - generic: Settings
+      - link "Operations Centre":
+        - /url: /admin/operations
+        - generic: Operations Centre
+      - link "Operational Incidents":
+        - /url: /admin/incidents
+        - generic: Operational Incidents
+      - link "Customer Policies":
+        - /url: /admin/policies
+        - generic: Customer Policies
+      - link "Audit History":
+        - /url: /admin/audit
+        - generic: Audit History
+      - link "Launch Readiness":
+        - /url: /admin/readiness
+        - generic: Launch Readiness
+  - generic "Lagos":
+    - generic: Lagos
+  - link "Customer Website":
+    - /url: /
+    - generic: Customer Website
+  - 'link "Your profile: owner, Admin"':
+    - /url: /account
+    - generic: o
+    - strong: owner
+    - generic: Admin
+  - button "Sign Out":
+    - generic: Sign Out
+- banner:
+  - combobox "Search permitted business records"
+  - generic: ⌘ K
+  - button "Switch to dark mode" [active]:
+  - button "Refresh information":
+  - button "View notifications":
+    - generic: "2"
+  - link "Help":
+    - /url: /help
+  - generic "Account menu":
+    - generic: o
+    - strong: owner
+    - generic: Admin
+- main:
+  - text: Workspace
+  - generic: /
+  - text: Launch Readiness
+  - generic: LAUNCH READINESS
+  - heading "Production readiness · NO-GO" [level=1]
+  - paragraph: Review launch gates, their supporting evidence and outstanding work.
+  - paragraph: Automated checks and remaining evidence requirements. These checks do not authorise deployment or certify safety, compliance or financial operations.
+  - paragraph: Checked 16/12/2026, 14:33:28
+  - complementary "Recorded release evidence":
+    - heading "Verified client-demo baseline" [level=2]
+    - paragraph:
+      - text: 1,137 tests passed; no new mobile binaries.
+      - link "View CI evidence":
+        - /url: https://github.com/Onaopemipo/easygasng/actions/runs/44802393642
+      - text: . Verified historical client-demo baseline. It does not certify later source changes or production infrastructure, physical safety, providers or signed devices.
+  - article:
+    - heading "1. Reviewed release scope · partial" [level=2]
+    - paragraph: The owner-authorised client-demo release has a reviewed committed source baseline. Commercial launch capabilities and business acceptance still require explicit approval; demo scope is not production scope.
+  - article:
+    - heading "2. Web build and CI · partial" [level=2]
+    - paragraph: "Recorded client-demo baseline: 1,137 tests passed, zero failures/skips; web build/types/audits and native checks passed, mobile export skipped. CI d4fe9931913c856ac8cfe0bd1775094e81fbb73e; application source dc13af109f0b1b172bd0b6b1539127d6592a4021. This historical evidence does not certify later source changes or a commercial production deployment."
+  - article:
+    - heading "3. Native distribution · unverified" [level=2]
+    - paragraph: Native source and representative simulator/API checks exist. No new mobile binaries were created by the latest demo publication; signed physical-device, lifecycle/offline, identifiers, permissions and distribution acceptance remain open.
+  - article:
+    - heading "4. Database schema · pass" [level=2]
+    - paragraph: "All 86 required application migration versions through 087 are checked. Current versions: 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 027, 028, 029, 030, 031, 032, 033, 034, 035, 036, 037, 038, 039, 040, 041, 042, 043, 043c, 044, 045, 046, 047, 048, 049, 050, 051, 052, 053, 054, 055, 056, 057, 058, 059, 060, 061, 062, 063, 064, 065, 066, 067, 068, 069, 070, 071, 072, 073, 074, 075, 076, 077, 078, 079, 080, 081, 082, 083, 084, 085, 086, 087"
+  - article:
+    - heading "5. Managed database and TLS · unverified" [level=2]
+    - paragraph: A connection is configured; restricted identity, advisors, TLS and staging acceptance still require evidence.
+  - article:
+    - heading "6. Production origin · blocked" [level=2]
+    - paragraph: A verified HTTPS origin, certificate and hosting configuration are required.
+  - article:
+    - heading "7. Independent business authority · unverified" [level=2]
+    - paragraph: 4 active Admin/business owner account(s), 3 active Inventory/finance account(s). One business owner is supported. Restricted actions still require distinct eligible reviewers; verify maker, reviewer and executor responsibilities for the actual staff and branches.
+  - article:
+    - heading "8. Reviewed customer policies · blocked" [level=2]
+    - paragraph: 0 of 9 policies published and effective. Demo-only notices do not establish approved commercial terms; legal/business review and acceptance evidence remain necessary.
+  - article:
+    - heading "9. Physical inventory · unverified" [level=2]
+    - paragraph: 1 published stocked lines; reconcile physical counts and serial eligibility before sale.
+  - article:
+    - heading "10. Qualified service operation · unverified" [level=2]
+    - paragraph: 1 active services with approved checklist; verify actual qualifications, areas, equipment and field processes.
+  - article:
+    - heading "11. Online payments · disabled" [level=2]
+    - paragraph: The configured payment gateway is disabled. Do not advertise online payment until the approved provider and release gates are satisfied.
+  - article:
+    - heading "12. Cash and credit reconciliation · unverified" [level=2]
+    - paragraph: Finance must verify counted cash, liability balances and refund controls against real records.
+  - article:
+    - heading "13. Notification providers · blocked" [level=2]
+    - paragraph: Transactional SMTP adapter exists behind an OFF flag. Verified sender, real recovery delivery, provider monitoring and outage acceptance remain required. In-app notifications are persisted.
+  - article:
+    - heading "14. Authentication and security · unverified" [level=2]
+    - paragraph: Role, branch and ownership regressions and the recorded web/native dependency audits passed for the client-demo baseline. Independent production security assessment, abuse/load tests and a fresh audit of the final release revision remain required; historical advisory counts are not a current vulnerability finding.
+  - article:
+    - heading "15. Multi-connection concurrency · unverified" [level=2]
+    - paragraph: Isolated PostgreSQL concurrency and uncertain-COMMIT tests passed. Run against the reviewed deployment revision and capacity before release.
+  - article:
+    - heading "16. Backups and restore · unverified" [level=2]
+    - paragraph: Encrypted local restore tests pass; managed/off-site backups, retention, recovery objectives and production restore drill are required.
+  - article:
+    - heading "17. Monitoring and incidents · unverified" [level=2]
+    - paragraph: 0 unresolved high/critical incidents. External health/error alerting and on-call ownership must be configured.
+  - article:
+    - heading "18. Workers and recovery · unverified" [level=2]
+    - paragraph: Worker heartbeat missing/stale or schema incomplete. Configure and supervise the worker before serving traffic.
+  - article:
+    - heading "19. Privacy and retention · blocked" [level=2]
+    - paragraph: Owned export and deletion-review intake exist. The explicit retain-all policy keeps records and reports retained disposition; destructive erasure is not authorised. Independent commercial policy review, retention/access handling and an off-site restore drill preserving the hold remain outstanding.
+  - article:
+    - heading "20. Acceptance and authorisation · blocked" [level=2]
+    - paragraph: Business, finance, qualified safety reviewers and operations must accept their scope; production release requires explicit user authorisation.
+- text: EasyGas Business · NGN · Africa/Lagos
+- region "Notifications (F8)":
+  - list
+- button "Open Next.js Dev Tools":
+- button "Open issues overlay":
+  - generic: "0"
+  - generic: "1"
+  - generic: Issue
+- button "Collapse issues badge":
+- alert

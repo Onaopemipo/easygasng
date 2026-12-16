@@ -1,0 +1,58 @@
+{
+  "status": "BUILD_PASS_DEVICE_PENDING",
+  "command": "JAVA_HOME=Zulu17 ANDROID_HOME=installed SDK EAS_BUILD_PROFILE=local-demo EXPO_PUBLIC_API_URL=http://10.0.2.2:3184 ./gradlew :app:assembleRelease --no-daemon --max-workers=2 -PreactNativeArchitectures=arm64-v8a",
+  "metadata": {
+    "version": 3,
+    "artifactType": {
+      "type": "APK",
+      "kind": "Directory"
+    },
+    "applicationId": "com.easygasng.customer.local",
+    "variantName": "release",
+    "elements": [
+      {
+        "type": "SINGLE",
+        "filters": [],
+        "attributes": [],
+        "versionCode": 1,
+        "versionName": "0.1.0",
+        "outputFile": "app-release.apk"
+      }
+    ],
+    "elementType": "File",
+    "baselineProfiles": [
+      {
+        "minApi": 28,
+        "maxApi": 30,
+        "baselineProfiles": [
+          "baselineProfiles/1/app-release.dm"
+        ]
+      },
+      {
+        "minApi": 31,
+        "maxApi": 2147483647,
+        "baselineProfiles": [
+          "baselineProfiles/0/app-release.dm"
+        ]
+      }
+    ],
+    "minSdkVersionForDexing": 24
+  },
+  "apk": {
+    "path": "/tmp/easygas-colour-qa.7w0ugt2i/apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "sha256": "25b4199d4af8fbc6ae91533151aa9c329252630935c58c2394658eaa9703118a",
+    "bytes": 31731293
+  },
+  "hermesBundle": {
+    "entry": "assets/index.android.bundle",
+    "sha256": "5d88d9a302068bc1f548c436b115d4b204708ed6e5b9683426d96291acaafc1c",
+    "bytes": 3144364
+  },
+  "paletteSourceManifestSha256": "26300b9de1a7e84e0a5ddcffc64b04b09d14c2d981fc76552ea551931c4cd9ea",
+  "followupSourceManifestSha256": "23345400ae824ad4c7d6470f878312a06bc3322d427db06a4fbdd0a30ac5ae1e",
+  "nativeInputs": {
+    "apps/mobile/package.json": "114ceafb5e2aaca0c81b0a190ae46374e16ea9014add4692e1d36515964567b1",
+    "apps/mobile/package-lock.json": "da3674c486e52db3f9a22117a8c5a78a4cbbbfe541b305cfc0d4506150b74ba8"
+  },
+  "note": "Fresh actual arm64 Android Release assembly. Later web-only input border fix does not change native bundle inputs. Not a device/accessibility pass or production release."
+}

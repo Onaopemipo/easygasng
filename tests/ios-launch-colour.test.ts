@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import path from 'node:path';
+import {brand} from '../packages/design-system/colours';
+const require=createRequire(path.resolve('apps/mobile/package.json'));
+const config=require('./app.config.js');
+const colour=config.plugins.find((p:any)=>typeof p==='function'&&p.name==='withLaunchColour');
+const sdk=path.dirname(require.resolve('expo-splash-screen/package.json'));
+const {getTemplateAsync}=require(path.join(sdk,'plugin/build/withIosSplashScreenStoryboard.js'));
+const {withIosSplashScreenImage}=require(path.join(sdk,'plugin/build/withIosSplashScreenStoryboardImage.js'));
+const view=(xml:any)=>xml.document.scenes[0].scene[0].objects[0].viewController[0].view[0];
+for(const state of ['clean-template','existing-system-colour'])test('COL16-FU-IOS-LAUNCH: actual image-free Expo mod chain preserves every layout/image property and applies canonical launch colour for '+state,async()=>{
+ const xml=await getTemplateAsync();
+ if(state==='existing-system-colour')view(xml).color=[{$:{key:'backgroundColor',systemColor:'systemBackgroundColor'}}];
+ const standard=withIosSplashScreenImage({},{backgroundColor:brand.forest,resizeMode:'contain'});
+ const original=await standard.mods.ios.splashScreenStoryboard({modResults:structuredClone(xml),modRequest:{}});
+ const integrated=withIosSplashScreenImage(colour({}),{backgroundColor:brand.forest,resizeMode:'contain'});
+ const actual=await integrated.mods.ios.splashScreenStoryboard({modResults:structuredClone(xml),modRequest:{}});
+ assert.deepEqual(view(actual.modResults).color,[{$:{key:'backgroundColor',red:'0',green:String(61/255),blue:String(43/255),alpha:'1',colorSpace:'custom',customColorSpace:'sRGB'}}]);
+ view(actual.modResults).color=view(original.modResults).color;
+ assert.deepEqual(actual.modResults,original.modResults,'Only root launch background may differ from the SDK-generated storyboard; dimensions, images, constraints and all other properties remain exact');
+});

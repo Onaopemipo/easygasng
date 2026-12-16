@@ -1,0 +1,10 @@
+/tmp/easygas-colour-acceptance-20261216/ios-video-frames.swift:7:17: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 5 | let input=URL(fileURLWithPath:args[1]),out=URL(fileURLWithPath:args[2]);try FileManager.default.createDirectory(at:out,withIntermediateDirectories:true)
+ 6 | let asset=AVURLAsset(url:input)
+ 7 | let track=asset.tracks(withMediaType:.video).first!
+   |                 `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 8 | let reader=try AVAssetReader(asset:asset);let output=AVAssetReaderTrackOutput(track:track,outputSettings:[kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_32BGRA]);reader.add(output);reader.startReading();var rows=[[String:Any]]();var i=0
+ 9 | while let sample=output.copyNextSampleBuffer(){guard let buffer=CMSampleBufferGetImageBuffer(sample)else{continue};let time=CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sample));CVPixelBufferLockBaseAddress(buffer,.readOnly);let w=CVPixelBufferGetWidth(buffer),h=CVPixelBufferGetHeight(buffer),stride=CVPixelBufferGetBytesPerRow(buffer);let ptr=CVPixelBufferGetBaseAddress(buffer)!.assumingMemoryBound(to:UInt8.self);func pixel(_ x:Int,_ y:Int)->[Int]{let j=y*stride+x*4;return[Int(ptr[j+2]),Int(ptr[j+1]),Int(ptr[j])]};rows.append(["frame":i,"time":time,"background":pixel(30,min(h-1,400)),"centre":pixel(w/2,h/2),"width":w,"height":h]);if i%300==0{let ci=CIImage(cvImageBuffer:buffer);let rep=NSBitmapImageRep(ciImage:ci);let png=rep.representation(using:.png,properties:[:])!;try png.write(to:out.appendingPathComponent(String(format:"frame-%04d.png",i)))};CVPixelBufferUnlockBaseAddress(buffer,.readOnly);i+=1}
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Decoded 689 actual video frames

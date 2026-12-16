@@ -1,3 +1,5 @@
+Current continuation: [executed device/web report](completion-followup/execution-report.md) and [authorised web release](web-release-20261217/README.md).37/37final focused checks pass; prior results below retain their original input/scope. Two SDK-compatible native appearance dependencies and the exact seven-file follow-up are recorded separately. No new mobile build after the user's web-only release instruction.
+
 # Executed verification
 
 | Check | Actual result | Evidence |

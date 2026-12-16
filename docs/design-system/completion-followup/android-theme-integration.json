@@ -1,0 +1,15 @@
+{
+  "status": "CONFIRMED_MISSING_DEPENDENCY",
+  "requirements": [
+    "COL16-05",
+    "COL16-06"
+  ],
+  "observation": "Fresh Expo prebuild emits: android: userInterfaceStyle: Install expo-system-ui in your project to enable this feature. The existing app config already declares automatic, but expo-system-ui is absent from the native package/lock.",
+  "authoritativeSource": "https://docs.expo.dev/develop/user-interface/color-themes/",
+  "resolution": "Install the Expo SDK58-compatible expo-system-ui using existing Expo CLI. Reuse existing ThemeProvider, useColorScheme and SecureStore; do not add a preference store or alter business authority. Regenerate only isolated local native projects and execute real OS appearance acceptance.",
+  "before": {
+    "apps/mobile/package.json": "ad6cf958a4cfdfe1a38091adf7b2b5fda5ec02bc0b5ac9975cd5917eeb7b3101",
+    "apps/mobile/package-lock.json": "1f4eb155af27977f743fd37ae60a8eef060170e95ff62b9aaac95a22d6abef59"
+  },
+  "security": "Existing dependency overrides/security patch remain; execute native dependency/appearance/build checks. No production signing or deployment."
+}

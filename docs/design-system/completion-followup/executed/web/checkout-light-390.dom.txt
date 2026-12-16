@@ -1,0 +1,181 @@
+- note: Client demo · Synthetic test data · No real orders, payments or messages
+- region "Notifications (F8)":
+  - list
+- button "Open Next.js Dev Tools":
+- button "Open issues overlay":
+  - generic: "0"
+  - generic: "1"
+  - generic: Issue
+- button "Collapse issues badge":
+- alert
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "EasyGas Energy Solutions home":
+    - /url: /
+    - img "EasyGas Energy Solutions"
+  - search "Search public catalogue and help":
+    - textbox "Search products, services or help":
+      - /placeholder: Search products, services or help…
+    - button "Submit public search":
+  - combobox "Header delivery location":
+    - option "Select delivery location" [selected]
+    - option "Lagos Island"
+    - option "Victoria Island"
+    - option "Lekki"
+    - option "Ajah"
+  - link "Shopping cart, 1 items":
+    - /url: /cart
+    - generic: "1"
+  - button "Switch to dark mode" [active]:
+  - generic "Open account menu":
+    - generic: C
+  - generic: Explore EasyGas
+  - button "Open main navigation":
+    - text: Menu
+- main:
+  - generic: A LITTLE CLOSER TO COOKING
+  - heading "Make it yours." [level=1]
+  - paragraph: A few details and we’ll take it from here.
+  - img "Gas hose illustration"
+  - heading "Gas Hose" [level=3]
+  - strong: ₦3,500
+  - button "Reduce Gas Hose":
+  - generic: "1"
+  - button "Increase Gas Hose":
+  - button "Remove Gas Hose":
+  - heading "Where are we delivering?" [level=2]
+  - paragraph: Edit the recipient, phone or address for this order.
+  - text: Recipient name *
+  - generic: (required)
+  - textbox "Recipient name (required)": customer
+  - text: Phone number *
+  - generic: (required)
+  - textbox "Phone number (required)"
+  - text: Complete house address *
+  - generic: (required)
+  - textbox "Complete house address (required)":
+    - /placeholder: House/flat number, street, estate, area, city
+  - status: Add your area after a comma or choose it from the list.
+  - text: Delivery area *
+  - generic: (required)
+  - combobox "Delivery area (required)":
+    - option "Choose your location" [selected]
+    - option "Lagos Island"
+    - option "Victoria Island"
+    - option "Lekki"
+    - option "Ajah"
+  - region "Delivery map location":
+    - strong: Delivery map location
+    - paragraph: We find the delivery address you enter. You can order for Lagos from anywhere. Confirm the suggested pin before continuing.
+    - text: "Address suggestions:"
+    - link "© OpenStreetMap contributors":
+      - /url: https://www.openstreetmap.org/copyright
+    - text: · Photon. Check the building or entrance before confirming.
+    - button "Find entered address" [disabled]
+    - button "Use my current location"
+    - button "Choose on map"
+    - generic "Paste a map link or coordinates"
+    - checkbox "This pin matches my delivery address." [disabled]
+    - generic: This pin matches my delivery address.
+  - text: Delivery date *
+  - generic: (required)
+  - textbox "Delivery date (required)"
+  - text: Delivery window *
+  - generic: (required)
+  - combobox "Delivery window (required)":
+    - option "09:00–12:00" [selected]
+    - option "14:00–18:00"
+  - paragraph: Reward discounts are disabled; your history remains available.
+  - heading "Payment" [level=3]
+  - text: Payment method *
+  - generic: (required)
+  - combobox "Payment method (required)":
+    - option "Choose how to pay" [disabled] [selected]
+    - option "Card · unavailable" [disabled]
+    - option "Cash on delivery"
+    - option "Wallet · ₦0 available · unavailable" [disabled]
+  - paragraph:
+    - text: "Wallet balance:"
+    - strong: ₦0
+  - paragraph: Choose an available payment method.
+  - button "Refresh wallet balance"
+  - button "Place Order":
+    - text: Place Order
+  - complementary:
+    - heading "Order Summary" [level=2]
+    - link "Add a professional service →":
+      - /url: /services
+    - generic: Subtotal
+    - strong: ₦3,500
+    - generic: Delivery fee
+    - strong: ₦5,000
+    - generic: Total
+    - strong: ₦8,500
+    - paragraph:
+      - text: Prices and stock are checked again at checkout.
+- contentinfo:
+  - link "EasyGas Energy Solutions home":
+    - /url: /
+    - img "EasyGas Energy Solutions"
+  - paragraph: More Cooking. Less Worry.
+  - paragraph: Cooking gas and kitchen essentials for homes and businesses in supported Lagos locations.
+  - text: AFFORDABLE · FLEXIBLE · COMMITTED
+  - heading "Quick Links" [level=3]
+  - link "Home":
+    - /url: /
+  - link "Products":
+    - /url: /products
+  - link "Services":
+    - /url: /services
+  - link "How It Works":
+    - /url: /#how-it-works
+  - link "About Us":
+    - /url: /about
+  - link "Business Supply":
+    - /url: /business
+  - heading "Our Services" [level=3]
+  - link "Home Delivery Gas Refills":
+    - /url: /gas-order
+  - link "New Cylinder Purchase":
+    - /url: /products
+  - link "Cooker Servicing":
+    - /url: /services/cooker-servicing
+  - link "View Service Availability":
+    - /url: /services
+  - heading "Support" [level=3]
+  - link "FAQs & Safety Tips":
+    - /url: /help
+  - link "Track Order":
+    - /url: /track
+  - link "Contact Us":
+    - /url: /contact
+  - link "Delivery Information":
+    - /url: /delivery
+  - link "Your Account":
+    - /url: /account
+  - link "Share Your Experience":
+    - /url: /account-settings?section=reviews#testimonials
+  - link "Terms & Conditions":
+    - /url: /terms
+  - link "Privacy Policy":
+    - /url: /privacy
+  - generic: © 2026 EasyGas Energy Solutions. All rights reserved.
+  - link "Customer Policies":
+    - /url: /policies
+  - link "Business Portal":
+    - /url: /admin
+  - generic: Affordable · Flexible · Committed
+- navigation "Mobile navigation":
+  - link "Home":
+    - /url: /
+    - text: Home
+  - link "Products":
+    - /url: /products
+    - text: Products
+  - link "Orders":
+    - /url: /orders
+    - text: Orders
+  - link "Account":
+    - /url: /account
+    - text: Account

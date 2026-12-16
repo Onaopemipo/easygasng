@@ -1,0 +1,35 @@
+{
+  "request": "Finish the remaining nine requirements and run missing device, accessibility and visual checks.",
+  "baselineCommit": "6ef58739",
+  "requirementIds": [
+    "COL16-04",
+    "COL16-05",
+    "COL16-06",
+    "COL16-09",
+    "COL16-10",
+    "COL16-11",
+    "COL16-12",
+    "COL16-13",
+    "COL16-23"
+  ],
+  "status": "IN_PROGRESS",
+  "coveragePolicy": "Retain all 25 requirements and all existing gates; no exclusions or source-only substitutions for device acceptance. Preserve prior production NO-GO, deployment prohibition, unrelated work and original evidence.",
+  "workstreams": [
+    "Fresh local iOS and Android builds using existing local-demo profile and named synthetic loopback database; inspect baseline/final native screens and all canonical role workspaces.",
+    "Actual native preference/restart/cold-start and live OS appearance checks; web System appearance across OS changes.",
+    "VoiceOver/TalkBack, dynamic text, keyboard/safe areas/status bars and reduced motion on supported local devices/emulators.",
+    "Remaining route/theme/state visuals, focus return, dialogs/menus/sheets/toasts and actual table/chart/badge/control contrast, including gradients and disabled/invalid/loading states.",
+    "Fix observed defects within approved styling/accessibility scope, run targeted regressions and required builds, preserve stable IDs and record each executed case/source/device/artifact."
+  ],
+  "environmentDiscovery": {
+    "diskFree": "14GiB at start",
+    "iOS": "Installed Xcode27.3 and iOS26.5/27.0/27.1; separate task-owned simulator required; unrelated booted devices preserved.",
+    "Android": "Installed SDK/emulator/adb and EasyGas AVDs; none booted initially.",
+    "physical": "Paired iPhone available; no physical Android attached initially. Physical-device use will be limited to authorised test access without changing unrelated app state."
+  },
+  "coordination": {
+    "userDirection": "Keep SmartInvoice running; do web and Android first.",
+    "iOS": "Fresh Release build passed and first native UI rendered. Further iOS UI/device acceptance paused because Device Hub is shared with the authorised continuing SmartInvoice test. No iOS acceptance pass inferred.",
+    "AndroidAndWeb": "Continue immediately. iOS task-owned simulator stopped to release resources; unrelated devices preserved."
+  }
+}

@@ -1,3 +1,5 @@
+Current continuation: [executed device/web report](completion-followup/execution-report.md) and [authorised web release](web-release-20261217/README.md).37/37final focused checks pass; prior results below retain their original input/scope. Two SDK-compatible native appearance dependencies and the exact seven-file follow-up are recorded separately. No new mobile build after the user's web-only release instruction.
+
 # Global colour-system implementation
 
 The approved palette is implemented in the actual web and native product.64 existing UI source files and4 additions are sealed in [source-changes.json](source-changes.json). A single typed palette supplies generated web variables, compatibility aliases and native theme colours. Existing providers/storage, layouts, dimensions, copy, animations, handlers, routes and business authority are retained. No dependencies, authentication providers, APIs, database migrations, financial calculations or permissions were changed.

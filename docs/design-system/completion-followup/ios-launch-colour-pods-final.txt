@@ -1,0 +1,30 @@
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module 'expo/package.json'
+Require stack:
+- /private/tmp/[eval]
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at Function.resolve (node:internal/modules/helpers:157:19)
+    at [eval]:1:9
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/private/tmp/[eval]' ]
+}
+
+Node.js v22.23.1
+
+[!] Invalid `Podfile` file: cannot load such file -- ./scripts/autolinking.
+
+ #  from /tmp/easygas-colour-qa.7w0ugt2i/apps/mobile/ios/Podfile:1
+ #  -------------------------------------------
+ >  require File.join(File.dirname(`node --print "require.resolve('expo/package.json')"`), "scripts/autolinking")
+ #  require File.join(File.dirname(`node --print "require.resolve('react-native/package.json')"`), "scripts/react_native_pods")
+ #  -------------------------------------------

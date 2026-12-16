@@ -1,0 +1,88 @@
+{
+  "updatedAt": 1797430319.7954571,
+  "status": "BOUNDED_ACCEPTANCE_RECORDED_WEB_RELEASE_IN_PROGRESS",
+  "baseline": "6ef5873900a6bd29728f6db96301cb6438aafb7a",
+  "requirementsRetained": 25,
+  "excluded": 0,
+  "sourceManifest": "docs/design-system/completion-followup/source-changes.json",
+  "web": {
+    "responsiveCustomerCells": 210,
+    "customerRoutes": 15,
+    "themes": 2,
+    "widths": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "latestCustomerFailures": 0,
+    "latestCustomerReviews": 0,
+    "ownerAdminCells": 62,
+    "ownerAdminRoutes": 31,
+    "adminClarification": "61 original cells passed; the incidents light false positive is superseded by the corrected alpha-compositing measurement with 0 failures/reviews. Raw false positive retained.",
+    "checkoutResponsiveCells": 14,
+    "linkedCheckoutCells": 4,
+    "checkout": "Actual non-production catalogue/cart/delivery/payment form rendered; 0 measured text failures/reviews. Cart restored to empty; no order/payment submitted.",
+    "system": "Actual macOS Dark\u2192Light\u2192Dark with System selected; original host Dark restored.",
+    "keyboard": "Actual nested Order\u2192Customer dialog Escape return to customer button, then original order button; required invalid refill field focus and semantic error border verified both themes.",
+    "bounds": "Measured visible flat text and conservative two-stop gradient envelopes; provider widgets and artwork do not silently receive automatic passes."
+  },
+  "android": {
+    "device": "EasyGas_Driver_QA / emulator-5560 / Android17 API37",
+    "apkSha256": "b0917f94dbe50587ccf71940c92a09a7eba9d719f5d261456a006ddc95774bba",
+    "binding": "docs/design-system/completion-followup/android-startup-built-artifact.json",
+    "executed": [
+      "Actual Light/Dark/System selections and COLD restart persistence",
+      "Live System OS yes/no/yes change",
+      "123/121/119 decoded dark/light/system cold-start frames; branded launch and actual loader/home visually inspected",
+      "TalkBack actual AccessibilityNodeInfo focus actions and genuine speech HUD announcements for five controls; checked System radio announced",
+      "200% font scale actual home/account/appearance/introduction; scroll and full semantic labels retained",
+      "Reduced motion settings set to zero during native introduction checks",
+      "Actual order list and canonical order detail"
+    ],
+    "limits": [
+      "Injected next-item swipe traversal did not advance reliably; not counted as a pass",
+      "Temporary instrumentation initially suppressed TalkBack; replaced with persistent FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES and only qualified observations count",
+      "Final profile keyboard attempt hit expired instrumentation; NOT RUN, stale tree was rejected",
+      "Final source adds an iOS-only storyboard colour mod after the installed APK; Android runtime/native package inputs unchanged, APK retains its exact prior config hash"
+    ],
+    "restoration": "docs/design-system/completion-followup/executed/android/restoration.json",
+    "endState": "Original font/OS-night/animation values restored, TalkBack off and enabled services null, speech display off, System selected; task emulator stopped without saving AVD."
+  },
+  "ios": {
+    "device": "EasyGas Colour Acceptance /57E48468-A616-4519-9D21-14763FE4CEDD/iPhone17Pro/iOS26.5",
+    "executed": [
+      "Real installed Release app, XCUITest inspection",
+      "Light/Dark/System real app termination/relaunch persistence",
+      "Actual System OS Light/Dark changes",
+      "Apple performAccessibilityAudit on appearance, signed-in home, maximum Dynamic Type home and appearance passed",
+      "Existing synthetic customer sign-in, keyboard and onboarding; password-save prompt dismissed Not Now",
+      "Recorded 584 launch-video frames; discovered image-free storyboard white launch despite passing persistence test",
+      "21 actual customer workspace entries \u00d7 Light/Dark =42 captures; real navigation and Apple accessibility audit completed, XCTest0failures. This is not every role/state or spoken VoiceOver acceptance."
+    ],
+    "recheck": "PASS: corrected Release binary b5c3082fe4cadd491d5773c94052d1ccb18ef25184b3d1e4f3472a556b017165 retains original JS bundle hash11c03859. All three actual terminate/relaunch preference cases pass; 689 decoded recorded frames show forest launch surfaces and no white screen between branded launch and saved Dark content in the inspected dark window. Corrected OS/runner transition frames are explicitly distinguished.",
+    "limitations": [
+      "Spoken VoiceOver NOT RUN; user explicitly chose simulator-only and keep VoiceOver acceptance open",
+      "At maximum Dynamic Type titles/nav labels truncate visually with full accessibility labels; not full large-text visual acceptance",
+      "Initial sign-in harness expected Account immediately and failed on existing introduction/password-save prompt; corrected continuation passes, original failure retained"
+    ]
+  },
+  "tests": {
+    "finalWebBuild": "PASS",
+    "webTypecheck": "PASS",
+    "nativeTypecheck": "PASS",
+    "focusedBeforeIOSStoryboard": "34/34 PASS",
+    "nativeConfigurationBeforeIOSStoryboard": "6/6 PASS",
+    "latestAffectedSourceStartupSDKTests": "14/14 PASS",
+    "fullBaseline": "1745/1745 PASS on documented prior input; not rerun for reviewed visual-only follow-up",
+    "finalReviewedFollowup": "37/37 PASS;0fail,skip,cancel"
+  },
+  "releaseDecision": "Operational production NO-GO retained. User explicitly authorised web push/deploy on17December; existing synthetic demo only. No new mobile binary/build/export after this instruction.",
+  "releaseAuthorization": {
+    "instruction": "Push and deploy. Don\u2019t build a new mobile.",
+    "scope": "Commit/push reviewed source and deploy existing EasyGas client demo web app; no additional native builds or production readiness change."
+  }
+}

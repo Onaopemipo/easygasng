@@ -1,4 +1,22 @@
 const base = require("./app.json");
+const { brand } = require("../../packages/design-system/colours.ts");
+const { withMod } = require("expo/config-plugins");
+
+// The image-free Expo splash preserves an existing storyboard's system colour.
+// Apply only its launch background, after the stock image mod, in clean and incremental prebuilds.
+function withLaunchColour(config) {
+  return withMod(config, {
+    platform: "ios",
+    mod: "splashScreenStoryboard",
+    action: async (mod) => {
+      const view = mod.modResults.document.scenes[0].scene[0].objects[0].viewController[0].view[0];
+      const rgb = brand.forest.slice(1).match(/../g).map((hex) => String(parseInt(hex, 16) / 255));
+      view.color = [{ $: { key: "backgroundColor", red: rgb[0], green: rgb[1], blue: rgb[2], alpha: "1", colorSpace: "custom", customColorSpace: "sRGB" } }];
+      return mod;
+    },
+  });
+}
+
 const localDemo = process.env.EAS_BUILD_PROFILE === "local-demo";
 const production = process.env.EAS_BUILD_PROFILE === "production";
 const origin = process.env.EXPO_PUBLIC_API_URL;
@@ -49,6 +67,7 @@ if (localDemo) {
 module.exports = {
   ...base.expo,
   name: localDemo ? "EasyGas Local" : base.expo.name,
+  backgroundColor: brand.forest,
   plugins: [
     ...(base.expo.plugins ?? []).map((plugin) => {
       if (!Array.isArray(plugin) || plugin[0] !== "expo-image-picker") return plugin;
@@ -58,6 +77,11 @@ module.exports = {
         photosPermission: "Choose approved delivery or service evidence with customer consent.",
       }];
     }),
+    withLaunchColour,
+    ["expo-splash-screen", {
+      backgroundColor: brand.forest,
+      dark: { backgroundColor: brand.forest },
+    }],
     "./plugins/with-workmanager-room",
     ["./plugins/with-local-android-network", { enabled: localDemo }],
     ...(iosMapsKey || androidMapsKey

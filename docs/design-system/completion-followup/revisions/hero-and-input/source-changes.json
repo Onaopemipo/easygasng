@@ -1,0 +1,40 @@
+{
+  "baseCommit": "6ef5873900a6bd29728f6db96301cb6438aafb7a",
+  "requirements": [
+    "COL16-05",
+    "COL16-06",
+    "COL16-09",
+    "COL16-12",
+    "COL16-24"
+  ],
+  "scope": "Exact next styling/native-appearance integration continuation. Original global colour manifest and all historical source manifests remain byte-identical. No business authority, APIs, dimensions or preference store change.",
+  "sourceFiles": {
+    "apps/web/app/colours.css": {
+      "before": "da158c20801477cccf2f5c8f96f2761f86acfef02cee2469b384392f009ee1b3",
+      "after": "e516b1637a29eae642b9bcc7a1670d66d429ce90f320bae74e6a14ff69a3e210"
+    },
+    "apps/mobile/package.json": {
+      "before": "ad6cf958a4cfdfe1a38091adf7b2b5fda5ec02bc0b5ac9975cd5917eeb7b3101",
+      "after": "114ceafb5e2aaca0c81b0a190ae46374e16ea9014add4692e1d36515964567b1"
+    },
+    "apps/mobile/package-lock.json": {
+      "before": "1f4eb155af27977f743fd37ae60a8eef060170e95ff62b9aaac95a22d6abef59",
+      "after": "da3674c486e52db3f9a22117a8c5a78a4cbbbfe541b305cfc0d4506150b74ba8"
+    },
+    "apps/mobile/CustomerHome.tsx": {
+      "before": "147ee066b6eff3e498c27bad7d72b45d564d297314bd7d83830a94fedda9ae03",
+      "after": "4f54334a3022de4fbca10cf053e4f79ebc7ad4ad45c54ed1efb9d7857991afb7"
+    }
+  },
+  "operatorFiles": {
+    "scripts/lib/reviewed-global-colours-20261216-source.mjs": {
+      "before": "5f0d99d97fca386e80faaa20db5e064a72a558a80ff9a6eadff27288d848ed8f",
+      "after": "570f2f2b1e4a0b35bd56e5bc0a54b428bad3dbcd433aa6d0bc705a9ecee980be"
+    },
+    "tests/global-colours.test.ts": {
+      "before": "33c388986874b3ef5282e789ed41f89d54b36c965a21a3a7ac3e29f8311bbab1",
+      "after": "4c5f631f30f3f294cdd90dc6e4d7d313beb3060504cfc0522bc5e41509e8725b"
+    }
+  },
+  "observedDefect": "Customer header search border measured1.203:1 against its input background. Existing decorative important border overrides require a colour-only default/focus/invalid override. Native automatic appearance requires the Expo SDK-compatible system-ui package. Actual Android image also shows white hero text crossing pale ring pixels at1.261:1 (large-text minimum3:1). Change only two decorative ring border colours to actionPressed, qualified with onPrimary in both themes; dimensions, copy and original artwork retained."
+}

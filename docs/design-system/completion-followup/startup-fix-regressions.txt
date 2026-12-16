@@ -1,0 +1,501 @@
+TAP version 13
+# Subtest: COL16-FU-DEPENDENCY: only the SDK-required appearance module is added; previous dependencies, integrity metadata and security overrides stay unchanged
+not ok 1 - COL16-FU-DEPENDENCY: only the SDK-required appearance module is added; previous dependencies, integrity metadata and security overrides stay unchanged
+  ---
+  duration_ms: 101.914708
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:1:739'
+  failureType: 'testCodeFailure'
+  error: |-
+    Existing preference loading/storage/resolution remains exact outside the narrowly reviewed splash/root surface lifecycle
+    + actual - expected
+    ... Skipped lines
+    
+      'import { nativePalettes } from "../../packages/design-system/native";\n' +
+        'import { useFonts } from "expo-font";\n' +
+        'import { Ionicons } from "@expo/vector-icons";\n' +
+        'import {\n' +
+        '  parseMobileAppearance,\n' +
+    ...
+        'import * as SecureStore from "expo-secure-store";\n' +
+    +   '\n' +
+        'export type Preference = "light" | "dark" | "system";\n' +
+        'export const palettes = nativePalettes;\n' +
+        '\n' +
+        'const Context = createContext({\n' +
+        '  preference: "system" as Preference,\n' +
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    import { nativePalettes } from "../../packages/design-system/native";
+    import { useFonts } from "expo-font";
+    import { Ionicons } from "@expo/vector-icons";
+    import {
+      parseMobileAppearance,
+      resolveMobileAppearance,
+    } from "../../packages/business-rules/src/mobile-appearance";
+    import React, { createContext, useContext, useEffect, useState } from "react";
+    import { useColorScheme } from "react-native";
+    import * as SecureStore from "expo-secure-store";
+    export type Preference = "light" | "dark" | "system";
+    export const palettes = nativePalettes;
+    
+    const Context = createContext({
+      preference: "system" as Preference,
+      dark: false,
+      colors: palettes.light,
+      setPreference: async (_: Preference) => {},
+    });
+    export function ThemeProvider({ children }: { children: React.ReactNode }) {
+      const [fontsLoaded, fontError] = useFonts(Ionicons.font);
+      const system = useColorScheme();
+      const [preference, update] = useState<Preference>("system");
+      const [ready, setReady] = useState(false);
+      useEffect(() => {
+        let live = true;
+        SecureStore.getItemAsync("easygas.appearance.v1")
+          .then((value) => {
+            if (live) update(parseMobileAppearance(value));
+          })
+          .catch(() => {})
+          .finally(() => {
+            if (live) setReady(true);
+          });
+        return () => {
+          live = false;
+        };
+      }, []);
+      const dark = resolveMobileAppearance(preference, system) === "dark";
+      async function setPreference(value: Preference) {
+        await SecureStore.setItemAsync("easygas.appearance.v1", value);
+        update(value);
+      }
+      if (!ready || (!fontsLoaded && !fontError)) return null;
+      return (
+        <Context.Provider
+          value={{
+            preference,
+            dark,
+            colors: dark ? palettes.dark : palettes.light,
+            setPreference,
+          }}
+        >
+          {children}
+        </Context.Provider>
+      );
+    }
+    export const useTheme = () => useContext(Context);
+    
+  actual: |-
+    import { nativePalettes } from "../../packages/design-system/native";
+    import { useFonts } from "expo-font";
+    import { Ionicons } from "@expo/vector-icons";
+    import {
+      parseMobileAppearance,
+      resolveMobileAppearance,
+    } from "../../packages/business-rules/src/mobile-appearance";
+    import React, { createContext, useContext, useEffect, useState } from "react";
+    import { useColorScheme } from "react-native";
+    import * as SecureStore from "expo-secure-store";
+    
+    export type Preference = "light" | "dark" | "system";
+    export const palettes = nativePalettes;
+    
+    const Context = createContext({
+      preference: "system" as Preference,
+      dark: false,
+      colors: palettes.light,
+      setPreference: async (_: Preference) => {},
+    });
+    export function ThemeProvider({ children }: { children: React.ReactNode }) {
+      const [fontsLoaded, fontError] = useFonts(Ionicons.font);
+      const system = useColorScheme();
+      const [preference, update] = useState<Preference>("system");
+      const [ready, setReady] = useState(false);
+      useEffect(() => {
+        let live = true;
+        SecureStore.getItemAsync("easygas.appearance.v1")
+          .then((value) => {
+            if (live) update(parseMobileAppearance(value));
+          })
+          .catch(() => {})
+          .finally(() => {
+            if (live) setReady(true);
+          });
+        return () => {
+          live = false;
+        };
+      }, []);
+      const dark = resolveMobileAppearance(preference, system) === "dark";
+      async function setPreference(value: Preference) {
+        await SecureStore.setItemAsync("easygas.appearance.v1", value);
+        update(value);
+      }
+      if (!ready || (!fontsLoaded && !fontError)) return null;
+      return (
+        <Context.Provider
+          value={{
+            preference,
+            dark,
+            colors: dark ? palettes.dark : palettes.light,
+            setPreference,
+          }}
+        >
+          {children}
+        </Context.Provider>
+      );
+    }
+    export const useTheme = () => useContext(Context);
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:4:1447)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: COL16-FU-LAYOUT: measured control-border correction adds colour declarations only and retains every previous layout/motion declaration
+ok 2 - COL16-FU-LAYOUT: measured control-border correction adds colour declarations only and retains every previous layout/motion declaration
+  ---
+  duration_ms: 46.105917
+  type: 'test'
+  ...
+# Subtest: COL16-FU-SOURCE: exact next continuation rejects unknown histories, changed CSS/dependencies/operator and forged manifests
+ok 3 - COL16-FU-SOURCE: exact next continuation rejects unknown histories, changed CSS/dependencies/operator and forged manifests
+  ---
+  duration_ms: 285.943167
+  type: 'test'
+  ...
+# Subtest: COL16-TOKENS: exact approved primitives and complete native semantic parity
+ok 4 - COL16-TOKENS: exact approved primitives and complete native semantic parity
+  ---
+  duration_ms: 1.166167
+  type: 'test'
+  ...
+# Subtest: COL16-GENERATED: CSS output matches canonical typed values in both themes
+ok 5 - COL16-GENERATED: CSS output matches canonical typed values in both themes
+  ---
+  duration_ms: 170.91
+  type: 'test'
+  ...
+# Subtest: COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+ok 6 - COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+  ---
+  duration_ms: 3280.70925
+  type: 'test'
+  ...
+# Subtest: COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+ok 7 - COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+  ---
+  duration_ms: 228.308292
+  type: 'test'
+  ...
+# Subtest: COL16-LAYOUT: every existing CSS declaration retains its dimensions, selectors and motion; new integration declares colours only
+ok 8 - COL16-LAYOUT: every existing CSS declaration retains its dimensions, selectors and motion; new integration declares colours only
+  ---
+  duration_ms: 720.599791
+  type: 'test'
+  ...
+# Subtest: COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+not ok 9 - COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+  ---
+  duration_ms: 1041.714625
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/global-colours.test.ts:1:8081'
+  failureType: 'testCodeFailure'
+  error: |-
+    Native appearance storage, OS subscription and first-frame readiness unchanged
+    + actual - expected
+    ... Skipped lines
+    
+      'export function ThemeProvider({ children }: { children: React.ReactNode }) {\n' +
+        '  const [fontsLoaded, fontError] = useFonts(Ionicons.font);\n' +
+        '  const system = useColorScheme();\n' +
+        '  const [preference, update] = useState<Preference>("system");\n' +
+        '  const [ready, setReady] = useState(false);\n' +
+    ...
+        '  const dark = resolveMobileAppearance(preference, system) === "dark";\n' +
+    +   '  useEffect(() => {\n' +
+    +   '    if (!ready || (!fontsLoaded && !fontError)) return;\n' +
+    +   '    void SystemUI.setBackgroundColorAsync(\n' +
+    +   '      dark ? palettes.dark.background : palettes.light.background,\n' +
+    +   '    ).catch(() => {}).then(() => SplashScreen.hideAsync()).catch(() => {});\n' +
+    +   '  }, [ready, fontsLoaded, fontError, dark]);\n' +
+        '  async function setPreference(value: Preference) {\n' +
+        '    await SecureStore.setItemAsync("easygas.appearance.v1", value);\n' +
+        '    update(value);\n' +
+        '  }\n' +
+        '  if (!ready || (!fontsLoaded && !fontError)) return null;\n' +
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    export function ThemeProvider({ children }: { children: React.ReactNode }) {
+      const [fontsLoaded, fontError] = useFonts(Ionicons.font);
+      const system = useColorScheme();
+      const [preference, update] = useState<Preference>("system");
+      const [ready, setReady] = useState(false);
+      useEffect(() => {
+        let live = true;
+        SecureStore.getItemAsync("easygas.appearance.v1")
+          .then((value) => {
+            if (live) update(parseMobileAppearance(value));
+          })
+          .catch(() => {})
+          .finally(() => {
+            if (live) setReady(true);
+          });
+        return () => {
+          live = false;
+        };
+      }, []);
+      const dark = resolveMobileAppearance(preference, system) === "dark";
+      async function setPreference(value: Preference) {
+        await SecureStore.setItemAsync("easygas.appearance.v1", value);
+        update(value);
+      }
+      if (!ready || (!fontsLoaded && !fontError)) return null;
+      return (
+        <Context.Provider
+          value={{
+            preference,
+            dark,
+            colors: dark ? palettes.dark : palettes.light,
+            setPreference,
+          }}
+        >
+          {children}
+        </Context.Provider>
+      );
+    }
+    export const useTheme = () => useContext(Context);
+    
+  actual: |-
+    export function ThemeProvider({ children }: { children: React.ReactNode }) {
+      const [fontsLoaded, fontError] = useFonts(Ionicons.font);
+      const system = useColorScheme();
+      const [preference, update] = useState<Preference>("system");
+      const [ready, setReady] = useState(false);
+      useEffect(() => {
+        let live = true;
+        SecureStore.getItemAsync("easygas.appearance.v1")
+          .then((value) => {
+            if (live) update(parseMobileAppearance(value));
+          })
+          .catch(() => {})
+          .finally(() => {
+            if (live) setReady(true);
+          });
+        return () => {
+          live = false;
+        };
+      }, []);
+      const dark = resolveMobileAppearance(preference, system) === "dark";
+      useEffect(() => {
+        if (!ready || (!fontsLoaded && !fontError)) return;
+        void SystemUI.setBackgroundColorAsync(
+          dark ? palettes.dark.background : palettes.light.background,
+        ).catch(() => {}).then(() => SplashScreen.hideAsync()).catch(() => {});
+      }, [ready, fontsLoaded, fontError, dark]);
+      async function setPreference(value: Preference) {
+        await SecureStore.setItemAsync("easygas.appearance.v1", value);
+        update(value);
+      }
+      if (!ready || (!fontsLoaded && !fontError)) return null;
+      return (
+        <Context.Provider
+          value={{
+            preference,
+            dark,
+            colors: dark ? palettes.dark : palettes.light,
+            setPreference,
+          }}
+        >
+          {children}
+        </Context.Provider>
+      );
+    }
+    export const useTheme = () => useContext(Context);
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/global-colours.test.ts:41:114)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+ok 10 - COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+  ---
+  duration_ms: 0.753
+  type: 'test'
+  ...
+# Subtest: MUI-01: saved appearance overrides system and corrupt preferences safely follow system
+ok 11 - MUI-01: saved appearance overrides system and corrupt preferences safely follow system
+  ---
+  duration_ms: 0.466667
+  type: 'test'
+  ...
+# Subtest: MOBILE-DEP-01: every installed glob consumer uses the integrity-pinned reviewed security patch
+ok 12 - MOBILE-DEP-01: every installed glob consumer uses the integrity-pinned reviewed security patch
+  ---
+  duration_ms: 3.632417
+  type: 'test'
+  ...
+# Subtest: MOBILE-DEP-02: malicious repeated extglobs finish in bounded processes for every installed copy
+ok 13 - MOBILE-DEP-02: malicious repeated extglobs finish in bounded processes for every installed copy
+  ---
+  duration_ms: 65.041375
+  type: 'test'
+  ...
+# Subtest: MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected matching
+ok 14 - MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected matching
+  ---
+  duration_ms: 19.341291
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: COL16-NATIVE-BADGES: actual driver badge labels retain readable foreground/background pairs for every existing tone in both themes
+ok 15 - COL16-NATIVE-BADGES: actual driver badge labels retain readable foreground/background pairs for every existing tone in both themes
+  ---
+  duration_ms: 36.496292
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: COL16-NATIVE-WALLET: actual wallet action remains legible in both themes without changing balance or calling a business API
+ok 16 - COL16-NATIVE-WALLET: actual wallet action remains legible in both themes without changing balance or calling a business API
+  ---
+  duration_ms: 5.335584
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: EDGE-CANVAS-ZERO: canvas fills window and keeps safe content for {"top":0,"bottom":0,"left":0,"right":0}
+ok 17 - EDGE-CANVAS-ZERO: canvas fills window and keeps safe content for {"top":0,"bottom":0,"left":0,"right":0}
+  ---
+  duration_ms: 85.69475
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: EDGE-CANVAS-NOTCH: canvas fills window and keeps safe content for {"top":62,"bottom":34,"left":0,"right":0}
+ok 18 - EDGE-CANVAS-NOTCH: canvas fills window and keeps safe content for {"top":62,"bottom":34,"left":0,"right":0}
+  ---
+  duration_ms: 11.72325
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: EDGE-CANVAS-SIDE: canvas fills window and keeps safe content for {"top":0,"bottom":21,"left":59,"right":59}
+ok 19 - EDGE-CANVAS-SIDE: canvas fills window and keeps safe content for {"top":0,"bottom":21,"left":59,"right":59}
+  ---
+  duration_ms: 10.753541
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: EDGE-CANVAS-THEME: default canvas paints themed system areas without extra inset layers
+ok 20 - EDGE-CANVAS-THEME: default canvas paints themed system areas without extra inset layers
+  ---
+  duration_ms: 14.347
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: modal presentation covers window (transparent=true) and preserves close handler
+ok 21 - modal presentation covers window (transparent=true) and preserves close handler
+  ---
+  duration_ms: 9.519625
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: modal presentation covers window (transparent=false) and preserves close handler
+ok 22 - modal presentation covers window (transparent=false) and preserves close handler
+  ---
+  duration_ms: 2.673041
+  type: 'test'
+  ...
+# Subtest: modal presentation covers window (transparent=undefined) and preserves close handler
+ok 23 - modal presentation covers window (transparent=undefined) and preserves close handler
+  ---
+  duration_ms: 9.073083
+  type: 'test'
+  ...
+# Subtest: EDGE-ROOTS: shared role shells and auth/onboarding retain full-width content and keyboard safety
+ok 24 - EDGE-ROOTS: shared role shells and auth/onboarding retain full-width content and keyboard safety
+  ---
+  duration_ms: 198.381958
+  type: 'test'
+  ...
+# Subtest: EDGE-SOURCE-PROOF: reviewed source continuation rejects a mismatched prior hash and retains exact native scope
+ok 25 - EDGE-SOURCE-PROOF: reviewed source continuation rejects a mismatched prior hash and retains exact native scope
+  ---
+  duration_ms: 28036.002916
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: EDGE-VISUAL-ACCESS: standalone dispatch shows loading, permission denial and retry without exposing fleet data
+ok 26 - EDGE-VISUAL-ACCESS: standalone dispatch shows loading, permission denial and retry without exposing fleet data
+  ---
+  duration_ms: 23.1375
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: EDGE-VISUAL-FAILURE: offline and malformed permission responses fail closed and keep the standalone page actionable
+ok 27 - EDGE-VISUAL-FAILURE: offline and malformed permission responses fail closed and keep the standalone page actionable
+  ---
+  duration_ms: 8.692917
+  type: 'test'
+  ...
+# Subtest: EDGE-VISUAL-NAV: manager tabs have purpose-specific glyphs and only the standalone dispatch route gains access feedback
+ok 28 - EDGE-VISUAL-NAV: manager tabs have purpose-specific glyphs and only the standalone dispatch route gains access feedback
+  ---
+  duration_ms: 3.281916
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: EDGE-VISUAL-PROOF: additive visual changes retain canvas and committed baselines, reject tampering and match current bytes
+ok 29 - EDGE-VISUAL-PROOF: additive visual changes retain canvas and committed baselines, reject tampering and match current bytes
+  ---
+  duration_ms: 13076.061834
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: EDGE-VISUAL-DIALOG: full-screen form confirmations render in the top screen and preserve cancel/confirm exactly once
+ok 30 - EDGE-VISUAL-DIALOG: full-screen form confirmations render in the top screen and preserve cancel/confirm exactly once
+  ---
+  duration_ms: 12.774208
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: EDGE-VISUAL-DIALOG-BACK: presented-screen back dismisses only the active dialog and root dialogs retain full-window presentation
+ok 31 - EDGE-VISUAL-DIALOG-BACK: presented-screen back dismisses only the active dialog and root dialogs retain full-window presentation
+  ---
+  duration_ms: 2.920541
+  type: 'test'
+  ...
+# Subtest: EDGE-VISUAL-DIALOG-ABANDON: the deepest modal owns its confirmation and abandoning that screen cancels queued actions
+ok 32 - EDGE-VISUAL-DIALOG-ABANDON: the deepest modal owns its confirmation and abandoning that screen cancels queued actions
+  ---
+  duration_ms: 5.168875
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 30
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51050.560292

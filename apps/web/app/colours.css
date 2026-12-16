@@ -77,3 +77,16 @@ html[data-theme] body [aria-label="Technician workspace views"] button[aria-curr
 /* Focus rings contrast with their navigation surfaces; widths and offsets unchanged. */
 html[data-theme] body :is(.workspace-sidebar,.customer-sidebar,.site-footer) :is(a,button,summary,[tabindex]):focus-visible {outline-color:var(--eg-accent);}
 html[data-theme] body .public-header-lower :is(a,button,summary,[tabindex]):focus-visible {outline-color:var(--eg-on-primary);}
+
+/* Actual rendered input borders must remain visible over decorative theme rules. */
+html[data-theme] body :is(input,select,textarea):not(.leaflet-container *) {border-color:var(--eg-control-border) !important;}
+html[data-theme] body :is(input,select,textarea):not(.leaflet-container *):focus {border-color:var(--eg-focus-ring) !important;}
+html[data-theme] body :is(input,select,textarea):not(.leaflet-container *):is([aria-invalid="true"],:user-invalid) {border-color:var(--eg-error-border) !important;}
+
+/* Pale wallet surfaces use their qualified foreground; count badges retain opacity with a stronger foreground. */
+html[data-theme] body :is(.wallet-card,.rewards-card) {color:var(--eg-rewards);}
+html[data-theme] body :is(.wallet-card,.rewards-card) :is(h2,p,span) {color:var(--eg-rewards);}
+html[data-theme] body .bk-filters > button span {color:var(--eg-foreground);}
+
+/* Small header copy contrasts across the complete tinted gradient envelope. */
+html[data-theme] body .easyrewards-eyebrow {color:var(--eg-link-hover);}

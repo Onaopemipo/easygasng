@@ -8,6 +8,11 @@ import {
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { useColorScheme } from "react-native";
 import * as SecureStore from "expo-secure-store";
+import * as SplashScreen from "expo-splash-screen";
+import * as SystemUI from "expo-system-ui";
+
+// Preserve the native launch surface until the existing preference and fonts resolve.
+void SplashScreen.preventAutoHideAsync().catch(() => {});
 export type Preference = "light" | "dark" | "system";
 export const palettes = nativePalettes;
 
@@ -37,6 +42,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
   const dark = resolveMobileAppearance(preference, system) === "dark";
+  useEffect(() => {
+    if (!ready || (!fontsLoaded && !fontError)) return;
+    void SystemUI.setBackgroundColorAsync(
+      dark ? palettes.dark.background : palettes.light.background,
+    ).catch(() => {}).then(() => SplashScreen.hideAsync()).catch(() => {});
+  }, [ready, fontsLoaded, fontError, dark]);
   async function setPreference(value: Preference) {
     await SecureStore.setItemAsync("easygas.appearance.v1", value);
     update(value);

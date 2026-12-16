@@ -1,0 +1,54 @@
+{
+  "baseCommit": "6ef5873900a6bd29728f6db96301cb6438aafb7a",
+  "requirements": [
+    "COL16-04",
+    "COL16-05",
+    "COL16-06",
+    "COL16-09",
+    "COL16-12",
+    "COL16-22",
+    "COL16-24"
+  ],
+  "scope": "Exact next styling/native-appearance integration continuation. Original global colour manifest and all historical source manifests remain byte-identical. No business authority, APIs, dimensions or preference store change.",
+  "sourceFiles": {
+    "apps/web/app/colours.css": {
+      "before": "da158c20801477cccf2f5c8f96f2761f86acfef02cee2469b384392f009ee1b3",
+      "after": "69404791fc4fe6d5aa7458efea2220a4eec4c4e06c00c185814bec39119f05fb"
+    },
+    "apps/mobile/package.json": {
+      "before": "ad6cf958a4cfdfe1a38091adf7b2b5fda5ec02bc0b5ac9975cd5917eeb7b3101",
+      "after": "f53bcef7bb99a554a844496cab315675a444799ae0bbd84e0cb6e7f563be9f2d"
+    },
+    "apps/mobile/package-lock.json": {
+      "before": "1f4eb155af27977f743fd37ae60a8eef060170e95ff62b9aaac95a22d6abef59",
+      "after": "b5b91752e56c1fb493154d8b019d9d758d18d1a86033de9ff6fec89be4d53b98"
+    },
+    "apps/mobile/CustomerHome.tsx": {
+      "before": "147ee066b6eff3e498c27bad7d72b45d564d297314bd7d83830a94fedda9ae03",
+      "after": "4f54334a3022de4fbca10cf053e4f79ebc7ad4ad45c54ed1efb9d7857991afb7"
+    },
+    "apps/mobile/app.config.js": {
+      "before": "f8089c368562b0158499deb188549d150444ad72e9ce8de1e7d238cd9375ea92",
+      "after": "3311b9b71e4a49ac80a5d986e7c08c8fa6c13af28a79a299a0e9455abc62dd97"
+    },
+    "apps/mobile/theme.tsx": {
+      "before": "bfd7f5778d64aad6bb8be02f9832d729ffe55cc2f4697545e5b674e6faf057f0",
+      "after": "80221be08a1cc535d8c0ac0b313164b646237afe6d7a20b0599a84bdff69fc6e"
+    },
+    "apps/web/components/refill-profiles.module.css": {
+      "before": "00a3cc19cb514fa22337cc8a01a966026d7027ee76d798a6e20c4f65b0fc0662",
+      "after": "26098fe6d611d964631c9142d03f97b99b780cb7611d6494566e964cf9405a99"
+    }
+  },
+  "operatorFiles": {
+    "scripts/lib/reviewed-global-colours-20261216-source.mjs": {
+      "before": "5f0d99d97fca386e80faaa20db5e064a72a558a80ff9a6eadff27288d848ed8f",
+      "after": "570f2f2b1e4a0b35bd56e5bc0a54b428bad3dbcd433aa6d0bc705a9ecee980be"
+    },
+    "tests/global-colours.test.ts": {
+      "before": "33c388986874b3ef5282e789ed41f89d54b36c965a21a3a7ac3e29f8311bbab1",
+      "after": "230bd912d9679a49281c2db75d13f6144002c9e06cc0c88c4e173a90cad485f6"
+    }
+  },
+  "observedDefect": "Customer header search border measured1.203:1 against its input background. Existing decorative important border overrides require a colour-only default/focus/invalid override. Native automatic appearance requires the Expo SDK-compatible system-ui package. Actual Android image also shows white hero text crossing pale ring pixels at1.261:1 (large-text minimum3:1). Change only two decorative ring border colours to actionPressed, qualified with onPrimary in both themes; dimensions, copy and original artwork retained. Settled wallet light-mode span/paragraphs are white over #FFF7D1 at1.078:1; use qualified rewards foreground on the unchanged pale surface. Five booking count badges use0.8opacity and measure3.353/3.862:1; retain their size and original0.8opacity, use stronger foreground alias. Opacity-only attempt rejected by existing layout guard and archived, not retained. Actual cold-start video frames34-41 show white/native blank surface0.842-1.272s before persisted dark first content. Keep native splash visible until existing stored preference/fonts resolve, set resolved root background before hiding; launch surface reuses canonical forest in both OS modes. No new preference store/provider or business startup changes. Conservative channel-wise luminance envelopes of actual radial gradients expose small profile/reward eyebrow text at4.167:1 and3.993:1 in light mode. Use existing qualified link-hover foreground, retaining the original gradient and all dimensions. Actual required-field browser validation focuses the field but lacks the semantic error border. Extend only the new invalid colour selector to :user-invalid, retaining native messages, focus ring and validation behavior."
+}

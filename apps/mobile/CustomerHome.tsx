@@ -69,7 +69,7 @@ export default function CustomerHome({
             right: -64,
             top: 30,
             borderWidth: 1,
-            borderColor: palette.border,
+            borderColor: palette.actionPressed,
           }}
         />
         <View
@@ -82,7 +82,7 @@ export default function CustomerHome({
             right: -92,
             top: 2,
             borderWidth: 28,
-            borderColor: palette.border,
+            borderColor: palette.actionPressed,
           }}
         />
         <View
