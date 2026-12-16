@@ -1,3 +1,5 @@
+Latest authorised web release: [release evidence](web-release-20261217/README.md). CI1,757/1,757PASS,0failures/skips; live hosted5/5 and14bounded desktop/mobile checks pass. Existing demo deployed,570source files match. No new mobile build/export. Seven broader acceptance gates and operational production NO-GO remain. Earlier execution records below are historical.
+
 Current continuation: [executed device/web report](completion-followup/execution-report.md) and [authorised web release](web-release-20261217/README.md).37/37final focused checks pass; prior results below retain their original input/scope. Two SDK-compatible native appearance dependencies and the exact seven-file follow-up are recorded separately. No new mobile build after the user's web-only release instruction.
 
 # Global colour-system implementation

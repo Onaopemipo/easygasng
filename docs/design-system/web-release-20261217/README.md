@@ -1,3 +1,42 @@
+# EasyGas colour-system demo web release
+
+The authorised web release is live at [easygas-client-demo.vercel.app](https://easygas-client-demo.vercel.app). The stable alias serves **READY `dpl_CcBynSYLCLj9HGniuasRVJtbvZht`**. No new mobile binary or export was built after the user's web-only instruction. This publication applies to the existing synthetic demo; operational production remains **NO-GO**.
+
+## Executed release checks
+
+| Check | Result | Evidence |
+|---|---|---|
+| Pushed source CI | **1,757/1,757 PASS**, zero failures/skips, run49842710438 at `d66972be00ffc4d4e689b7996bb538a460339e9c` | [official CI](https://github.com/Onaopemipo/easygasng/actions/runs/49842710438), [per-worker results/artifact digests](ci-49842710438.json) |
+| Build, types and dependencies | All16isolated web workers pass production build/typecheck/audit; native type/dependency/config/audit compatibility passes and mobile export is skipped | [CI evidence](ci-49842710438.json) |
+| Deployed source identity | All570remote archive members match the tested source; archive SHA1 `d64a6e297847e52b7f79518b6eb80f8d42905ac4` | [remote source proof](deployed-source.json), [final CI equivalence](final-commit-web-equivalence.json) |
+| Stable promotion | Stable alias resolves to the verified READY candidate; promotion occurred after current full CI SUCCESS | [stable identity](stable-deployment.json) |
+| Actual API preservation | Before/candidate/stable5/5 each; six existing QA roles,31owner menus, real reads, scope denials, malformed mutation rejected and unchanged business-data hashes | [before](before-hosted.json), [candidate](candidate-hosted.json), [stable](stable-hosted.json) |
+| Live desktop/mobile |14bounded checks PASS; eight empty login/register theme/width layouts, orders, customer details, phone-order ID lookup and reconciliation | [sanitised live observations](stable-browser.json) |
+| Public candidate contrast | Four actual desktop/390px light/dark homepage observations: no horizontal overflow or flat-text failures | [results and limits](browser-results.json), [public captures](browser/) |
+| Cleanup | Six verifier-owned sessions revoked; browser QA session signed out; light preference and viewport restored | [session cleanup](cleanup-hosted.json), [browser restoration](stable-browser.json) |
+
+The live order was opened with Enter; Escape returned focus to its initiating control. Customer buttons in the Orders and Customers tables load the canonical detail popup. At390px dialogs stay within the viewport. Phone-order lookup by public customer ID resolves successfully and never copies the ID into recipient phone: a customer without a saved phone has a blank input and explicit helper. Review remains disabled until required data is supplied. Reconciliation loads32actual documents with Create invoice, Manage drafts and per-document actions. No order, payment, invoice or other business record was submitted or changed by these release checks.
+
+Login/create-account mode switching was observed in both themes and desktop/390px layouts. The stable auth browser console reported no errors. These observations do not assert network navigation timing or certify every hydration, overlay, artwork, role or assistive state. Staff captures and private credentials/session responses stay outside the pushed evidence; only previously reviewed unauthenticated homepage captures are included.
+
+## Source, scope and acceptance
+
+The570web files retain the corrected09e4e738candidate bytes and exactly match final CIcommitd66972be; later source work changes only operator/test/config compatibility or evidence.347backend/business/database pins and four historical review manifests remain unchanged. The already exercised launch-colour function was extracted unchanged to a resolvable Expo plugin path; source/config checks prove equivalence. This did not create a new mobile build or export. [Preservation evidence](source-preservation.json).
+
+The [COL16matrix](../../traceability/global-colours-20261216-rtm.md) retains all25requirements/gates: **18verified,7partial,0excluded**. COL16-22 was reopened when CI failed and reclosed only after this complete successful run. COL16-06/09/10/11/12/13/23 remain partial, including spoken VoiceOver by explicit user direction. Native staff/state/overlay/keyboard, artwork/non-text/interactive contrast, large-text and specific invitation/payment-token visuals remain bounded by that matrix. Earlier operational production NO-GO, provider/physical/import/retention, five legacy table gaps and unrelated work remain preserved. The final evidence-only bookkeeping commit changes no application, test or workflow bytes from the successfully tested source.
+
+All historical failures are retained in [CI history](ci-history.json), [first failed full run](failed-ci-49819777194.json), the source-seal continuations and the notes below. A missing6-guard upload packaging failure was corrected with unchanged guard files; no schema guard was bypassed. The earlier ready c136candidate was superseded after detecting a2.964:1light delivery-panel contrast defect. A light-only semantic colour correction passes the bounded rechecks. The rejected all-theme attempt and wrongly labelled viewport probes were not counted as passes.
+
+Automatic review rejected an early promotion while full CI was incomplete. That action did not run and the stable alias remained unchanged. The same promotion was retried only after run49842710438completedSUCCESS; the prerequisite was then met. No approval bypass or environment/security change was used.
+
+## Rollback
+
+Previous stable deployment **`dpl_EMuYykgHLLtVXQPEfhBwbtE8PrDL`** is retained. An authorised rollback can promote that existing deployment with `vercel promote dpl_EMuYykgHLLtVXQPEfhBwbtE8PrDL --scope onaopemipos-projects --yes`. No database rollback or mobile rebuild is needed for this colour-only web release. Verify the stable deployment identity after any rollback.
+
+## Retained pre-release history
+
+The following entries describe the state at their original execution time; their pending/no-deployment wording is superseded by the explicit authorisation and executed outcome above.
+
 # Authorised colour-system web release
 
 Status: IN_PROGRESS. User authorised push/deployment to the existing EasyGas client demo on17December2026 and requested no new mobile build.37/37 final focused checks, web production build and typecheck pass; pushed-commit CI, candidate and stable verification pending.

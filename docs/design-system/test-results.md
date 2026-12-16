@@ -1,3 +1,5 @@
+Latest authorised web release: [release evidence](web-release-20261217/README.md). CI1,757/1,757PASS,0failures/skips; live hosted5/5 and14bounded desktop/mobile checks pass. Existing demo deployed,570source files match. No new mobile build/export. Seven broader acceptance gates and operational production NO-GO remain. Earlier execution records below are historical.
+
 Current continuation: [executed device/web report](completion-followup/execution-report.md) and [authorised web release](web-release-20261217/README.md).37/37final focused checks pass; prior results below retain their original input/scope. Two SDK-compatible native appearance dependencies and the exact seven-file follow-up are recorded separately. No new mobile build after the user's web-only release instruction.
 
 # Executed verification
@@ -19,7 +21,7 @@ Current continuation: [executed device/web report](completion-followup/execution
 The full command uses installed supported Node22.23.1 and the existing repository test script:
 
 ```sh
-PATH=/opt/homebrew/opt/node@22/bin:$PATH EASYGAS_ENABLE_LOCAL_PG_TESTS=yes EASYGAS_TEST_POSTGRES_URL=postgresql://colour_qa@127.0.0.1:17899/easygas_test_colours EASYGAS_BACKGROUND_JOBS=false npm test -- --test-reporter=tap
+PATH=/opt/homebrew/opt/node@22/bin:$PATH EASYGAS_ENABLE_LOCAL_PG_TESTS=yes EASYGAS_TEST_POSTGRES_URL=postgresql://REDACTED@127.0.0.1:17899/easygas_test_colours EASYGAS_BACKGROUND_JOBS=false npm test -- --test-reporter=tap
 ```
 
 This is the task-owned loopback-only disposable PostgreSQL17 cluster, not hosted data. Before the final invocation, all64+4 source hashes matched, the database passed `pg_isready` and `SELECT1`, and competing preview/build processes were stopped. The schema, role/ownership, concurrent mutation and preserved business assertions run unchanged.
