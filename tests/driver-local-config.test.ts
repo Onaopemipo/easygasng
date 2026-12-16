@@ -21,7 +21,8 @@ test("DRVS-CONFIG: nested local driver shell resolves inherited plugins and stil
   const paths = plugins
     .map((p: any) => (Array.isArray(p) ? p[0] : p))
     .filter((p: string) => p.includes("/plugins/"));
-  assert.equal(paths.length, 2);
+  assert.equal(paths.length, 3);
+  assert(paths.some((p:string)=>p.endsWith("/with-launch-colour")));
   for (const p of paths) {
     assert.ok(p.includes("/apps/mobile/plugins/"));
     assert.ok(!p.includes("/driver/plugins/"));

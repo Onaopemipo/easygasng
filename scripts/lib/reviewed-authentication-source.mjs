@@ -1,3 +1,4 @@
+import {reviewedColourCiRepairSourceHash} from './reviewed-colour-ci-repair-20261217-source.mjs';
 import{reviewedOfflineLocalSourceHash}from'./reviewed-offline-local-source.mjs';
 import {reviewedDailyFulfilmentSourceHash} from "./reviewed-daily-fulfilment-source.mjs";
 import {reviewedDailyGPSSourceHash} from './reviewed-daily-gps-source.mjs';
@@ -146,6 +147,8 @@ export async function assertReviewedAuthenticationNativeScope(historicalBase) {
   expected.push(...Object.keys(forms.sourceFiles).filter(f=>f.startsWith("apps/mobile/")));
   const colourScope=JSON.parse(await readFile("docs/design-system/source-changes.json","utf8"));
   expected.push(...Object.keys(colourScope.sourceFiles).filter(f=>f.startsWith("apps/mobile/")));
+  const colourCi=JSON.parse(await readFile("docs/design-system/web-release-20261217/ci-repair-source.json","utf8"));
+  expected.push(...Object.keys(colourCi.newFiles).filter(f=>f.startsWith("apps/mobile/")));
   const uniqueExpected = [...new Set(expected)].sort();
   assert.deepEqual(
     [...new Set([...diff, ...untracked])].sort(),
@@ -153,6 +156,7 @@ export async function assertReviewedAuthenticationNativeScope(historicalBase) {
     "only approved native auth/refill/acceptance files may change",
   );
   for (const f of uniqueExpected) {
+    if(colourCi.newFiles[f]){assert.equal(digest(await readFile(f)),await reviewedColourCiRepairSourceHash(f,null),f+" exact approved colour plugin");continue;}
     if(offline.sourceFiles[f]?.before===null){await reviewedOfflineLocalSourceHash(f,null);continue;}
     if(daily.sourceFiles[f]?.before===null){await reviewedDailyFulfilmentSourceHash(f,null);continue;}
     const signedHash=digest(execFileSync('git',['show',signedBuild.gitCommitHash+':'+f],{maxBuffer:32*1024*1024}));

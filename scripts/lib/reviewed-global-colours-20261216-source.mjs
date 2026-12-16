@@ -5,7 +5,7 @@ const seal='26300b9de1a7e84e0a5ddcffc64b04b09d14c2d981fc76552ea551931c4cd9ea';
 export async function reviewedGlobalColourSourceHash(file,incoming){
  const raw=await readFile('docs/design-system/source-changes.json');assert.equal(hash(raw),seal,'global colour manifest cannot be altered');
  const m=JSON.parse(raw);for(const[f,h]of Object.entries(m.newFiles))assert.equal(hash(await readFile(f)),await reviewedColourAcceptanceSourceHash(f,h),f+' unreviewed global colour addition');
- const e=m.sourceFiles[file];if(!e){if(m.newFiles[file]){const latest=await reviewedColourAcceptanceSourceHash(file,m.newFiles[file]);assert(incoming==null||incoming===m.newFiles[file]||incoming===latest,file+' unknown global colour addition');return latest;}return incoming;}
+ const e=m.sourceFiles[file];if(!e){if(m.newFiles[file]){const latest=await reviewedColourAcceptanceSourceHash(file,m.newFiles[file]);assert(incoming==null||incoming===m.newFiles[file]||incoming===latest,file+' unknown global colour addition');return latest;}return ['apps/mobile/package.json','apps/mobile/package-lock.json','apps/mobile/app.config.js'].includes(file)?reviewedColourAcceptanceSourceHash(file,incoming):incoming;}
  assert(incoming===e.before||incoming===e.after,file+' unknown global colour baseline');
  assert.equal(hash(execFileSync('git',['show',m.baseCommit+':'+file],{maxBuffer:2**24})),e.before,file+' committed global colour predecessor');
  const latest=await reviewedColourAcceptanceSourceHash(file,e.after);assert.equal(hash(await readFile(file)),latest,file+' unreviewed global colour source');return latest;

@@ -1,0 +1,44 @@
+{
+  "baseCommit": "09e4e73847afeebb84f6875de191369dbd4dab5a",
+  "requirements": [
+    "COL16-06",
+    "COL16-22",
+    "COL16-24"
+  ],
+  "scope": "CI compatibility only. Extract the already exercised colour-only Expo mod without changing its function body; keep shared/nested plugin paths serializable. Wire existing approved acceptance hashes into historical source resolver. No new native binary or export. All historical manifests immutable. Full unchanged test-file glob is partitioned by Node22 native test sharding across4isolated GitHub VMs; each retains sequential test concurrency, own PostgreSQL service, build/types/audit and unique artifacts. fail-fast=false retains every shard.",
+  "sourceFiles": {
+    "apps/mobile/app.config.js": {
+      "before": "df36c496182f40440637bfd46829f0c656b67078b4a58bbd1aa64d648b0ffa37",
+      "after": "97af665edfa3d6fbc34ffda70e238f0663b4c9edc5c9af1dc5311997ac4d196b"
+    }
+  },
+  "newFiles": {
+    "apps/mobile/plugins/with-launch-colour.js": "6b6a3a501f770eb8a676527cd8459000b7361faab07076b744fc061c0f54f4d3"
+  },
+  "operatorFiles": {
+    "scripts/lib/reviewed-colour-web-release-20261217-source.mjs": {
+      "before": "7135b80b1aa139e687e77232543dbd9678af66682b64f2c201e6fcb24e9bf3d2",
+      "after": "21650738a09696ebc93fcf036edfd13e468a58589b7a19149a589c738d6c0744"
+    },
+    "tests/ios-launch-colour.test.ts": {
+      "before": "92d4f54fc097160967e12464a6f16dcc3a965a9a8ddc0dc15f29092f5269d1d3",
+      "after": "b474b6bab42c1d1fb99e89ec6812d59dbbd07cf9d193db646f12228d27852e15"
+    },
+    "tests/driver-local-config.test.ts": {
+      "before": "df6107affe68fbdf0ea0ddd54946e35fbf53f8538c2aa2fc71382a4b862a2ca2",
+      "after": "e5b73f7f465ab3ad654598f62caefc54c9e5eea75da684092f16febb70e450dc"
+    },
+    "scripts/lib/reviewed-authentication-source.mjs": {
+      "before": "2c62639e8f0a92b2a7229c90821b8e652b5afe2d5fb1c9e50e4f6c4d1ae4f597",
+      "after": "916a3841961c967f59e2477bc4046d1cb1e6658c5fe30b1b0e1acb3ad23c425e"
+    },
+    "scripts/lib/reviewed-global-colours-20261216-source.mjs": {
+      "before": "570f2f2b1e4a0b35bd56e5bc0a54b428bad3dbcd433aa6d0bc705a9ecee980be",
+      "after": "f2b68354213b4df95775e154c2c2ee55aeb6a4c588715fa779847cd9583dfda4"
+    },
+    ".github/workflows/release-validation.yml": {
+      "before": "06fe36b29853d93a5fa3dc724bda9a6d0f6c148c0cb72f1b0dce67e27bdf33aa",
+      "after": "59634305f3add449d5b8c1e421810d8483b1069a025098e5670f21dec8ca366c"
+    }
+  }
+}

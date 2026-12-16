@@ -12,6 +12,11 @@ permissions:
   contents: read
 jobs:
   web:
+    name: web (${{ matrix.shard }}/4)
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     services:
@@ -24,6 +29,7 @@ jobs:
         options: >-
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
+      EASYGAS_TEST_SHARD: ${{ matrix.shard }}/4
       EASYGAS_ENABLE_LOCAL_PG_TESTS: "yes"
       EASYGAS_TEST_POSTGRES_URL: postgresql://postgres:fixture-only-ci@127.0.0.1:5432/easygas_test_ci
       EASYGAS_BACKGROUND_JOBS: "false"
@@ -46,14 +52,15 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts
-          npm test 2>&1 | tee artifacts/tests.txt
+          node -e 'const fs=require("node:fs");fs.writeFileSync("artifacts/test-inputs.json",JSON.stringify({sourceCommit:process.env.GITHUB_SHA,shard:process.env.EASYGAS_TEST_SHARD,files:fs.readdirSync("tests").filter(p=>p.endsWith(".test.ts")).sort()},null,2))'
+          node --import tsx --test --test-concurrency=1 --test-shard="$EASYGAS_TEST_SHARD" tests/*.test.ts 2>&1 | tee artifacts/tests.txt
       - run: npm run build > artifacts/build.txt 2>&1
       - run: npm run typecheck > artifacts/types.txt 2>&1
       - run: npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: web-validation
+          name: web-validation-${{ matrix.shard }}
           path: artifacts/
   native:
     runs-on: ubuntu-24.04

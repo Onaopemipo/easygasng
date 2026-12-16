@@ -33,3 +33,7 @@ All 25 approved IDs and gates retained; **18 verified, 7 partial, 0 excluded**. 
 Exact files, sources, security controls, evidence and gates remain in [machine-readable matrix](global-colours-20261216-rtm.json). [Current execution](../design-system/completion-followup/execution-summary.json). Original NO-GO, unrelated work and all earlier holds preserved. Existing-demo web push/deployment now authorised; no new mobile build. Operational production NO-GO remains.
 
 Release candidate continuation: six hosted roles and570 exact source files verified. Homepage delivery-panel light contrast defect found at2.964:1; separate colour-only correction and recheck in progress. Candidate not promoted. See [release tracking](../design-system/web-release-20261217/README.md).
+
+CI repair update: full run49819777194 retained1753executed/1743pass/10fail/0skip. COL16-22 temporarily reopened:17verified/8partial/0excluded until final CI passes. The seven original broader acceptance gaps remain. No mobile build or export.
+
+CI repair local validation:24/24PASS including historical authority scope. Full unchanged test glob will run on4isolated CI workers, sequential within each, with separate PostgreSQL and artifacts. No requirement or case removed.
