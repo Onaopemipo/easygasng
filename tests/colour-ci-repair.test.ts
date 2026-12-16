@@ -1,3 +1,4 @@
+import {reviewedCiSchedulingSourceHash} from '../scripts/lib/reviewed-ci-scheduling-20261217-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -22,3 +23,5 @@ test('COL16-CI-HISTORY: historical config hashes traverse the approved continuat
  const plugin='apps/mobile/plugins/with-launch-colour.js',bytes=await fs.readFile(plugin);try{await fs.appendFile(plugin,'\n');await assert.rejects(reviewedColourCiRepairSourceHash(p,m.sourceFiles[p].before),/unreviewed colour acceptance source/);}finally{await fs.writeFile(plugin,bytes);}
  try{await fs.appendFile(mPath,'\n');await assert.rejects(reviewedColourCiRepairSourceHash(p,m.sourceFiles[p].before),/CI repair manifest cannot be altered/);}finally{await fs.writeFile(mPath,raw);}
 });
+
+test('COL16-CI-SCHEDULING: exact timeout/shard continuation preserves historical manifests and rejects unknown workflow hashes or forged scheduling evidence',async()=>{const p='docs/design-system/web-release-20261217/ci-scheduling-source.json',raw=await fs.readFile(p),m=JSON.parse(raw.toString()),f='.github/workflows/release-validation.yml';assert.deepEqual(Object.keys(m.sourceFiles),[]);assert.equal(await reviewedCiSchedulingSourceHash(f,m.operatorFiles[f].before),hash(await fs.readFile(f)));await assert.rejects(reviewedCiSchedulingSourceHash(f,'unapproved'),/unknown CI scheduling baseline/);const old='docs/design-system/web-release-20261217/ci-repair-source.json';assert.equal(await fs.readFile(old,'utf8'),execFileSync('git',['show',m.baseCommit+':'+old],{encoding:'utf8'}));try{await fs.appendFile(p,'\n');await assert.rejects(reviewedCiSchedulingSourceHash(f,m.operatorFiles[f].before),/CI scheduling manifest cannot be altered/);}finally{await fs.writeFile(p,raw);}});

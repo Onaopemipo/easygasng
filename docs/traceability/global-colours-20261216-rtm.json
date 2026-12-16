@@ -989,7 +989,9 @@
         "apps/mobile/package.json",
         "docs/design-system/source-changes.json",
         "apps/mobile/plugins/with-launch-colour.js",
-        "scripts/lib/reviewed-colour-ci-repair-20261217-source.mjs"
+        "scripts/lib/reviewed-colour-ci-repair-20261217-source.mjs",
+        "scripts/lib/reviewed-ci-scheduling-20261217-source.mjs",
+        ".github/workflows/release-validation.yml"
       ],
       "testFiles": [
         "tests/global-colours.test.ts",
@@ -1001,7 +1003,10 @@
         "tests/colour-ci-repair.test.ts"
       ],
       "testIds": [
-        "COL16-SOURCE"
+        "COL16-SOURCE",
+        "COL16-CI-PLUGIN",
+        "COL16-CI-HISTORY",
+        "COL16-CI-SCHEDULING"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G22",
@@ -1019,7 +1024,9 @@
         "docs/design-system/web-release-20261217/retained-followup-evidence.json",
         "docs/design-system/web-release-20261217/failed-ci-49819777194.json",
         "docs/design-system/web-release-20261217/ci-repair-source.json",
-        "docs/design-system/web-release-20261217/ci-repair-final-source-validation.txt"
+        "docs/design-system/web-release-20261217/ci-repair-final-source-validation.txt",
+        "docs/design-system/web-release-20261217/ci-scheduling-source.json",
+        "docs/design-system/web-release-20261217/ci-scheduling-prepush.json"
       ],
       "outstandingWork": "Pass final pushed-commit web regression/build/typecheck/audit job; retain failed and superseded runs.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
@@ -1088,7 +1095,9 @@
         "tests/global-colours.test.ts",
         "docs/design-system/source-changes.json",
         "apps/mobile/plugins/with-launch-colour.js",
-        "scripts/lib/reviewed-colour-ci-repair-20261217-source.mjs"
+        "scripts/lib/reviewed-colour-ci-repair-20261217-source.mjs",
+        "scripts/lib/reviewed-ci-scheduling-20261217-source.mjs",
+        ".github/workflows/release-validation.yml"
       ],
       "testFiles": [
         "tests/global-colours.test.ts",
@@ -1102,7 +1111,10 @@
       "testIds": [
         "COL16-BOUNDARY",
         "COL16-CONTRACTS",
-        "COL16-CHARTS"
+        "COL16-CHARTS",
+        "COL16-CI-PLUGIN",
+        "COL16-CI-HISTORY",
+        "COL16-CI-SCHEDULING"
       ],
       "negativeTests": [],
       "acceptanceGate": "COL16-G24",
@@ -1120,7 +1132,9 @@
         "docs/design-system/web-release-20261217/retained-followup-evidence.json",
         "docs/design-system/web-release-20261217/failed-ci-49819777194.json",
         "docs/design-system/web-release-20261217/ci-repair-source.json",
-        "docs/design-system/web-release-20261217/ci-repair-final-source-validation.txt"
+        "docs/design-system/web-release-20261217/ci-repair-final-source-validation.txt",
+        "docs/design-system/web-release-20261217/ci-scheduling-source.json",
+        "docs/design-system/web-release-20261217/ci-scheduling-prepush.json"
       ],
       "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
@@ -1353,6 +1367,10 @@
     {
       "date": "2026-12-17",
       "change": "CI49830529320 workers1/2 found an evidence packaging omission: RTM linked uncommitted intermediate log. Corrected link to committed passing24/24log and audited all RTM paths against Git-tracked files. Application, tests, workflow and all deployed bytes unchanged from76138394. Full fresh CI required;17verified/8partial retained."
+    },
+    {
+      "date": "2026-12-17",
+      "change": "CI49833039238: workers1\u20133 pass1319cases, builds/types/audits; worker4hits40-minute limit after369passing cases with no assertion failures. All1756 retained, incomplete tests not excluded. Exact scheduling-only continuation increases16isolated shards/60-minute allowance; existing manifests unchanged. New integrity negative test adds1case; no mobile build/export or application change."
     }
   ],
   "coverage": {

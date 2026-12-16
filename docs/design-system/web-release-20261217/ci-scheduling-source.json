@@ -1,0 +1,23 @@
+{
+  "baseCommit": "e4b05386a4d2b131ec3368127cd7ba7ac945d1e7",
+  "requirements": [
+    "COL16-22",
+    "COL16-24"
+  ],
+  "scope": "CI resource scheduling only: all existing test-file inputs retained across16isolated VMs;60-minute job allowance avoids cancelling source-history validation. Sequential tests and isolated PostgreSQL per VM, fail-fast=false and mobile-export opt-in unchanged. No app/business/native binary change.",
+  "sourceFiles": {},
+  "operatorFiles": {
+    ".github/workflows/release-validation.yml": {
+      "before": "59634305f3add449d5b8c1e421810d8483b1069a025098e5670f21dec8ca366c",
+      "after": "f99d2400125c1a919b5162fc6d93628ed6ce5f2d3352d59270ea71c5c708a60d"
+    },
+    "scripts/lib/reviewed-colour-ci-repair-20261217-source.mjs": {
+      "before": "c332447319519b7709ced2175845c20630039902b3892ae35e1b7217d619f21e",
+      "after": "4d8474b6ef3e39b48b406d0c76e74aa697acc3d375bcef2f9caab8aa4ca58979"
+    },
+    "tests/colour-ci-repair.test.ts": {
+      "before": "5195fe26ee7a05e2edcfb5dc101226ad6300799b833f912592ed4d68619df69a",
+      "after": "699e01191ed81c4447b87a8a2648374b0d23fd349ec0fab7f0413a4b24291161"
+    }
+  }
+}
