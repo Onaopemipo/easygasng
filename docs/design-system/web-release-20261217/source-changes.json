@@ -1,0 +1,26 @@
+{
+  "baseCommit": "c136a2ae30bd8d59d2e9436f480d88e7be19edc5",
+  "requirements": [
+    "COL16-12",
+    "COL16-22",
+    "COL16-24"
+  ],
+  "scope": "Web release contrast correction only. Existing manifests remain byte-identical; no layout, motion, behaviour, native or backend changes.",
+  "observedDefect": "Candidate homepage light theme delivery coverage uses #10271E on #087C35 at2.964:1 for six texts. Use existing on-primary foreground on retained brand background. Dark theme already uses a surface override and retains its existing foreground. A rejected local all-theme override exposed the different surface; retained only the light-theme selector.",
+  "sourceFiles": {
+    "apps/web/app/colours.css": {
+      "before": "69404791fc4fe6d5aa7458efea2220a4eec4c4e06c00c185814bec39119f05fb",
+      "after": "c71fb7f20d9eca2dd5df0164fd8974117c80f0e369cfdb96e4729f0c129af538"
+    }
+  },
+  "operatorFiles": {
+    "scripts/lib/reviewed-colour-acceptance-20261216-source.mjs": {
+      "before": "4dc8aa8760443eb84ff0326d6f699df903c5b6351e1096c16e7ca0aa5f9f6cb9",
+      "after": "809307f813fb9d7e432085ed707cd28e31d484c289b799b78e56f3644e7f936d"
+    },
+    "tests/colour-acceptance-source.test.ts": {
+      "before": "fedf25d812a2cf626ecda9a672b2619ac43f44f89f2d893728a84434809d8b05",
+      "after": "c0fa0820b68ea5c39cf3da7c47ba20d1ef0a688e2a94b12541e0524eefcd82e6"
+    }
+  }
+}
