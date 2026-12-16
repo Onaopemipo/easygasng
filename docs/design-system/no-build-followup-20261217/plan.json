@@ -1,5 +1,5 @@
 {
-  "status": "IN_PROGRESS",
+  "status": "BOUNDED_CHECKS_EXECUTED_WEB_FIX_RELEASED_SEVEN_GATES_PARTIAL",
   "baselineCommit": "31571020df982b6e1dccdac016824c7ec1570302",
   "requirements": [
     "COL16-06",
@@ -48,6 +48,20 @@
     ]
   },
   "security": "No business-data changes on hosted app, no provider activation, no permission weakening; test sessions and isolated task-only fixtures only. SmartInvoice untouched.",
-  "evidence": "Actual captures, logs, command results and per-check blockers will be added before any status upgrade.",
-  "scopeClarification": "The initial plan unnecessarily prohibited reinstalling an existing artifact. User prohibits new builds, so installing the byte-verified previously tested APK on the disposable QA emulator is permitted and does not build mobile."
+  "evidence": "Per-check executed results, initial failures, rejected probes, capture hashes and seven explicit remaining blockers are recorded in README.md, remaining-blockers.json and evidence/. No full-gate upgrade is inferred from a passed subset.",
+  "scopeClarification": "The initial plan unnecessarily prohibited reinstalling an existing artifact. User prohibits new builds, so installing the byte-verified previously tested APK on the disposable QA emulator is permitted and does not build mobile.",
+  "remainingBlockers": "docs/design-system/no-build-followup-20261217/remaining-blockers.json",
+  "finalCoverage": {
+    "requirements": 25,
+    "denominator": 25,
+    "verified": 18,
+    "partial": 7,
+    "excluded": 0,
+    "gates": {
+      "denominator": 25,
+      "passed": 18,
+      "partial": 7
+    }
+  },
+  "releaseEvidence": "docs/design-system/no-build-followup-20261217/release/stable-deployment.json"
 }

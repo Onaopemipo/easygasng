@@ -1,0 +1,53 @@
+{
+  "status": "SEVEN_PARTIAL_GATES_RETAINED",
+  "requirements": 25,
+  "verifiedBaseline": 18,
+  "partial": 7,
+  "excluded": 0,
+  "blockers": [
+    {
+      "id": "COL16-06",
+      "completed": "12 extension-free Home/Login/Register cold renders, Light/Dark and 1280/390px; no hydration diagnostics or horizontal overflow. Earlier native startup recordings retained.",
+      "remaining": "Pre-hydration first-paint video/frame evidence and remaining role/storage-failure bootstrap states.",
+      "blockerType": "Missing instrumentation/coverage; not intrinsically blocked by the mobile-build restriction."
+    },
+    {
+      "id": "COL16-09",
+      "completed": "Existing Android APK: empty sign-in inline validation, actual keyboard on email, hardware Tab to password and scroll into view; existing web state evidence retained.",
+      "remaining": "Remaining native pressed/loading/error/disabled and role-specific form/keyboard combinations.",
+      "blockerType": "Fresh ADB/UI Automator captures timed out under host disk/device pressure; rejected stale/time-out results remain failures, not passes. Stable QA hardware/session needed."
+    },
+    {
+      "id": "COL16-10",
+      "completed": "Actual pending staff approval list and review dialog in both themes and desktop/mobile; existing real order/customer dialogs and focus-return evidence retained.",
+      "remaining": "Remaining native menus, sheets, dialogs, toasts and assistive focus traversal.",
+      "blockerType": "Incomplete native state coverage and device automation reliability; no blanket overlay acceptance."
+    },
+    {
+      "id": "COL16-11",
+      "completed": "Found and fixed actual dark web chart tooltip default-white override; measured Light 15.78:1 and Dark 12.97:1 tooltip text. Enter opens the real dated-value alternative. Existing tabular/state data retained. Stable tooltip passes at1280/390px in both themes; keyboard exposes all30 actual dated values.",
+      "remaining": "Native staff table/badge/assistive contexts and full interactive chart/grid role/state coverage. Live /admin at390px has423px document width with long branch labels; layout defect retained.",
+      "blockerType": "Remaining native/interactive coverage. The bounded web tooltip correction is independently testable and releasable. Repair requires an explicit responsive-layout scope change to COL16-08 preserved dimensions, followed by new web CI and visual acceptance; it is not blocked by the mobile-build restriction."
+    },
+    {
+      "id": "COL16-12",
+      "completed": "Rendered chart tooltip contrast measured against actual backgrounds in both themes; historical token/control checks retained.",
+      "remaining": "Remaining image/artwork, provider, non-text interactive control and native role/state contrast measurements.",
+      "blockerType": "Incomplete rendered acceptance; token ratios and automated scans alone do not establish whole-app AA."
+    },
+    {
+      "id": "COL16-13",
+      "completed": "Existing prebuilt iOS XCUITest System precondition and maximum-text accessibility audit passed. Native Android keyboard check passed. Actual iOS maximum-text visual inspection exposed truncated bottom-tab/account labels.",
+      "remaining": "Repair the native maximum-text navigation layout and verify the installed repair; spoken VoiceOver and full continuous TalkBack/native keyboard traversal.",
+      "blockerType": "Native layout remedy crosses the colour-only preserved-dimensions scope and needs a future mobile build for installed-binary acceptance. User explicitly deferred spoken VoiceOver. Continuous Android traversal was limited by resource/automation failures."
+    },
+    {
+      "id": "COL16-23",
+      "completed": "16 actual issued-invitation, unpaid phone-order and pending staff approval/review views across both themes and 1280/390px, plus 12 clean-browser and chart evidence; real canonical fixtures used.",
+      "remaining": "Remaining native role/workflow/overlay before/after visuals, maximum-text repair/retest and first-paint/state evidence. Provider/payment/map execution is not certified by these read-only views. Live /admin at390px has423px document width with long branch labels; layout defect retained.",
+      "blockerType": "Remaining native/device/visual coverage and the explicit no-new-mobile-build/deferred-VoiceOver constraints; fixture availability alone is not acceptance. Repair requires an explicit responsive-layout scope change to COL16-08 preserved dimensions, followed by new web CI and visual acceptance; it is not blocked by the mobile-build restriction."
+    }
+  ],
+  "productionDecision": "Existing operational production NO-GO and unrelated holds preserved.",
+  "mobileBuildOrExport": false
+}

@@ -1,0 +1,90 @@
+{
+  "status": "PARTIAL",
+  "sourceCommit": "5231d587924cb54ea46665dfa01b4148984cc126",
+  "stableDeployment": "dpl_AFZdoqS5jvaAx4nteNtagfybAyFt",
+  "tooltipPassed": 4,
+  "totalTooltipCases": 4,
+  "layoutPassed": 2,
+  "layoutFailed": 2,
+  "cases": [
+    {
+      "id": "NB17-LIVE-CHART-LIGHT-1280",
+      "status": "PASS",
+      "overflow": false,
+      "theme": "light",
+      "tooltip": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(16, 39, 30)",
+        "fontSize": "14px",
+        "text": "12-01\nOrders\n0"
+      },
+      "width": 1280,
+      "screenshot": "NB17-LIVE-CHART-LIGHT-1280.png"
+    },
+    {
+      "id": "NB17-LIVE-CHART-DARK-1280",
+      "status": "PASS",
+      "overflow": false,
+      "theme": "dark",
+      "tooltip": {
+        "background": "rgb(26, 48, 37)",
+        "color": "rgb(242, 247, 243)",
+        "fontSize": "14px",
+        "text": "12-01\nOrders\n0"
+      },
+      "width": 1280,
+      "screenshot": "NB17-LIVE-CHART-DARK-1280.png"
+    },
+    {
+      "id": "NB17-LIVE-CHART-DARK-390",
+      "status": "PARTIAL",
+      "tooltipStatus": "PASS",
+      "layoutStatus": "FAIL",
+      "overflow": true,
+      "scrollWidth": 423,
+      "theme": "dark",
+      "tooltip": {
+        "background": "rgb(26, 48, 37)",
+        "color": "rgb(242, 247, 243)",
+        "fontSize": "14px",
+        "text": "11-30\nOrders\n0"
+      },
+      "width": 390,
+      "screenshot": "NB17-LIVE-CHART-DARK-390.png"
+    },
+    {
+      "id": "NB17-LIVE-CHART-LIGHT-390",
+      "status": "PARTIAL",
+      "tooltipStatus": "PASS",
+      "layoutStatus": "FAIL",
+      "overflow": true,
+      "scrollWidth": 423,
+      "theme": "light",
+      "tooltip": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(16, 39, 30)",
+        "fontSize": "14px",
+        "text": "11-30\nOrders\n0"
+      },
+      "width": 390,
+      "screenshot": "NB17-LIVE-CHART-LIGHT-390.png"
+    }
+  ],
+  "keyboardAlternative": {
+    "status": "PASS",
+    "width": 390,
+    "action": "Enter opens Daily order counts",
+    "datedValues": 30
+  },
+  "retainedDefect": {
+    "route": "/admin",
+    "width": 390,
+    "documentWidth": 423,
+    "context": "Existing all-authorised-branches selector with long synthetic branch labels",
+    "status": "FAIL",
+    "scope": "Layout dimensions are preserved by COL16-08 in the approved colour-only phase; corrective responsive layout scope and complete retest remain outstanding."
+  },
+  "rejectedProbes": [
+    "Earlier viewport commands targeted the selected stale local tab, leaving live desktop at1280; no mobile pass inferred. Fresh tab18 measured390x844 before capture."
+  ]
+}
