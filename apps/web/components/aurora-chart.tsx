@@ -13,6 +13,12 @@ export function resolveChartColours(value: any, read: (name: string) => string, 
   return value;
 }
 
+/** Keep theme defaults when callers provide only trigger/formatter settings. */
+export function themedChartTooltip(option: any, defaults: any): any {
+  if (Array.isArray(option)) return option.map(item => themedChartTooltip(item, defaults));
+  return { ...defaults, ...option, textStyle: { ...defaults.textStyle, ...option?.textStyle } };
+}
+
 /** The reference chart engine, supplied only with the caller's authorised data.
  * The server-rendered SVG and textual tables remain available while loading. */
 export function AuroraChart({ option, label, children }: {
@@ -39,9 +45,12 @@ export function AuroraChart({ option, label, children }: {
       const render = () => chart.setOption(resolveChartColours({
         backgroundColor: "transparent", color: ["var(--eg-chart1)", "var(--eg-chart2)", "var(--eg-chart3)", "var(--eg-chart4)", "var(--eg-chart5)"],
         textStyle: { fontFamily: '"Plus Jakarta Sans", sans-serif', color: style.color, fontSize: 12 },
-        tooltip: { backgroundColor: style.getPropertyValue("--popover").trim(),
-          borderColor: style.getPropertyValue("--border").trim(), textStyle: { color: style.color } },
-        ...option, animation: !motion.matches,
+        ...option,
+        tooltip: themedChartTooltip(option.tooltip, {
+          backgroundColor: style.getPropertyValue("--popover").trim(),
+          borderColor: style.getPropertyValue("--border").trim(), textStyle: { color: style.color },
+        }),
+        animation: !motion.matches,
       }, name => style.getPropertyValue(name).trim()), { notMerge: true });
       render();
       const observer = new ResizeObserver(() => chart.resize());

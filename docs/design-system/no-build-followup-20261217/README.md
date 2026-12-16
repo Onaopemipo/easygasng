@@ -1,0 +1,9 @@
+# No-build acceptance continuation
+
+IN_PROGRESS. User requested completion of feasible portions of COL16-06/09/10/11/12/13/23 without a new mobile build. All25requirements/gates and existing production NO-GO are retained.
+
+Executed so far:12extension-free actual cold-render cases,17focused chart/source regressions, web typecheck, two real chart tooltip hovers, existing-binary iOS System and maximum Dynamic Type audits, and bounded Android validation/keyboard/Tab focus. The chart tooltip used default white styles in dark mode; one web component now merges caller interaction/formatter settings with the semantic theme defaults. Actual14px tooltip text contrast is15.778:1light and12.973:1dark. Canonical data/formatter, chart geometry, animation and business authority remain unchanged.
+
+Limits retained: pre-paint frame coverage, remaining native role/transient/overlay states, full non-text/artwork contrast and reliable continuous TalkBack. Spoken VoiceOver is deferred by user. iOS maximum text still truncates all five bottom tabs and the My Account heading despite passing the platform audit. Android ADB/capture reliability failed under host disk pressure; stale captures were rejected. The read-only QA emulator and separate iOS simulator are stopped; iOS original Light/large settings restored. SmartInvoice untouched. No mobile app build/export occurred; Android reused the retained byte-verified APK and iOS reused the installed binary/prebuilt test runner.
+
+Fresh full CI and publication of the web fix are pending. COL16-22 is temporarily reopened. Earlier failed assertions, resource failures and an empty chart metadata probe are retained privately or under evidence and are not counted as successful acceptance. The successful chart-after evidence explicitly contains both actual themes; all17focused tests pass.

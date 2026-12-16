@@ -1,3 +1,4 @@
+import {reviewedNoBuildColourSourceHash} from './reviewed-no-build-colours-20261217-source.mjs';
 import {reviewedColourAcceptanceSourceHash} from './reviewed-colour-acceptance-20261216-source.mjs';
 import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -8,5 +9,5 @@ export async function reviewedGlobalColourSourceHash(file,incoming){
  const e=m.sourceFiles[file];if(!e){if(m.newFiles[file]){const latest=await reviewedColourAcceptanceSourceHash(file,m.newFiles[file]);assert(incoming==null||incoming===m.newFiles[file]||incoming===latest,file+' unknown global colour addition');return latest;}return ['apps/mobile/package.json','apps/mobile/package-lock.json','apps/mobile/app.config.js'].includes(file)?reviewedColourAcceptanceSourceHash(file,incoming):incoming;}
  assert(incoming===e.before||incoming===e.after,file+' unknown global colour baseline');
  assert.equal(hash(execFileSync('git',['show',m.baseCommit+':'+file],{maxBuffer:2**24})),e.before,file+' committed global colour predecessor');
- const latest=await reviewedColourAcceptanceSourceHash(file,e.after);assert.equal(hash(await readFile(file)),latest,file+' unreviewed global colour source');return latest;
+ const reviewed=await reviewedColourAcceptanceSourceHash(file,e.after),latest=file==='apps/web/components/aurora-chart.tsx'?await reviewedNoBuildColourSourceHash(file,reviewed):reviewed;assert.equal(hash(await readFile(file)),latest,file+' unreviewed global colour source');return latest;
 }

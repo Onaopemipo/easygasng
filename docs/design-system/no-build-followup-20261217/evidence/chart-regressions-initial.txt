@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: NB17-CHART-THEME: real caller trigger settings retain light/dark tooltip defaults and formatter identity
+ok 1 - NB17-CHART-THEME: real caller trigger settings retain light/dark tooltip defaults and formatter identity
+  ---
+  duration_ms: 1.2435
+  type: 'test'
+  ...
+# Subtest: NB17-CHART-CONTRACT: explicit caller styles, hidden tooltips and array options survive without changing caller inputs
+ok 2 - NB17-CHART-CONTRACT: explicit caller styles, hidden tooltips and array options survive without changing caller inputs
+  ---
+  duration_ms: 0.103417
+  type: 'test'
+  ...
+# Subtest: NB17-SOURCE: single chart continuation rejects unknown history and source/operator/manifest tampering; native scope remains empty
+ok 3 - NB17-SOURCE: single chart continuation rejects unknown history and source/operator/manifest tampering; native scope remains empty
+  ---
+  duration_ms: 98.432416
+  type: 'test'
+  ...
+# Subtest: COL16-FU-DEPENDENCY: only the SDK-required appearance module is added; previous dependencies, integrity metadata and security overrides stay unchanged
+ok 4 - COL16-FU-DEPENDENCY: only the SDK-required appearance module is added; previous dependencies, integrity metadata and security overrides stay unchanged
+  ---
+  duration_ms: 56.311833
+  type: 'test'
+  ...
+# Subtest: COL16-FU-LAYOUT: measured control-border correction adds colour declarations only and retains every previous layout/motion declaration
+ok 5 - COL16-FU-LAYOUT: measured control-border correction adds colour declarations only and retains every previous layout/motion declaration
+  ---
+  duration_ms: 34.111792
+  type: 'test'
+  ...
+# Subtest: COL16-FU-SOURCE: exact next continuation rejects unknown histories, changed CSS/dependencies/operator and forged manifests
+not ok 6 - COL16-FU-SOURCE: exact next continuation rejects unknown histories, changed CSS/dependencies/operator and forged manifests
+  ---
+  duration_ms: 705.42525
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:1:3812'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /unreviewed colour acceptance source/. Input:
+    
+    'AssertionError [ERR_ASSERTION]: scripts/lib/reviewed-global-colours-20261216-source.mjs unreviewed no-build colour source\n' +
+      '+ actual - expected\n' +
+      '\n' +
+      "+ 'c8042276d2b64ab1906a4c4244c154a3f31fc5a8cc6580c85ee50bee55203da6'\n" +
+      "- '8797f5e1b34446d3f6ed2718f1a07058f6d18f7e5f8d48d453433e8e1a295f4a'\n"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: |-
+    scripts/lib/reviewed-global-colours-20261216-source.mjs unreviewed no-build colour source
+    + actual - expected
+    
+    + 'c8042276d2b64ab1906a4c4244c154a3f31fc5a8cc6580c85ee50bee55203da6'
+    - '8797f5e1b34446d3f6ed2718f1a07058f6d18f7e5f8d48d453433e8e1a295f4a'
+    
+  stack: |-
+    reviewedNoBuildColourSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-no-build-colours-20261217-source.mjs:5:287)
+    async reviewedColourCiRepairSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-ci-repair-20261217-source.mjs:7:547)
+    async reviewedColourAcceptanceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-acceptance-20261216-source.mjs:10:207)
+    async waitForActual (node:assert:644:5)
+    async Function.rejects (node:assert:767:25)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:7:1297)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:7:1297)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: COL16-RELEASE-SEAL: exact web-only scope and previous seals are immutable; unknown source histories and forged release manifests are rejected
+ok 7 - COL16-RELEASE-SEAL: exact web-only scope and previous seals are immutable; unknown source histories and forged release manifests are rejected
+  ---
+  duration_ms: 1.47675
+  type: 'test'
+  ...
+# Subtest: COL16-CI-PLUGIN: extracted plugin retains the previously exercised launch mod function exactly; shared and nested configs use resolvable string entries
+ok 8 - COL16-CI-PLUGIN: extracted plugin retains the previously exercised launch mod function exactly; shared and nested configs use resolvable string entries
+  ---
+  duration_ms: 182.930333
+  type: 'test'
+  ...
+# Subtest: COL16-CI-HISTORY: historical config hashes traverse the approved continuation; unknown hashes and altered new plugin/manifest fail closed
+ok 9 - COL16-CI-HISTORY: historical config hashes traverse the approved continuation; unknown hashes and altered new plugin/manifest fail closed
+  ---
+  duration_ms: 3177.939917
+  type: 'test'
+  ...
+# Subtest: COL16-CI-SCHEDULING: exact timeout/shard continuation preserves historical manifests and rejects unknown workflow hashes or forged scheduling evidence
+ok 10 - COL16-CI-SCHEDULING: exact timeout/shard continuation preserves historical manifests and rejects unknown workflow hashes or forged scheduling evidence
+  ---
+  duration_ms: 16.883625
+  type: 'test'
+  ...
+# Subtest: COL16-TOKENS: exact approved primitives and complete native semantic parity
+ok 11 - COL16-TOKENS: exact approved primitives and complete native semantic parity
+  ---
+  duration_ms: 1.201666
+  type: 'test'
+  ...
+# Subtest: COL16-GENERATED: CSS output matches canonical typed values in both themes
+ok 12 - COL16-GENERATED: CSS output matches canonical typed values in both themes
+  ---
+  duration_ms: 135.857208
+  type: 'test'
+  ...
+# Subtest: COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+ok 13 - COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+  ---
+  duration_ms: 7662.233167
+  type: 'test'
+  ...
+# Subtest: COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+ok 14 - COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+  ---
+  duration_ms: 189.6195
+  type: 'test'
+  ...
+# Subtest: COL16-LAYOUT: every existing CSS declaration retains its dimensions, selectors and motion; new integration declares colours only
+ok 15 - COL16-LAYOUT: every existing CSS declaration retains its dimensions, selectors and motion; new integration declares colours only
+  ---
+  duration_ms: 597.131041
+  type: 'test'
+  ...
+# Subtest: COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+ok 16 - COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+  ---
+  duration_ms: 796.183709
+  type: 'test'
+  ...
+# Subtest: COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+ok 17 - COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+  ---
+  duration_ms: 0.396834
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14861.488709

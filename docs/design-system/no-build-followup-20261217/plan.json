@@ -1,0 +1,53 @@
+{
+  "status": "IN_PROGRESS",
+  "baselineCommit": "31571020df982b6e1dccdac016824c7ec1570302",
+  "requirements": [
+    "COL16-06",
+    "COL16-09",
+    "COL16-10",
+    "COL16-11",
+    "COL16-12",
+    "COL16-13",
+    "COL16-23"
+  ],
+  "retainedDenominator": 25,
+  "baselineCoverage": {
+    "requirements": 25,
+    "denominator": 25,
+    "verified": 18,
+    "partial": 7,
+    "excluded": 0,
+    "gates": {
+      "denominator": 25,
+      "passed": 18,
+      "partial": 7
+    }
+  },
+  "scope": "Complete feasible remaining acceptance with actual web and existing prebuilt EasyGas mobile artifacts. No new mobile app build or export. The read-only Android AVD reverts to an older base APK on stop; restore only the already tested retained b0917f94 APK to this disposable session. Existing iOS app remains installed. SmartInvoice untouched.",
+  "checks": {
+    "COL16-06": [
+      "Clean-browser hydration/boot observations and prior actual native cold starts"
+    ],
+    "COL16-09": [
+      "Existing installed native input/keyboard/error/disabled/pressed states where reachable without business writes"
+    ],
+    "COL16-10": [
+      "Existing native sheets/dialogs/menu/toast inheritance and focus"
+    ],
+    "COL16-11": [
+      "Actual interactive web chart/tooltips/grids and existing native status contexts"
+    ],
+    "COL16-12": [
+      "Rendered controls, artwork exceptions and interactive contrast; no global AA claim from token checks"
+    ],
+    "COL16-13": [
+      "Existing native keyboard/large text/TalkBack traversal; spoken VoiceOver stays deferred by user"
+    ],
+    "COL16-23": [
+      "Missing route/state visuals where existing fixtures support safe actual rendering; retain blocked token/staff contexts"
+    ]
+  },
+  "security": "No business-data changes on hosted app, no provider activation, no permission weakening; test sessions and isolated task-only fixtures only. SmartInvoice untouched.",
+  "evidence": "Actual captures, logs, command results and per-check blockers will be added before any status upgrade.",
+  "scopeClarification": "The initial plan unnecessarily prohibited reinstalling an existing artifact. User prohibits new builds, so installing the byte-verified previously tested APK on the disposable QA emulator is permitted and does not build mobile."
+}
