@@ -1,0 +1,253 @@
+﻿2026-12-16T05:33:19.0482013Z Current runner version: '2.338.2'
+2026-12-16T05:33:19.0497713Z ##[group]Runner Image Provisioner
+2026-12-16T05:33:19.0498391Z Hosted Compute Agent
+2026-12-16T05:33:19.0498847Z Version: 20261111.635
+2026-12-16T05:33:19.0499571Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T05:33:19.0500126Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T05:33:19.0500606Z Worker ID: {3838f712-4e7c-4aea-b9c2-2d211f8326c4}
+2026-12-16T05:33:19.0501140Z Region: us-west-2
+2026-12-16T05:33:19.0501580Z Cloud: AWS
+2026-12-16T05:33:19.0501973Z ##[endgroup]
+2026-12-16T05:33:19.0502947Z ##[group]Operating System
+2026-12-16T05:33:19.0503378Z Ubuntu
+2026-12-16T05:33:19.0503769Z 24.04.5
+2026-12-16T05:33:19.0504158Z LTS
+2026-12-16T05:33:19.0504524Z ##[endgroup]
+2026-12-16T05:33:19.0504923Z ##[group]Runner Image
+2026-12-16T05:33:19.0505379Z Image: ubuntu-24.04
+2026-12-16T05:33:19.0505836Z Version: 20261129.29.1
+2026-12-16T05:33:19.0506732Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-16T05:33:19.0507822Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-16T05:33:19.0508500Z ##[endgroup]
+2026-12-16T05:33:19.0509707Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T05:33:19.0511239Z Contents: read
+2026-12-16T05:33:19.0511683Z Metadata: read
+2026-12-16T05:33:19.0512068Z ##[endgroup]
+2026-12-16T05:33:19.0513502Z Secret source: Actions
+2026-12-16T05:33:19.0514158Z Cache mode: write
+2026-12-16T05:33:19.0514664Z Prepare workflow directory
+2026-12-16T05:33:19.0780281Z Prepare all required actions
+2026-12-16T05:33:19.0829861Z Getting action download info
+2026-12-16T05:33:19.5022670Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T05:33:20.8195879Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-16T05:33:21.0524794Z Complete job name: native
+2026-12-16T05:33:21.1255090Z ##[group]Run actions/checkout@v4
+2026-12-16T05:33:21.1256334Z with:
+2026-12-16T05:33:21.1257098Z   repository: Onaopemipo/easygasng
+2026-12-16T05:33:21.1264445Z   token: ***
+2026-12-16T05:33:21.1265231Z   ssh-strict: true
+2026-12-16T05:33:21.1265984Z   ssh-user: git
+2026-12-16T05:33:21.1266767Z   persist-credentials: true
+2026-12-16T05:33:21.1267620Z   clean: true
+2026-12-16T05:33:21.1268413Z   sparse-checkout-cone-mode: true
+2026-12-16T05:33:21.1269442Z   fetch-depth: 1
+2026-12-16T05:33:21.1270201Z   fetch-tags: false
+2026-12-16T05:33:21.1271194Z   show-progress: true
+2026-12-16T05:33:21.1271993Z   lfs: false
+2026-12-16T05:33:21.1272706Z   submodules: false
+2026-12-16T05:33:21.1273517Z   set-safe-directory: true
+2026-12-16T05:33:21.1274388Z   allow-unsafe-pr-checkout: false
+2026-12-16T05:33:21.1275577Z ##[endgroup]
+2026-12-16T05:33:23.7166178Z Syncing repository: Onaopemipo/easygasng
+2026-12-16T05:33:23.7167569Z ##[group]Getting Git version info
+2026-12-16T05:33:23.7168143Z Working directory is '/home/runner/work/easygasng/easygasng'
+2026-12-16T05:33:23.7168952Z [command]/usr/bin/git version
+2026-12-16T05:33:23.8315951Z git version 2.56.1
+2026-12-16T05:33:23.8329692Z ##[endgroup]
+2026-12-16T05:33:23.8341936Z Temporarily overriding HOME='/home/runner/work/_temp/2fae0bd5-e0ad-4bfc-9ec7-433c1fc7774e' before making global git config changes
+2026-12-16T05:33:23.8345989Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T05:33:23.8346784Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/easygasng/easygasng
+2026-12-16T05:33:23.8688402Z Deleting the contents of '/home/runner/work/easygasng/easygasng'
+2026-12-16T05:33:23.8691824Z ##[group]Initializing the repository
+2026-12-16T05:33:23.8695327Z [command]/usr/bin/git init /home/runner/work/easygasng/easygasng
+2026-12-16T05:33:23.9915764Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T05:33:23.9916456Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T05:33:23.9917347Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T05:33:23.9917786Z hint: call:
+2026-12-16T05:33:23.9918053Z hint:
+2026-12-16T05:33:23.9918435Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T05:33:23.9918772Z hint:
+2026-12-16T05:33:23.9919108Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T05:33:23.9919824Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T05:33:23.9920237Z hint:
+2026-12-16T05:33:23.9920494Z hint: 	git branch -m <name>
+2026-12-16T05:33:23.9920774Z hint:
+2026-12-16T05:33:23.9921131Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T05:33:23.9927911Z Initialized empty Git repository in /home/runner/work/easygasng/easygasng/.git/
+2026-12-16T05:33:23.9937687Z [command]/usr/bin/git remote add origin https://github.com/Onaopemipo/easygasng
+2026-12-16T05:33:23.9985265Z ##[endgroup]
+2026-12-16T05:33:23.9986040Z ##[group]Disabling automatic garbage collection
+2026-12-16T05:33:23.9988468Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T05:33:24.0010981Z ##[endgroup]
+2026-12-16T05:33:24.0011436Z ##[group]Setting up auth
+2026-12-16T05:33:24.0015960Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T05:33:24.0042774Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T05:33:24.2035736Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T05:33:24.2065573Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T05:33:24.2217274Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T05:33:24.2240588Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T05:33:24.2386762Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T05:33:24.2413063Z ##[endgroup]
+2026-12-16T05:33:24.2413509Z ##[group]Fetching the repository
+2026-12-16T05:33:24.2423379Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f434478ad5c54095422cf90a61d5d0f08f2a4045:refs/remotes/origin/codex/aurora-working-app-20261216
+2026-12-16T05:33:30.4467979Z From https://github.com/Onaopemipo/easygasng
+2026-12-16T05:33:30.4468920Z  * [new ref]         f434478ad5c54095422cf90a61d5d0f08f2a4045 -> origin/codex/aurora-working-app-20261216
+2026-12-16T05:33:30.4472633Z ##[endgroup]
+2026-12-16T05:33:30.4473338Z ##[group]Determining the checkout info
+2026-12-16T05:33:30.4474084Z ##[endgroup]
+2026-12-16T05:33:30.4478643Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T05:33:30.4535165Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T05:33:30.4557704Z ##[group]Checking out the ref
+2026-12-16T05:33:30.4560118Z [command]/usr/bin/git checkout --progress --force -B codex/aurora-working-app-20261216 refs/remotes/origin/codex/aurora-working-app-20261216
+2026-12-16T05:33:31.4846944Z Updating files:  73% (6568/8936)
+2026-12-16T05:33:31.5130887Z Updating files:  74% (6613/8936)
+2026-12-16T05:33:31.5160914Z Updating files:  75% (6702/8936)
+2026-12-16T05:33:31.5177743Z Updating files:  76% (6792/8936)
+2026-12-16T05:33:31.5212959Z Updating files:  77% (6881/8936)
+2026-12-16T05:33:31.5251534Z Updating files:  78% (6971/8936)
+2026-12-16T05:33:31.5301833Z Updating files:  79% (7060/8936)
+2026-12-16T05:33:31.5335112Z Updating files:  80% (7149/8936)
+2026-12-16T05:33:31.5379807Z Updating files:  81% (7239/8936)
+2026-12-16T05:33:31.5421630Z Updating files:  82% (7328/8936)
+2026-12-16T05:33:31.5466150Z Updating files:  83% (7417/8936)
+2026-12-16T05:33:31.5484320Z Updating files:  84% (7507/8936)
+2026-12-16T05:33:31.5685662Z Updating files:  85% (7596/8936)
+2026-12-16T05:33:31.5739488Z Updating files:  86% (7685/8936)
+2026-12-16T05:33:31.5907359Z Updating files:  87% (7775/8936)
+2026-12-16T05:33:31.6183372Z Updating files:  88% (7864/8936)
+2026-12-16T05:33:31.6201703Z Updating files:  89% (7954/8936)
+2026-12-16T05:33:31.6593434Z Updating files:  90% (8043/8936)
+2026-12-16T05:33:31.6909052Z Updating files:  91% (8132/8936)
+2026-12-16T05:33:31.6930199Z Updating files:  92% (8222/8936)
+2026-12-16T05:33:31.6961141Z Updating files:  93% (8311/8936)
+2026-12-16T05:33:31.6994751Z Updating files:  94% (8400/8936)
+2026-12-16T05:33:31.7021526Z Updating files:  95% (8490/8936)
+2026-12-16T05:33:31.7056884Z Updating files:  96% (8579/8936)
+2026-12-16T05:33:31.7086240Z Updating files:  97% (8668/8936)
+2026-12-16T05:33:31.7124487Z Updating files:  98% (8758/8936)
+2026-12-16T05:33:31.7167070Z Updating files:  99% (8847/8936)
+2026-12-16T05:33:31.7167613Z Updating files: 100% (8936/8936)
+2026-12-16T05:33:31.7167996Z Updating files: 100% (8936/8936), done.
+2026-12-16T05:33:31.7241820Z Switched to a new branch 'codex/aurora-working-app-20261216'
+2026-12-16T05:33:31.7266371Z branch 'codex/aurora-working-app-20261216' set up to track 'origin/codex/aurora-working-app-20261216'.
+2026-12-16T05:33:31.7288113Z ##[endgroup]
+2026-12-16T05:33:31.7325569Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T05:33:31.7345421Z f434478ad5c54095422cf90a61d5d0f08f2a4045
+2026-12-16T05:33:31.7546330Z ##[group]Run actions/setup-node@v4
+2026-12-16T05:33:31.7546590Z with:
+2026-12-16T05:33:31.7546815Z   node-version: 22
+2026-12-16T05:33:31.7547026Z   cache: npm
+2026-12-16T05:33:31.7547288Z   cache-dependency-path: apps/mobile/package-lock.json
+2026-12-16T05:33:31.7547576Z   always-auth: false
+2026-12-16T05:33:31.7547802Z   check-latest: false
+2026-12-16T05:33:31.7550046Z   token: ***
+2026-12-16T05:33:31.7550261Z ##[endgroup]
+2026-12-16T05:33:31.9736466Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-16T05:33:31.9740514Z (node:2090) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T05:33:31.9741541Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T05:33:31.9742474Z ##[group]Environment details
+2026-12-16T05:33:36.1956458Z node: v22.23.5
+2026-12-16T05:33:36.1956785Z npm: 10.9.9
+2026-12-16T05:33:36.1957287Z yarn: 1.22.22
+2026-12-16T05:33:36.1958011Z ##[endgroup]
+2026-12-16T05:33:36.1970547Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+2026-12-16T05:33:36.5991069Z /home/runner/.npm
+2026-12-16T05:33:36.9115350Z npm cache is not found
+2026-12-16T05:33:36.9229993Z ##[group]Run npm ci --prefix ../..
+2026-12-16T05:33:36.9230366Z [36;1mnpm ci --prefix ../..[0m
+2026-12-16T05:33:37.3196181Z shell: /usr/bin/bash -e {0}
+2026-12-16T05:33:37.3196508Z ##[endgroup]
+2026-12-16T05:33:43.6953814Z 
+2026-12-16T05:33:43.6961826Z added 70 packages, and audited 72 packages in 6s
+2026-12-16T05:33:43.6962403Z 
+2026-12-16T05:33:43.6962699Z 10 packages are looking for funding
+2026-12-16T05:33:43.6963129Z   run `npm fund` for details
+2026-12-16T05:33:43.6963401Z 
+2026-12-16T05:33:43.6963556Z found 0 vulnerabilities
+2026-12-16T05:33:43.7226950Z ##[group]Run npm ci
+2026-12-16T05:33:43.7227257Z [36;1mnpm ci[0m
+2026-12-16T05:33:43.7255935Z shell: /usr/bin/bash -e {0}
+2026-12-16T05:33:43.7256238Z ##[endgroup]
+2026-12-16T05:33:49.8363789Z 
+2026-12-16T05:33:49.8365315Z added 491 packages, and audited 492 packages in 6s
+2026-12-16T05:33:49.8365741Z 
+2026-12-16T05:33:49.8365969Z 52 packages are looking for funding
+2026-12-16T05:33:49.8366509Z   run `npm fund` for details
+2026-12-16T05:33:49.8370817Z 
+2026-12-16T05:33:49.8371550Z found 0 vulnerabilities
+2026-12-16T05:33:49.8555692Z ##[group]Run npm run typecheck
+2026-12-16T05:33:49.8556000Z [36;1mnpm run typecheck[0m
+2026-12-16T05:33:49.8584381Z shell: /usr/bin/bash -e {0}
+2026-12-16T05:33:49.8584866Z ##[endgroup]
+2026-12-16T05:33:49.9383233Z 
+2026-12-16T05:33:49.9383766Z > @easygas/mobile@0.1.0 typecheck
+2026-12-16T05:33:49.9384192Z > tsc --noEmit
+2026-12-16T05:33:49.9384313Z 
+2026-12-16T05:33:53.3989633Z ##[group]Run npm run test:dependencies
+2026-12-16T05:33:53.3989962Z [36;1mnpm run test:dependencies[0m
+2026-12-16T05:33:53.4019504Z shell: /usr/bin/bash -e {0}
+2026-12-16T05:33:53.4019788Z ##[endgroup]
+2026-12-16T05:33:53.4835264Z 
+2026-12-16T05:33:53.4836083Z > @easygas/mobile@0.1.0 test:dependencies
+2026-12-16T05:33:53.4836652Z > node --test ../../tests/mobile-dependencies.test.ts
+2026-12-16T05:33:53.4836849Z 
+2026-12-16T05:33:53.5172163Z TAP version 13
+2026-12-16T05:33:53.6459942Z # Subtest: MOBILE-DEP-01: every installed glob consumer uses the integrity-pinned reviewed security patch
+2026-12-16T05:33:53.6465237Z ok 1 - MOBILE-DEP-01: every installed glob consumer uses the integrity-pinned reviewed security patch
+2026-12-16T05:33:53.6472974Z   ---
+2026-12-16T05:33:53.6473297Z   duration_ms: 4.285184
+2026-12-16T05:33:53.6473691Z   type: 'test'
+2026-12-16T05:33:53.6474014Z   ...
+2026-12-16T05:33:53.6474581Z # Subtest: MOBILE-DEP-02: malicious repeated extglobs finish in bounded processes for every installed copy
+2026-12-16T05:33:53.6475457Z ok 2 - MOBILE-DEP-02: malicious repeated extglobs finish in bounded processes for every installed copy
+2026-12-16T05:33:53.6477638Z   ---
+2026-12-16T05:33:53.6478214Z   duration_ms: 42.038543
+2026-12-16T05:33:53.6478588Z   type: 'test'
+2026-12-16T05:33:53.6478839Z   ...
+2026-12-16T05:33:53.6479595Z # Subtest: MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected matching
+2026-12-16T05:33:53.6480461Z ok 3 - MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected matching
+2026-12-16T05:33:53.6480992Z   ---
+2026-12-16T05:33:53.6481328Z   duration_ms: 14.698999
+2026-12-16T05:33:53.6481662Z   type: 'test'
+2026-12-16T05:33:53.6481960Z   ...
+2026-12-16T05:33:53.6546700Z 1..3
+2026-12-16T05:33:53.6547167Z # tests 3
+2026-12-16T05:33:53.6547611Z # suites 0
+2026-12-16T05:33:53.6548020Z # pass 3
+2026-12-16T05:33:53.6548346Z # fail 0
+2026-12-16T05:33:53.6548698Z # cancelled 0
+2026-12-16T05:33:53.6549032Z # skipped 0
+2026-12-16T05:33:53.6549630Z # todo 0
+2026-12-16T05:33:53.6550434Z # duration_ms 146.695308
+2026-12-16T05:33:53.6670438Z ##[group]Run npm audit --omit=dev --audit-level=moderate
+2026-12-16T05:33:53.6670868Z [36;1mnpm audit --omit=dev --audit-level=moderate[0m
+2026-12-16T05:33:53.6698736Z shell: /usr/bin/bash -e {0}
+2026-12-16T05:33:53.6699007Z ##[endgroup]
+2026-12-16T05:33:53.9575233Z found 0 vulnerabilities
+2026-12-16T05:33:53.9790133Z Post job cleanup.
+2026-12-16T05:33:54.0723947Z (node:2242) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T05:33:54.0724598Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T05:33:54.0933466Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/easygasng/easygasng --files-from manifest.txt --use-compress-program zstdmt
+2026-12-16T05:33:54.7177682Z (node:2242) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T05:33:55.7067018Z Sent 0 of 276926172 (0.0%), 0.0 MBs/sec
+2026-12-16T05:33:56.7064485Z Sent 8490716 of 276926172 (3.1%), 4.0 MBs/sec
+2026-12-16T05:33:57.7066090Z Sent 209817308 of 276926172 (75.8%), 66.7 MBs/sec
+2026-12-16T05:33:58.4557275Z Sent 276926172 of 276926172 (100.0%), 70.4 MBs/sec
+2026-12-16T05:33:58.7707985Z Cache saved with the key: node-cache-Linux-x64-npm-ad9565c451e2f8337333dec642ad567307a51e53960e77743f961d5e3bd2f298
+2026-12-16T05:33:58.7837968Z Post job cleanup.
+2026-12-16T05:33:58.8490191Z [command]/usr/bin/git version
+2026-12-16T05:33:58.8525882Z git version 2.56.1
+2026-12-16T05:33:58.8557342Z Temporarily overriding HOME='/home/runner/work/_temp/f984af1e-8e6f-46a0-9e0d-d4ec94fa0239' before making global git config changes
+2026-12-16T05:33:58.8558297Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T05:33:58.8561122Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/easygasng/easygasng
+2026-12-16T05:33:58.8590586Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T05:33:58.8617957Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T05:33:58.8802770Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T05:33:58.8825643Z http.https://github.com/.extraheader
+2026-12-16T05:33:58.8844735Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T05:33:58.8873334Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T05:33:58.9051204Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T05:33:58.9082194Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T05:33:58.9375470Z Cleaning up orphan processes
+2026-12-16T05:33:58.9666366Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

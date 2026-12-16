@@ -182,6 +182,10 @@ body .customer-dashboard .customer-metric { font-size: 28px; letter-spacing: -.0
 /* Dialog validation, nesting, focus restoration and unsaved-change checks stay in ui.tsx. */
 body .modal-backdrop { background: var(--overlay); backdrop-filter: none; animation: aurora-dialog-in 225ms var(--aurora-ease) both; }
 body .modal-backdrop .modal { background: var(--surface); border: 0; border-radius: 16px; box-shadow: 0 8px 32px #0000001f,0 24px 80px #0000001f; }
+/* The workflow class is on the overlay; constrain its panel, not the viewport. */
+body .modal-backdrop:is(.inv-operation-dialog, .inv-detail-dialog) { width: auto; max-width: none; }
+body .inv-operation-dialog .modal { width: min(900px, 100%); }
+body .inv-detail-dialog .modal { width: min(700px, 100%); }
 body .modal > .section-heading { padding: 20px 24px; border-color: var(--border); }
 body .modal > .section-heading h2 { font-size: 20px; letter-spacing: 0; font-weight: 700; }
 body .modal :is(.button,button.secondary) { min-height: 40px; }

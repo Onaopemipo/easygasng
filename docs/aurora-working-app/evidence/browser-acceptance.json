@@ -1,0 +1,317 @@
+{
+  "status": "PASS",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "evidenceType": "normalized-retained-observations",
+  "environment": "Actual Next app, isolated persistent database through existing service fixtures; no hosted business writes.",
+  "cases": [
+    {
+      "id": "AURAPP-UI-LAYOUTS",
+      "status": "PASS",
+      "detail": "138 loaded real-route observations; 46 routes × 390/768/1440px; no page overflow, remaining labelled loader or page alert.",
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/final-admin-layouts.json",
+          "sha256": "3886300b4fa0c956ea9361f9cde11809e21b6b23e4954f6c33603c4b745939ee"
+        },
+        {
+          "path": "docs/aurora-working-app/evidence/final-customer-layouts.json",
+          "sha256": "84526c89343bb75b56b6854527b4561bd29252d75f39b2f421b9e41e304cd63e"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-ORDER-DETAIL",
+      "status": "PASS",
+      "observation": {
+        "tabs": [
+          "Overview",
+          "Items",
+          "Payment",
+          "History"
+        ],
+        "title": "EG-2026-351DBF1E",
+        "viewport": 1280,
+        "width": 760,
+        "x": 260
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/interactions.json",
+          "sha256": "1198dff5c61a9c1c3626867ad3b2ea1534f3df1f46e574bd6c2735490dffc97e"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-PHONE-ID",
+      "status": "PASS",
+      "observation": {
+        "errors": [],
+        "phone": "<redacted>",
+        "phoneIsId": false
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/interactions.json",
+          "sha256": "1198dff5c61a9c1c3626867ad3b2ea1534f3df1f46e574bd6c2735490dffc97e"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-MOBILE-ORDER",
+      "status": "PASS",
+      "observation": {
+        "title": "EG-2026-351DBF1E",
+        "viewport": 390,
+        "width": 358,
+        "x": 16
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/interactions.json",
+          "sha256": "1198dff5c61a9c1c3626867ad3b2ea1534f3df1f46e574bd6c2735490dffc97e"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-MOBILE-DRAWER",
+      "status": "PASS",
+      "observation": "Canonical menu opens with dialog semantics and Escape from its focused control closes it.",
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/interactions.json",
+          "sha256": "1198dff5c61a9c1c3626867ad3b2ea1534f3df1f46e574bd6c2735490dffc97e"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-DARK",
+      "status": "PASS",
+      "observation": {
+        "background": "rgb(6, 8, 10)",
+        "sidebar": "rgb(17, 20, 23)",
+        "theme": "dark"
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/interactions.json",
+          "sha256": "1198dff5c61a9c1c3626867ad3b2ea1534f3df1f46e574bd6c2735490dffc97e"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-CUSTOMER-ORDER",
+      "status": "PASS",
+      "observation": {
+        "tabs": [
+          "Overview",
+          "Delivery updates",
+          "Visit & photo history"
+        ],
+        "title": "Order details",
+        "viewport": 390,
+        "width": 358,
+        "x": 16
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/interactions.json",
+          "sha256": "1198dff5c61a9c1c3626867ad3b2ea1534f3df1f46e574bd6c2735490dffc97e"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-CUSTOMER-DRAWER",
+      "status": "PASS",
+      "observation": "Real customer navigation opens and Escape from the focused close control dismisses it.",
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/interactions.json",
+          "sha256": "1198dff5c61a9c1c3626867ad3b2ea1534f3df1f46e574bd6c2735490dffc97e"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-STOCK-MENU",
+      "status": "PASS",
+      "observation": {
+        "buttonLabels": [
+          "Close dialog",
+          " View movement history"
+        ],
+        "hasAvailable": true,
+        "title": "Stock details",
+        "viewport": 1280,
+        "width": 620
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/additional-interactions.json",
+          "sha256": "ee329bbd7452ca31db715a52d8e67cf129e5516471e7ecd21839ffe355473ad6"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-STOCK-FORM",
+      "status": "PASS",
+      "observation": {
+        "fields": 10,
+        "title": "Add stock",
+        "viewport": 390,
+        "width": 326,
+        "x": 16
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/additional-interactions.json",
+          "sha256": "ee329bbd7452ca31db715a52d8e67cf129e5516471e7ecd21839ffe355473ad6"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-CUSTOMER-DETAIL",
+      "status": "PASS",
+      "observation": {
+        "hasRealReference": true,
+        "hasRecentOrders": true,
+        "title": "Customer details",
+        "viewport": 390,
+        "width": 358,
+        "x": 16
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/additional-interactions.json",
+          "sha256": "ee329bbd7452ca31db715a52d8e67cf129e5516471e7ecd21839ffe355473ad6"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-INVOICE-SOURCE",
+      "status": "PASS",
+      "observation": {
+        "hasSourceRecord": true,
+        "sourceRows": 4,
+        "title": "Create invoice",
+        "viewport": 390,
+        "width": 358,
+        "x": 16
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/additional-interactions.json",
+          "sha256": "ee329bbd7452ca31db715a52d8e67cf129e5516471e7ecd21839ffe355473ad6"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-STOCK-CENTRE-390",
+      "status": "PASS",
+      "observation": {
+        "left": 16,
+        "overlayWidth": 390,
+        "right": 16,
+        "title": "Add stock",
+        "viewport": 390,
+        "width": 358
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/dialog-centering.json",
+          "sha256": "dbeb5e1ad27c35b876c203b7b347b3ee7a3429e252feb165841c9210c3a61ac2"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-STOCK-DETAIL-CENTRE-390",
+      "status": "PASS",
+      "observation": {
+        "left": 16,
+        "overlayWidth": 390,
+        "right": 16,
+        "title": "Stock details",
+        "viewport": 390,
+        "width": 358
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/dialog-centering.json",
+          "sha256": "dbeb5e1ad27c35b876c203b7b347b3ee7a3429e252feb165841c9210c3a61ac2"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-STOCK-CENTRE-768",
+      "status": "PASS",
+      "observation": {
+        "left": 32,
+        "overlayWidth": 768,
+        "right": 32,
+        "title": "Add stock",
+        "viewport": 768,
+        "width": 704
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/dialog-centering.json",
+          "sha256": "dbeb5e1ad27c35b876c203b7b347b3ee7a3429e252feb165841c9210c3a61ac2"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-STOCK-DETAIL-CENTRE-768",
+      "status": "PASS",
+      "observation": {
+        "left": 34,
+        "overlayWidth": 768,
+        "right": 34,
+        "title": "Stock details",
+        "viewport": 768,
+        "width": 700
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/dialog-centering.json",
+          "sha256": "dbeb5e1ad27c35b876c203b7b347b3ee7a3429e252feb165841c9210c3a61ac2"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-STOCK-CENTRE-1440",
+      "status": "PASS",
+      "observation": {
+        "left": 270,
+        "overlayWidth": 1440,
+        "right": 270,
+        "title": "Add stock",
+        "viewport": 1440,
+        "width": 900
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/dialog-centering.json",
+          "sha256": "dbeb5e1ad27c35b876c203b7b347b3ee7a3429e252feb165841c9210c3a61ac2"
+        }
+      ]
+    },
+    {
+      "id": "AURAPP-UI-STOCK-DETAIL-CENTRE-1440",
+      "status": "PASS",
+      "observation": {
+        "left": 370,
+        "overlayWidth": 1440,
+        "right": 370,
+        "title": "Stock details",
+        "viewport": 1440,
+        "width": 700
+      },
+      "sources": [
+        {
+          "path": "docs/aurora-working-app/evidence/dialog-centering.json",
+          "sha256": "dbeb5e1ad27c35b876c203b7b347b3ee7a3429e252feb165841c9210c3a61ac2"
+        }
+      ]
+    }
+  ]
+}
