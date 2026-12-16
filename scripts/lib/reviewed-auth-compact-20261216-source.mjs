@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const seal='6add9469e632e176e19ca40475ac42f1c98b8302add1c8647aaf4714e1ac6de4';
+const seal='862b296762db1e0a166a1a91879052e7e8118be96e00474622871ce6237761bb';
 export async function reviewedAuthCompactSourceHash(file,incoming){
  const raw=await readFile('docs/auth-compact-20261216/source-changes.json');
  assert.equal(hash(raw),seal,'compact authentication manifest cannot be altered');

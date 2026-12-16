@@ -22,6 +22,7 @@ import "./saas-ui.css";
 import "./simple-settings.css";
 import "./form-polish.css";
 import "./aurora.css";
+import "./auth-access.css";
 
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };

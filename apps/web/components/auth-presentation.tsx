@@ -4,7 +4,6 @@ import { ArrowLeft, LockKeyhole, Mail, UserRound } from "lucide-react";
 import Link from "./workspace-link";
 import { ThemeToggle } from "./theme-provider";
 import { FormInput } from "./password-input";
-import "../app/auth-access.css";
 
 /** Account mode changes are local history updates, never analytics-driven document navigation. */
 export function AuthModeLink({ href, busy = false, children, ...props }: {
