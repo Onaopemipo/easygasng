@@ -31,14 +31,14 @@
       "negativeTests": [],
       "acceptanceGate": "AURAPP-G01",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Existing business behavior retained; actual authorised services remain the data source. Bounded acceptance evidence is linked below.",
-      "testResult": "PASS \u2014 executed preservation/security tests and retained real-browser or dependency observations.",
+      "reason": "Executed actual-app, preservation, security, browser and release evidence accepted; historical production/legacy-table holds remain unchanged.",
+      "testResult": "PASS \u2014 actual implementation and executed evidence linked below.",
       "evidence": [
         "docs/aurora-working-app/evidence/security-repair-tests.txt",
         "docs/aurora-working-app/evidence/browser-acceptance.json",
         "docs/aurora-working-app/evidence/candidate-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; wider historical production/legacy-table holds remain in their original matrices."
+      "outstandingWork": "None within this bounded migration. Existing operational production NO-GO and historical import/native/retention/legacy-table gaps remain in their original matrices."
     },
     {
       "id": "AURAPP-02",
@@ -69,14 +69,14 @@
       "negativeTests": [],
       "acceptanceGate": "AURAPP-G02",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Existing business behavior retained; actual authorised services remain the data source. Bounded acceptance evidence is linked below.",
-      "testResult": "PASS \u2014 executed preservation/security tests and retained real-browser or dependency observations.",
+      "reason": "Executed actual-app, preservation, security, browser and release evidence accepted; historical production/legacy-table holds remain unchanged.",
+      "testResult": "PASS \u2014 actual implementation and executed evidence linked below.",
       "evidence": [
         "docs/aurora-working-app/evidence/security-repair-tests.txt",
         "docs/aurora-working-app/evidence/browser-acceptance.json",
         "docs/aurora-working-app/evidence/candidate-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; wider historical production/legacy-table holds remain in their original matrices."
+      "outstandingWork": "None within this bounded migration. Existing operational production NO-GO and historical import/native/retention/legacy-table gaps remain in their original matrices."
     },
     {
       "id": "AURAPP-03",
@@ -107,14 +107,14 @@
       "negativeTests": [],
       "acceptanceGate": "AURAPP-G03",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Existing business behavior retained; actual authorised services remain the data source. Bounded acceptance evidence is linked below.",
-      "testResult": "PASS \u2014 executed preservation/security tests and retained real-browser or dependency observations.",
+      "reason": "Executed actual-app, preservation, security, browser and release evidence accepted; historical production/legacy-table holds remain unchanged.",
+      "testResult": "PASS \u2014 actual implementation and executed evidence linked below.",
       "evidence": [
         "docs/aurora-working-app/evidence/security-repair-tests.txt",
         "docs/aurora-working-app/evidence/browser-acceptance.json",
         "docs/aurora-working-app/evidence/candidate-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; wider historical production/legacy-table holds remain in their original matrices."
+      "outstandingWork": "None within this bounded migration. Existing operational production NO-GO and historical import/native/retention/legacy-table gaps remain in their original matrices."
     },
     {
       "id": "AURAPP-04",
@@ -147,14 +147,14 @@
       "negativeTests": [],
       "acceptanceGate": "AURAPP-G04",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Existing business behavior retained; actual authorised services remain the data source. Bounded acceptance evidence is linked below.",
-      "testResult": "PASS \u2014 executed preservation/security tests and retained real-browser or dependency observations.",
+      "reason": "Executed actual-app, preservation, security, browser and release evidence accepted; historical production/legacy-table holds remain unchanged.",
+      "testResult": "PASS \u2014 actual implementation and executed evidence linked below.",
       "evidence": [
         "docs/aurora-working-app/evidence/security-repair-tests.txt",
         "docs/aurora-working-app/evidence/browser-acceptance.json",
         "docs/aurora-working-app/evidence/candidate-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; wider historical production/legacy-table holds remain in their original matrices."
+      "outstandingWork": "None within this bounded migration. Existing operational production NO-GO and historical import/native/retention/legacy-table gaps remain in their original matrices."
     },
     {
       "id": "AURAPP-05",
@@ -194,14 +194,15 @@
       ],
       "acceptanceGate": "AURAPP-G05",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Existing business behavior retained; actual authorised services remain the data source. Bounded acceptance evidence is linked below.",
-      "testResult": "PASS \u2014 executed preservation/security tests and retained real-browser or dependency observations.",
+      "reason": "Executed actual-app, preservation, security, browser and release evidence accepted; historical production/legacy-table holds remain unchanged.",
+      "testResult": "PASS \u2014 actual implementation and executed evidence linked below.",
       "evidence": [
         "docs/aurora-working-app/evidence/security-repair-tests.txt",
         "docs/aurora-working-app/evidence/browser-acceptance.json",
-        "docs/aurora-working-app/evidence/candidate-hosted.json"
+        "docs/aurora-working-app/evidence/candidate-hosted.json",
+        "docs/aurora-working-app/evidence/stable-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; wider historical production/legacy-table holds remain in their original matrices."
+      "outstandingWork": "None within this bounded migration. Existing operational production NO-GO and historical import/native/retention/legacy-table gaps remain in their original matrices."
     },
     {
       "id": "AURAPP-06",
@@ -246,14 +247,14 @@
       "negativeTests": [],
       "acceptanceGate": "AURAPP-G06",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Existing business behavior retained; actual authorised services remain the data source. Bounded acceptance evidence is linked below.",
-      "testResult": "PASS \u2014 executed preservation/security tests and retained real-browser or dependency observations.",
+      "reason": "Executed actual-app, preservation, security, browser and release evidence accepted; historical production/legacy-table holds remain unchanged.",
+      "testResult": "PASS \u2014 actual implementation and executed evidence linked below.",
       "evidence": [
         "docs/aurora-working-app/evidence/security-repair-tests.txt",
         "docs/aurora-working-app/evidence/browser-acceptance.json",
         "docs/aurora-working-app/evidence/candidate-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; wider historical production/legacy-table holds remain in their original matrices."
+      "outstandingWork": "None within this bounded migration. Existing operational production NO-GO and historical import/native/retention/legacy-table gaps remain in their original matrices."
     },
     {
       "id": "AURAPP-07",
@@ -276,20 +277,25 @@
         "packages/business-rules/src/aurora-design.ts"
       ],
       "testFiles": [
-        "tests/aurora-working-app.test.ts"
+        ".github/workflows/release-validation.yml",
+        "tests/aurora-working-app.test.ts",
+        "tests/aurora-native-audit.test.ts"
       ],
       "testIds": [
-        "AURAPP-MENUS"
+        "AURAPP-CI-WEB",
+        "AURAPP-CI-NATIVE"
       ],
       "negativeTests": [],
       "acceptanceGate": "AURAPP-G07",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
-      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed actual-app, preservation, security, browser and release evidence accepted; historical production/legacy-table holds remain unchanged.",
+      "testResult": "PASS \u2014 actual implementation and executed evidence linked below.",
       "evidence": [
-        "docs/aurora-working-app/evidence/targeted-tests.txt"
+        "docs/aurora-working-app/evidence/ci-final.json",
+        "docs/aurora-working-app/evidence/ci-final-excerpt.txt",
+        "docs/aurora-working-app/evidence/ci-source-binding.json"
       ],
-      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+      "outstandingWork": "None within this bounded migration. Existing operational production NO-GO and historical import/native/retention/legacy-table gaps remain in their original matrices."
     },
     {
       "id": "AURAPP-08",
@@ -312,20 +318,29 @@
         "packages/business-rules/src/aurora-design.ts"
       ],
       "testFiles": [
-        "tests/aurora-working-app.test.ts"
+        "scripts/verify-aurora-upload.py",
+        "scripts/verify-aurora-working-app.mjs",
+        "scripts/record-aurora-browser-evidence.mjs"
       ],
       "testIds": [
-        "AURAPP-MENUS"
+        "AURAPP-SOURCE-UPLOAD",
+        "AURAPP-LIVE-ALIAS",
+        "AURAPP-H-DATA-PRESERVED",
+        "AURAPP-LIVE-DESIGN",
+        "AURAPP-LIVE-STOCK-MODAL"
       ],
       "negativeTests": [],
       "acceptanceGate": "AURAPP-G08",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
-      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed actual-app, preservation, security, browser and release evidence accepted; historical production/legacy-table holds remain unchanged.",
+      "testResult": "PASS \u2014 actual implementation and executed evidence linked below.",
       "evidence": [
-        "docs/aurora-working-app/evidence/targeted-tests.txt"
+        "docs/aurora-working-app/evidence/deployed-source.json",
+        "docs/aurora-working-app/evidence/live-release.json",
+        "docs/aurora-working-app/evidence/stable-hosted.json",
+        "docs/aurora-working-app/evidence/live-browser.json"
       ],
-      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+      "outstandingWork": "None within this bounded migration. Existing operational production NO-GO and historical import/native/retention/legacy-table gaps remain in their original matrices."
     },
     {
       "id": "AURAPP-09",
@@ -354,8 +369,8 @@
       "negativeTests": [],
       "acceptanceGate": "AURAPP-G09",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Existing business behavior retained; actual authorised services remain the data source. Bounded acceptance evidence is linked below.",
-      "testResult": "PASS \u2014 executed preservation/security tests and retained real-browser or dependency observations.",
+      "reason": "Executed actual-app, preservation, security, browser and release evidence accepted; historical production/legacy-table holds remain unchanged.",
+      "testResult": "PASS \u2014 actual implementation and executed evidence linked below.",
       "evidence": [
         "docs/aurora-working-app/evidence/security-repair-tests.txt",
         "docs/aurora-working-app/evidence/browser-acceptance.json",
@@ -363,7 +378,7 @@
         "docs/aurora-working-app/evidence/native-audit.txt",
         "docs/aurora-working-app/evidence/native-typecheck.txt"
       ],
-      "outstandingWork": "None within this requirement; wider historical production/legacy-table holds remain in their original matrices."
+      "outstandingWork": "None within this bounded migration. Existing operational production NO-GO and historical import/native/retention/legacy-table gaps remain in their original matrices."
     }
   ],
   "gates": [
@@ -371,55 +386,55 @@
       "id": "AURAPP-G01",
       "name": "Shared design system",
       "status": "PASS",
-      "reason": "Executed evidence retained and requirement verified."
+      "reason": "Requirement accepted from executed evidence; source521ad22 passed CI and is live on the existing alias."
     },
     {
       "id": "AURAPP-G02",
       "name": "Canonical menu layouts",
       "status": "PASS",
-      "reason": "Executed evidence retained and requirement verified."
+      "reason": "Requirement accepted from executed evidence; source521ad22 passed CI and is live on the existing alias."
     },
     {
       "id": "AURAPP-G03",
       "name": "Real dashboard data",
       "status": "PASS",
-      "reason": "Executed evidence retained and requirement verified."
+      "reason": "Requirement accepted from executed evidence; source521ad22 passed CI and is live on the existing alias."
     },
     {
       "id": "AURAPP-G04",
       "name": "Working forms and actions",
       "status": "PASS",
-      "reason": "Executed evidence retained and requirement verified."
+      "reason": "Requirement accepted from executed evidence; source521ad22 passed CI and is live on the existing alias."
     },
     {
       "id": "AURAPP-G05",
       "name": "Security and data preservation",
       "status": "PASS",
-      "reason": "Executed evidence retained and requirement verified."
+      "reason": "Requirement accepted from executed evidence; source521ad22 passed CI and is live on the existing alias."
     },
     {
       "id": "AURAPP-G06",
       "name": "Responsive interactions",
       "status": "PASS",
-      "reason": "Executed evidence retained and requirement verified."
+      "reason": "Requirement accepted from executed evidence; source521ad22 passed CI and is live on the existing alias."
     },
     {
       "id": "AURAPP-G07",
       "name": "Source and CI",
-      "status": "OPEN",
-      "reason": "Acceptance in progress"
+      "status": "PASS",
+      "reason": "Requirement accepted from executed evidence; source521ad22 passed CI and is live on the existing alias."
     },
     {
       "id": "AURAPP-G08",
       "name": "Live release",
-      "status": "OPEN",
-      "reason": "Acceptance in progress"
+      "status": "PASS",
+      "reason": "Requirement accepted from executed evidence; source521ad22 passed CI and is live on the existing alias."
     },
     {
       "id": "AURAPP-G09",
       "name": "Dependency security and compatibility",
       "status": "PASS",
-      "reason": "Executed evidence retained and requirement verified."
+      "reason": "Requirement accepted from executed evidence; source521ad22 passed CI and is live on the existing alias."
     }
   ],
   "changeLog": [
@@ -434,11 +449,15 @@
     {
       "date": "2026-12-16",
       "change": "Final actual-app browser testing repaired legacy stock dialog overlay width selectors in the Aurora presentation layer. Six post-fix centred-overlay observations retained. Full CI and candidate source binding must use the corrected source."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Source521ad22: final web CI49729050723 passes1732/1732 tests with0failures/skips, build/types/audits; native checks pass with export deliberately deferred. Ready dpl_CXLKTPN99n5N8fxxZGFbXUN4DCgT promoted to the existing alias. All558 uploaded application files match source. Hosted5/5 and live browser5/5 pass; no hosted business writes. Earlier candidate/CI and local harness failures retained."
     }
   ],
   "coverage": {
     "requirements": 9,
-    "verified": 7,
+    "verified": 9,
     "denominator": 9,
     "excluded": 0,
     "canonicalRoutes": {
@@ -451,7 +470,15 @@
     },
     "gates": {
       "denominator": 9,
-      "passed": 7
+      "passed": 9
+    },
+    "viewportObservations": {
+      "denominator": 138,
+      "passed": 138
+    },
+    "interactionObservations": {
+      "local": 17,
+      "live": 5
     }
   }
 }
