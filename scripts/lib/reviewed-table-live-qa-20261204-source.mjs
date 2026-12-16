@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {reviewedAuroraSourceHash} from './reviewed-aurora-working-app-source.mjs';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -8,7 +9,7 @@ export async function reviewedTableLiveSourceHash(file, incoming) {
   const bytes = await readFile('docs/table-live-qa-20261204/source-changes.json');
   assert.equal(hash(bytes), '6ae7b06e949984af1ce36a06e84fd1c06a9f212f8e6269c821431788168914ab', 'live table manifest cannot be altered');
   const manifest = JSON.parse(bytes), entry = manifest.sourceFiles[file];
-  if (!entry) return incoming;
+  if (!entry) return reviewedAuroraSourceHash(file,incoming);
   assert(incoming === entry.before || incoming === entry.after, file + ' unknown live table baseline');
   const proof = manifest.baseCommit + ':' + file + ':' + entry.before;
   if (!predecessors.has(proof)) {

@@ -1,5 +1,6 @@
 import{reviewedTablePortalSourceHash}from'./reviewed-table-portal-fix-20261204-source.mjs';
 import assert from 'node:assert/strict';
+import {reviewedAuroraSourceHash} from './reviewed-aurora-working-app-source.mjs';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -13,5 +14,6 @@ export async function reviewedTableDetailsSourceHash(file,incoming){
  const e=m.sourceFiles[file];if(!e)return reviewedTablePortalSourceHash(file,incoming);
  assert(incoming===e.before||incoming===e.after,file+' unknown table details historical baseline');
  assert.equal(hash(execFileSync('git',['show',m.baseCommit+':'+file],{maxBuffer:32*1024*1024})),e.before,file+' committed table details predecessor');
- assert.equal(hash(await readFile(file)),e.after,file+' unreviewed table details source');return e.after;
+ const expected=await reviewedAuroraSourceHash(file,e.after);
+ assert.equal(hash(await readFile(file)),expected,file+' unreviewed table details source');return expected;
 }

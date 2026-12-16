@@ -1,4 +1,5 @@
 "use client";
+import { finishAuroraDialogExit } from "./aurora-motion";
 import { withReadDeadline } from "./read-deadline";
 import {
   confirmAction,
@@ -219,8 +220,10 @@ export function Modal({
       closing.current = false;
       return;
     }
+    const cancelExit = await finishAuroraDialogExit(dialog.current);
+    if (!lifecycle.current?.signal.aborted) onCloseRef.current();
+    cancelExit?.();
     closing.current = false;
-    onCloseRef.current();
   }
   useEffect(() => {
     if (!host || !dialog.current) return;

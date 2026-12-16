@@ -1,4 +1,5 @@
 "use client";
+import { auroraPageFamily } from "../../../packages/business-rules/src/aurora-design";
 import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
 import { RecordTable } from "./record-table";
 import {clearSearchSelection} from "./search-selection";
@@ -226,6 +227,8 @@ export default function Admin({
     <WorkspaceAccess.Provider value={access?.allowed ?? []}>
     <div
       className={`admin-shell workspace-shell ${collapsed ? "sidebar-compact" : ""}`}
+      data-design-system="aurora"
+      data-page-family={auroraPageFamily("/admin/" + (section === "dashboard" ? "" : section))}
     >
       <AdminNavigation
         user={user}

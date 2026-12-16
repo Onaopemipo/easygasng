@@ -1,0 +1,33 @@
+(node:12204) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✖ PBR21-ARTIFACTS: exact committed upload, Ready promotion and current successful CI bind to the same source (19684.426667ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19847.660083
+
+✖ failing tests:
+
+test at tests/blocker-reconciliation-closure.test.ts:1:601
+✖ PBR21-ARTIFACTS: exact committed upload, Ready promotion and current successful CI bind to the same source (19684.426667ms)
+  AssertionError [ERR_ASSERTION]: apps/web/next-env.d.ts unreviewed current source
+  + actual - expected
+  
+  + '0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc'
+  - '1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b'
+  
+      at reviewedCurrentSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-current-source.mjs:16:3598)
+      at async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/blocker-reconciliation-closure.test.ts:14:377)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc',
+    expected: '1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

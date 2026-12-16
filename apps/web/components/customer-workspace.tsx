@@ -1,4 +1,5 @@
 "use client";
+import { auroraPageFamily } from "../../../packages/business-rules/src/aurora-design";
 import { lockDialogScroll } from "./dialog-lifecycle";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ThemeToggle } from "./theme-provider";
@@ -215,6 +216,8 @@ export default function CustomerWorkspace({
   return (
     <div
       className={`customer-workspace ${collapsed ? "is-compact" : ""} ${mobile ? "drawer-open" : ""}`}
+      data-design-system="aurora"
+      data-page-family={auroraPageFamily(path)}
     >
       <a href="#main" className="skip">
         Skip to content

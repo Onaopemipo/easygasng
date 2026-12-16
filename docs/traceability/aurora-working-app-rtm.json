@@ -1,0 +1,371 @@
+{
+  "phase": "Aurora design migration into the working EasyGas app \u201416 December2026",
+  "releaseDecision": "Existing linked EasyGas web deployment only; all prior production NO-GO/import/retention decisions unchanged",
+  "requirements": [
+    {
+      "id": "AURAPP-01",
+      "requirement": "Apply the approved Aurora typography, palette, controls and shell to the real web app",
+      "priority": "P1",
+      "scope": "Working web application and existing linked deployment. Production business-activation/import/retention holds preserved.",
+      "uiReference": "https://aurora.themewagon.com/dashboard/crm",
+      "route": "All46 canonical admin/customer routes in docs/aurora-working-app/menu-map.json",
+      "dataSource": "Existing authenticated EasyGas APIs and canonical database; no template mock runtime or fake production totals",
+      "securityControl": "Existing permission, branch, session, CSRF, validation and sensitive-action controls retained; backend hash baseline compared to released code",
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/app/layout.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/customer-workspace.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/aurora-chart.tsx",
+        "apps/web/components/aurora-motion.ts",
+        "apps/web/components/ui.tsx",
+        "packages/business-rules/src/aurora-design.ts"
+      ],
+      "testFiles": [
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AURAPP-MENUS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AURAPP-G01",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
+      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "evidence": [
+        "docs/aurora-working-app/evidence/targeted-tests.txt"
+      ],
+      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+    },
+    {
+      "id": "AURAPP-02",
+      "requirement": "Apply each mapped layout family to all31 admin and15 customer menus without replacing business components",
+      "priority": "P1",
+      "scope": "Working web application and existing linked deployment. Production business-activation/import/retention holds preserved.",
+      "uiReference": "https://aurora.themewagon.com/dashboard/crm",
+      "route": "All46 canonical admin/customer routes in docs/aurora-working-app/menu-map.json",
+      "dataSource": "Existing authenticated EasyGas APIs and canonical database; no template mock runtime or fake production totals",
+      "securityControl": "Existing permission, branch, session, CSRF, validation and sensitive-action controls retained; backend hash baseline compared to released code",
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/app/layout.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/customer-workspace.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/aurora-chart.tsx",
+        "apps/web/components/aurora-motion.ts",
+        "apps/web/components/ui.tsx",
+        "packages/business-rules/src/aurora-design.ts"
+      ],
+      "testFiles": [
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AURAPP-MENUS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AURAPP-G02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
+      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "evidence": [
+        "docs/aurora-working-app/evidence/targeted-tests.txt"
+      ],
+      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+    },
+    {
+      "id": "AURAPP-03",
+      "requirement": "Render the approved chart style from authorised dashboard data, preserving unavailable/empty states",
+      "priority": "P1",
+      "scope": "Working web application and existing linked deployment. Production business-activation/import/retention holds preserved.",
+      "uiReference": "https://aurora.themewagon.com/dashboard/crm",
+      "route": "All46 canonical admin/customer routes in docs/aurora-working-app/menu-map.json",
+      "dataSource": "Existing authenticated EasyGas APIs and canonical database; no template mock runtime or fake production totals",
+      "securityControl": "Existing permission, branch, session, CSRF, validation and sensitive-action controls retained; backend hash baseline compared to released code",
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/app/layout.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/customer-workspace.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/aurora-chart.tsx",
+        "apps/web/components/aurora-motion.ts",
+        "apps/web/components/ui.tsx",
+        "packages/business-rules/src/aurora-design.ts"
+      ],
+      "testFiles": [
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AURAPP-MENUS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AURAPP-G03",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
+      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "evidence": [
+        "docs/aurora-working-app/evidence/targeted-tests.txt"
+      ],
+      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+    },
+    {
+      "id": "AURAPP-04",
+      "requirement": "Preserve all existing form fields, event handlers, validation, CRUD and API call contracts",
+      "priority": "P1",
+      "scope": "Working web application and existing linked deployment. Production business-activation/import/retention holds preserved.",
+      "uiReference": "https://aurora.themewagon.com/dashboard/crm",
+      "route": "All46 canonical admin/customer routes in docs/aurora-working-app/menu-map.json",
+      "dataSource": "Existing authenticated EasyGas APIs and canonical database; no template mock runtime or fake production totals",
+      "securityControl": "Existing permission, branch, session, CSRF, validation and sensitive-action controls retained; backend hash baseline compared to released code",
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/app/layout.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/customer-workspace.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/aurora-chart.tsx",
+        "apps/web/components/aurora-motion.ts",
+        "apps/web/components/ui.tsx",
+        "packages/business-rules/src/aurora-design.ts"
+      ],
+      "testFiles": [
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AURAPP-FORMS-UNCHANGED"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AURAPP-G04",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
+      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "evidence": [
+        "docs/aurora-working-app/evidence/targeted-tests.txt"
+      ],
+      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+    },
+    {
+      "id": "AURAPP-05",
+      "requirement": "Retain existing APIs, role/branch guards, sensitive-action checks, records and configured provider modes",
+      "priority": "P0",
+      "scope": "Working web application and existing linked deployment. Production business-activation/import/retention holds preserved.",
+      "uiReference": "https://aurora.themewagon.com/dashboard/crm",
+      "route": "All46 canonical admin/customer routes in docs/aurora-working-app/menu-map.json",
+      "dataSource": "Existing authenticated EasyGas APIs and canonical database; no template mock runtime or fake production totals",
+      "securityControl": "Existing permission, branch, session, CSRF, validation and sensitive-action controls retained; backend hash baseline compared to released code",
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/app/layout.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/customer-workspace.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/aurora-chart.tsx",
+        "apps/web/components/aurora-motion.ts",
+        "apps/web/components/ui.tsx",
+        "packages/business-rules/src/aurora-design.ts"
+      ],
+      "testFiles": [
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AURAPP-BUSINESS-UNCHANGED"
+      ],
+      "negativeTests": [
+        "AURAPP-NO-MOCK-RUNTIME",
+        "AURAPP-DIALOG-GUARDS"
+      ],
+      "acceptanceGate": "AURAPP-G05",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
+      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "evidence": [
+        "docs/aurora-working-app/evidence/targeted-tests.txt"
+      ],
+      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+    },
+    {
+      "id": "AURAPP-06",
+      "requirement": "Verify real pages, modals, drawers, search and actions on desktop/tablet/mobile",
+      "priority": "P1",
+      "scope": "Working web application and existing linked deployment. Production business-activation/import/retention holds preserved.",
+      "uiReference": "https://aurora.themewagon.com/dashboard/crm",
+      "route": "All46 canonical admin/customer routes in docs/aurora-working-app/menu-map.json",
+      "dataSource": "Existing authenticated EasyGas APIs and canonical database; no template mock runtime or fake production totals",
+      "securityControl": "Existing permission, branch, session, CSRF, validation and sensitive-action controls retained; backend hash baseline compared to released code",
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/app/layout.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/customer-workspace.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/aurora-chart.tsx",
+        "apps/web/components/aurora-motion.ts",
+        "apps/web/components/ui.tsx",
+        "packages/business-rules/src/aurora-design.ts"
+      ],
+      "testFiles": [
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AURAPP-MENUS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AURAPP-G06",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
+      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "evidence": [
+        "docs/aurora-working-app/evidence/targeted-tests.txt"
+      ],
+      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+    },
+    {
+      "id": "AURAPP-07",
+      "requirement": "Push reviewed source and finish all web CI checks, fixing failures",
+      "priority": "P1",
+      "scope": "Working web application and existing linked deployment. Production business-activation/import/retention holds preserved.",
+      "uiReference": "https://aurora.themewagon.com/dashboard/crm",
+      "route": "All46 canonical admin/customer routes in docs/aurora-working-app/menu-map.json",
+      "dataSource": "Existing authenticated EasyGas APIs and canonical database; no template mock runtime or fake production totals",
+      "securityControl": "Existing permission, branch, session, CSRF, validation and sensitive-action controls retained; backend hash baseline compared to released code",
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/app/layout.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/customer-workspace.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/aurora-chart.tsx",
+        "apps/web/components/aurora-motion.ts",
+        "apps/web/components/ui.tsx",
+        "packages/business-rules/src/aurora-design.ts"
+      ],
+      "testFiles": [
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AURAPP-MENUS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AURAPP-G07",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
+      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "evidence": [
+        "docs/aurora-working-app/evidence/targeted-tests.txt"
+      ],
+      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+    },
+    {
+      "id": "AURAPP-08",
+      "requirement": "Deploy to the existing linked app and verify the live alias, source identity and functional health",
+      "priority": "P1",
+      "scope": "Working web application and existing linked deployment. Production business-activation/import/retention holds preserved.",
+      "uiReference": "https://aurora.themewagon.com/dashboard/crm",
+      "route": "All46 canonical admin/customer routes in docs/aurora-working-app/menu-map.json",
+      "dataSource": "Existing authenticated EasyGas APIs and canonical database; no template mock runtime or fake production totals",
+      "securityControl": "Existing permission, branch, session, CSRF, validation and sensitive-action controls retained; backend hash baseline compared to released code",
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/app/layout.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/customer-workspace.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/aurora-chart.tsx",
+        "apps/web/components/aurora-motion.ts",
+        "apps/web/components/ui.tsx",
+        "packages/business-rules/src/aurora-design.ts"
+      ],
+      "testFiles": [
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AURAPP-MENUS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AURAPP-G08",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual-app implementation in progress; full local, browser, CI and live deployment acceptance remains open.",
+      "testResult": "PENDING \u2014 no completion claim from route existence",
+      "evidence": [
+        "docs/aurora-working-app/evidence/targeted-tests.txt"
+      ],
+      "outstandingWork": "Finish browser/functionality verification, full web regressions, CI, source push and live deployment verification."
+    }
+  ],
+  "gates": [
+    {
+      "id": "AURAPP-G01",
+      "name": "Shared design system",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AURAPP-G02",
+      "name": "Canonical menu layouts",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AURAPP-G03",
+      "name": "Real dashboard data",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AURAPP-G04",
+      "name": "Working forms and actions",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AURAPP-G05",
+      "name": "Security and data preservation",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AURAPP-G06",
+      "name": "Responsive interactions",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AURAPP-G07",
+      "name": "Source and CI",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AURAPP-G08",
+      "name": "Live release",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-12-16",
+      "change": "User explicitly supersedes isolated prototype-only scope: apply the approved design to actual components, preserve all functionality, push and deploy. AUR16 prototype history is retained; this phase tracks real-app migration separately. Existing released commit ebbad225 is the preservation baseline; unrelated original-workspace changes are preserved."
+    }
+  ],
+  "coverage": {
+    "requirements": 8,
+    "verified": 0,
+    "denominator": 8,
+    "excluded": 0,
+    "canonicalRoutes": {
+      "denominator": 46,
+      "verified": 0
+    },
+    "businessFiles": {
+      "denominator": 347,
+      "unchanged": 347
+    },
+    "gates": {
+      "denominator": 8,
+      "passed": 0
+    }
+  }
+}

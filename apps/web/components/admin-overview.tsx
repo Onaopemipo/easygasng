@@ -1,6 +1,7 @@
 "use client";
 import { RecordTable } from "./record-table";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AuroraChart } from "./aurora-chart";
 import Link from "./workspace-link";
 import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
 import {
@@ -49,7 +50,7 @@ const colours = [
   "#76858e",
 ];
 function Trend({ rows, from, to }: { rows: any[]; from: string; to: string }) {
-  const points = [];
+  const points: { date: string; count: number }[] = [];
   for (
     let day = new Date(from + "T00:00:00Z");
     day <= new Date(to + "T00:00:00Z");
@@ -68,8 +69,21 @@ function Trend({ rows, from, to }: { rows: any[]; from: string; to: string }) {
           `${i ? "L" : "M"}${25 + (i * 550) / Math.max(1, points.length - 1)},${175 - (p.count / max) * 145}`,
       )
       .join(" ");
+  const seriesKey = JSON.stringify(points);
+  const option = useMemo(() => ({
+    tooltip: { trigger: "axis" },
+    grid: { left: 36, right: 16, top: 24, bottom: 32 },
+    xAxis: { type: "category", boundaryGap: false, data: points.map(p => p.date.slice(5)),
+      axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: "#77878f" } },
+    yAxis: { type: "value", minInterval: 1, axisLabel: { color: "#77878f" },
+      splitLine: { lineStyle: { color: "#c3d3db", opacity: .25, type: "dashed" } } },
+    series: [{ name: "Orders", type: "line", data: points.map(p => p.count), smooth: true,
+      showSymbol: false, lineStyle: { width: 3, color: "#3385f0" },
+      areaStyle: { color: "#3385f0", opacity: .08 } }],
+  }), [seriesKey]);
   return (
     <>
+      <AuroraChart option={option} label={`Orders created per Lagos day, ${from} to ${to}`}>
       <svg
         role="img"
         aria-label={`Orders created per Lagos day, ${from} to ${to}`}
@@ -77,8 +91,8 @@ function Trend({ rows, from, to }: { rows: any[]; from: string; to: string }) {
       >
         <defs>
           <linearGradient id="admin-trend-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#69d743" stopOpacity=".65" />
-            <stop offset="100%" stopColor="#69d743" stopOpacity=".05" />
+            <stop offset="0%" stopColor="#3385f0" stopOpacity=".16" />
+            <stop offset="100%" stopColor="#3385f0" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[30, 78, 126, 175].map((y) => (
@@ -93,7 +107,7 @@ function Trend({ rows, from, to }: { rows: any[]; from: string; to: string }) {
           />
         ))}
         <path d={line + " L575,175 L25,175 Z"} fill="url(#admin-trend-fill)" />
-        <path d={line} fill="none" stroke="#16a426" strokeWidth="3" />
+        <path d={line} fill="none" stroke="#3385f0" strokeWidth="3" />
         <text x="25" y="200" fill="currentColor" fontSize="15">
           {from.slice(5)}
         </text>
@@ -101,6 +115,7 @@ function Trend({ rows, from, to }: { rows: any[]; from: string; to: string }) {
           {to.slice(5)}
         </text>
       </svg>
+      </AuroraChart>
       <details>
         <summary>Daily order counts</summary>
         <div className="admin-chart-text">
