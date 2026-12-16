@@ -8,7 +8,7 @@
       "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
       "uiReference": "User-supplied split-panel login image, 16 December2026",
       "route": "/login; /register; existing recovery/account-link routes",
-      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "dataSource": "apps/web/components/auth-request.ts \u2192 components/ui.ts API client \u2192 lib/service.ts login/register/me \u2192 lib/auth.ts and lib/db.ts existing PostgreSQL identity/session records. Backend and database files are unchanged.",
       "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
       "implementationFiles": [
         "apps/web/components/auth-presentation.tsx",
@@ -28,14 +28,23 @@
       "negativeTests": [],
       "acceptanceGate": "AUTHC17-G01",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Executed auth/security/source tests and retained responsive/history/dark/keyboard browser observations pass.",
-      "testResult": "PASS \u2014 23 focused checks; 12 retained actual browser observations; typecheck/build pass.",
+      "reason": "Executed local and live acceptance, green full CI, exact uploaded-source match and stable deployment verification pass.",
+      "testResult": "PASS \u2014 CI 1,736/1,736 with zero failures/skips; 18 local and12 live browser cases; candidate/stable hosted checks 5/5 each;559 uploaded application files match.",
       "evidence": [
         "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
         "docs/auth-compact-20261216/evidence/browser-acceptance.json",
-        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+        "docs/auth-compact-20261216/evidence/source-regressions.txt",
+        "docs/auth-compact-20261216/evidence/ci-repair-tests.txt",
+        "docs/auth-compact-20261216/evidence/credit-component-repair-tests.txt",
+        "docs/auth-compact-20261216/evidence/repair-typecheck.txt",
+        "docs/auth-compact-20261216/evidence/repair-build.txt",
+        "docs/auth-compact-20261216/evidence/ci-final.json",
+        "docs/auth-compact-20261216/evidence/live-browser.json",
+        "docs/auth-compact-20261216/evidence/stable-hosted.json",
+        "docs/auth-compact-20261216/evidence/deployed-source.json",
+        "docs/auth-compact-20261216/evidence/cleanup-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; final CI/live release remains in AUTHC17-05."
+      "outstandingWork": "None within this bounded auth phase. Existing wider operational production NO-GO and unrelated legacy/native/provider/import/retention holds remain."
     },
     {
       "id": "AUTHC17-02",
@@ -44,7 +53,7 @@
       "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
       "uiReference": "User-supplied split-panel login image, 16 December2026",
       "route": "/login; /register; existing recovery/account-link routes",
-      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "dataSource": "apps/web/components/auth-request.ts \u2192 components/ui.ts API client \u2192 lib/service.ts login/register/me \u2192 lib/auth.ts and lib/db.ts existing PostgreSQL identity/session records. Backend and database files are unchanged.",
       "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
       "implementationFiles": [
         "apps/web/components/auth-presentation.tsx",
@@ -65,14 +74,23 @@
       "negativeTests": [],
       "acceptanceGate": "AUTHC17-G02",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Executed auth/security/source tests and retained responsive/history/dark/keyboard browser observations pass.",
-      "testResult": "PASS \u2014 23 focused checks; 12 retained actual browser observations; typecheck/build pass.",
+      "reason": "Executed local and live acceptance, green full CI, exact uploaded-source match and stable deployment verification pass.",
+      "testResult": "PASS \u2014 CI 1,736/1,736 with zero failures/skips; 18 local and12 live browser cases; candidate/stable hosted checks 5/5 each;559 uploaded application files match.",
       "evidence": [
         "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
         "docs/auth-compact-20261216/evidence/browser-acceptance.json",
-        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+        "docs/auth-compact-20261216/evidence/source-regressions.txt",
+        "docs/auth-compact-20261216/evidence/ci-repair-tests.txt",
+        "docs/auth-compact-20261216/evidence/credit-component-repair-tests.txt",
+        "docs/auth-compact-20261216/evidence/repair-typecheck.txt",
+        "docs/auth-compact-20261216/evidence/repair-build.txt",
+        "docs/auth-compact-20261216/evidence/ci-final.json",
+        "docs/auth-compact-20261216/evidence/live-browser.json",
+        "docs/auth-compact-20261216/evidence/stable-hosted.json",
+        "docs/auth-compact-20261216/evidence/deployed-source.json",
+        "docs/auth-compact-20261216/evidence/cleanup-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; final CI/live release remains in AUTHC17-05."
+      "outstandingWork": "None within this bounded auth phase. Existing wider operational production NO-GO and unrelated legacy/native/provider/import/retention holds remain."
     },
     {
       "id": "AUTHC17-03",
@@ -81,7 +99,7 @@
       "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
       "uiReference": "User-supplied split-panel login image, 16 December2026",
       "route": "/login; /register; existing recovery/account-link routes",
-      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "dataSource": "apps/web/components/auth-request.ts \u2192 components/ui.ts API client \u2192 lib/service.ts login/register/me \u2192 lib/auth.ts and lib/db.ts existing PostgreSQL identity/session records. Backend and database files are unchanged.",
       "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
       "implementationFiles": [
         "apps/web/components/auth-presentation.tsx",
@@ -105,14 +123,23 @@
       ],
       "acceptanceGate": "AUTHC17-G03",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Executed auth/security/source tests and retained responsive/history/dark/keyboard browser observations pass.",
-      "testResult": "PASS \u2014 23 focused checks; 12 retained actual browser observations; typecheck/build pass.",
+      "reason": "Executed local and live acceptance, green full CI, exact uploaded-source match and stable deployment verification pass.",
+      "testResult": "PASS \u2014 CI 1,736/1,736 with zero failures/skips; 18 local and12 live browser cases; candidate/stable hosted checks 5/5 each;559 uploaded application files match.",
       "evidence": [
         "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
         "docs/auth-compact-20261216/evidence/browser-acceptance.json",
-        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+        "docs/auth-compact-20261216/evidence/source-regressions.txt",
+        "docs/auth-compact-20261216/evidence/ci-repair-tests.txt",
+        "docs/auth-compact-20261216/evidence/credit-component-repair-tests.txt",
+        "docs/auth-compact-20261216/evidence/repair-typecheck.txt",
+        "docs/auth-compact-20261216/evidence/repair-build.txt",
+        "docs/auth-compact-20261216/evidence/ci-final.json",
+        "docs/auth-compact-20261216/evidence/live-browser.json",
+        "docs/auth-compact-20261216/evidence/stable-hosted.json",
+        "docs/auth-compact-20261216/evidence/deployed-source.json",
+        "docs/auth-compact-20261216/evidence/cleanup-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; final CI/live release remains in AUTHC17-05."
+      "outstandingWork": "None within this bounded auth phase. Existing wider operational production NO-GO and unrelated legacy/native/provider/import/retention holds remain."
     },
     {
       "id": "AUTHC17-04",
@@ -121,7 +148,7 @@
       "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
       "uiReference": "User-supplied split-panel login image, 16 December2026",
       "route": "/login; /register; existing recovery/account-link routes",
-      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "dataSource": "apps/web/components/auth-request.ts \u2192 components/ui.ts API client \u2192 lib/service.ts login/register/me \u2192 lib/auth.ts and lib/db.ts existing PostgreSQL identity/session records. Backend and database files are unchanged.",
       "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
       "implementationFiles": [
         "apps/web/components/auth-presentation.tsx",
@@ -154,14 +181,23 @@
       "negativeTests": [],
       "acceptanceGate": "AUTHC17-G04",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Post-fix light/dark hover contrast and both form layouts passed real browser checks.",
-      "testResult": "PASS \u2014 retained18 browser cases, including6 post-fix observations.",
+      "reason": "Executed local and live acceptance, green full CI, exact uploaded-source match and stable deployment verification pass.",
+      "testResult": "PASS \u2014 CI 1,736/1,736 with zero failures/skips; 18 local and12 live browser cases; candidate/stable hosted checks 5/5 each;559 uploaded application files match.",
       "evidence": [
         "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
         "docs/auth-compact-20261216/evidence/browser-acceptance.json",
-        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+        "docs/auth-compact-20261216/evidence/source-regressions.txt",
+        "docs/auth-compact-20261216/evidence/ci-repair-tests.txt",
+        "docs/auth-compact-20261216/evidence/credit-component-repair-tests.txt",
+        "docs/auth-compact-20261216/evidence/repair-typecheck.txt",
+        "docs/auth-compact-20261216/evidence/repair-build.txt",
+        "docs/auth-compact-20261216/evidence/ci-final.json",
+        "docs/auth-compact-20261216/evidence/live-browser.json",
+        "docs/auth-compact-20261216/evidence/stable-hosted.json",
+        "docs/auth-compact-20261216/evidence/deployed-source.json",
+        "docs/auth-compact-20261216/evidence/cleanup-hosted.json"
       ],
-      "outstandingWork": "None within this requirement; final CI/live release remains in AUTHC17-05."
+      "outstandingWork": "None within this bounded auth phase. Existing wider operational production NO-GO and unrelated legacy/native/provider/import/retention holds remain."
     },
     {
       "id": "AUTHC17-05",
@@ -170,7 +206,7 @@
       "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
       "uiReference": "User-supplied split-panel login image, 16 December2026",
       "route": "/login; /register; existing recovery/account-link routes",
-      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "dataSource": "apps/web/components/auth-request.ts \u2192 components/ui.ts API client \u2192 lib/service.ts login/register/me \u2192 lib/auth.ts and lib/db.ts existing PostgreSQL identity/session records. Backend and database files are unchanged.",
       "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
       "implementationFiles": [
         "apps/web/components/auth-presentation.tsx",
@@ -184,19 +220,37 @@
         "tests/aurora-working-app.test.ts"
       ],
       "testIds": [
-        "AUTH-WEB"
+        "AUTHC17-SOURCE-UPLOAD",
+        "AUTHC17-H-READY",
+        "AUTHC17-H-ROLE-DENIAL",
+        "AUTHC17-H-WORKING-READS",
+        "AUTHC17-H-VALIDATION",
+        "AUTHC17-H-DATA-PRESERVED",
+        "AUTHC17-CI",
+        "AUTHC17-LIVE-SIGNIN",
+        "AUTHC17-LIVE-SIGNOUT",
+        "AUTHC17-H-CLEANUP"
       ],
-      "negativeTests": [],
+      "negativeTests": [
+        "AUTHC17-H-ROLE-DENIAL",
+        "AUTHC17-H-VALIDATION"
+      ],
       "acceptanceGate": "AUTHC17-G05",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Requested implementation and acceptance in progress.",
-      "testResult": "PENDING \u2014 no route-only completion claim",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Executed local and live acceptance, green full CI, exact uploaded-source match and stable deployment verification pass.",
+      "testResult": "PASS \u2014 CI 1,736/1,736 with zero failures/skips; 18 local and12 live browser cases; candidate/stable hosted checks 5/5 each;559 uploaded application files match.",
       "evidence": [
         "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
         "docs/auth-compact-20261216/evidence/browser-acceptance.json",
-        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+        "docs/auth-compact-20261216/evidence/source-regressions.txt",
+        "docs/auth-compact-20261216/evidence/candidate-hosted.json",
+        "docs/auth-compact-20261216/evidence/deployed-source.json",
+        "docs/auth-compact-20261216/evidence/ci-final.json",
+        "docs/auth-compact-20261216/evidence/live-browser.json",
+        "docs/auth-compact-20261216/evidence/stable-hosted.json",
+        "docs/auth-compact-20261216/evidence/cleanup-hosted.json"
       ],
-      "outstandingWork": "Implement, execute meaningful auth/browser checks, push and verify linked deployment."
+      "outstandingWork": "None within this bounded auth phase. Existing wider operational production NO-GO and unrelated legacy/native/provider/import/retention holds remain."
     }
   ],
   "gates": [
@@ -204,31 +258,31 @@
       "id": "AUTHC17-G01",
       "name": "Compact EasyGas-branded split authentication layout based on the supplied third image",
       "status": "PASS",
-      "reason": "Local implementation and executed acceptance verified."
+      "reason": "Executed CI/source/local/live acceptance and stable release evidence verified."
     },
     {
       "id": "AUTHC17-G02",
       "name": "Instant login/create-account switching with canonical URLs, back/forward and safe return/referral context",
       "status": "PASS",
-      "reason": "Local implementation and executed acceptance verified."
+      "reason": "Executed CI/source/local/live acceptance and stable release evidence verified."
     },
     {
       "id": "AUTHC17-G03",
       "name": "Preserve real authentication handlers, validation, first-login password flow, roles, recovery and account links",
       "status": "PASS",
-      "reason": "Local implementation and executed acceptance verified."
+      "reason": "Executed CI/source/local/live acceptance and stable release evidence verified."
     },
     {
       "id": "AUTHC17-G04",
       "name": "Verify compact responsive, accessible, dark and reduced-motion behaviour",
       "status": "PASS",
-      "reason": "Post-fix actual browser observations accepted."
+      "reason": "Executed CI/source/local/live acceptance and stable release evidence verified."
     },
     {
       "id": "AUTHC17-G05",
       "name": "Push and deploy the actual application with executed CI/source/live evidence",
-      "status": "OPEN",
-      "reason": "Acceptance in progress"
+      "status": "PASS",
+      "reason": "Executed CI/source/local/live acceptance and stable release evidence verified."
     }
   ],
   "changeLog": [
@@ -247,20 +301,42 @@
     {
       "date": "2026-12-16",
       "change": "Root layout owns global auth CSS; all7 CI-failed component cases now execute successfully within49 repair tests and4 credit tests. Production build/typecheck pass. Six post-fix browser cases verify responsive layouts and light/dark hover contrast. User reference supersedes the authentication visual treatment of AURAPP-01 only; no backend or wider operational holds change."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Final CI49745139829 at96a6f2b passes1,736 tests, build/types/audits. Ready deployment dpl_EMuYykgHLLtVXQPEfhBwbtE8PrDL matches all559 uploaded app files and is promoted to the existing demo alias;5 candidate and5 stable hosted cases and12 live browser cases pass. An initial exact-RGB hover matcher sampled the160ms transition; raw observations are retained, then settled hover/contrast was verified without app changes. Only verifier-owned sessions were revoked. All5 phase requirements/gates verified;0excluded; historical and unrelated holds retained."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Final RTM validation initially required the CI evidence to use the standard cases array. The retained raw CI result was normalized into AUTHC17-CI without changing its successful result or weakening validation; final RTM tests pass2/2. The initial evidence-shape failure is retained."
     }
   ],
   "coverage": {
     "requirements": 5,
-    "verified": 4,
+    "verified": 5,
     "denominator": 5,
     "excluded": 0,
     "gates": {
       "denominator": 5,
-      "passed": 4
+      "passed": 5
     },
     "browserObservations": {
       "denominator": 18,
       "passed": 18
+    },
+    "liveBrowserObservations": {
+      "denominator": 12,
+      "passed": 12
+    },
+    "ciTests": {
+      "denominator": 1736,
+      "passed": 1736,
+      "failed": 0,
+      "skipped": 0
+    },
+    "uploadedApplicationFiles": {
+      "denominator": 559,
+      "matched": 559
     }
   }
 }
