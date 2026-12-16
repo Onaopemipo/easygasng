@@ -1,0 +1,243 @@
+{
+  "phase": "Compact branded account access \u201416 December2026",
+  "requirements": [
+    {
+      "id": "AUTHC17-01",
+      "requirement": "Compact EasyGas-branded split authentication layout based on the supplied third image",
+      "priority": "P1",
+      "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
+      "uiReference": "User-supplied split-panel login image, 16 December2026",
+      "route": "/login; /register; existing recovery/account-link routes",
+      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
+      "implementationFiles": [
+        "apps/web/components/auth-presentation.tsx",
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth-access.css"
+      ],
+      "testFiles": [
+        "tests/auth-redesign.test.ts",
+        "tests/auth-compact.test.ts",
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AUTHC17-UI-signin-1366",
+        "AUTHC17-UI-register-1366"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AUTHC17-G01",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implemented and locally checked; final build/CI/live acceptance remains tracked in gate05.",
+      "testResult": "PASS \u2014 focused tests and retained browser observations; deployment gate pending.",
+      "evidence": [
+        "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
+        "docs/auth-compact-20261216/evidence/browser-acceptance.json",
+        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+      ],
+      "outstandingWork": "Final CI and live release checks in AUTHC17-05."
+    },
+    {
+      "id": "AUTHC17-02",
+      "requirement": "Instant login/create-account switching with canonical URLs, back/forward and safe return/referral context",
+      "priority": "P1",
+      "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
+      "uiReference": "User-supplied split-panel login image, 16 December2026",
+      "route": "/login; /register; existing recovery/account-link routes",
+      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
+      "implementationFiles": [
+        "apps/web/components/auth-presentation.tsx",
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth-access.css"
+      ],
+      "testFiles": [
+        "tests/auth-redesign.test.ts",
+        "tests/auth-compact.test.ts",
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AUTHC17-NAV",
+        "AUTHC17-SESSION",
+        "AUTHC17-UI-HISTORY"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AUTHC17-G02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implemented and locally checked; final build/CI/live acceptance remains tracked in gate05.",
+      "testResult": "PASS \u2014 focused tests and retained browser observations; deployment gate pending.",
+      "evidence": [
+        "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
+        "docs/auth-compact-20261216/evidence/browser-acceptance.json",
+        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+      ],
+      "outstandingWork": "Final CI and live release checks in AUTHC17-05."
+    },
+    {
+      "id": "AUTHC17-03",
+      "requirement": "Preserve real authentication handlers, validation, first-login password flow, roles, recovery and account links",
+      "priority": "P0",
+      "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
+      "uiReference": "User-supplied split-panel login image, 16 December2026",
+      "route": "/login; /register; existing recovery/account-link routes",
+      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
+      "implementationFiles": [
+        "apps/web/components/auth-presentation.tsx",
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth-access.css"
+      ],
+      "testFiles": [
+        "tests/auth-redesign.test.ts",
+        "tests/auth-compact.test.ts",
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AUTHC17-CONTRACTS",
+        "AUTH-WEB",
+        "AUTH-SESSION",
+        "AURAPP-BUSINESS-UNCHANGED"
+      ],
+      "negativeTests": [
+        "AUTH-REQUEST"
+      ],
+      "acceptanceGate": "AUTHC17-G03",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implemented and locally checked; final build/CI/live acceptance remains tracked in gate05.",
+      "testResult": "PASS \u2014 focused tests and retained browser observations; deployment gate pending.",
+      "evidence": [
+        "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
+        "docs/auth-compact-20261216/evidence/browser-acceptance.json",
+        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+      ],
+      "outstandingWork": "Final CI and live release checks in AUTHC17-05."
+    },
+    {
+      "id": "AUTHC17-04",
+      "requirement": "Verify compact responsive, keyboard and dark behaviour; retain reduced-motion support",
+      "priority": "P1",
+      "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
+      "uiReference": "User-supplied split-panel login image, 16 December2026",
+      "route": "/login; /register; existing recovery/account-link routes",
+      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
+      "implementationFiles": [
+        "apps/web/components/auth-presentation.tsx",
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth-access.css"
+      ],
+      "testFiles": [
+        "tests/auth-redesign.test.ts",
+        "tests/auth-compact.test.ts",
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AUTHC17-UI-signin-320",
+        "AUTHC17-UI-register-320",
+        "AUTHC17-UI-signin-390",
+        "AUTHC17-UI-register-390",
+        "AUTHC17-UI-signin-768",
+        "AUTHC17-UI-register-768",
+        "AUTHC17-UI-DARK",
+        "AUTHC17-UI-KEYBOARD",
+        "AUTHC17-UI-ACCOUNT-LINK"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AUTHC17-G04",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Implemented and locally checked; final build/CI/live acceptance remains tracked in gate05.",
+      "testResult": "PASS \u2014 focused tests and retained browser observations; deployment gate pending.",
+      "evidence": [
+        "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
+        "docs/auth-compact-20261216/evidence/browser-acceptance.json",
+        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+      ],
+      "outstandingWork": "Final CI and live release checks in AUTHC17-05."
+    },
+    {
+      "id": "AUTHC17-05",
+      "requirement": "Push and deploy the actual application with executed CI/source/live evidence",
+      "priority": "P1",
+      "scope": "Login/register and shared account-access presentation; existing backend and operational NO-GO retained.",
+      "uiReference": "User-supplied split-panel login image, 16 December2026",
+      "route": "/login; /register; existing recovery/account-link routes",
+      "dataSource": "Existing authRequest login/register and authenticated me services; canonical customer return/navigation rules.",
+      "securityControl": "Existing backend, CSRF, session refresh, submission/deadline/abort, role, password and safe-return controls retained.",
+      "implementationFiles": [
+        "apps/web/components/auth-presentation.tsx",
+        "apps/web/components/site.tsx",
+        "apps/web/app/auth-access.css"
+      ],
+      "testFiles": [
+        "tests/auth-redesign.test.ts",
+        "tests/auth-compact.test.ts",
+        "tests/aurora-working-app.test.ts"
+      ],
+      "testIds": [
+        "AUTH-WEB"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "AUTHC17-G05",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Requested implementation and acceptance in progress.",
+      "testResult": "PENDING \u2014 no route-only completion claim",
+      "evidence": [
+        "docs/auth-compact-20261216/evidence/final-auth-tests.txt",
+        "docs/auth-compact-20261216/evidence/browser-acceptance.json",
+        "docs/auth-compact-20261216/evidence/source-regressions.txt"
+      ],
+      "outstandingWork": "Implement, execute meaningful auth/browser checks, push and verify linked deployment."
+    }
+  ],
+  "gates": [
+    {
+      "id": "AUTHC17-G01",
+      "name": "Compact EasyGas-branded split authentication layout based on the supplied third image",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AUTHC17-G02",
+      "name": "Instant login/create-account switching with canonical URLs, back/forward and safe return/referral context",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AUTHC17-G03",
+      "name": "Preserve real authentication handlers, validation, first-login password flow, roles, recovery and account links",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AUTHC17-G04",
+      "name": "Verify compact responsive, accessible, dark and reduced-motion behaviour",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    },
+    {
+      "id": "AUTHC17-G05",
+      "name": "Push and deploy the actual application with executed CI/source/live evidence",
+      "status": "OPEN",
+      "reason": "Acceptance in progress"
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-12-16",
+      "change": "User requests compact branded split layout and seamless login/register switching; existing backend and prior phases remain authoritative. Starts at8ad5783."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Login/register use native history with canonical mode keys. The session dependency treats only this pair as one guest context, avoiding duplicate requests; initial, periodic/focus/visibility/storage/sign-out checks and protected-route refresh remain. Existing session stale-response test now exercises a real route boundary; dedicated mode-pair regression added. No backend changes."
+    }
+  ],
+  "coverage": {
+    "requirements": 5,
+    "verified": 0,
+    "denominator": 5,
+    "excluded": 0,
+    "gates": {
+      "denominator": 5,
+      "passed": 0
+    }
+  }
+}

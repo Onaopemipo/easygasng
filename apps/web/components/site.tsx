@@ -3,7 +3,7 @@ import { publicHomeCache } from "./public-home-cache";
 import { analyticsNavigate } from "../lib/analytics-browser";
 import { CheckoutPaymentMethods } from "./checkout-payment-methods";
 import { SaveCheckoutDetails } from "./save-checkout-details";
-import { AuthShell, AuthField } from "./auth-presentation";
+import { AuthShell, AuthField, AuthModeLink } from "./auth-presentation";
 import { AccountLinkEntry } from "./auth-link-entry";
 import { authRequest } from "./auth-request";
 import { FieldCaption } from "./field-caption";
@@ -216,7 +216,7 @@ export default function Site({
       window.removeEventListener("storage", storage);
       window.removeEventListener("easygas:unauthenticated", invalidate);
     };
-  }, [pathname, protectedPath]);
+  }, [pathname === "/login" || pathname === "/register" ? "/login" : pathname, protectedPath]);
   async function signOut() {
     if (signingOut.current) return;
     signingOut.current = true;
@@ -1196,6 +1196,12 @@ function Auth({ register }: { register: boolean }) {
     router = useRouter();
   const search = useSearchParams();
   const returnTo = safeCustomerReturn(search.get("returnTo"));
+  const modeHref = (create: boolean) => {
+    const target = new URL(customerAuthHref(create, returnTo), "https://easygas.local");
+    const ref = search.get("ref");
+    if (ref && /^[a-f0-9]{32}$/.test(ref)) target.searchParams.set("ref", ref);
+    return target.pathname + target.search;
+  };
   useEffect(() => {
     if (user)
       router.replace(
@@ -1280,10 +1286,10 @@ function Auth({ register }: { register: boolean }) {
         openLink
           ? "Paste the complete EasyGas account link from your email."
           : register
-            ? "It’s quick and easy. Get access to gas delivery, services and more."
-            : "Sign in to your EasyGas account and manage your orders, services and more."
+            ? "Your gas, deliveries and services. One simple account."
+            : "Your orders, services and account, all in one place."
       }
-      back={openLink ? customerAuthHref(register, returnTo) : register ? customerAuthHref(false, returnTo) : "/"}
+      back={openLink ? modeHref(register) : register ? modeHref(false) : "/"}
     >
       {openLink ? (
         <>
@@ -1296,18 +1302,19 @@ function Auth({ register }: { register: boolean }) {
             onSubmit={submit}
             aria-busy={busy}
           >
-            {!register && (
+            {(
               <nav className="eg-auth-switch" aria-label="Account access">
-                <Link
-                  href={customerAuthHref(false, returnTo)}
-                  aria-current="page"
+                <AuthModeLink
+                  href={modeHref(false)}
+                  busy={busy}
+                  aria-current={!register ? "page" : undefined}
                 >
                   <UserRound size={19} />
                   Sign In
-                </Link>
-                <Link href={customerAuthHref(true, returnTo)}>
+                </AuthModeLink>
+                <AuthModeLink href={modeHref(true)} busy={busy} aria-current={register ? "page" : undefined}>
                   Create Account
-                </Link>
+                </AuthModeLink>
               </nav>
             )}
             {register && (
@@ -1397,12 +1404,6 @@ function Auth({ register }: { register: boolean }) {
           </form>
           <div className="eg-auth-links">
           {register && <Link href={"/forgot-password?returnTo=" + encodeURIComponent(returnTo)}>Forgot password?</Link>}
-            <p>
-              {register ? "Already have an account?" : "New to EasyGas?"}{" "}
-              <Link href={customerAuthHref(!register, returnTo)}>
-                {register ? "Sign in" : "Create an account"}
-              </Link>
-            </p>
             <button
               className="text-link"
               type="button"

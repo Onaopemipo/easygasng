@@ -31,7 +31,7 @@ await writeFile(
   `
 import React,{useState,useEffect,useRef} from 'react';
 import {safeCustomerReturn,customerAuthHref} from '${path.resolve("packages/business-rules/src/customer-navigation")}';
-import {AuthShell,AuthField} from '${path.resolve("apps/web/components/auth-presentation")}';
+import {AuthShell,AuthField,AuthModeLink} from '${path.resolve("apps/web/components/auth-presentation")}';
 import {AccountLinkEntry} from '${path.resolve("apps/web/components/auth-link-entry")}';
 const PASSWORD_MIN_LENGTH=8;
 const UserRound=()=>null,ArrowRight=()=>null;
@@ -43,7 +43,7 @@ const useSearchParams=()=>new URLSearchParams(globalThis.authTest.search);
 const api=(...a)=>globalThis.authTest.api(...a),authRequest=api;
 const analyticsNavigate=(r,p)=>r.push(p);
 ${auth}
-export {Auth};
+export {Auth,AuthModeLink};
 const SecureStore={getItemAsync:(key)=>globalThis.authTest.storage(key)};
 export function NativeBootstrapHarness(){
  const [cart,setCart]=useState([]),[token,setToken]=useState(null),[user,setUser]=useState(null),[catalogue,setCatalogue]=useState(null),[error,setError]=useState(''),[hydrated,setHydrated]=useState(false),[loading,setLoading]=useState(true);
@@ -80,7 +80,7 @@ await writeFile(
 for (const [name, contents] of [
   [
     "web",
-    `export {Auth,SessionHarness,NativeBootstrapHarness} from '${path.join(temp, "web.tsx")}';export {AccountLinkEntry} from '${path.resolve("apps/web/components/auth-link-entry")}';export {RecoveryRequest} from '${path.resolve("apps/web/components/auth-recovery-request")}';`,
+    `export {Auth,AuthModeLink,SessionHarness,NativeBootstrapHarness} from '${path.join(temp, "web.tsx")}';export {AccountLinkEntry} from '${path.resolve("apps/web/components/auth-link-entry")}';export {RecoveryRequest} from '${path.resolve("apps/web/components/auth-recovery-request")}';`,
   ],
   [
     "native",
@@ -127,7 +127,7 @@ for (const [name, contents] of [
     ],
   });
 }
-const { Auth, AccountLinkEntry, RecoveryRequest, SessionHarness, NativeBootstrapHarness } = req(path.join(temp, "web.cjs"));
+const { Auth, AuthModeLink, AccountLinkEntry, RecoveryRequest, SessionHarness, NativeBootstrapHarness } = req(path.join(temp, "web.cjs"));
 const { NativeAuth, AuthShell, NativeRecovery } = req(path.join(temp, "native.cjs"));
 const texts = (tree: any) => JSON.stringify(tree.toJSON());
 
@@ -576,7 +576,7 @@ test("AUTH-SESSION: actual shared session effect withholds unresolved identity, 
   }
   const requests:{signal:AbortSignal,resolve:(v:any)=>void}[]=[];(globalThis as any).authTest={api:(_a:any,_d:any,o:any)=>new Promise(resolve=>requests.push({signal:o.signal,resolve}))};
   let tree:any;await act(async()=>tree=create(React.createElement(SessionHarness,{pathname:'/login'})));
-  await act(async()=>tree.update(React.createElement(SessionHarness,{pathname:'/register'})));assert.equal(requests[0].signal.aborted,true);
+  await act(async()=>tree.update(React.createElement(SessionHarness,{pathname:'/forgot-password'})));assert.equal(requests[0].signal.aborted,true);
   await act(async()=>requests[1].resolve({user:{id:'current',role:'customer'}}));await act(async()=>requests[0].resolve({user:{id:'late',role:'owner'}}));assert.equal(tree.root.findByType('div').props.sessionUser.id,'current');await act(async()=>tree.unmount());
  }finally{Object.assign(globalThis,previous);delete(globalThis as any).authTest;}
 });
@@ -609,4 +609,30 @@ test("AUTH-NATIVE-BACK: actual Back handler exits auth loops, preserves the gues
   route.current.register = true; calls.length = 0; back(); assert.ok(calls.some(([k,v]) => k === "register" && v === false)); assert.ok(calls.some(([k,v]) => k === "password" && v === "")); assert.ok(!calls.some(([k]) => k === "screen"));
   route.current = { screen: "recovery", register: false, guest: true }; back(); assert.deepEqual(calls.at(-1), ["screen", "login"]);
   route.current = { screen: "orders", register: false, guest: false }; history.current = ["home", "orders"]; filter.current = "order-id"; back(); assert.deepEqual(calls.at(-1), ["orderFilter", null]); assert.deepEqual(history.current, ["home", "orders"]);
+});
+
+
+test("AUTHC17-NAV: real account links switch with native history, preserve return/referral, and respect modified clicks, busy state and foreign destinations",async()=>{
+ const previous=(globalThis as any).window,pushed:string[]=[];let requests=0;
+ (globalThis as any).window={location:{href:'https://easygas.test/login?returnTo=%2Forders',origin:'https://easygas.test',search:'?returnTo=%2Forders'},history:{pushState:(_a:any,_b:any,url:string)=>pushed.push(url)}};
+ (globalThis as any).authTest={search:'?returnTo=%2Forders&ref='+ 'a'.repeat(32),shop:{user:null,setUser(){},toast(){}},router:{replace(){throw Error('Unexpected router reload')},push(){throw Error('Unexpected router reload')}},api(){requests++;throw Error('Unexpected auth mutation')}};
+ const event=(extra:any={})=>({button:0,metaKey:false,ctrlKey:false,shiftKey:false,altKey:false,defaultPrevented:false,preventDefault(){this.defaultPrevented=true},...extra});
+ let tree:any;
+ try{
+  await act(async()=>tree=create(React.createElement(Auth,{register:false})));
+  const link=tree.root.findAllByType('a').find((n:any)=>n.props.href?.startsWith('/register'));
+  const click=event();await act(async()=>link.props.onClick(click));assert.equal(click.defaultPrevented,true);assert.equal(pushed[0],'/register?returnTo=%2Forders&ref='+ 'a'.repeat(32));assert.equal(requests,0);
+  const modified=event({ctrlKey:true});link.props.onClick(modified);assert.equal(modified.defaultPrevented,false);assert.equal(pushed.length,1);await act(async()=>tree.unmount());
+  for(const [href,busy,expectedPrevented]of [['https://easygas.test/login?returnTo=%2Forders',false,true],['/login',true,true],['https://foreign.test/login',false,false],['/admin',false,false]]as const){await act(async()=>tree=create(React.createElement(AuthModeLink,{href,busy,children:'switch'})));const e=event();tree.root.findByType('a').props.onClick(e);assert.equal(e.defaultPrevented,expectedPrevented);assert.equal(pushed.length,1);await act(async()=>tree.unmount());}
+ }finally{if(tree)await act(async()=>tree.unmount());(globalThis as any).window=previous;delete(globalThis as any).authTest;}
+});
+
+
+test("AUTHC17-SESSION: switching guest auth modes performs no duplicate session request; protected navigation still refreshes and redirects unauthorised access",async()=>{
+ const previous={window:(globalThis as any).window,document:(globalThis as any).document};let calls=0;const redirects:string[]=[];let tree:any;
+ (globalThis as any).window={addEventListener(){},removeEventListener(){},location:{replace:(url:string)=>redirects.push(url)}};
+ (globalThis as any).document={hidden:false,addEventListener(){},removeEventListener(){}};
+ (globalThis as any).authTest={api:async()=>{calls++;throw Object.assign(Error('Sign in'),{status:401})}};
+ try{await act(async()=>tree=create(React.createElement(SessionHarness,{pathname:'/login'})));assert.equal(calls,1);await act(async()=>tree.update(React.createElement(SessionHarness,{pathname:'/register'})));assert.equal(calls,1);await act(async()=>tree.update(React.createElement(SessionHarness,{pathname:'/login'})));assert.equal(calls,1);await act(async()=>tree.update(React.createElement(SessionHarness,{pathname:'/orders',protectedPath:true})));assert.equal(calls,2);assert.deepEqual(redirects,['/login?returnTo=%2Forders']);}
+ finally{if(tree)await act(async()=>tree.unmount());(globalThis as any).window=previous.window;(globalThis as any).document=previous.document;delete(globalThis as any).authTest;}
 });

@@ -1,3 +1,4 @@
+import {reviewedAuthCompactSourceHash} from './reviewed-auth-compact-20261216-source.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -9,9 +10,10 @@ export async function reviewedAuroraSourceHash(file,incoming){
   const raw=await readFile('docs/aurora-working-app/source-changes.json');
   assert.equal(hash(raw),seal,'Aurora source manifest cannot be altered');
   const manifest=JSON.parse(raw),entry=manifest.sourceFiles[file];
-  if(!entry)return incoming;
+  if(!entry)return reviewedAuthCompactSourceHash(file,incoming);
   assert(incoming===entry.before||incoming===entry.after,file+' unknown Aurora historical baseline');
   assert.equal(hash(execFileSync('git',['show',manifest.baseCommit+':'+file],{maxBuffer:2**24})),entry.before,file+' committed Aurora predecessor');
-  assert.equal(hash(await readFile(file)),entry.after,file+' unreviewed table details source (Aurora continuation)');
-  return entry.after;
+  const expected=await reviewedAuthCompactSourceHash(file,entry.after);
+  assert.equal(hash(await readFile(file)),expected,file+' unreviewed table details source (Aurora continuation)');
+  return expected;
 }
