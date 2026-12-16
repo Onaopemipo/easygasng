@@ -42,7 +42,7 @@ function amount(v: any, unit: string) {
   );
 }
 function ValueChart({ valuation }: { valuation: any }) {
-  const colors = ["#008e35", "#0077d8", "#a337e0", "#e8a400", "#d63358"];
+  const colors = ["var(--eg-chart1)", "var(--eg-chart2)", "var(--eg-chart3)", "var(--eg-chart4)", "var(--eg-chart5)"];
   let end = 0;
   const segments = valuation.categories.map((v: any, i: number) => {
     const start = end;

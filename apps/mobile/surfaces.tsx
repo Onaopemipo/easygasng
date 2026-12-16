@@ -10,29 +10,12 @@ import {
 } from "react-native";
 import { useTheme } from "./theme";
 // Bridge existing module surfaces while preserving their handlers and layout.
-function surface(style: any, dark: boolean) {
-  if (!dark) return style;
-  const resolved = { ...StyleSheet.flatten(style) };
-  for (const key of [
-    "backgroundColor",
-    "borderColor",
-    "borderBottomColor",
-    "borderTopColor",
-  ]) {
-    const value = resolved[key];
-    if (typeof value !== "string") continue;
-    if (
-      value === "white" ||
-      value === "#fff" ||
-      value === "#ffffff" ||
-      /^#f[0-9a-f]{5}$/i.test(value)
-    )
-      resolved[key] = key === "backgroundColor" ? "#102b22" : "#365347";
-    else if (/^#[de][0-9a-f]{5}$/i.test(value))
-      resolved[key] = key === "backgroundColor" ? "#193b2d" : "#365347";
-  }
-  return resolved;
+function surface(style: any, _dark: boolean) {
+  // Every module now resolves semantic colours through the existing theme hook.
+  // Do not guess meaning from a raw hex value or tint provider-owned surfaces.
+  return style;
 }
+
 export const View = forwardRef<
   React.ComponentRef<typeof NativeView>,
   ViewProps

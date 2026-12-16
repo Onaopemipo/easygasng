@@ -27,6 +27,8 @@ export default function CustomerWallet({
   navigate: (s: string) => void;
   reload: () => Promise<void>;
 }) {
+  const palette = useTheme().colors;
+
   const { colors } = useTheme(),
     [funding, setFunding] = useState(false),
     [entry, setEntry] = useState<any>(null),
@@ -40,22 +42,22 @@ export default function CustomerWallet({
       />
       <View
         style={{
-          backgroundColor: "#064d32",
+          backgroundColor: palette.brandSurface,
           padding: 27,
           borderRadius: 25,
           gap: 17,
         }}
       >
-        <NextText kind="eyebrow" style={{ color: "#d5eadb" }}>
+        <NextText kind="eyebrow" style={{ color: palette.onBrand }}>
           AVAILABLE PURCHASE CREDIT
         </NextText>
         <NextText
           kind="title"
-          style={{ color: "#fff", fontSize: 39, lineHeight: 47 }}
+          style={{ color: palette.onBrand, fontSize: 39, lineHeight: 47 }}
         >
           {money(wallet.balanceKobo)}
         </NextText>
-        <NextText kind="small" style={{ color: "#d5eadb" }}>
+        <NextText kind="small" style={{ color: palette.onBrand }}>
           For eligible EasyGas purchases
         </NextText>
         <Pressable
@@ -67,10 +69,10 @@ export default function CustomerWallet({
             paddingHorizontal: 23,
             paddingVertical: 12,
             borderRadius: 15,
-            backgroundColor: "#d1f460",
+            backgroundColor: palette.accent,
           }}
         >
-          <NextText kind="label" style={{ color: "#142c23" }}>
+          <NextText kind="label" style={{ color: palette.onAccent }}>
             Add money
           </NextText>
         </Pressable>
@@ -88,7 +90,7 @@ export default function CustomerWallet({
           onPress={() => setAll(!all)}
           style={{ minHeight: 44, justifyContent: "center" }}
         >
-          <NextText kind="label" style={{ color: colors.primary }}>
+          <NextText kind="label" style={{ color: colors.link }}>
             {all ? "Show recent" : "See all"}
           </NextText>
         </Pressable>

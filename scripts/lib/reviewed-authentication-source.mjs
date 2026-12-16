@@ -144,6 +144,8 @@ export async function assertReviewedAuthenticationNativeScope(historicalBase) {
   expected.push(...Object.keys(passwordConfirmation.sourceFiles).filter(f=>f.startsWith("apps/mobile/")));
   const forms=JSON.parse(await readFile("docs/forms-required-only-20261203/source-changes.json","utf8"));
   expected.push(...Object.keys(forms.sourceFiles).filter(f=>f.startsWith("apps/mobile/")));
+  const colourScope=JSON.parse(await readFile("docs/design-system/source-changes.json","utf8"));
+  expected.push(...Object.keys(colourScope.sourceFiles).filter(f=>f.startsWith("apps/mobile/")));
   const uniqueExpected = [...new Set(expected)].sort();
   assert.deepEqual(
     [...new Set([...diff, ...untracked])].sort(),

@@ -46,7 +46,7 @@ test("VC03-TAMPER: unreviewed UI bytes and forged source manifests fail closed, 
     );
     await assert.rejects(
       () => reviewedVehicleCapacitySourceHash(file, m.sourceFiles[file].before),
-      /unreviewed (vehicle capacity|password confirmation|required-only forms)/,
+      /(?:unreviewed (vehicle capacity|password confirmation|required-only forms)|unreviewed global colour (?:source|addition))/,
     );
   } finally {
     await writeFile(file, code);

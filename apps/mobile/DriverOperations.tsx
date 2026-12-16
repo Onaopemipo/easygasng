@@ -1,3 +1,4 @@
+import { useTheme } from "./theme";
 import { friendlyMessage } from "../../packages/business-rules/src/friendly-message";
 import { photoUploader } from "./DriverPhoto";
 import React, { useEffect, useRef, useState } from "react";
@@ -18,6 +19,8 @@ export default function DriverOperations({
   api: (action: string, data?: any) => Promise<any>;
   user: any;
 }) {
+  const palette = useTheme().colors;
+
   const [fleet, setFleet] = useState<any>(null),
     [error, setError] = useState(""),
     [pending, setPending] = useState(0),
@@ -167,12 +170,12 @@ export default function DriverOperations({
       onPress={fn}
       style={{
         padding: 14,
-        backgroundColor: "#086b36",
+        backgroundColor: palette.actionPrimary,
         borderRadius: 10,
         marginVertical: 6,
       }}
     >
-      <Text style={{ color: "white", fontSize: 16 }}>{label}</Text>
+      <Text style={{ color: palette.onPrimary, fontSize: 16 }}>{label}</Text>
     </Pressable>
   );
   return (

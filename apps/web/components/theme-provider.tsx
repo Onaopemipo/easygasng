@@ -1,4 +1,5 @@
 "use client";
+import { themeColours } from "../../../packages/design-system/colours";
 import React, {
   createContext,
   useContext,
@@ -54,6 +55,7 @@ export function ThemeProvider({
     if (!ready) return;
     document.documentElement.dataset.theme = resolved;
     document.documentElement.style.colorScheme = resolved;
+    document.getElementById("easygas-theme-colour")?.setAttribute("content", themeColours[resolved].background);
   }, [resolved, ready]);
   function setTheme(value: ThemePreference) {
     if (!enabled) return;
@@ -69,6 +71,7 @@ export function ThemeProvider({
       systemDark,
       path,
     );
+    document.getElementById("easygas-theme-colour")?.setAttribute("content", themeColours[resolvedTheme(next, systemDark, path)].background);
     try {
       localStorage.setItem("easygas.theme", next);
     } catch {}

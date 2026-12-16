@@ -1,0 +1,79 @@
+/* Component colour integration. Dimensions, copy, motion and workflows stay in
+ * their existing styles/components. Provider frames/map-owned controls excluded. */
+html[data-theme] body {background:var(--eg-background);color:var(--eg-foreground);}
+html[data-theme] body :is(.button,button.button):not(.secondary):not(.outline):not(.white):not(.danger):not(.orange),
+html[data-theme] body .eg-auth.eg-auth-access .eg-auth-panel form > button.button:not(.secondary) {background:var(--eg-action-primary);color:var(--eg-on-primary);border-color:var(--eg-action-primary);}
+html[data-theme] body :is(.button,button.button):not(.secondary):not(.outline):not(.white):not(.danger):not(.orange):hover:not(:disabled),
+html[data-theme] body .eg-auth.eg-auth-access .eg-auth-panel form > button.button:not(.secondary):hover:not(:disabled) {background:var(--eg-action-hover);color:var(--eg-on-primary);}
+html[data-theme] body :is(.button,button.button):not(.secondary):not(.outline):not(.white):not(.danger):not(.orange):active:not(:disabled),
+html[data-theme] body .eg-auth.eg-auth-access .eg-auth-panel form > button.button:not(.secondary):active:not(:disabled) {background:var(--eg-action-pressed);color:var(--eg-on-primary);}
+html[data-theme] body :is(.button.secondary,.button.outline,.button.white) {background:var(--eg-surface-secondary);color:var(--eg-foreground);border-color:var(--eg-control-border);}
+html[data-theme] body :is(.button.secondary,.button.outline,.button.white):hover:not(:disabled) {background:var(--eg-selected);color:var(--eg-foreground);}
+html[data-theme] body :is(.button.danger,.button.destructive,.app-alert-destructive) {background:var(--eg-error);color:var(--eg-error-background);border-color:var(--eg-error-border);}
+html[data-theme] body .button.orange {background:var(--eg-brand-orange);color:var(--eg-on-orange);border-color:var(--eg-brand-orange);}
+html[data-theme] body :is(.button,button.button):disabled,
+html[data-theme] body .eg-auth.eg-auth-access .eg-auth-panel form > button.button:disabled {background:var(--eg-action-disabled);color:var(--eg-on-disabled);border-color:var(--eg-border);}
+html[data-theme] body :is(a,button,input,select,textarea,summary,[tabindex]):not(.leaflet-container *):focus-visible {outline-color:var(--eg-focus-ring);}
+html[data-theme] body :is(input,select,textarea):not(.leaflet-container *) {background-color:var(--eg-input);color:var(--eg-foreground);border-color:var(--eg-control-border);caret-color:var(--eg-foreground);}
+html[data-theme] body :is(input,textarea):not(.leaflet-container *)::placeholder {color:var(--eg-placeholder);}
+html[data-theme] body :is(input,select,textarea):not(.leaflet-container *):focus,
+html[data-theme] body .eg-auth-access .eg-auth-input:focus-within {border-color:var(--eg-focus-ring);}
+html[data-theme] body :is(input,select,textarea):not(.leaflet-container *):is(:disabled,[readonly]) {background-color:var(--eg-surface-secondary);color:var(--eg-on-disabled);}
+html[data-theme] body :is(input,select,textarea)[aria-invalid="true"] {border-color:var(--eg-error-border);}
+html[data-theme] body .admin-shell.workspace-shell .workspace-sidebar {background:var(--eg-sidebar);color:var(--eg-sidebar-foreground);border-color:var(--eg-sidebar);}
+html[data-theme] body .workspace-shell .workspace-sidebar :is(.workspace-group-toggle,.workspace-nav-link,.workspace-collapse,.workspace-drawer-close,.workspace-footer-link,.workspace-branch,.workspace-profile-name,.workspace-profile-name small,.workspace-nav-link>svg) {color:var(--eg-sidebar-muted);}
+html[data-theme] body .workspace-shell .workspace-sidebar .workspace-nav-link.active,
+html[data-theme] body .workspace-shell .workspace-sidebar .workspace-nav-link.active>svg {background:var(--eg-sidebar-selected);color:var(--eg-sidebar-foreground);}
+html[data-theme] body .workspace-shell .workspace-sidebar .workspace-nav-link:hover {background:var(--eg-sidebar-hover);color:var(--eg-sidebar-foreground);}
+html[data-theme] body .workspace-shell .workspace-sidebar :is(.workspace-sidebar-footer,.workspace-profile) {border-color:var(--eg-sidebar-selected);}
+html[data-theme] body .eg-auth-access .eg-auth-hero {background:var(--eg-gradient-signature);color:var(--eg-on-brand);}
+html[data-theme] body .eg-auth-access :is(.eg-auth-kicker,.eg-auth-brand-copy p,.eg-auth-brand-footer) {color:var(--eg-brand-muted);}
+html[data-theme] body .eg-auth-access .eg-auth-brand-copy h2 {color:var(--eg-on-brand);}
+html[data-theme] body .eg-auth-access .eg-auth-brand-copy h2 span {color:var(--eg-accent);}
+html[data-theme] body .eg-auth-access .eg-auth-input {background:var(--eg-input);border-color:var(--eg-control-border);}
+html[data-theme] body :is(.modal-backdrop,.app-alert-backdrop,.workspace-drawer-backdrop) {background-color:var(--eg-overlay);}
+html[data-theme] body :is(.modal,.app-alert,.dropdown-menu,.record-details) {background-color:var(--eg-surface-elevated);color:var(--eg-foreground);border-color:var(--eg-border);}
+html[data-theme] body :is(.client-demo-notice,.cookie-consent) {background:var(--eg-warning-background);color:var(--eg-warning);border-color:var(--eg-warning-border);}
+/* Original full-colour logo files remain byte-identical; an existing-size light
+ * backing makes them readable on forest/dark surfaces without tinting artwork. */
+html[data-theme] body :is(.logo-mark,.customer-full-logo,.customer-small-logo,.workspace-full-logo,.workspace-compact-logo,.eg-auth-logo img) {filter:none;}
+html[data-theme] body :is(.workspace-full-logo,.workspace-compact-logo) {background-color:var(--eg-brand-white);}
+::selection {background:var(--eg-selection);color:var(--eg-selection-text);}
+html[data-theme] body :is(.customer-shell,.customer-workspace,.workspace-shell) :is(.customer-sidebar,.workspace-sidebar) {background:var(--eg-sidebar);color:var(--eg-sidebar-foreground);border-color:var(--eg-sidebar-selected);}
+html[data-theme] body .customer-sidebar :is(.customer-nav-link,.customer-group-toggle,.customer-name,.customer-email,.customer-profile small,.customer-sidebar-bottom a) {color:var(--eg-sidebar-muted);}
+html[data-theme] body .customer-sidebar :is(.customer-nav-link.active,.customer-nav-link[aria-current="page"]) {background:var(--eg-sidebar-selected);color:var(--eg-sidebar-foreground);}
+html[data-theme] body .customer-sidebar .customer-nav-link:hover {background:var(--eg-sidebar-hover);color:var(--eg-sidebar-foreground);}
+html[data-theme] body :is(.customer-full-logo,.customer-small-logo,.workspace-full-logo,.workspace-compact-logo) {background-color:var(--eg-brand-white);}
+
+/* Compact account-access selectors retain their existing sizes and motion. */
+html[data-theme] body .eg-auth.eg-auth-access .eg-auth-panel :is(.eg-auth-forgot,.eg-auth-links a,.eg-auth-links .text-link,.eg-auth-switch a[aria-current="page"]) {color:var(--eg-link);}
+html[data-theme] body .eg-auth.eg-auth-access .eg-auth-logo img,
+html[data-theme] body .workspace-shell .workspace-sidebar :is(.workspace-full-logo,.workspace-compact-logo),
+html[data-theme] body .customer-sidebar :is(.customer-full-logo,.customer-small-logo),
+html[data-theme] body .brand .logo-mark {background-color:var(--eg-brand-white);filter:none;}
+/* Rendered contrast corrections; preserve status labels, layout and handlers. */
+html[data-theme] body .inventory-compact .iw-state.healthy {color:var(--eg-success);background-color:var(--eg-success-background);}
+html[data-theme] body .workspace-shell .workspace-sidebar .workspace-counter-state {color:var(--eg-sidebar-muted);}
+html[data-theme] body .technicians-workspace .service-tabs a[aria-current=page] {color:var(--eg-on-primary);background-color:var(--eg-action-primary);}
+html[data-theme] body .customer-sidebar .customer-sidebar-identity {background-color:var(--eg-sidebar-selected);color:var(--eg-sidebar-foreground);}
+html[data-theme] body .customer-sidebar .customer-sidebar-identity :is(strong,span) {color:var(--eg-sidebar-foreground);}
+html[data-theme] body .customer-sidebar nav a,
+html[data-theme] body .customer-sidebar nav a :is(span,svg) {color:var(--eg-sidebar-muted);}
+html[data-theme] body .customer-sidebar nav a[aria-current=page] {background-color:var(--eg-sidebar-selected);color:var(--eg-sidebar-foreground);}
+html[data-theme] body .customer-sidebar nav a[aria-current=page] :is(span,svg) {color:var(--eg-sidebar-foreground);}
+html[data-theme] body .customer-shopping-footer a {color:var(--eg-link);}
+html[data-theme] body .public-header .public-desktop-navigation a,
+html[data-theme] body .public-header .public-desktop-navigation a :is(span,svg) {color:var(--eg-on-primary);}
+html[data-theme] body .site-footer {background-color:var(--eg-sidebar);color:var(--eg-sidebar-foreground);}
+html[data-theme] body .site-footer :is(a,p,span,h3,.footer-bottom) {color:var(--eg-sidebar-foreground);}
+html[data-theme] body .customer-dashboard .customer-hero ul {background-color:var(--eg-action-primary);color:var(--eg-on-primary);}
+html[data-theme] body .customer-dashboard .customer-hero li {color:var(--eg-on-primary);}
+html[data-theme] body .customer-sidebar .customer-sidebar-identity .customer-avatar {background:var(--eg-action-primary);color:var(--eg-on-primary);}
+html[data-theme] body .customer-sidebar nav a .customer-nav-badge,
+html[data-theme] body .customer-sidebar nav a[aria-current=page] .customer-nav-badge {background:var(--eg-neutral-background);color:var(--eg-neutral);}
+html[data-theme] body .public-header .public-desktop-navigation a.public-business-link {color:var(--eg-on-primary);}
+html[data-theme] body [aria-label="Technician workspace views"] button[aria-current=page] {color:var(--eg-on-primary);}
+
+/* Focus rings contrast with their navigation surfaces; widths and offsets unchanged. */
+html[data-theme] body :is(.workspace-sidebar,.customer-sidebar,.site-footer) :is(a,button,summary,[tabindex]):focus-visible {outline-color:var(--eg-accent);}
+html[data-theme] body .public-header-lower :is(a,button,summary,[tabindex]):focus-visible {outline-color:var(--eg-on-primary);}

@@ -1,0 +1,797 @@
+{
+  "review": "Action-primary dark#24A653 is retained exactly for controls; normal text on secondary surfaces uses the accessible link alias. Context-specific foreground migration only, not a primitive hex change.",
+  "plans": [
+    {
+      "file": "apps/web/app/aurora.css",
+      "selector": "body .button:not(.secondary):not(.danger):not(.white):not(.orange)",
+      "before": "var(--primary-foreground)",
+      "after": "var(--primary-foreground)"
+    },
+    {
+      "file": "apps/web/app/aurora.css",
+      "selector": "body .record-name-link:hover",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/aurora.css",
+      "selector": "body .admin-command .ac-kpi .ac-kpi-icon",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/aurora.css",
+      "selector": "body .customer-dashboard .customer-icon",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/easyrewards.css",
+      "selector": ".easyrewards-workspace .easyrewards-eyebrow",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/easyrewards.css",
+      "selector": ".easyrewards-hero-icon,\n.easyrewards-balance-icon,\n.easyrewards-no-offers > svg,\n.easyrewards-empty > span",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/easyrewards.css",
+      "selector": ".easyrewards-hero-icon",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/easyrewards.css",
+      "selector": ".easyrewards-capabilities svg,\n.easyrewards-section-title svg,\n.easyrewards-status-list svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/easyrewards.css",
+      "selector": ".easyrewards-text-button",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/globals.css",
+      "selector": ".hero-trust svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/globals.css",
+      "selector": ".size-option.selected > span",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/globals.css",
+      "selector": ".step-arrow",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/globals.css",
+      "selector": ".tracking-timeline svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/globals.css",
+      "selector": ".technicians-icon",
+      "before": "var(--primary,var(--eg-link))",
+      "after": "var(--eg-link,var(--eg-link))"
+    },
+    {
+      "file": "apps/web/app/globals.css",
+      "selector": ".technicians-status.available",
+      "before": "var(--primary,var(--eg-foreground))",
+      "after": "var(--eg-link,var(--eg-foreground))"
+    },
+    {
+      "file": "apps/web/app/globals.css",
+      "selector": ".technicians-workspace .text-link",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/globals.css",
+      "selector": ".fleet-vehicle-link:hover",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/globals.css",
+      "selector": ".manifest-guidance svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/homepage.css",
+      "selector": ".home-service-icon",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/product-ui.css",
+      "selector": ".support-hero-icon, .support-empty-icon, .support-metric-icon",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/product-ui.css",
+      "selector": ".support-status-control.is-active",
+      "before": "var(--primary-foreground)",
+      "after": "var(--primary-foreground)"
+    },
+    {
+      "file": "apps/web/app/product-ui.css",
+      "selector": ".pos-panel h2 svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/record-details.css",
+      "selector": ".record-name-link:hover",
+      "before": "var(--primary, var(--eg-link))",
+      "after": "var(--eg-link, var(--eg-link))"
+    },
+    {
+      "file": "apps/web/app/saas-ui.css",
+      "selector": ":where(.admin-content, .customer-workspace, .modal, .app-alert)\n.button:not(.secondary):not(.danger):not(.white):not(.orange):not(.app-alert-destructive)",
+      "before": "var(--primary-foreground)",
+      "after": "var(--primary-foreground)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"] :is(.button, button.button)",
+      "before": "var(--primary-foreground)",
+      "after": "var(--primary-foreground)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"]\n  :is(\n    .bk-tabs button[aria-selected=\"true\"],\n    .bk-switch button[aria-pressed=\"true\"],\n    .customer-nav-link.active,\n    .customer-sidebar a[aria-current=\"page\"],\n    .desktop-nav a.active\n  )",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"] .customer-nav-group a.active",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"] .hero-copy h1 em",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"] .bk-switch button[aria-pressed=\"true\"]",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"]\n  .admin-shell\n  :is(\n    .workspace-nav-link.active,\n    .workspace-nav-link:hover,\n    .workspace-account-menu > div a:hover,\n    .workspace-account-menu > div button:hover,\n    .staff-info,\n    .staff-screen .secondary,\n    .catalogue-screen .secondary,\n    .catalogue-category.active,\n    .admin-welcome\n  )",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"] .admin-shell .service-tabs a",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"]\n  .admin-shell\n  :is(.staff-information > svg, .staff-information button)",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"]\n  :is(\n    .category-tabs button.active,\n    .business-centre .settings-tabs button.active\n  )",
+      "before": "var(--primary-foreground)",
+      "after": "var(--primary-foreground)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"] .site-footer a:not(.brand):hover",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": ".iw-tabs button.active",
+      "before": "var(--primary-foreground)",
+      "after": "var(--primary-foreground)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": ".iw-categories button.active",
+      "before": "var(--primary-foreground)",
+      "after": "var(--primary-foreground)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme] .inventory-workspace :is(.iw-tabs button.active,.iw-categories button.active)",
+      "before": "var(--primary-foreground)",
+      "after": "var(--primary-foreground)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": ".wallet-summary .button",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": ".wallet-view-tabs button[aria-selected=\"true\"]",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": ".compact-gas-prices svg, .compact-gas-control svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/assisted-order.css",
+      "selector": ".phone-order-steps li[data-active=\"true\"] span",
+      "before": "var(--primary-foreground)",
+      "after": "var(--primary-foreground)"
+    },
+    {
+      "file": "apps/web/components/driver-experience.module.css",
+      "selector": ".hero h1 span",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/driver-experience.module.css",
+      "selector": ".eyebrow",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/driver-experience.module.css",
+      "selector": ".card > h2 svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/driver-experience.module.css",
+      "selector": ".icon",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/driver-experience.module.css",
+      "selector": ".orderReference",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/driver-experience.module.css",
+      "selector": ".textButton",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/driver-experience.module.css",
+      "selector": ".empty > svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/driver-experience.module.css",
+      "selector": ".historyRow > svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/driver-experience.module.css",
+      "selector": ".avatar",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/refill-profiles.module.css",
+      "selector": ".workspace .eyebrow",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/refill-profiles.module.css",
+      "selector": ".icon",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/refill-profiles.module.css",
+      "selector": ".badge",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/refill-profiles.module.css",
+      "selector": ".tips svg,\n.updated svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/refill-profiles.module.css",
+      "selector": ".offerHelp summary",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/refill-profiles.module.css",
+      "selector": ".activity summary svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/refill-profiles.module.css",
+      "selector": ".activityAction",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/technician-workspace.module.css",
+      "selector": ".workspace h1 span",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/technician-workspace.module.css",
+      "selector": ".eyebrow",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/technician-workspace.module.css",
+      "selector": ".metric > svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/technician-workspace.module.css",
+      "selector": ".badge",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/technician-workspace.module.css",
+      "selector": ".jobIcon,\n.emptyIcon",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/technician-workspace.module.css",
+      "selector": ".textButton",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/technician-workspace.module.css",
+      "selector": ".quick svg",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/web/components/technician-workspace.module.css",
+      "selector": ".identity > span",
+      "before": "var(--primary)",
+      "after": "var(--eg-link)"
+    },
+    {
+      "file": "apps/mobile/AccountHub.tsx",
+      "line": 41,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/AccountHub.tsx",
+      "line": 110,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/App.tsx",
+      "line": 1527,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/AuthPresentation.tsx",
+      "line": 83,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/AuthPresentation.tsx",
+      "line": 325,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/AuthPresentation.tsx",
+      "line": 479,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/CookingGasProfiles.tsx",
+      "line": 106,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/CookingGasProfiles.tsx",
+      "line": 206,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/CookingGasProfiles.tsx",
+      "line": 394,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/CustomerHome.tsx",
+      "line": 216,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/CustomerUI.tsx",
+      "line": 296,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/CustomerWallet.tsx",
+      "line": 93,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/DriverSaaS.tsx",
+      "line": 44,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/DriverSaaS.tsx",
+      "line": 146,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/DriverSaaS.tsx",
+      "line": 193,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/DriverSaaS.tsx",
+      "line": 251,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/DriverWorkspace.tsx",
+      "line": 608,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/DriverWorkspace.tsx",
+      "line": 1587,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/EasyGasLoader.tsx",
+      "line": 129,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/EasyRewards.tsx",
+      "line": 131,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/EasyRewards.tsx",
+      "line": 145,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/GasOrder.tsx",
+      "line": 663,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/GasOrder.tsx",
+      "line": 672,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/GasOrder.tsx",
+      "line": 965,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/GasOrder.tsx",
+      "line": 1082,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/GasOrder.tsx",
+      "line": 1170,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/GasOrder.tsx",
+      "line": 1261,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/MobileNextFieldWork.tsx",
+      "line": 432,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/MobileNextUI.tsx",
+      "line": 335,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/MobileNextUI.tsx",
+      "line": 481,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/MobileNextUI.tsx",
+      "line": 566,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/MobileNextUI.tsx",
+      "line": 575,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/MobileNextWorkspaces.tsx",
+      "line": 277,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/MobileNextWorkspaces.tsx",
+      "line": 390,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/NativeBusinessWorkspace.tsx",
+      "line": 1386,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/NativeBusinessWorkspace.tsx",
+      "line": 1416,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/NativeDialog.tsx",
+      "line": 178,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerGovernanceWorkspace.tsx",
+      "line": 87,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerGovernanceWorkspace.tsx",
+      "line": 147,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerGovernanceWorkspace.tsx",
+      "line": 150,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerGovernanceWorkspace.tsx",
+      "line": 153,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerGovernanceWorkspace.tsx",
+      "line": 174,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerGovernanceWorkspace.tsx",
+      "line": 180,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerGovernanceWorkspace.tsx",
+      "line": 193,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerGovernanceWorkspace.tsx",
+      "line": 197,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerSupportWorkspace.tsx",
+      "line": 317,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerSupportWorkspace.tsx",
+      "line": 356,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerSupportWorkspace.tsx",
+      "line": 469,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/OwnerWorkspace.tsx",
+      "line": 190,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/Services.tsx",
+      "line": 214,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/Services.tsx",
+      "line": 528,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/Services.tsx",
+      "line": 586,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 74,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 89,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 110,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 195,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 247,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 260,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 437,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 457,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 467,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 489,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 663,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 720,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "line": 756,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TrackingSummary.tsx",
+      "line": 155,
+      "before": "colors.primary",
+      "after": "colors.link"
+    },
+    {
+      "file": "apps/mobile/TrackingSummary.tsx",
+      "line": 211,
+      "before": "colors.primary",
+      "after": "colors.link"
+    }
+  ]
+}

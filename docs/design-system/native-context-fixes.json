@@ -1,0 +1,67 @@
+{
+  "scope": "Colour-context corrections only; no statuses/handlers/values/layout/authority changed.",
+  "changes": [
+    {
+      "file": "apps/mobile/CustomerWallet.tsx",
+      "before": "backgroundColor: palette.brandSurface,\n          }}\n        >\n          <NextText kind=\"label\" style={{ color: palette.onAccent }}>",
+      "after": "backgroundColor: palette.accent,\n          }}\n        >\n          <NextText kind=\"label\" style={{ color: palette.onAccent }}>",
+      "occurrences": 1,
+      "reason": "Restore an accent-backed action paired with onAccent; forest balance panel and all monetary logic unchanged."
+    },
+    {
+      "file": "apps/mobile/EasyRewards.tsx",
+      "before": "backgroundColor: dark ? palette.actionPrimary : palette.surface",
+      "after": "backgroundColor: dark ? palette.surfaceElevated : palette.surface",
+      "occurrences": 2,
+      "reason": "Neutral reward content needs a neutral surface with default text, not an action fill."
+    },
+    {
+      "file": "apps/mobile/OwnerGovernanceWorkspace.tsx",
+      "before": "const surface = dark ? palette.actionPrimary : palette.surface;",
+      "after": "const surface = dark ? palette.surfaceElevated : palette.surface;",
+      "occurrences": 1,
+      "reason": "Neutral governance/finance panel background; all authority and calculations unchanged."
+    },
+    {
+      "file": "apps/mobile/App.tsx",
+      "before": "? palette.actionPrimary\n              : colors.background",
+      "after": "? palette.brandSurface\n              : colors.background",
+      "occurrences": 1,
+      "reason": "Match auth safe-area background to its existing forest hero for legible bars."
+    },
+    {
+      "file": "apps/mobile/App.tsx",
+      "before": "<View style={s.balance}>\n                      <Text style={{ color: palette.foreground }}>",
+      "after": "<View style={s.balance}>\n                      <Text style={{ color: palette.onPrimary }}>",
+      "occurrences": 1,
+      "reason": "Legacy balance label uses the foreground qualified for its primary-filled panel."
+    },
+    {
+      "file": "apps/mobile/App.tsx",
+      "before": "balanceNumber: {\n    fontSize: 36,\n    color: palette.foreground,",
+      "after": "balanceNumber: {\n    fontSize: 36,\n    color: palette.onPrimary,",
+      "occurrences": 1,
+      "reason": "Legacy balance amount remains unchanged; foreground now qualifies against the primary fill."
+    },
+    {
+      "file": "apps/mobile/AuthPresentation.tsx",
+      "before": "<BrandLogo tone=\"brand\" width={200} height={67} />",
+      "after": "<BrandLogo tone=\"inverse\" width={200} height={67} />",
+      "occurrences": 1,
+      "reason": "Use the existing light-backing appearance on the forest auth hero; original image/dimensions unchanged."
+    },
+    {
+      "file": "apps/mobile/TechnicianScreens.tsx",
+      "before": "tone={palette.foreground}",
+      "after": "tone={palette.surfaceSecondary}",
+      "occurrences": 4,
+      "reason": "History metric tone is a background prop; neutral metric surface preserves text contrast and all values."
+    },
+    {
+      "file": "apps/mobile/DriverSaaS.tsx",
+      "before": "  const tint =\n    tone === \"blue\"\n      ? dark\n        ? palette.foreground\n        : palette.foreground\n      : tone === \"amber\"\n        ? dark\n          ? palette.foreground\n          : palette.foreground\n        : colors.elevated;\n  const ink =\n    tone === \"blue\"\n      ? dark\n        ? palette.foreground\n        : palette.foreground\n      : tone === \"amber\"\n        ? dark\n          ? palette.foreground\n          : palette.foreground\n        : colors.primary;\n",
+      "after": "  const tint = tone === \"blue\" ? palette.informationBackground\n    : tone === \"amber\" ? palette.warningBackground\n      : tone === \"green\" ? palette.successBackground : palette.neutralBackground;\n  const ink = tone === \"blue\" ? palette.information\n    : tone === \"amber\" ? palette.warning\n      : tone === \"green\" ? palette.success : palette.neutral;\n",
+      "reason": "Existing driverAssignmentTone classifier and status labels unchanged; pair each existing tone with its semantic foreground/background, including neutral rather than implying completion."
+    }
+  ]
+}

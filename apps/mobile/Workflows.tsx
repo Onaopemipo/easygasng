@@ -92,6 +92,8 @@ export function NativeForm({
   feedbackResetKey?: number;
   collapsedFields?: string[];
 }) {
+  const s = useSColours();
+
   const [formOpen, setFormOpen] = useState(false),
     focusedForm = useContext(FocusedFormContext);
   const focusedAction =
@@ -498,6 +500,8 @@ export default function Workflows({
   api: API;
   screen: string;
 }) {
+  const s = useSColours();
+
   const cache = usePrivateReadCache(),
     cached = cache?.get("workflow:" + screen);
   const [data, setData] = useState<any>(() =>
@@ -1119,6 +1123,8 @@ export function MobileSupportInbox({
   api: API;
   imageSource: (id: string) => ImageURISource;
 }) {
+  const s = useSColours();
+
   const [selected, setSelected] = useState<string | null>(null);
   const [sheet, setSheet] = useState<"new" | "reply" | "image" | null>(null);
   const [feedback, setFeedback] = useState("");
@@ -1349,6 +1355,8 @@ function MobileSupportAttachment({
   requestId: string;
   done: () => void;
 }) {
+  const s = useSColours();
+
   const [file, setFile] = useState<ImagePicker.ImagePickerAsset>();
   const [alt, setAlt] = useState("");
   const [error, setError] = useState("");
@@ -1441,28 +1449,28 @@ function MobileSupportAttachment({
   );
 }
 
-const s = StyleSheet.create({
+const useSColours = () => { const palette = useTheme().colors; return StyleSheet.create({
   title: {
     fontSize: 25,
     fontWeight: "800",
-    color: "#10251c",
+    color: palette.link,
     marginVertical: 15,
   },
   heading: {
     fontSize: 15,
     fontWeight: "700",
-    color: "#10251c",
+    color: palette.link,
     marginBottom: 10,
   },
   card: {
     padding: 18,
     borderWidth: 1,
-    borderColor: "#e2e8da",
+    borderColor: palette.border,
     borderRadius: 22,
     marginVertical: 10,
   },
-  body: { fontSize: 15, lineHeight: 24, color: "#586954", marginVertical: 8 },
-  label: { fontSize: 15, color: "#24361f", marginTop: 9, marginBottom: 6 },
+  body: { fontSize: 15, lineHeight: 24, color: palette.textSecondary, marginVertical: 8 },
+  label: { fontSize: 15, color: palette.foreground, marginTop: 9, marginBottom: 6 },
   input: {
     borderWidth: 1,
     borderRadius: 14,
@@ -1470,18 +1478,18 @@ const s = StyleSheet.create({
     minHeight: 52,
   },
   button: {
-    backgroundColor: "#087a36",
+    backgroundColor: palette.actionPrimary,
     padding: 15,
     borderRadius: 16,
     minHeight: 50,
     alignItems: "center",
     marginTop: 15,
   },
-  buttonText: { color: "white", fontWeight: "700" },
+  buttonText: { color: palette.onPrimary, fontWeight: "700" },
   message: {
-    backgroundColor: "#f1f7ed",
+    backgroundColor: palette.surface,
     padding: 12,
     borderRadius: 10,
     marginVertical: 7,
   },
-});
+}); };

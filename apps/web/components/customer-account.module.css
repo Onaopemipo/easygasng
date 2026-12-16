@@ -3,8 +3,8 @@
   margin: 0 auto;
   padding: 12px 0 48px;
   color: var(--text);
-  --ac-line: var(--border, #e0e7e3);
-  --ac-muted: var(--muted, #68766e);
+  --ac-line: var(--border, var(--eg-border));
+  --ac-muted: var(--muted, var(--eg-text-secondary));
 }
 .heading {
   margin-bottom: 30px;
@@ -82,7 +82,7 @@
   border-radius: 12px;
   background: var(--surface);
   overflow: hidden;
-  box-shadow: 0 2px 5px #00000002;
+  box-shadow: 0 2px 5px var(--eg-shadow);
 }
 .cardHeading {
   padding: 22px 24px 17px;
@@ -194,7 +194,7 @@
 .primary {
   background: var(--green);
   border-color: var(--green);
-  color: white;
+  color: var(--eg-foreground);
   padding: 9px 13px;
 }
 .subtle:hover {
@@ -208,7 +208,7 @@
   margin-left: auto;
 }
 .remove:hover {
-  color: var(--danger, #bc3434);
+  color: var(--danger, var(--eg-foreground));
 }
 .workspace button:disabled {
   opacity: 0.55;
@@ -278,7 +278,7 @@
   flex-wrap: wrap;
 }
 .warning {
-  color: var(--danger, #ad6124);
+  color: var(--danger, var(--eg-warning));
 }
 .empty {
   padding: 36px 24px 48px;
@@ -337,8 +337,8 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px #0002;
+  background: var(--eg-input);
+  box-shadow: 0 1px 3px var(--eg-shadow);
   transition: transform 0.15s;
 }
 .toggleRow input:checked {
@@ -547,9 +547,9 @@
 .overlay {
   padding: 24px;
   z-index: 1000;
-  background: #0a1f1580;
+  background: var(--eg-overlay);
   backdrop-filter: blur(3px);
-  --ac-line: var(--border, #e0e7e3);
+  --ac-line: var(--border, var(--eg-border));
 }
 .overlay > :global(.modal) {
   width: min(100%, 580px);

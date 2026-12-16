@@ -1,3 +1,4 @@
+import {reviewedGlobalColourSourceHash} from '../scripts/lib/reviewed-global-colours-20261216-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -18,9 +19,9 @@ test('AUTHC17-CONTRACTS: only auth presentation changes; actual submit, session 
 });
 test('AUTHC17-SOURCE: approved continuation retains predecessors and rejects unknown hashes, modified styles and forged manifests',async()=>{
  const path='docs/auth-compact-20261216/source-changes.json',raw=await fs.readFile(path),m=JSON.parse(raw.toString());
- for(const[file,e]of Object.entries(m.sourceFiles)as[string,any][]){assert.equal(hash(execFileSync('git',['show',m.baseCommit+':'+file])),e.before);assert.equal(await reviewedAuthCompactSourceHash(file,e.before),e.after);await assert.rejects(reviewedAuthCompactSourceHash(file,'unknown'),/unknown compact authentication baseline/);}
+ for(const[file,e]of Object.entries(m.sourceFiles)as[string,any][]){assert.equal(hash(execFileSync('git',['show',m.baseCommit+':'+file])),e.before);assert.equal(await reviewedAuthCompactSourceHash(file,e.before),await reviewedGlobalColourSourceHash(file,e.after));await assert.rejects(reviewedAuthCompactSourceHash(file,'unknown'),/unknown compact authentication baseline/);}
  const css='apps/web/app/auth-access.css',original=await fs.readFile(css);
- try{await fs.appendFile(css,'\n.unreviewed{display:none}');await assert.rejects(reviewedAuthCompactSourceHash('apps/web/components/site.tsx',m.sourceFiles['apps/web/components/site.tsx'].before),/unreviewed compact authentication addition/);}finally{await fs.writeFile(css,original);}
+ try{await fs.appendFile(css,'\n.unreviewed{display:none}');await assert.rejects(reviewedAuthCompactSourceHash('apps/web/components/site.tsx',m.sourceFiles['apps/web/components/site.tsx'].before),/unreviewed (?:compact authentication addition|global colour source)/);}finally{await fs.writeFile(css,original);}
  try{await fs.appendFile(path,'\n');await assert.rejects(reviewedAuthCompactSourceHash('anything','same'),/manifest cannot be altered/);}finally{await fs.writeFile(path,raw);}
  assert.equal(await reviewedAuthCompactSourceHash('unrelated','same'),'same');
 });

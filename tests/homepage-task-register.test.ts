@@ -107,12 +107,16 @@ test("BLK-04: readiness explains inherited blockers and demands reassessment aft
 test("THEME-CONTRAST: dark text, muted text, CTA and input boundaries meet declared contrast thresholds", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile("apps/web/app/theme.css", "utf8");
-  const block = css.slice(
-    css.indexOf('html[data-theme="dark"] {'),
-    css.indexOf('html[data-theme="light"]'),
-  );
-  const token = (key: string) =>
-    block.match(new RegExp("--" + key + ": (#[a-f0-9]{6});"))![1];
+  const { themeColours } = await import("../packages/design-system/colours");
+  const colors = themeColours.dark;
+  const aliases: Record<string, string> = {
+    page: colors.background, surface: colors.surface, raised: colors.surfaceSecondary,
+    input: colors.input, secondary: colors.surfaceSecondary, accent: colors.selected,
+    footer: colors.sidebar, foreground: colors.foreground, muted: colors.textSecondary,
+    "primary-foreground": colors.onPrimary, primary: colors.actionPrimary,
+    border: colors.controlBorder, ring: colors.focusRing,
+  };
+  const token = (key: string) => { assert.ok(aliases[key], key); return aliases[key]; };
   const lum = (hex: string) => {
     const rgb = [1, 3, 5]
       .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)

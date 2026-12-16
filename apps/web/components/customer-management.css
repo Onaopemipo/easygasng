@@ -1,9 +1,9 @@
 .customer-management {
   font-size: 15px;
-  color: #101827;
+  color: var(--eg-foreground);
 }
 .cm-breadcrumb {
-  color: #66758b;
+  color: var(--eg-foreground);
   margin: 0 0 14px;
 }
 .cm-heading {
@@ -20,7 +20,7 @@
 }
 .cm-heading p,
 .cm-shortcuts p {
-  color: #65738b;
+  color: var(--eg-foreground);
   margin: 0;
   line-height: 1.6;
 }
@@ -33,10 +33,10 @@
 .cm-metric,
 .cm-directory,
 .cm-shortcuts section {
-  border: 1px solid #e5eaf0;
+  border: 1px solid var(--eg-border);
   border-radius: 14px;
-  background: white;
-  box-shadow: 0 5px 24px #142b2710;
+  background: var(--eg-surface);
+  box-shadow: 0 5px 24px var(--eg-shadow);
 }
 .cm-metric {
   padding: 22px;
@@ -51,20 +51,20 @@
   border-radius: 20px;
   display: grid;
   place-items: center;
-  background: #e5f8e9;
-  color: #008b32;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-link);
 }
 .tone-1 {
-  background: #e8f2ff;
-  color: #075bff;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-foreground);
 }
 .tone-2 {
-  background: #fff4e0;
-  color: #fa7c00;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-foreground);
 }
 .tone-3 {
-  background: #f2e9ff;
-  color: #6a12da;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-foreground);
 }
 .cm-metric strong {
   display: block;
@@ -73,7 +73,7 @@
 }
 .customer-management small {
   display: block;
-  color: #65738b;
+  color: var(--eg-text-secondary);
   font-size: 15px;
   margin-top: 6px;
   line-height: 1.4;
@@ -92,10 +92,10 @@
 .cm-form input,
 .cm-form select {
   min-height: 46px;
-  border: 1px solid #dfe5ec;
+  border: 1px solid var(--eg-control-border);
   border-radius: 9px;
   padding: 10px 14px;
-  background: white;
+  background: var(--eg-input);
   font-size: 15px;
   min-width: 0;
 }
@@ -120,20 +120,20 @@
   font-size: 15px;
 }
 .customer-management th {
-  background: #f6f8fa;
-  color: #4b5565;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-foreground);
   font-weight: 500;
   text-align: left;
   padding: 16px;
 }
 .customer-management td {
   padding: 20px 16px;
-  border-bottom: 1px solid #e9edf1;
+  border-bottom: 1px solid var(--eg-border);
 }
 .customer-management input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: #007638;
+  accent-color: var(--eg-foreground);
 }
 .cm-person {
   display: flex;
@@ -141,8 +141,8 @@
   align-items: center;
 }
 .cm-avatar {
-  background: linear-gradient(135deg, #007840, #003d24);
-  color: white;
+  background: linear-gradient(135deg, var(--eg-action-primary), var(--eg-action-primary));
+  color: var(--eg-on-primary);
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -160,22 +160,22 @@
   gap: 10px;
 }
 .cm-contact span + span {
-  color: #65738b;
+  color: var(--eg-foreground);
 }
 .cm-status {
   display: inline-flex;
   border-radius: 24px;
   padding: 8px 14px;
-  background: #e4f9e9;
-  color: #00782d;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-foreground);
 }
 .cm-status.inactive {
-  background: #f1f3f6;
-  color: #526074;
+  background: var(--eg-neutral-background);
+  color: var(--eg-neutral);
 }
 .cm-status.suspended {
-  background: #fff0f0;
-  color: #b21c35;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-foreground);
 }
 .cm-action-trigger {
   display: inline-grid;
@@ -201,7 +201,7 @@
   border-radius: 12px;
   background: var(--popover);
   color: var(--foreground);
-  box-shadow: 0 10px 30px #001b2330;
+  box-shadow: 0 10px 30px var(--eg-shadow);
 }
 .cm-action-popover:popover-open {
   display: grid;
@@ -226,7 +226,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  color: #65738b;
+  color: var(--eg-foreground);
   margin-top: 20px;
 }
 .cm-pagination > div {
@@ -237,15 +237,15 @@
 .cm-pagination button,
 .cm-page {
   padding: 10px;
-  border: 1px solid #e3e9ee;
+  border: 1px solid var(--eg-control-border);
   border-radius: 9px;
   display: grid;
   place-items: center;
-  background: white;
+  background: var(--eg-surface);
 }
 .cm-page {
-  background: #e0f8e7;
-  color: #00692c;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-foreground);
   font-weight: 700;
 }
 .cm-shortcuts {
@@ -271,8 +271,8 @@
 }
 .cm-shortcuts .button {
   width: 100%;
-  background: #edf8f1;
-  color: #005b2c;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-foreground);
 }
 .cm-form {
   display: grid;
@@ -283,7 +283,7 @@
   gap: 8px;
 }
 .cm-form p {
-  color: #65738b;
+  color: var(--eg-foreground);
   line-height: 1.6;
 }
 .cm-empty {

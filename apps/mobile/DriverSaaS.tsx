@@ -19,7 +19,7 @@ export function DriverPanel({ children }: { children: React.ReactNode }) {
         borderWidth: 1,
         borderColor: colors.border,
         backgroundColor: colors.surface,
-        boxShadow: dark ? undefined : "0 3px 15px #123f240c",
+        boxShadow: dark ? undefined : "0 3px 15px " + colors.shadow,
       }}
     >
       {children}
@@ -41,7 +41,7 @@ export function DriverHeading({
           accessible={false}
           name={icon}
           size={22}
-          color={colors.primary}
+          color={colors.link}
         />
       )}
       <Text
@@ -61,28 +61,15 @@ export function DriverHeading({
   );
 }
 export function DriverBadge({ label }: { label: string }) {
-  const { colors, dark } = useTheme(),
-    tone = driverAssignmentTone(label);
-  const tint =
-    tone === "blue"
-      ? dark
-        ? "#143c55"
-        : "#e6f2ff"
-      : tone === "amber"
-        ? dark
-          ? "#49371c"
-          : "#fff2d8"
-        : colors.elevated;
-  const ink =
-    tone === "blue"
-      ? dark
-        ? "#a8d9ff"
-        : "#0c5d9c"
-      : tone === "amber"
-        ? dark
-          ? "#ffdb98"
-          : "#7b4c0b"
-        : colors.primary;
+  const palette = useTheme().colors;
+
+  const tone = driverAssignmentTone(label);
+  const tint = tone === "blue" ? palette.informationBackground
+    : tone === "amber" ? palette.warningBackground
+      : tone === "green" ? palette.successBackground : palette.neutralBackground;
+  const ink = tone === "blue" ? palette.information
+    : tone === "amber" ? palette.warning
+      : tone === "green" ? palette.success : palette.neutral;
   return (
     <View
       style={{
@@ -116,6 +103,8 @@ export function DriverMetric({
   icon: Icon;
   tone?: string;
 }) {
+  const palette = useTheme().colors;
+
   const { colors, dark } = useTheme();
   return (
     <View
@@ -129,17 +118,17 @@ export function DriverMetric({
         backgroundColor: dark
           ? colors.elevated
           : tone === "blue"
-            ? "#eaf5ff"
+            ? palette.surface
             : tone === "amber"
-              ? "#fff7e7"
-              : "#edf9ef",
+              ? palette.surface
+              : palette.surface,
       }}
     >
       <Ionicons
         accessible={false}
         name={icon}
         size={25}
-        color={colors.primary}
+        color={colors.link}
       />
       <Text
         preserveColor
@@ -186,7 +175,7 @@ export function DriverSettingRow({
           accessible={false}
           name={icon}
           size={25}
-          color={colors.primary}
+          color={colors.link}
         />
       </View>
       <View style={{ flex: 1, gap: 3, minWidth: 0 }}>
@@ -244,7 +233,7 @@ export function DriverSignal({
         accessible={false}
         name={icon}
         size={22}
-        color={colors.primary}
+        color={colors.link}
       />
       <Text
         preserveColor

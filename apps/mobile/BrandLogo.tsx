@@ -1,3 +1,4 @@
+import { brand } from "../../packages/design-system/colours";
 import React from "react";
 import { Image, type ImageProps } from "react-native";
 import { useTheme } from "./theme";
@@ -23,8 +24,8 @@ export default function BrandLogo({
 }: BrandLogoProps) {
   const { dark } = useTheme();
   const inverse = tone === "inverse" || (tone === "auto" && dark);
-  // iOS can retain template rendering after clearing a tint. A new image view
-  // restores the original artwork when switching back to the brand variant.
+  // Original artwork stays intact. A light backing preserves its contrast on
+  // dark brand surfaces without a template tint or any change to its dimensions.
   return (
     <Image
       key={inverse ? "inverse" : "brand"}
@@ -38,9 +39,8 @@ export default function BrandLogo({
         { width, height },
         style,
         {
-          backgroundColor: "transparent",
+          backgroundColor: inverse ? brand.white : "transparent",
         },
-        inverse ? { tintColor: "#ffffff" } : {},
       ]}
     />
   );

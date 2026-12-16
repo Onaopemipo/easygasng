@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "COL16-UI-DARK-BOOT",
+      "status": "PASS",
+      "observation": "Reloaded dark appearance has the matching dark theme-color and no hydration console warnings."
+    },
+    {
+      "id": "COL16-UI-LIGHT-RELOAD",
+      "status": "PASS",
+      "observation": "Manual Light persists after reload; background and theme-color match the approved light background."
+    },
+    {
+      "id": "COL16-UI-SYSTEM-RELOAD",
+      "status": "PASS",
+      "observation": {
+        "meta": "#0B1712",
+        "selected": "system",
+        "systemDark": true,
+        "theme": "dark"
+      }
+    }
+  ],
+  "notes": [
+    "OS systemDark=true observed through read-only matchMedia. Live OS appearance changes were not performed.",
+    "The first getByLabel attempt did not match; the visible combobox name was used successfully."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "reason": "Legacy palette regexes were superseded by the approved canonical token source; all contrast thresholds, native text safety, placeholder opacity and input boundary requirements remain asserted. Original failing logs retained.",
+  "changes": {
+    "tests/form-contrast.test.ts": "Assert native canonical text/placeholder/input/controlBorder and generated web placeholder aliases at the original 4.5/3 thresholds.",
+    "tests/homepage-task-register.test.ts": "Read exact semantic palette aliases; relevant input boundary uses controlBorder, while the decorative border primitive is preserved. All original assertions remain.",
+    "tests/mobile-orders-text.test.ts": "Extend the existing native host shim only for useTheme, returning actual nativePalettes.light. Original bare-text and error/empty/record state assertions retained."
+  },
+  "executedEvidence": "docs/design-system/evidence/token-test-continuation.txt",
+  "result": "16/16 PASS; clean full final sweep pending"
+}

@@ -1,3 +1,4 @@
+import { useTheme } from "./theme";
 import {
   ScreenCanvas,
   fullWidthScreenContent,
@@ -46,6 +47,10 @@ export default function Onboarding({
   automatic: boolean;
   request: { revision: number; preview: boolean };
 }) {
+  const palette = useTheme().colors;
+
+  const s = useSColours();
+
   const { height, width, fontScale } = useWindowDimensions();
   const [mode, setMode] = useState<"first" | "preview" | "replay" | null>(null);
   const [index, setIndex] = useState(0);
@@ -224,18 +229,18 @@ export default function Onboarding({
       >
         <Defs>
           <LinearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
-            <Stop stopColor="#042e21" stopOpacity={index === 2 ? 0.9 : 0.2} />
-            <Stop offset="1" stopColor="#042e21" stopOpacity={0.06} />
+            <Stop stopColor={palette.brandSurface} stopOpacity={index === 2 ? 0.9 : 0.2} />
+            <Stop offset="1" stopColor={palette.brandSurface} stopOpacity={0.06} />
           </LinearGradient>
           <LinearGradient id="wave" x1="0" y1="0" x2="1" y2="1">
-            <Stop stopColor="#73d729" />
-            <Stop offset="1" stopColor="#075934" />
+            <Stop stopColor={palette.brandSurface} />
+            <Stop offset="1" stopColor={palette.brandSurface} />
           </LinearGradient>
         </Defs>
         <Rect width="360" height="280" fill="url(#shade)" />
-        <Path d="M0 253 C120 295 221 224 360 207 V280 H0Z" fill="#c9f5a1" />
+        <Path d="M0 253 C120 295 221 224 360 207 V280 H0Z" fill={palette.surface} />
         <Path d="M0 257 C125 297 233 230 360 212 V280 H0Z" fill="url(#wave)" />
-        <Path d="M0 265 C149 284 230 254 360 237 V280 H0Z" fill="#063625" />
+        <Path d="M0 265 C149 284 230 254 360 237 V280 H0Z" fill={palette.brandSurface} />
       </Svg>
       {index === 2 && fontScale < 1.3 && (
         <View
@@ -245,7 +250,7 @@ export default function Onboarding({
         >
           {introductionBenefits.map(({ title }, i) => (
             <View key={title} style={s.tag}>
-              <Ionicons name={benefitIcons[i]} size={19} color="#bef680" />
+              <Ionicons name={benefitIcons[i]} size={19} color={palette.brandAccent} />
               <Text style={s.tagText}>{title}</Text>
             </View>
           ))}
@@ -263,7 +268,7 @@ export default function Onboarding({
           <Ionicons
             name={index === 1 ? "car-outline" : "flame-outline"}
             size={27}
-            color="#07512e"
+            color={palette.link}
           />
         </View>
       )}
@@ -280,7 +285,7 @@ export default function Onboarding({
         <View style={s.details}>
           {introductionBenefits.map(({ title, detail }, i) => (
             <View key={title} style={s.benefit}>
-              <Ionicons name={benefitIcons[i]} size={18} color="#bef680" />
+              <Ionicons name={benefitIcons[i]} size={18} color={palette.brandAccent} />
               <Text style={s.fine}>
                 <Text style={s.bold}>{title}: </Text>
                 {detail}
@@ -418,7 +423,7 @@ export default function Onboarding({
                           ? "Get Started"
                           : "Next"}
                   </Text>
-                  <Ionicons name="arrow-forward" size={22} color="#073721" />
+                  <Ionicons name="arrow-forward" size={22} color={palette.foreground} />
                 </Pressable>
               </View>
             </View>
@@ -429,8 +434,8 @@ export default function Onboarding({
   );
 }
 
-const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#042e21" },
+const useSColours = () => { const palette = useTheme().colors; return StyleSheet.create({
+  screen: { flex: 1, backgroundColor: palette.brandSurface },
   frame: { ...fullWidthScreenContent, flex: 1 },
   bar: {
     flexDirection: "row",
@@ -445,8 +450,8 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  dot: { width: 11, height: 6, borderRadius: 7, backgroundColor: "#719e89" },
-  dotActive: { width: 27, backgroundColor: "#93ec47" },
+  dot: { width: 11, height: 6, borderRadius: 7, backgroundColor: palette.sidebarMuted },
+  dotActive: { width: 27, backgroundColor: palette.brandAccent },
   skip: {
     minHeight: 48,
     minWidth: 60,
@@ -455,13 +460,13 @@ const s = StyleSheet.create({
     paddingHorizontal: 15,
     borderRadius: 26,
     borderWidth: 1,
-    borderColor: "#719e89",
+    borderColor: palette.controlBorder,
   },
-  skipText: { color: "#fff", fontSize: 15, fontWeight: "700" },
+  skipText: { color: palette.onBrand, fontSize: 15, fontWeight: "700" },
   scroll: { flexGrow: 1 },
-  scene: { flexGrow: 1, backgroundColor: "#063625" },
+  scene: { flexGrow: 1, backgroundColor: palette.brandSurface },
   art: {
-    backgroundColor: "#135439",
+    backgroundColor: palette.brandSurface,
     overflow: "hidden",
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
@@ -476,39 +481,39 @@ const s = StyleSheet.create({
     borderRadius: 28,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: "#073723",
+    backgroundColor: palette.brandSurface,
     borderWidth: 1,
-    borderColor: "#619478",
+    borderColor: palette.controlBorder,
   },
-  tagText: { color: "#fff", fontSize: 14, fontWeight: "700" },
+  tagText: { color: palette.onBrand, fontSize: 14, fontWeight: "700" },
   copy: { paddingHorizontal: 23, paddingVertical: 14, gap: 8 },
   center: { alignItems: "center" },
   centerText: { textAlign: "center" },
   sceneIcon: {
     width: 48,
     height: 48,
-    backgroundColor: "#e7f9d5",
+    backgroundColor: palette.surface,
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
   },
   brand: { width: 157, height: 50 },
   title: {
-    color: "#fff",
+    color: palette.onBrand,
     fontSize: 33,
     fontWeight: "900",
     letterSpacing: -0.8,
   },
-  emphasis: { color: "#a4ee50" },
-  body: { color: "#e7f5ea", fontSize: 16 },
+  emphasis: { color: palette.brandAccent },
+  body: { color: palette.onBrand, fontSize: 16 },
   details: { gap: 6 },
   benefit: { flexDirection: "row", gap: 7 },
-  fine: { color: "#e7f5ea", flex: 1, fontSize: 14 },
+  fine: { color: palette.onBrand, flex: 1, fontSize: 14 },
   bold: { fontWeight: "700" },
   actions: {
     paddingHorizontal: 21,
     paddingVertical: 9,
-    backgroundColor: "#042e21",
+    backgroundColor: palette.brandSurface,
     gap: 5,
   },
   error: { gap: 6 },
@@ -522,7 +527,7 @@ const s = StyleSheet.create({
   next: {
     minHeight: 52,
     borderRadius: 30,
-    backgroundColor: "#f6fdf0",
+    backgroundColor: palette.surface,
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
@@ -531,9 +536,9 @@ const s = StyleSheet.create({
     padding: 8,
   },
   nextText: {
-    color: "#073721",
+    color: palette.foreground,
     fontSize: 17,
     fontWeight: "900",
     flexShrink: 1,
   },
-});
+}); };

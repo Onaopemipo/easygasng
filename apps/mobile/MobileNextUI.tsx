@@ -332,7 +332,7 @@ export function NextStatus({ value }: { value: string }) {
       <NextText
         kind="small"
         style={{
-          color: positive ? colors.primary : colors.muted,
+          color: positive ? colors.link : colors.muted,
           textTransform: "capitalize",
         }}
       >
@@ -478,7 +478,7 @@ export function NextHeader({
                 { backgroundColor: colors.elevated, borderRadius: 23 },
               ]}
             >
-              <NextText kind="label" style={{ color: colors.primary }}>
+              <NextText kind="label" style={{ color: colors.link }}>
                 {initials(user?.name)}
               </NextText>
             </Pressable>
@@ -563,7 +563,7 @@ export function NextTabs({
           <NextIcon
             name={t.icon}
             size={21}
-            color={active === t.screen ? colors.primary : colors.muted}
+            color={active === t.screen ? colors.link : colors.muted}
           />
           <NextText
             kind="small"
@@ -572,7 +572,7 @@ export function NextTabs({
               fontSize: 12,
               lineHeight: 16,
               fontWeight: active === t.screen ? "700" : "500",
-              color: active === t.screen ? colors.primary : colors.muted,
+              color: active === t.screen ? colors.link : colors.muted,
             }}
           >
             {t.label}

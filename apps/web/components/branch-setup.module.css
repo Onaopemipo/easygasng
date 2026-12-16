@@ -8,7 +8,7 @@
   border-radius: 16px;
   background: var(--surface);
   color: var(--foreground);
-  box-shadow: 0 2px 8px #001b1205;
+  box-shadow: 0 2px 8px var(--eg-shadow);
 }
 .header {
   display: flex;
@@ -87,8 +87,8 @@
   padding: 10px 15px;
   border: 1px solid transparent;
   border-radius: 9px;
-  background: var(--green, #087a36);
-  color: #fff;
+  background: var(--green, var(--eg-action-primary));
+  color: var(--eg-foreground);
   font: inherit;
   font-size: 13px;
   font-weight: 650;
@@ -340,7 +340,7 @@
   cursor: not-allowed;
 }
 :global(html[data-theme="dark"]) .primaryAction {
-  color: #062b16;
+  color: var(--eg-foreground);
 }
 @media (max-width: 1100px) {
   .rowEnd {

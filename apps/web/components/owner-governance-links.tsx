@@ -21,7 +21,7 @@ export default function OwnerGovernanceLinks({
   if (!permitted.some((item) => item.id === section)) return null;
   return (
     <nav aria-label="Admin management shortcuts" style={{ margin: section === "reports" ? "0 0 14px" : "12px 0 20px" }}>
-      <p style={{ display: section === "reports" ? "none" : undefined, margin: "0 0 8px", fontSize: 12, fontWeight: 800, letterSpacing: ".06em", color: "var(--text-muted, #53665b)" }}>
+      <p style={{ display: section === "reports" ? "none" : undefined, margin: "0 0 8px", fontSize: 12, fontWeight: 800, letterSpacing: ".06em", color: "var(--text-muted, var(--eg-text-muted))" }}>
         ADMIN · MANAGEMENT & GOVERNANCE
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -33,9 +33,9 @@ export default function OwnerGovernanceLinks({
           style={{
             display: "inline-flex", alignItems: "center", minHeight: section === "reports" ? 34 : 44,
             padding: "8px 13px", borderRadius: 11,
-            border: "1px solid var(--border, #d8e6dc)",
-            background: section === item.id ? "#0b6b39" : "transparent",
-            color: section === item.id ? "#fff" : "inherit",
+            border: "1px solid var(--border, var(--eg-border))",
+            background: section === item.id ? "var(--eg-action-primary)" : "transparent",
+            color: section === item.id ? "var(--eg-on-primary)" : "inherit",
             textDecoration: "none", fontWeight: 650, fontSize: 13,
           }}>
           {item.label}

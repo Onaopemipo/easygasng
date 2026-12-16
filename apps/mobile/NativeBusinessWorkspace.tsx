@@ -1383,7 +1383,7 @@ export default function NativeBusinessWorkspace({
                     <NextText
                       kind="label"
                       style={{
-                        color: tab === t ? colors.primary : colors.muted,
+                        color: tab === t ? colors.link : colors.muted,
                       }}
                     >
                       {t}
@@ -1413,7 +1413,7 @@ export default function NativeBusinessWorkspace({
                   }}
                 >
                   <NextIcon name="sliders-horizontal" />
-                  <NextText kind="label" style={{ color: colors.primary }}>
+                  <NextText kind="label" style={{ color: colors.link }}>
                     Filters
                   </NextText>
                 </Pressable>

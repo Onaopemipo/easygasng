@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
+import { nativePalettes } from "../packages/design-system/native";
+import { themeColours } from "../packages/design-system/colours";
 
 function luminance(hex: string) {
   const channels = hex.match(/\w{2}/g)!.map((channel) => {
@@ -18,20 +20,15 @@ function contrast(a: string, b: string) {
 test("FC-01: native field values and placeholders use the same accessible theme surface", async () => {
   const typography = await readFile("apps/mobile/typography.tsx", "utf8");
   const input = typography.split("function TextInput")[1];
-  assert.match(input, /\{\.\.\.props\}\s+placeholderTextColor=\{colors\.muted\}/);
+  assert.match(input, /\{\.\.\.props\}\s+placeholderTextColor=\{colors\.placeholder\}/);
   assert.match(input, /style=\{\[\s*style,\s*\{[^}]*backgroundColor: colors\.input,\s*color: colors\.text,/);
   assert.doesNotMatch(input, /readable\(/);
 
-  const theme = await readFile("apps/mobile/theme.tsx", "utf8");
-  for (const mode of ["light", "dark"]) {
-    const palette = theme.match(new RegExp(`^  ${mode}: \\{([\\s\\S]+?)^  \\},`, "m"))?.[1];
-    assert.ok(palette, mode);
-    const colors = Object.fromEntries(
-      [...palette.matchAll(/(\w+): "(#[0-9a-f]{6})"/g)].map(([, name, value]) => [name, value]),
-    );
-    for (const foreground of ["text", "muted"]) {
+  for (const mode of ["light", "dark"] as const) {
+    const colors = nativePalettes[mode];
+    for (const foreground of ["text", "placeholder"] as const)
       assert.ok(contrast(colors[foreground], colors.input) >= 4.5, `${mode} ${foreground}`);
-    }
+    assert.ok(contrast(colors.controlBorder, colors.input) >= 3, `${mode} input boundary`);
   }
 });
 
@@ -48,9 +45,10 @@ test("FC-02: mobile screens keep the native input theme and password control", a
 test("FC-03: web placeholders have a theme colour and full opacity", async () => {
   const theme = await readFile("apps/web/app/theme.css", "utf8");
   assert.match(theme, /:is\(input, textarea\)::placeholder\s*\{\s*color: var\(--input-placeholder\);\s*opacity: 1;/);
-  const pairs = [...theme.matchAll(/--input: (#[0-9a-f]{6});\s*--input-placeholder: (#[0-9a-f]{6});/g)];
-  assert.equal(pairs.length, 2);
-  for (const [, background, placeholder] of pairs) {
-    assert.ok(contrast(placeholder, background) >= 4.5);
+  const generated = await readFile("apps/web/app/colours.generated.css", "utf8");
+  assert.equal([...generated.matchAll(/--input-placeholder: var\(--eg-placeholder\);/g)].length, 2);
+  for (const mode of ["light", "dark"] as const) {
+    const colors = themeColours[mode];
+    assert.ok(contrast(colors.placeholder, colors.input) >= 4.5, mode);
   }
 });

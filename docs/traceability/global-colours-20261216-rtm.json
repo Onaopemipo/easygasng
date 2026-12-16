@@ -1,0 +1,1183 @@
+{
+  "phase": "Global colour system \u201416 December 2026",
+  "requirements": [
+    {
+      "id": "COL16-01",
+      "requirement": "Route/role/state inventory and complete coverage denominator",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Actual navigation/role registries: packages/business-rules/src/admin-navigation.ts,customer-navigation.ts,staff-roles.ts; catch-all route allowlist in apps/web/app/[...slug]/page.tsx; native branches in apps/mobile/App.tsx.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "docs/design-system/route-coverage.json",
+        "packages/business-rules/src/admin-navigation.ts",
+        "packages/business-rules/src/customer-navigation.ts",
+        "apps/web/app/[...slug]/page.tsx",
+        "apps/mobile/App.tsx"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G01",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "All79 web route patterns,46 canonical menus, existing native screen branches, shared overlays and7 actual roles inventoried; missing policy routes added and /track discovery corrected without dropping original records. Visual gaps are retained separately.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-02",
+      "requirement": "Exact approved canonical brand palette",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "User-approved palette table in EasyGas_Global_Colour_System_Codex_Prompt.md; exact typed primitives in packages/design-system/colours.ts.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "packages/design-system/colours.ts"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-TOKENS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G02",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Exact six approved brand primitives and six operational primitives asserted; accessible variants remain semantic aliases.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-03",
+      "requirement": "Web/native semantic parity",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "packages/design-system/colours.ts projected by packages/design-system/native.ts and scripts/generate-colours.ts; exact parity is executed.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "packages/design-system/colours.ts",
+        "packages/design-system/native.ts",
+        "apps/web/app/colours.generated.css",
+        "scripts/generate-colours.ts"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-TOKENS",
+        "COL16-GENERATED"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G03",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Native aliases and generated web CSS match the single canonical typed palette in both themes; no second provider/store/dependency.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-04",
+      "requirement": "Existing preference storage and reload/restart persistence",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing web localStorage easygas.theme and native SecureStore easygas.appearance.v1; existing theme parsers/providers remain authoritative.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/components/theme-provider.tsx",
+        "apps/mobile/theme.tsx",
+        "packages/business-rules/src/theme.ts",
+        "packages/business-rules/src/mobile-appearance.ts"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G04",
+      "status": "PARTIAL",
+      "reason": "Web Dark/Light/System reload evidence passes; existing native SecureStore and preference/OS functions remain byte-identical. Native restart acceptance is NOT RUN.",
+      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "Run native Light/Dark/System restart persistence on supported devices.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-05",
+      "requirement": "System appearance and OS change handling",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing window.matchMedia(prefers-color-scheme) and React Native useColorScheme subscriptions; packages/business-rules/src/theme.ts and mobile-appearance.ts resolve System.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/components/theme-provider.tsx",
+        "apps/mobile/theme.tsx"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G05",
+      "status": "PARTIAL",
+      "reason": "Existing matchMedia/useColorScheme subscriptions and pure resolution retained. System-dark reload observed; live OS changes and native device follow-up NOT RUN.",
+      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "Change OS appearance while web/native System mode is active and record real device evidence.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-06",
+      "requirement": "Theme bootstrap without wrong-theme flash/hydration mismatch",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing themeBootstrapFor and native first-frame readiness gate; apps/web/app/layout.tsx updates only the browser theme-colour appearance.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/app/layout.tsx",
+        "apps/web/components/theme-provider.tsx",
+        "apps/mobile/theme.tsx"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G06",
+      "status": "PARTIAL",
+      "reason": "Actual web dark/light/system bootstrap/reload checks show matching browser theme colour and no observed hydration warning; native first-frame visual acceptance NOT RUN.",
+      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "Record native cold-start light/dark/system frames and complete browser flash/hydration checks on remaining route states.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-07",
+      "requirement": "Original logo and imagery preservation",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Original tracked apps/web/public and apps/mobile/assets bytes pinned in docs/design-system/baseline-files.json at5087ae9.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/mobile/BrandLogo.tsx",
+        "apps/web/app/colours.css",
+        "docs/design-system/baseline-files.json"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G07",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Original public/native imagery and logos are byte-identical to baseline; only existing-size colour backing/template tint behaviour changed.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-08",
+      "requirement": "Approved public1440px width and all layouts preserved",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Baseline5087ae9 CSS/native AST contracts and unchanged apps/web/app/public-width.css; actual seven-width browser observations.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/app/public-width.css",
+        "apps/web/app/colours.css",
+        "docs/design-system/source-changes.json"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-LAYOUT",
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G08",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "All reviewed CSS dimensions/selectors/motion and native dimensions/API/event contracts preserved; public1440px stylesheet byte-identical. Seven-width web samples retain layouts.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-09",
+      "requirement": "Button/input interaction-state migration",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Canonical semantic tokens and actual native/web component state props. Existing server validators, form payloads and handlers remain authoritative and unchanged.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/app/colours.css",
+        "apps/web/app/colours.generated.css",
+        "apps/mobile/typography.tsx",
+        "apps/mobile/surfaces.tsx"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS",
+        "COL16-NATIVE-BADGES",
+        "COL16-NATIVE-WALLET"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G09",
+      "status": "PARTIAL",
+      "reason": "All inventoried raw UI colours migrated, shared control/focus/invalid/disabled/placeholder states themed; full native/device and every state variation remain unrun.",
+      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "Exercise every control interaction state on native devices and remaining web forms.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-10",
+      "requirement": "Menu/dialog/sheet/toast theme inheritance",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing Modal/record-details portal and NativeDialog queue/settlement callbacks; actual order/customer details come from unchanged scoped APIs.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/app/record-details.css",
+        "apps/web/app/colours.css",
+        "apps/mobile/NativeDialog.tsx"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G10",
+      "status": "PARTIAL",
+      "reason": "Themed order\u2192customer nested dialogs, overlay, Escape and parent-focus return observed. Shared menus/sheets/toasts source migrated; exhaustive variants/native visuals NOT RUN.",
+      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "Complete remaining menus/sheets/toasts and native dialog visual/keyboard/assistive checks.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-11",
+      "requirement": "Readable themed tables/charts/status badges",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing dashboard data from apps/web/lib/admin-dashboard.ts and admin-dashboard-batch.ts; ECharts options/data remain caller-owned and unchanged.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/components/aurora-chart.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/app/colours.css",
+        "packages/design-system/colours.ts"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G11",
+      "status": "PARTIAL",
+      "reason": "Both themes render all31 admin pages; accessible chart series/labels and unchanged chart-data identity tested. Full tooltip/non-text/assistive-state acceptance remains open.",
+      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "Complete chart tooltip/grid/control-state and assistive-technology rendering, native tables/badges.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-12",
+      "requirement": "Measured AA text and control contrast",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "WCAG contrast formula applied to exact canonical values and settled DOM-computed flat text; native badge/wallet components render canonical palettes. Gradients/device coverage remain open.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "packages/design-system/colours.ts",
+        "scripts/check-colour-contrast.ts",
+        "apps/web/app/colours.css"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS",
+        "COL16-NATIVE-BADGES",
+        "COL16-NATIVE-WALLET"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G12",
+      "status": "PARTIAL",
+      "reason": "88 canonical contrast pairs and280 settled browser observations pass their defined checks; flat visible text only. Gradient/artwork/native/device/control-state exhaustive acceptance remains open. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial.",
+      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/evidence/focus-executed.json"
+      ],
+      "outstandingWork": "Complete gradient/artwork/non-text/state contrast review and native device AA measurements; current scans are bounded evidence.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-13",
+      "requirement": "Keyboard focus and non-colour status cues",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing keyboard handlers/focus return, outline widths/offsets, native accessibility attributes and font scaling. Only semantic ring colours migrate.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/app/colours.css",
+        "apps/mobile/typography.tsx",
+        "apps/mobile/NativeDialog.tsx"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G13",
+      "status": "PARTIAL",
+      "reason": "Focus tokens and preserved outline widths, font scaling and accessibility attributes checked. Nested dialog keyboard return observed; VoiceOver/TalkBack and native keyboard NOT RUN. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial.",
+      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/evidence/focus-executed.json"
+      ],
+      "outstandingWork": "Run VoiceOver/TalkBack, native keyboard, large text/reduced motion and remaining visible keyboard-focus states.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-14",
+      "requirement": "Raw-colour scan with reviewed exceptions",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "AST/PostCSS inventory of actual apps/web,apps/mobile,packages source; documented original-art/provider/document/loader exceptions.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "scripts/audit-colours.mjs",
+        "docs/design-system/colour-inventory.json",
+        "docs/design-system/evidence/remaining-colours.json"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-GENERATED"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G14",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Remaining362 raw colour literals are339 canonical/generated definitions and23 protected loader/art/document exceptions. No undocumented legacy raw UI colour remains.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-15",
+      "requirement": "Customer/staff permission preservation",
+      "priority": "P0",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "apps/web/lib/auth.ts and existing staff-role/privilege/branch/ownership controls;347 authoritative backend/business/database files are byte-identical.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/lib/auth.ts",
+        "packages/business-rules/src/staff-roles.ts",
+        "docs/design-system/source-changes.json"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-BOUNDARY",
+        "COL16-SOURCE",
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [
+        "COL16-SOURCE"
+      ],
+      "acceptanceGate": "COL16-G15",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "All347 released backend/business/database files unchanged and UI API/navigation/event contracts preserved; unknown historical/current/manifest mutations fail closed. Driver Finance URL retains its404 denial.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-16",
+      "requirement": "Authentication/recovery unchanged",
+      "priority": "P0",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing apps/web/lib/auth.ts and staff invitation/recovery handlers, apps/web/components/site.tsx and native App auth/session calls. No new provider/store/API.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/components/site.tsx",
+        "apps/mobile/App.tsx",
+        "apps/web/lib/auth.ts"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-BOUNDARY",
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [
+        "COL16-SOURCE"
+      ],
+      "acceptanceGate": "COL16-G16",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Authentication/recovery source, calls, storage and handlers unchanged; compact sign-in/create-account client navigation observed. Provider delivery/physical acceptance is not newly certified.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-17",
+      "requirement": "Orders/pricing/checkout/Paystack unchanged",
+      "priority": "P0",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "apps/web/lib/orders.ts,checkout-payments.ts and payments/paystack-provider.ts; verified ledger/provider evidence remains authoritative. UI does not invent pricing or payment state.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/lib/commerce.ts",
+        "apps/web/components/site.tsx"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-BOUNDARY",
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [
+        "COL16-SOURCE"
+      ],
+      "acceptanceGate": "COL16-G17",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Ordering/pricing/checkout/payment business source and UI calls remain unchanged; no new provider or payment capability introduced.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-18",
+      "requirement": "Inventory/custody/dispatch unchanged",
+      "priority": "P0",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing inventory-business.ts,inventory-workspace.ts,cylinder-allocation.ts and dispatch-centre.ts/dispatch-trip.ts; all pinned unchanged.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/components/inventory-workspace.tsx",
+        "apps/mobile/DriverWorkspace.tsx"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-BOUNDARY",
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [
+        "COL16-SOURCE"
+      ],
+      "acceptanceGate": "COL16-G18",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Stock, custody and dispatch authority remain unchanged; inventory/driver colour-only contracts and relevant rendering checked.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-19",
+      "requirement": "Service/qualification/safety unchanged",
+      "priority": "P0",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing apps/web/lib/service.ts,service-schema.ts,service-invoices.ts and service-material-recovery.ts; qualification/safety/booking authority unchanged.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/mobile/TechnicianScreens.tsx",
+        "apps/web/components/technician-workspace.module.css"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-BOUNDARY",
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [
+        "COL16-SOURCE"
+      ],
+      "acceptanceGate": "COL16-G19",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Service booking, qualification and safety authority remain unchanged; technician colours migrated and14 settled role viewport samples pass.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-20",
+      "requirement": "Finance/approvals/refunds/audit unchanged",
+      "priority": "P0",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing apps/web/lib/payments/settlements.ts,refunds.ts,documents.ts and reporting.ts plus unchanged approval/audit controls; no financial values calculated by colour code.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/mobile/OwnerGovernanceWorkspace.tsx"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-BOUNDARY",
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [
+        "COL16-SOURCE"
+      ],
+      "acceptanceGate": "COL16-G20",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Finance, approvals, refunds and audit authority remain unchanged; financial pages render both themes. No financial calculations or mutations changed.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-21",
+      "requirement": "Sandbox/readiness restrictions preserved",
+      "priority": "P0",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Existing apps/web/lib/release-checks.ts and client-demo warning in app layout; earlier production NO-GO/provider/physical/import/retention/legacy-table holds retained.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/app/layout.tsx",
+        "apps/web/lib/release-checks.ts",
+        "apps/web/app/colours.css"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-BOUNDARY"
+      ],
+      "negativeTests": [
+        "COL16-SOURCE"
+      ],
+      "acceptanceGate": "COL16-G21",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Original production NO-GO, sandbox warning wording, permissions and readiness controls preserved; readiness page observed in both themes.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-22",
+      "requirement": "Executed web/native build and test evidence",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Actual package.json scripts, exact frozen source hash verification, executed build/typecheck/export logs; isolated task-only loopback PostgreSQL fixtures.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "apps/web/package.json",
+        "apps/mobile/package.json",
+        "docs/design-system/source-changes.json"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-SOURCE"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G22",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Final exact frozen-source web production build and web/native typechecks pass; iOS/Android Hermes exports pass. Baseline native binary prebuild passes, pod/Hermes setup explicitly BLOCKED by ENOSPC. Device checks are not certified.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-23",
+      "requirement": "Before/after visual/route/role evidence",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Saved actual browser reports/screenshots under docs/design-system/evidence/browser; seven canonical synthetic roles in a named disposable local database. No hosted writes.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/evidence/browser-executed.json"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-CONTRACTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G23",
+      "status": "PARTIAL",
+      "reason": "490 saved before/after/responsive/state screenshots,280 successful structured observations. Complete native, recovery/token/checkout state and remaining final customer-route/overlay acceptance stays open; no excluded rows. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial.",
+      "testResult": "PARTIAL \u2014 implementation present; executed bounded evidence passes, listed device/state acceptance NOT RUN.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json",
+        "docs/design-system/evidence/focus-executed.json"
+      ],
+      "outstandingWork": "Complete remaining route/state/overlay baseline and final visuals and native/device coverage; browser recovery was used only for the final public focus follow-up.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-24",
+      "requirement": "Source contracts confirm colour-only changes",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "Git5087ae9 baseline, docs/aurora-working-app/baseline-business-files.json347 pins, final source-changes.json hashes and executed AST/data-identity contracts.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "tests/global-colours.test.ts",
+        "docs/design-system/source-changes.json"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-BOUNDARY",
+        "COL16-CONTRACTS",
+        "COL16-CHARTS"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G24",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Exact64 reviewed existing files+4 additions sealed;347 backend/business/database pins, original artwork, CSS/native dimensions, handlers/API/storage/navigation and chart-data preservation checks pass.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    },
+    {
+      "id": "COL16-25",
+      "requirement": "Rollback and honest GO/NO-GO handoff",
+      "priority": "P1",
+      "scope": "All existing web/native UI; styling only; no deployment.",
+      "route": "Existing web/native route inventory in docs/design-system/route-coverage.json",
+      "dataSource": "docs/design-system/rollback.md and unchanged authoritative production release checks; no deployment or push.",
+      "securityControl": "No APIs/database/migrations/payment/permission/business changes.347 immutable source pins; exact reviewed before/after source seal, unknown/tamper rejection and preserved UI calls/handlers. No hosted mutation, new provider, public release or deployment.",
+      "implementationFiles": [
+        "docs/design-system/rollback.md",
+        "docs/design-system/migration-report.md"
+      ],
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/form-contrast.test.ts",
+        "tests/homepage-task-register.test.ts",
+        "tests/mobile-orders-text.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/native-colour-contexts.test.ts"
+      ],
+      "testIds": [
+        "COL16-SOURCE"
+      ],
+      "negativeTests": [],
+      "acceptanceGate": "COL16-G25",
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Reversible source-only rollback documented; no deployment or push performed. Source implementation delivered with partial visual/device acceptance and unchanged production NO-GO.",
+      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "evidence": [
+        "docs/design-system/evidence/focused-executed.json",
+        "docs/design-system/evidence/browser-executed.json",
+        "docs/design-system/evidence/contrast.json",
+        "docs/design-system/test-results.md",
+        "docs/design-system/route-coverage.json"
+      ],
+      "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance and deployment are not authorised by this pass.",
+      "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
+    }
+  ],
+  "gates": [
+    {
+      "id": "COL16-G01",
+      "name": "Route/role/state inventory and complete coverage denominator",
+      "status": "PASS",
+      "reason": "All79 web route patterns,46 canonical menus, existing native screen branches, shared overlays and7 actual roles inventoried; missing policy routes added and /track discovery corrected without dropping original records. Visual gaps are retained separately."
+    },
+    {
+      "id": "COL16-G02",
+      "name": "Exact approved canonical brand palette",
+      "status": "PASS",
+      "reason": "Exact six approved brand primitives and six operational primitives asserted; accessible variants remain semantic aliases."
+    },
+    {
+      "id": "COL16-G03",
+      "name": "Web/native semantic parity",
+      "status": "PASS",
+      "reason": "Native aliases and generated web CSS match the single canonical typed palette in both themes; no second provider/store/dependency."
+    },
+    {
+      "id": "COL16-G04",
+      "name": "Existing preference storage and reload/restart persistence",
+      "status": "PARTIAL",
+      "reason": "Web Dark/Light/System reload evidence passes; existing native SecureStore and preference/OS functions remain byte-identical. Native restart acceptance is NOT RUN."
+    },
+    {
+      "id": "COL16-G05",
+      "name": "System appearance and OS change handling",
+      "status": "PARTIAL",
+      "reason": "Existing matchMedia/useColorScheme subscriptions and pure resolution retained. System-dark reload observed; live OS changes and native device follow-up NOT RUN."
+    },
+    {
+      "id": "COL16-G06",
+      "name": "Theme bootstrap without wrong-theme flash/hydration mismatch",
+      "status": "PARTIAL",
+      "reason": "Actual web dark/light/system bootstrap/reload checks show matching browser theme colour and no observed hydration warning; native first-frame visual acceptance NOT RUN."
+    },
+    {
+      "id": "COL16-G07",
+      "name": "Original logo and imagery preservation",
+      "status": "PASS",
+      "reason": "Original public/native imagery and logos are byte-identical to baseline; only existing-size colour backing/template tint behaviour changed."
+    },
+    {
+      "id": "COL16-G08",
+      "name": "Approved public1440px width and all layouts preserved",
+      "status": "PASS",
+      "reason": "All reviewed CSS dimensions/selectors/motion and native dimensions/API/event contracts preserved; public1440px stylesheet byte-identical. Seven-width web samples retain layouts."
+    },
+    {
+      "id": "COL16-G09",
+      "name": "Button/input interaction-state migration",
+      "status": "PARTIAL",
+      "reason": "All inventoried raw UI colours migrated, shared control/focus/invalid/disabled/placeholder states themed; full native/device and every state variation remain unrun."
+    },
+    {
+      "id": "COL16-G10",
+      "name": "Menu/dialog/sheet/toast theme inheritance",
+      "status": "PARTIAL",
+      "reason": "Themed order\u2192customer nested dialogs, overlay, Escape and parent-focus return observed. Shared menus/sheets/toasts source migrated; exhaustive variants/native visuals NOT RUN."
+    },
+    {
+      "id": "COL16-G11",
+      "name": "Readable themed tables/charts/status badges",
+      "status": "PARTIAL",
+      "reason": "Both themes render all31 admin pages; accessible chart series/labels and unchanged chart-data identity tested. Full tooltip/non-text/assistive-state acceptance remains open."
+    },
+    {
+      "id": "COL16-G12",
+      "name": "Measured AA text and control contrast",
+      "status": "PARTIAL",
+      "reason": "88 canonical contrast pairs and280 settled browser observations pass their defined checks; flat visible text only. Gradient/artwork/native/device/control-state exhaustive acceptance remains open. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial."
+    },
+    {
+      "id": "COL16-G13",
+      "name": "Keyboard focus and non-colour status cues",
+      "status": "PARTIAL",
+      "reason": "Focus tokens and preserved outline widths, font scaling and accessibility attributes checked. Nested dialog keyboard return observed; VoiceOver/TalkBack and native keyboard NOT RUN. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial."
+    },
+    {
+      "id": "COL16-G14",
+      "name": "Raw-colour scan with reviewed exceptions",
+      "status": "PASS",
+      "reason": "Remaining362 raw colour literals are339 canonical/generated definitions and23 protected loader/art/document exceptions. No undocumented legacy raw UI colour remains."
+    },
+    {
+      "id": "COL16-G15",
+      "name": "Customer/staff permission preservation",
+      "status": "PASS",
+      "reason": "All347 released backend/business/database files unchanged and UI API/navigation/event contracts preserved; unknown historical/current/manifest mutations fail closed. Driver Finance URL retains its404 denial."
+    },
+    {
+      "id": "COL16-G16",
+      "name": "Authentication/recovery unchanged",
+      "status": "PASS",
+      "reason": "Authentication/recovery source, calls, storage and handlers unchanged; compact sign-in/create-account client navigation observed. Provider delivery/physical acceptance is not newly certified."
+    },
+    {
+      "id": "COL16-G17",
+      "name": "Orders/pricing/checkout/Paystack unchanged",
+      "status": "PASS",
+      "reason": "Ordering/pricing/checkout/payment business source and UI calls remain unchanged; no new provider or payment capability introduced."
+    },
+    {
+      "id": "COL16-G18",
+      "name": "Inventory/custody/dispatch unchanged",
+      "status": "PASS",
+      "reason": "Stock, custody and dispatch authority remain unchanged; inventory/driver colour-only contracts and relevant rendering checked."
+    },
+    {
+      "id": "COL16-G19",
+      "name": "Service/qualification/safety unchanged",
+      "status": "PASS",
+      "reason": "Service booking, qualification and safety authority remain unchanged; technician colours migrated and14 settled role viewport samples pass."
+    },
+    {
+      "id": "COL16-G20",
+      "name": "Finance/approvals/refunds/audit unchanged",
+      "status": "PASS",
+      "reason": "Finance, approvals, refunds and audit authority remain unchanged; financial pages render both themes. No financial calculations or mutations changed."
+    },
+    {
+      "id": "COL16-G21",
+      "name": "Sandbox/readiness restrictions preserved",
+      "status": "PASS",
+      "reason": "Original production NO-GO, sandbox warning wording, permissions and readiness controls preserved; readiness page observed in both themes."
+    },
+    {
+      "id": "COL16-G22",
+      "name": "Executed web/native build and test evidence",
+      "status": "PASS",
+      "reason": "Final exact frozen-source web production build and web/native typechecks pass; iOS/Android Hermes exports pass. Baseline native binary prebuild passes, pod/Hermes setup explicitly BLOCKED by ENOSPC. Device checks are not certified."
+    },
+    {
+      "id": "COL16-G23",
+      "name": "Before/after visual/route/role evidence",
+      "status": "PARTIAL",
+      "reason": "490 saved before/after/responsive/state screenshots,280 successful structured observations. Complete native, recovery/token/checkout state and remaining final customer-route/overlay acceptance stays open; no excluded rows. Four final healthy public navigation/footer keyboard cases pass in light/dark; sidebar/device/state acceptance remains partial."
+    },
+    {
+      "id": "COL16-G24",
+      "name": "Source contracts confirm colour-only changes",
+      "status": "PASS",
+      "reason": "Exact64 reviewed existing files+4 additions sealed;347 backend/business/database pins, original artwork, CSS/native dimensions, handlers/API/storage/navigation and chart-data preservation checks pass."
+    },
+    {
+      "id": "COL16-G25",
+      "name": "Rollback and honest GO/NO-GO handoff",
+      "status": "PASS",
+      "reason": "Reversible source-only rollback documented; no deployment or push performed. Source implementation delivered with partial visual/device acceptance and unchanged production NO-GO."
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-12-16",
+      "change": "User adopts the supplied styling-only brief. No deployment; all25 acceptance obligations retained, with zero exclusions. Existing operational NO-GO and unrelated work remain."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Final colour source sealed, original artwork/layout/business authority preserved; executed focused/browser/build/export evidence recorded. All25 IDs retained;16 bounded obligations verified,9 partial visual/device/state gates remain. No deployment."
+    }
+  ],
+  "coverage": {
+    "requirements": 25,
+    "denominator": 25,
+    "verified": 16,
+    "partial": 9,
+    "excluded": 0,
+    "gates": {
+      "denominator": 25,
+      "passed": 16,
+      "partial": 9
+    }
+  },
+  "releaseDecision": "NO-GO \u2014 deployment not authorised; existing production and native/provider/physical/import/retention/legacy-table holds preserved."
+}

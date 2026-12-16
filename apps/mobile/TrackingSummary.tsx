@@ -152,7 +152,7 @@ export default function TrackingSummary({
           accessible={false}
           name="location-outline"
           size={35}
-          color={colors.primary}
+          color={colors.link}
         />
         <Text
           preserveColor
@@ -208,7 +208,7 @@ export default function TrackingSummary({
             accessible={false}
             name="checkmark-circle"
             size={23}
-            color={colors.primary}
+            color={colors.link}
           />
           <View style={{ flex: 1 }}>
             <Text

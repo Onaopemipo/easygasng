@@ -1,3 +1,4 @@
+import {reviewedGlobalColourSourceHash} from './reviewed-global-colours-20261216-source.mjs';
 import assert from 'node:assert/strict';
 import {reviewedAuroraSourceHash} from './reviewed-aurora-working-app-source.mjs';
 import {readFile} from 'node:fs/promises';
@@ -16,6 +17,7 @@ export async function reviewedTableLiveSourceHash(file, incoming) {
     assert.equal(hash(execFileSync('git', ['show', manifest.baseCommit + ':' + file])), entry.before, file + ' committed live table predecessor');
     predecessors.add(proof);
   }
-  assert.equal(hash(await readFile(file)), entry.after, file + ' unreviewed table details source (live acceptance)');
-  return entry.after;
+  const expected = await reviewedGlobalColourSourceHash(file, entry.after);
+  assert.equal(hash(await readFile(file)), expected, file + ' unreviewed table details source (live acceptance)');
+  return expected;
 }

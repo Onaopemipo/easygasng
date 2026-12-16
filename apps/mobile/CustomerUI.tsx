@@ -293,7 +293,7 @@ export function Row({
         accessible={false}
         name={icon}
         size={23}
-        color={colors.primary}
+        color={colors.link}
       />
       <View style={{ flex: 1 }}>
         <Text preserveColor style={{ color: colors.text, fontWeight: "700" }}>

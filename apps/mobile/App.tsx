@@ -147,6 +147,10 @@ const currency = (n: number | string | null) =>
   n === null ? "Pricing soon" : `₦${(Number(n) / 100).toLocaleString("en-NG")}`;
 type Item = { productId: string; quantity: number };
 export default function App() {
+  const palette = useTheme().colors;
+
+  const s = useSColours();
+
   const { dark, colors, preference, setPreference } = useTheme();
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [offlineBook, setOfflineBook] = useState<OfflineBook | null>(null);
@@ -914,7 +918,7 @@ export default function App() {
       style={[s.button, secondary && s.secondary, disabled && { opacity: 0.4 }]}
       onPress={onPress}
     >
-      <Text style={[s.buttonText, secondary && { color: "#07592e" }]}>
+      <Text style={[s.buttonText, secondary && { color: palette.foreground }]}>
         {label}
       </Text>
     </Pressable>
@@ -1099,7 +1103,7 @@ export default function App() {
           style={[s.app, { backgroundColor: colors.background }]}
           topBackgroundColor={
             authScreen && screen === "login" && !register
-              ? "#003b2c"
+              ? palette.brandSurface
               : colors.background
           }
         >
@@ -1520,7 +1524,7 @@ export default function App() {
                         <Text style={{ color: colors.text }}>
                           {value[0].toUpperCase() + value.slice(1)}
                         </Text>
-                        <Text style={{ color: colors.primary }}>
+                        <Text style={{ color: colors.link }}>
                           {preference === value ? "●" : "○"}
                         </Text>
                       </Pressable>
@@ -2125,7 +2129,7 @@ export default function App() {
                   <>
                     <Text style={s.title}>My Wallet</Text>
                     <View style={s.balance}>
-                      <Text style={{ color: "#e3efdf" }}>
+                      <Text style={{ color: palette.onPrimary }}>
                         EasyGas purchase credit
                       </Text>
                       <Text style={s.balanceNumber}>
@@ -2344,13 +2348,13 @@ export default function App() {
     </RemoteReadScope>
   );
 }
-const s = StyleSheet.create({
-  app: { flex: 1, backgroundColor: "white", paddingTop: 0 },
+const useSColours = () => { const palette = useTheme().colors; return StyleSheet.create({
+  app: { flex: 1, backgroundColor: palette.surface, paddingTop: 0 },
   header: {
     paddingHorizontal: 22,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderColor: "#edf1e8",
+    borderColor: palette.border,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -2358,38 +2362,38 @@ const s = StyleSheet.create({
   wordmark: {
     fontSize: 30,
     fontWeight: "900",
-    color: "#07592e",
+    color: palette.foreground,
     letterSpacing: -1.5,
   },
-  location: { fontSize: 15, color: "#667360", marginTop: 4 },
-  headerAction: { fontSize: 15, fontWeight: "700", color: "#07592e" },
+  location: { fontSize: 15, color: palette.foreground, marginTop: 4 },
+  headerAction: { fontSize: 15, fontWeight: "700", color: palette.foreground },
   content: { padding: 22, paddingBottom: 35 },
   title: {
     fontSize: 28,
     lineHeight: 34,
     fontWeight: "800",
-    color: "#10251c",
+    color: palette.link,
     letterSpacing: -1,
     marginVertical: 12,
   },
-  greeting: { fontSize: 15, color: "#65705f" },
-  body: { fontSize: 15, lineHeight: 24, color: "#6a7464", marginVertical: 8 },
+  greeting: { fontSize: 15, color: palette.foreground },
+  body: { fontSize: 15, lineHeight: 24, color: palette.textSecondary, marginVertical: 8 },
   caption: {
     fontSize: 15,
     lineHeight: 24,
-    color: "#8b9680",
+    color: palette.textSecondary,
     marginVertical: 5,
   },
   sectionTitle: {
     fontSize: 17,
     fontWeight: "700",
-    color: "#10251c",
+    color: palette.link,
     marginTop: 8,
     marginBottom: 9,
     letterSpacing: -0.4,
   },
   button: {
-    backgroundColor: "#087a36",
+    backgroundColor: palette.actionPrimary,
     borderRadius: 13,
     padding: 15,
     alignItems: "center",
@@ -2397,27 +2401,27 @@ const s = StyleSheet.create({
     marginVertical: 10,
     minHeight: 48,
   },
-  buttonText: { color: "white", fontWeight: "700", fontSize: 15 },
+  buttonText: { color: palette.onPrimary, fontWeight: "700", fontSize: 15 },
   secondary: {
-    backgroundColor: "#f1f7ed",
+    backgroundColor: palette.surface,
     borderWidth: 1,
-    borderColor: "#e3ecda",
+    borderColor: palette.border,
   },
   card: {
     padding: 19,
     borderWidth: 1,
-    borderColor: "#e7eddf",
+    borderColor: palette.border,
     borderRadius: 16,
     marginBottom: 15,
   },
   refillCard: {
-    backgroundColor: "#f4f8ed",
+    backgroundColor: palette.surface,
     padding: 19,
     borderRadius: 17,
     marginVertical: 12,
   },
   planCard: {
-    backgroundColor: "#edf7e9",
+    backgroundColor: palette.surface,
     borderRadius: 16,
     padding: 18,
     marginVertical: 15,
@@ -2425,7 +2429,7 @@ const s = StyleSheet.create({
   field: { marginVertical: 7 },
   label: {
     fontSize: 15,
-    color: "#24361f",
+    color: palette.foreground,
     fontWeight: "600",
     marginTop: 12,
     marginBottom: 7,
@@ -2445,24 +2449,24 @@ const s = StyleSheet.create({
   shortcut: {
     alignItems: "center",
     flex: 1,
-    backgroundColor: "#f5f9f0",
+    backgroundColor: palette.surface,
     borderRadius: 14,
     padding: 12,
   },
-  shortcutIcon: { fontSize: 23, color: "#07592e", marginBottom: 5 },
+  shortcutIcon: { fontSize: 23, color: palette.foreground, marginBottom: 5 },
   productGrid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   miniProduct: {
     flex: 1,
     minWidth: 90,
     borderWidth: 1,
-    borderColor: "#e7eddf",
+    borderColor: palette.border,
     padding: 9,
     borderRadius: 13,
   },
   product: {
     width: "48%",
     borderWidth: 1,
-    borderColor: "#e7eddf",
+    borderColor: palette.border,
     borderRadius: 13,
     padding: 11,
     marginBottom: 5,
@@ -2471,56 +2475,56 @@ const s = StyleSheet.create({
   productName: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#142c20",
+    color: palette.foreground,
     marginVertical: 6,
   },
   productPrice: {
     fontSize: 15,
     fontWeight: "800",
-    color: "#142c20",
+    color: palette.link,
     marginVertical: 4,
   },
   chip: {
     paddingHorizontal: 15,
     paddingVertical: 9,
     borderRadius: 20,
-    backgroundColor: "#f3f6ef",
+    backgroundColor: palette.surface,
     marginRight: 7,
     marginBottom: 6,
   },
-  activeChip: { backgroundColor: "#07592e" },
+  activeChip: { backgroundColor: palette.actionPrimary },
   price: {
     fontSize: 24,
     fontWeight: "800",
-    color: "#10251c",
+    color: palette.link,
     marginVertical: 15,
   },
   notice: {
-    backgroundColor: "#fff6e7",
+    backgroundColor: palette.surface,
     borderRadius: 11,
     padding: 14,
     marginVertical: 12,
   },
-  noticeText: { fontSize: 15, lineHeight: 24, color: "#8a672e" },
+  noticeText: { fontSize: 15, lineHeight: 24, color: palette.foreground },
   cartRow: {
     flexDirection: "row",
     gap: 15,
     alignItems: "center",
     borderBottomWidth: 1,
-    borderColor: "#edf0e8",
+    borderColor: palette.border,
     paddingVertical: 10,
   },
-  remove: { fontSize: 15, color: "#bb5a28", marginTop: 12 },
+  remove: { fontSize: 15, color: palette.foreground, marginTop: 12 },
   wrap: { flexDirection: "row", flexWrap: "wrap", marginVertical: 10 },
   balance: {
-    backgroundColor: "#07592e",
+    backgroundColor: palette.actionPrimary,
     borderRadius: 19,
     padding: 25,
     marginVertical: 15,
   },
   balanceNumber: {
     fontSize: 36,
-    color: "white",
+    color: palette.onPrimary,
     fontWeight: "800",
     marginTop: 10,
   },
@@ -2529,27 +2533,27 @@ const s = StyleSheet.create({
     justifyContent: "space-between",
     paddingVertical: 19,
     borderBottomWidth: 1,
-    borderColor: "#edf0e8",
+    borderColor: palette.border,
   },
-  event: { fontSize: 15, color: "#698062", lineHeight: 24 },
+  event: { fontSize: 15, color: palette.foreground, lineHeight: 24 },
   bottomNav: {
     flexDirection: "row",
     borderTopWidth: 1,
-    borderColor: "#e8eedf",
+    borderColor: palette.border,
     paddingBottom: 12,
     paddingTop: 10,
     paddingHorizontal: 12,
     justifyContent: "space-around",
   },
   navItem: { alignItems: "center", minWidth: 0, flex: 1, paddingHorizontal: 4 },
-  navSymbol: { fontSize: 23, color: "#a3ad99" },
+  navSymbol: { fontSize: 23, color: palette.foreground },
   navText: {
     fontSize: 12,
-    color: "#9aa48e",
+    color: palette.foreground,
     marginTop: 3,
     textAlign: "center",
   },
-});
+}); };
 function NativeDelivery({
   order,
   submit,
@@ -2557,6 +2561,8 @@ function NativeDelivery({
   order: any;
   submit: (data: any) => Promise<void>;
 }) {
+  const s = useSColours();
+
   const [operationKey] = useState(randomUUID),
     [handover, setHandover] = useState(false);
   const [code, setCode] = useState(""),
@@ -2650,6 +2656,8 @@ function NativeCompatibility({
   api: (a: string) => Promise<any>;
   productId: string;
 }) {
+  const s = useSColours();
+
   const [rows, setRows] = useState<any[]>([]),
     [error, setError] = useState("");
   useEffect(() => {

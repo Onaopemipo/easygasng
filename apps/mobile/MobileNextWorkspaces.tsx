@@ -274,7 +274,7 @@ export function StaffNextHome({
           onPress={() => navigate("native-workspaces")}
           style={{ minHeight: 44, justifyContent: "center" }}
         >
-          <NextText kind="label" style={{ color: colors.primary }}>
+          <NextText kind="label" style={{ color: colors.link }}>
             View all
           </NextText>
         </Pressable>
@@ -387,7 +387,7 @@ export function StaffNextAccount({
           marginTop: 18,
         }}
       >
-        <NextText kind="label" style={{ color: colors.primary }}>
+        <NextText kind="label" style={{ color: colors.link }}>
           Sign out
         </NextText>
       </Pressable>

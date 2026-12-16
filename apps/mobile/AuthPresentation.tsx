@@ -45,6 +45,10 @@ export function AuthAction({
   secondary?: boolean;
   disabled?: boolean;
 }) {
+  const palette = useTheme().colors;
+
+  const styles = useStylesColours();
+
   const { colors } = useTheme();
   return (
     <Pressable
@@ -64,8 +68,8 @@ export function AuthAction({
           <Svg width="100%" height="100%" preserveAspectRatio="none">
             <Defs>
               <LinearGradient id="auth-button" x1="0" y1="0" x2="1" y2="1">
-                <Stop offset="0" stopColor="#078514" />
-                <Stop offset="1" stopColor="#006112" />
+                <Stop offset="0" stopColor={palette.actionPrimary} />
+                <Stop offset="1" stopColor={palette.actionPrimary} />
               </LinearGradient>
             </Defs>
             <Rect width="100%" height="100%" rx="18" fill="url(#auth-button)" />
@@ -76,7 +80,7 @@ export function AuthAction({
         style={{
           fontSize: 16,
           fontWeight: "700",
-          color: secondary ? colors.primary : "#ffffff",
+          color: secondary ? colors.link : palette.onPrimary,
           textAlign: "center",
           flexShrink: 1,
           flex: secondary ? undefined : 1,
@@ -86,7 +90,7 @@ export function AuthAction({
         {label}
       </Text>
       {!secondary && (
-        <Ionicons name="arrow-forward" size={21} color="#ffffff" />
+        <Ionicons name="arrow-forward" size={21} color={palette.onPrimary} />
       )}
     </Pressable>
   );
@@ -105,6 +109,10 @@ export function AuthShell({
   onBack: () => void;
   children: React.ReactNode;
 }) {
+  const palette = useTheme().colors;
+
+  const styles = useStylesColours();
+
   const { colors } = useTheme(),
     { height, fontScale } = useWindowDimensions();
   const largeText = fontScale > 1.15;
@@ -122,7 +130,7 @@ export function AuthShell({
             height: largeText && mode === "signin" ? undefined : heroHeight,
             minHeight: heroHeight,
             paddingBottom: largeText && mode === "signin" ? 52 : 0,
-            backgroundColor: mode === "signin" ? "#003b2c" : colors.background,
+            backgroundColor: mode === "signin" ? palette.brandSurface : colors.background,
           },
         ]}
       >
@@ -135,11 +143,11 @@ export function AuthShell({
           <Ionicons
             name="arrow-back"
             size={23}
-            color={mode === "signin" ? "#fff" : colors.text}
+            color={mode === "signin" ? palette.onBrand : colors.text}
           />
         </Pressable>
         <View style={styles.logo}>
-          <BrandLogo tone="brand" width={200} height={67} />
+          <BrandLogo tone="inverse" width={200} height={67} />
         </View>
         {mode === "signin" && (
           <View
@@ -162,7 +170,7 @@ export function AuthShell({
               style={{
                 fontSize: 30,
                 fontWeight: "800",
-                color: "#fff",
+                color: palette.onBrand,
                 lineHeight: 36,
               }}
               preserveColor
@@ -172,7 +180,7 @@ export function AuthShell({
             <Text
               style={{
                 fontSize: 15,
-                color: "#fff",
+                color: palette.onBrand,
                 maxWidth: largeText ? "100%" : "73%",
               }}
               preserveColor
@@ -190,12 +198,12 @@ export function AuthShell({
             importantForAccessibility="no-hide-descendants"
             style={[styles.envelope, compact && { bottom: 16 }]}
           >
-            <Ionicons name="mail" size={compact ? 72 : 108} color="#087a36" />
+            <Ionicons name="mail" size={compact ? 72 : 108} color={palette.link} />
             <View style={[styles.lock, compact && { padding: 8 }]}>
               <Ionicons
                 name="lock-closed"
                 size={compact ? 24 : 31}
-                color="#07592e"
+                color={palette.link}
               />
             </View>
           </View>
@@ -244,11 +252,11 @@ export function AuthShell({
           pointerEvents="none"
         >
           <Path
-            fill="#d1f460"
+            fill={palette.brandAccent}
             d="M0 60C140 130 200-30 360 55S510 85 600 28V120H0Z"
           />
           <Path
-            fill="#91c900"
+            fill={palette.brandAccent}
             fillOpacity=".65"
             d="M0 105C180 0 320 150 600 45V120H0Z"
           />
@@ -288,6 +296,8 @@ export function AuthField({
   label: string;
   icon: React.ComponentProps<typeof Ionicons>["name"];
 }) {
+  const styles = useStylesColours();
+
   const { colors } = useTheme();
   return (
     <View style={{ gap: 6 }}>
@@ -312,7 +322,7 @@ export function AuthField({
           pointerEvents="none"
           style={{ position: "absolute", left: 15, top: 16 }}
         >
-          <Ionicons name={icon} size={21} color={colors.primary} />
+          <Ionicons name={icon} size={21} color={colors.link} />
         </View>
       </View>
     </View>
@@ -360,6 +370,10 @@ export function NativeAuth({
   onInfo: () => void;
   onBack: () => void;
 }) {
+  const palette = useTheme().colors;
+
+  const styles = useStylesColours();
+
   const { colors } = useTheme();
   return (
     <AuthShell
@@ -375,8 +389,8 @@ export function NativeAuth({
       {!register && (
         <View style={[styles.segment, { backgroundColor: colors.elevated }]}>
           <View style={[styles.selectedSegment]}>
-            <Ionicons name="person-outline" size={19} color="#fff" />
-            <Text preserveColor style={{ color: "#fff", fontWeight: "700" }}>
+            <Ionicons name="person-outline" size={19} color={palette.onPrimary} />
+            <Text preserveColor style={{ color: palette.onPrimary, fontWeight: "700" }}>
               Sign In
             </Text>
           </View>
@@ -462,7 +476,7 @@ export function NativeAuth({
             fontSize: 14,
             color:
               password.length >= PASSWORD_MIN_LENGTH
-                ? colors.primary
+                ? colors.link
                 : colors.muted,
           }}
         >
@@ -536,7 +550,7 @@ export function NativeAuth({
   );
 }
 
-const styles = StyleSheet.create({
+const useStylesColours = () => { const palette = useTheme().colors; return StyleSheet.create({
   hero: { width: "100%", overflow: "hidden", alignItems: "center" },
   back: {
     position: "absolute",
@@ -552,7 +566,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     paddingHorizontal: 12,
     borderRadius: 12,
-    backgroundColor: "#f8faf6",
+    backgroundColor: palette.surface,
     zIndex: 2,
   },
   welcome: {
@@ -589,7 +603,7 @@ const styles = StyleSheet.create({
   },
   primary: {
     minHeight: 56,
-    backgroundColor: "#006112",
+    backgroundColor: palette.actionPrimary,
     borderRadius: 18,
     overflow: "hidden",
     padding: 14,
@@ -614,7 +628,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 48,
     borderRadius: 26,
-    backgroundColor: "#087a36",
+    backgroundColor: palette.actionPrimary,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -636,7 +650,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 4,
     padding: 12,
-    backgroundColor: "#f8faf6",
+    backgroundColor: palette.surface,
     borderRadius: 12,
   },
-});
+}); };

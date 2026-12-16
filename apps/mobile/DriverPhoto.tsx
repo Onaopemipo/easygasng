@@ -1,3 +1,4 @@
+import { useTheme } from "./theme";
 import Constants from "expo-constants";
 import { assertMobileApiOrigin } from "../../packages/business-rules/src/mobile-origin";
 import React, { useState } from "react";
@@ -16,6 +17,8 @@ export function DriverPhoto({
   userId: string;
   orderId: string;
 }) {
+  const palette = useTheme().colors;
+
   const [consent, setConsent] = useState(false),
     [alt, setAlt] = useState(""),
     [message, setMessage] = useState("");
@@ -64,7 +67,7 @@ export function DriverPhoto({
       <FieldCaption required={true}>Customer consented to this evidence photo</FieldCaption>
       <Switch value={consent} onValueChange={setConsent} />
       <Pressable accessibilityRole="button" onPress={choose}>
-        <Text style={{ color: "#087a36", fontSize: 16 }}>
+        <Text style={{ color: palette.foreground, fontSize: 16 }}>
           Choose and encrypt photo for this order
         </Text>
       </Pressable>

@@ -5,12 +5,12 @@
 [data-record-table] [data-record-row]:hover {
   background: color-mix(
     in srgb,
-    var(--primary, #087f3e) 5%,
-    var(--surface, #fff)
+    var(--primary, var(--eg-action-primary)) 5%,
+    var(--surface, var(--eg-surface))
   );
 }
 [data-record-table] [data-record-row]:focus-visible {
-  outline: 2px solid var(--primary, #087f3e);
+  outline: 2px solid var(--primary, var(--eg-focus-ring));
   outline-offset: -2px;
 }
 .record-detail-dialog .modal {
@@ -60,12 +60,12 @@
   border-radius: 3px;
 }
 .record-name-link:hover {
-  color: var(--primary, #087f3e);
+  color: var(--eg-link, var(--eg-link));
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .record-name-link:focus-visible {
-  outline: 2px solid var(--primary, #087f3e);
+  outline: 2px solid var(--primary, var(--eg-focus-ring));
   outline-offset: 3px;
 }
 @media (max-width: 600px) {

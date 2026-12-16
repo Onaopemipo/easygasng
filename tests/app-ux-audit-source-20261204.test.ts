@@ -7,7 +7,7 @@ test('AUD04-SOURCE: exact reviewed predecessor/current source resolves; unknown 
  for(const[f,e]of Object.entries(m.sourceFiles)as[string,any][])assert.equal(await reviewedAppAuditSourceHash(f,e.before),await reviewedTableDetailsSourceHash(f,e.after));
  await assert.rejects(reviewedAppAuditSourceHash('apps/web/components/workflows.tsx','unknown'),/unknown app audit historical baseline/);
  const file='apps/web/app/form-polish.css',saved=await fs.readFile(file);
- try{await fs.appendFile(file,'\n/* unreviewed change */');await assert.rejects(reviewedAppAuditSourceHash(file,null),/unreviewed app audit source/)}finally{await fs.writeFile(file,saved)}
+ try{await fs.appendFile(file,'\n/* unreviewed change */');await assert.rejects(reviewedAppAuditSourceHash(file,null),/(?:unreviewed app audit source|unreviewed global colour (?:source|addition))/)}finally{await fs.writeFile(file,saved)}
  try{await fs.appendFile(manifest,'\n');await assert.rejects(reviewedAppAuditSourceHash(file,null),/manifest cannot be altered/)}finally{await fs.writeFile(manifest,raw)}
  assert.equal(await reviewedAppAuditSourceHash(file,null),m.newFiles[file]);
 });

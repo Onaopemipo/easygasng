@@ -314,7 +314,7 @@ export default function OwnerSupportWorkspace({
     <View style={s.wrap}>
       <Text
         style={{
-          color: colors.primary,
+          color: colors.link,
           fontSize: 12,
           fontWeight: "800",
           letterSpacing: 1,
@@ -353,7 +353,7 @@ export default function OwnerSupportWorkspace({
           </>,
         )}
       {loading && !snapshot && !denied && (
-        <EasyGasLoader color={colors.primary} />
+        <EasyGasLoader color={colors.link} />
       )}
       {feedback &&
         block(
@@ -466,7 +466,7 @@ export default function OwnerSupportWorkspace({
                         ? "Light"
                         : "Dark"}
                   </Text>
-                  <Text style={{ color: colors.primary }}>
+                  <Text style={{ color: colors.link }}>
                     {preference === v ? "Selected" : "Choose"}
                   </Text>
                 </Pressable>

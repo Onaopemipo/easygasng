@@ -41,6 +41,10 @@ function readableError(error: any) { return typeof error?.message === "string" ?
 
 /** Read access is determined afresh by the existing navigation API. Mutations retain existing server controls. */
 export default function OwnerGovernanceWorkspace({ user, screen, api, navigate }: Props) {
+  const palette = useTheme().colors;
+
+  const styles = useStylesColours();
+
   const apiRef = useRef(api);
   apiRef.current = api;
   const { colors, dark } = useTheme();
@@ -62,7 +66,7 @@ export default function OwnerGovernanceWorkspace({ user, screen, api, navigate }
   const relevant = sections.find((x) => x.key === screen);
   const required = relevant?.access ?? "dashboard";
   const can = (section: string) => allowed?.includes(section) ?? false;
-  const surface = dark ? "#153726" : "#ffffff";
+  const surface = dark ? palette.surfaceElevated : palette.surface;
   const foreground = colors.text;
   const border = colors.border;
   const secondary = colors.muted;
@@ -80,7 +84,7 @@ export default function OwnerGovernanceWorkspace({ user, screen, api, navigate }
   );
   const action = (label: string, destination: string) => (
     <Pressable key={destination} accessibilityRole="button" style={[styles.link, { borderColor: border }]} onPress={() => navigate(destination)}>
-      <Text style={{ fontWeight: "700", color: foreground }}>{label}</Text><Text style={{ color: colors.primary }}>›</Text>
+      <Text style={{ fontWeight: "700", color: foreground }}>{label}</Text><Text style={{ color: colors.link }}>›</Text>
     </Pressable>
   );
   const refresh = () => { setData(null); setError(""); setReload((v) => v + 1); };
@@ -140,13 +144,13 @@ export default function OwnerGovernanceWorkspace({ user, screen, api, navigate }
   if (!authorised) return <Text accessibilityRole="alert">Your staff role does not have access to this workspace.</Text>;
   return (
     <View style={styles.wrap}>
-      <Text style={[styles.eyebrow, { color: colors.primary }]}>EASYGAS · {staffRoleLabel("owner").toUpperCase()}</Text>
+      <Text style={[styles.eyebrow, { color: colors.link }]}>EASYGAS · {staffRoleLabel("owner").toUpperCase()}</Text>
       <Text style={[styles.heading, { color: foreground }]}>{relevant?.label ?? "Management & Governance"}</Text>
 
-      {allowed === null && !error ? <EasyGasLoader color={colors.primary} /> : null}
+      {allowed === null && !error ? <EasyGasLoader color={colors.link} /> : null}
       {error ? panel(<><Text accessibilityRole="alert" style={{ color: foreground }}>{error}</Text><Pressable onPress={refresh} style={styles.primary}><Text style={styles.primaryText}>Retry</Text></Pressable></>) : null}
       {allowed !== null && !error && !can(required) ? panel(<Text style={{ color: foreground }}>This screen is unavailable for your current access.</Text>) : null}
-      {allowed !== null && !error && can(required) && !data ? <EasyGasLoader color={colors.primary} /> : null}
+      {allowed !== null && !error && can(required) && !data ? <EasyGasLoader color={colors.link} /> : null}
       {message ? panel(<Text accessibilityRole="alert" style={{ color: foreground }}>{message}</Text>) : null}
       {data && can(required) && (screen === "owner-controls" || screen === "owner-organisation") ? <>
         {Array.isArray(data) ? data.filter((r: any) => screen === "owner-controls" || /business|organisation|organization|profile|contact|brand|legal|registration|tax/i.test(`${r.category} ${r.key} ${r.label}`)).map((r: any) => panel(<>
@@ -159,7 +163,7 @@ export default function OwnerGovernanceWorkspace({ user, screen, api, navigate }
       {data && can(required) && (screen === "owner-branches" || screen === "owner-report-library") ? <>
         {screen === "owner-report-library" ? panel(<>
           <Text style={{color:foreground}}>Select a report</Text>
-          <View style={styles.pills}>{reportKinds.map((k) => <Pressable key={k} onPress={() => setReport(k)} style={[styles.pill,{backgroundColor:report===k?colors.primary:surface,borderColor:border}]}><Text style={{color:report===k?"#fff":foreground}}>{k.replaceAll("_"," ")}</Text></Pressable>)}</View>
+          <View style={styles.pills}>{reportKinds.map((k) => <Pressable key={k} onPress={() => setReport(k)} style={[styles.pill,{backgroundColor:report===k?colors.primary:surface,borderColor:border}]}><Text style={{color:report===k?palette.onPrimary:foreground}}>{k.replaceAll("_"," ")}</Text></Pressable>)}</View>
         </>,"Reports") : null}
         <Text style={{color:secondary,marginBottom:10}}>Report basis: {screen==="owner-branches"?"branches":report}. Dates and filters use actual recorded transactions.</Text>
         {(data.rows ?? []).slice(0,50).map((r:any,i:number) => panel(<>{Object.entries(r).slice(0,6).map(([k,v]) => show(k.replaceAll("_"," "),sensitive(k)?"Restricted":v))}</>, `Record ${i+1}`))}
@@ -167,13 +171,13 @@ export default function OwnerGovernanceWorkspace({ user, screen, api, navigate }
       </> : null}
       {data && can(required) && screen === "owner-staff" ? <>
         {staff ? panel(<>
-          <Pressable onPress={()=>{privilegeRequest.current++;setStaff(null);setPrivileges(null);}}><Text style={{color:colors.primary}}>‹ Staff directory</Text></Pressable>
+          <Pressable onPress={()=>{privilegeRequest.current++;setStaff(null);setPrivileges(null);}}><Text style={{color:colors.link}}>‹ Staff directory</Text></Pressable>
           {show("Staff member",staff.name)}{show("Role",staffRoleLabel(staff.role))}{show("Branch",staff.branch_id)}{show("Status",staff.active?"Active":"Suspended")}
           {privileges ? (privileges.privileges??[]).map((p:any)=>show(p.label, p.effective ? "Allowed" : "Denied")) : <Text style={{color:secondary}}>{privileges === false ? "Privileges unavailable." : "Loading effective privileges…"}</Text>}
           <Text style={{color:secondary}}>Permission changes require existing protected approval workflows. This mobile view cannot grant privileges directly.</Text>
         </>,"Role & privileges") : <>
           {show("Staff accounts",data.people?.length)}
-          {(data.people??[]).slice(0,100).map((p:any) => <Pressable key={p.id} style={[styles.card,{backgroundColor:surface,borderColor:border}]} onPress={()=>readPrivileges(p)} accessibilityRole="button"><Text style={{color:foreground,fontWeight:"700"}}>{safeString(p.name)}</Text><Text style={{color:secondary}}>{staffRoleLabel(p.role)} · {safeString(p.branch_id)}</Text><Text style={{color:colors.primary}}>View effective access ›</Text></Pressable>)}
+          {(data.people??[]).slice(0,100).map((p:any) => <Pressable key={p.id} style={[styles.card,{backgroundColor:surface,borderColor:border}]} onPress={()=>readPrivileges(p)} accessibilityRole="button"><Text style={{color:foreground,fontWeight:"700"}}>{safeString(p.name)}</Text><Text style={{color:secondary}}>{staffRoleLabel(p.role)} · {safeString(p.branch_id)}</Text><Text style={{color:colors.link}}>View effective access ›</Text></Pressable>)}
         </>}
       </> : null}
       {can(required) && screen === "owner-audit" ? panel(<>
@@ -186,19 +190,19 @@ export default function OwnerGovernanceWorkspace({ user, screen, api, navigate }
         {show("Records",data.total)}{show("Page",data.page)}
         {(data.rows??[]).map((r:any)=>panel(<>{show("Action",r.action)}{show("Actor",r.actor)}{show("Outcome",r.outcome)}{show("Target",r.target)}{show("Lagos timestamp",r.created_at)}</>,String(r.id)))}
         {!data.rows?.length ? panel(<Text style={{color:secondary}}>No audit events match this filter.</Text>) : null}
-        {page>1 ? <Pressable accessibilityRole="button" style={[styles.link,{borderColor:border}]} onPress={()=>{auditNext.current=null;setPage(1);}}><Text style={{color:colors.primary}}>First page</Text></Pressable> : null}
+        {page>1 ? <Pressable accessibilityRole="button" style={[styles.link,{borderColor:border}]} onPress={()=>{auditNext.current=null;setPage(1);}}><Text style={{color:colors.link}}>First page</Text></Pressable> : null}
         {data.lastCursor && data.page < data.totalPages ? <Pressable style={styles.primary} onPress={()=>setPage(v=>v+1)}><Text style={styles.primaryText}>Next page</Text></Pressable> : null}
       </> : null}
       {screen === "owner-governance" && allowed !== null && !error ? sections.filter((s) => can(s.access)).map((s) => action(s.label,s.key)) : null}
-      {data && screen !== "owner-governance" ? <Pressable onPress={refresh} style={[styles.link,{borderColor:border}]}><Text style={{color:colors.primary}}>Refresh from server</Text></Pressable> : null}
+      {data && screen !== "owner-governance" ? <Pressable onPress={refresh} style={[styles.link,{borderColor:border}]}><Text style={{color:colors.link}}>Refresh from server</Text></Pressable> : null}
     </View>
   );
 }
-const styles=StyleSheet.create({
+const useStylesColours = () => { const palette = useTheme().colors; return StyleSheet.create({
   wrap:{width:"100%",paddingBottom:16,gap:10}, eyebrow:{fontSize:12,fontWeight:"800",letterSpacing:1},heading:{fontSize:25,fontWeight:"800"},
   title:{fontSize:17,fontWeight:"800",marginBottom:8},card:{borderWidth:1,borderRadius:16,padding:15,gap:5},
   row:{flexDirection:"row",borderBottomWidth:1,paddingVertical:8,gap:8},link:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",minHeight:48,borderWidth:1,borderRadius:12,paddingHorizontal:14,paddingVertical:12},
   input:{borderWidth:1,borderRadius:10,padding:12,minHeight:48,marginVertical:8,fontSize:16},
-  primary:{minHeight:48,borderRadius:12,backgroundColor:"#076B35",alignItems:"center",justifyContent:"center",marginVertical:5,padding:10},primaryText:{color:"white",fontWeight:"800"},
+  primary:{minHeight:48,borderRadius:12,backgroundColor:palette.actionPrimary,alignItems:"center",justifyContent:"center",marginVertical:5,padding:10},primaryText:{color:palette.onPrimary,fontWeight:"800"},
   pills:{flexDirection:"row",flexWrap:"wrap",gap:8,marginTop:8},pill:{borderWidth:1,borderRadius:100,paddingHorizontal:12,paddingVertical:9},
-});
+}); };

@@ -1,3 +1,4 @@
+import { themeColours } from "../../../packages/design-system/colours";
 import "./record-details.css";
 import { AppDialogProvider } from "../components/app-dialog";
 import GoogleAnalytics from "../components/google-analytics";
@@ -23,6 +24,8 @@ import "./simple-settings.css";
 import "./form-polish.css";
 import "./aurora.css";
 import "./auth-access.css";
+import "./colours.generated.css";
+import "./colours.css";
 
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
@@ -48,8 +51,9 @@ export default async function RootLayout({
   return (
     <html lang="en-NG" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <meta id="easygas-theme-colour" name="theme-color" content={themeColours.light.background} />
         <script
-          dangerouslySetInnerHTML={{ __html: themeBootstrapFor(themeEnabled) }}
+          dangerouslySetInnerHTML={{ __html: themeBootstrapFor(themeEnabled) + `;(()=>{var m=document.getElementById("easygas-theme-colour");if(m)m.content=${JSON.stringify({light:themeColours.light.background,dark:themeColours.dark.background})}[document.documentElement.dataset.theme]||${JSON.stringify(themeColours.light.background)}})()` }}
         />
       </head>
       <body>
@@ -66,12 +70,12 @@ export default async function RootLayout({
               pointerEvents: "none",
               textAlign: "center",
               padding: "6px 12px",
-              background: "#fff3cd",
-              color: "#513b00",
-              border: "1px solid #e3bd55",
+              background: "var(--eg-warning-background)",
+              color: "var(--eg-warning)",
+              border: "1px solid var(--eg-warning-border)",
               borderRadius: 8,
               fontSize: 15,
-              boxShadow: "0 2px 8px #0002",
+              boxShadow: "0 2px 8px var(--eg-shadow)",
             }}
           >
             Client demo · Synthetic test data · No real orders, payments or

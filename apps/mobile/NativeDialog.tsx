@@ -175,7 +175,7 @@ function DialogSurface({ item }: { item: DialogItem }) {
       >
         <ScrollView keyboardShouldPersistTaps="handled">
           <Text
-            style={{ fontSize: 18, fontWeight: "800", color: colors.primary }}
+            style={{ fontSize: 18, fontWeight: "800", color: colors.link }}
           >
             EasyGas
           </Text>

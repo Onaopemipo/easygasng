@@ -23,7 +23,7 @@
   line-height: 1.25;
 }
 .workspace h1 span {
-  color: var(--primary);
+  color: var(--eg-link);
 }
 .workspace h2 {
   font-size: 1.08rem;
@@ -73,7 +73,7 @@
 }
 .eyebrow {
   font-size: 0.69rem;
-  color: var(--primary);
+  color: var(--eg-link);
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -114,7 +114,7 @@
 }
 .tabs button[aria-current="page"] {
   background: var(--primary);
-  color: var(--on-primary, #fff);
+  color: var(--on-primary, var(--eg-on-primary));
   border-color: var(--primary);
 }
 .tabs button:last-child {
@@ -133,10 +133,10 @@
 }
 .card,
 .metric {
-  background: var(--card, #fff);
+  background: var(--card, var(--eg-surface));
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 4px 18px #123f2409;
+  box-shadow: 0 4px 18px var(--eg-shadow);
 }
 .card {
   padding: 22px;
@@ -156,15 +156,15 @@
 }
 .metric > svg {
   box-sizing: content-box;
-  background: var(--surface-soft, #eef8ed);
+  background: var(--surface-soft, var(--eg-surface-secondary));
   padding: 10px;
-  color: var(--primary);
+  color: var(--eg-link);
   border-radius: 50%;
 }
 .metric[data-tone="1"] > svg,
 .metric[data-tone="3"] > svg {
-  background: #fff4d9;
-  color: #956000;
+  background: var(--eg-surface-secondary);
+  color: var(--eg-foreground);
 }
 .metric span {
   font-size: 0.81rem;
@@ -190,7 +190,7 @@
   background: linear-gradient(
     120deg,
     var(--card),
-    var(--surface-soft, #f1faed)
+    var(--surface-soft, var(--eg-surface-secondary))
   );
   border-color: var(--line);
 }
@@ -211,22 +211,22 @@
   justify-content: center;
   border-radius: 20px;
   padding: 6px 10px;
-  background: var(--surface-soft, #ecf6e9);
-  color: var(--primary);
+  background: var(--surface-soft, var(--eg-surface-secondary));
+  color: var(--eg-link);
   font-size: 0.74rem;
   font-weight: 750;
   overflow-wrap: anywhere;
 }
 .badge[data-tone="warning"] {
-  background: #fff3d6;
-  color: #825000;
+  background: var(--eg-warning-background);
+  color: var(--eg-warning);
 }
 .badge[data-tone="info"] {
-  background: #eaf1ff;
-  color: #245d95;
+  background: var(--eg-information-background);
+  color: var(--eg-information);
 }
 .badge[data-tone="neutral"] {
-  background: var(--surface-soft, #f1f4f2);
+  background: var(--surface-soft, var(--eg-neutral-background));
   color: var(--muted);
 }
 .job {
@@ -262,8 +262,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  background: var(--surface-soft, #eff8ea);
-  color: var(--primary);
+  background: var(--surface-soft, var(--eg-surface-secondary));
+  color: var(--eg-link);
   padding: 12px;
 }
 .emptyIcon {
@@ -272,7 +272,7 @@
 .textButton {
   border: 0;
   background: transparent;
-  color: var(--primary);
+  color: var(--eg-link);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
@@ -287,18 +287,18 @@
 .availability {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(125deg, #003c29, #087b2d);
+  background: linear-gradient(125deg, var(--eg-action-primary), var(--eg-action-primary));
   border-radius: 18px;
   padding: 22px;
   display: grid;
   gap: 14px;
-  color: white;
+  color: var(--eg-on-primary);
 }
 .availability h2 {
   font-size: 1rem;
 }
 .availability p {
-  color: #f0fff2;
+  color: var(--eg-foreground);
   font-size: 0.8rem;
   max-width: 90%;
   position: relative;
@@ -318,18 +318,18 @@
   min-height: 28px !important;
   border-radius: 20px;
   padding: 3px;
-  background: #62796e;
+  background: var(--eg-surface-elevated);
   box-shadow: 0 0 0 10px transparent;
 }
 .switch[aria-checked="true"] {
-  background: #6adb25;
+  background: var(--eg-action-primary);
 }
 .switch span {
   display: block;
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: white;
+  background: var(--eg-surface);
   transform: translateX(0);
 }
 .switch[aria-checked="true"] span {
@@ -371,7 +371,7 @@
   font-weight: 700;
 }
 .quick svg {
-  color: var(--primary);
+  color: var(--eg-link);
 }
 .card progress {
   width: 100%;
@@ -409,8 +409,8 @@
 }
 .identity > span {
   display: flex;
-  background: var(--surface-soft, #eef8ed);
-  color: var(--primary);
+  background: var(--surface-soft, var(--eg-surface-secondary));
+  color: var(--eg-link);
   padding: 14px;
   border-radius: 50%;
 }
@@ -451,7 +451,7 @@
   max-width: 100%;
 }
 :global([data-theme="dark"]) .tabs button[aria-current="page"] {
-  color: #10251c;
+  color: var(--eg-foreground);
 }
 :global([data-theme="dark"]) .appointment {
   background: var(--card);

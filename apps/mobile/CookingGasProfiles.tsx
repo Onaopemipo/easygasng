@@ -103,7 +103,7 @@ export function CookingGasProfiles({
         <View style={styles.grow}>
           <Text
             preserveColor
-            style={{ color: colors.primary, fontWeight: "700" }}
+            style={{ color: colors.link, fontWeight: "700" }}
           >
             YOUR KITCHEN
           </Text>
@@ -203,7 +203,7 @@ export function CookingGasProfiles({
               <Ionicons
                 name="gift-outline"
                 size={24}
-                color={colors.primary}
+                color={colors.link}
                 accessible={false}
               />
               <Text accessibilityRole="header" style={styles.title}>
@@ -391,7 +391,7 @@ function NativeProfile({
         <Ionicons
           name="analytics-outline"
           size={25}
-          color={colors.primary}
+          color={colors.link}
           accessible={false}
         />
         <Text accessibilityRole="header" style={[styles.title, styles.grow]}>

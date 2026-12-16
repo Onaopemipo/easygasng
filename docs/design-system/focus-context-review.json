@@ -1,0 +1,7 @@
+{
+  "status": "IMPLEMENTED_VERIFIED",
+  "scope": "Two colour-only rules; existing outline widths, offsets, layout, handlers and focus behaviour retained.",
+  "reason": "Use lime against forest sidebars/footer and selected navigation; use qualified onPrimary against primary navigation. Existing outline widths, offsets and focus behaviour retained.",
+  "patch": "/* Focus rings contrast with their navigation surfaces; widths and offsets unchanged. */\nhtml[data-theme] body :is(.workspace-sidebar,.customer-sidebar,.site-footer) :is(a,button,summary,[tabindex]):focus-visible {outline-color:var(--eg-accent);}\nhtml[data-theme] body .public-header-lower :is(a,button,summary,[tabindex]):focus-visible {outline-color:var(--eg-on-primary);}",
+  "verification": "Final 25 source/token/layout/component tests and 88 contrast cases PASS; generated parity, refreshed web build and traceability checks recorded separately. Complete 1745-test sweep predates only these two web outline-colour rules. Native/backend/handler inputs unchanged. Rendered focus/device acceptance remains partial. Four actual healthy public navigation/footer keyboard cases also PASS in both themes; eight captures retained. Sidebar/device/state acceptance remains partial."
+}

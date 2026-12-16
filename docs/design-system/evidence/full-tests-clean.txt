@@ -1,0 +1,823 @@
+
+> easygas-platform@0.1.0 test
+> node --import tsx --test --test-concurrency=1 tests/*.test.ts --test-reporter=tap
+
+TAP version 13
+# Subtest: AC01-SOURCE: exact two-file presentation continuation retains committed source and rejects unknown hashes
+ok 1 - AC01-SOURCE: exact two-file presentation continuation retains committed source and rejects unknown hashes
+  ---
+  duration_ms: 1118.554208
+  type: 'test'
+  ...
+# Subtest: AC01-AUTH-PRESERVED: authentication remains unchanged; required-only checkout and the explicit Lagos schedule-date continuation are bounded
+ok 2 - AC01-AUTH-PRESERVED: authentication remains unchanged; required-only checkout and the explicit Lagos schedule-date continuation are bounded
+  ---
+  duration_ms: 353.593917
+  type: 'test'
+  ...
+# Subtest: AC01-TAMPER: unreviewed account CSS and forged manifests fail closed
+ok 3 - AC01-TAMPER: unreviewed account CSS and forged manifests fail closed
+  ---
+  duration_ms: 255.055584
+  type: 'test'
+  ...
+# EasyGas incident diagnostic {
+#   reference: '97e6b07d-7495-43c5-9c1a-06d6bac0c79e',
+#   action: 'customer.dashboard',
+#   sqlState: '42703'
+# }
+# Subtest: ACI-01: older recorded migrations repair missing default-address field without losing addresses or inferring a default
+ok 4 - ACI-01: older recorded migrations repair missing default-address field without losing addresses or inferring a default
+  ---
+  duration_ms: 1135.190709
+  type: 'test'
+  ...
+# Subtest: ONBOARD-01: staff email acceptance, replacement before access and replay rejection
+ok 5 - ONBOARD-01: staff email acceptance, replacement before access and replay rejection
+  ---
+  duration_ms: 1691.463625
+  type: 'test'
+  ...
+# Subtest: ONBOARD-02: admin-created customer must accept and replace the emailed password
+ok 6 - ONBOARD-02: admin-created customer must accept and replace the emailed password
+  ---
+  duration_ms: 1349.428708
+  type: 'test'
+  ...
+# Subtest: ONBOARD-03: recovery covers staff and customers with bounded sends and single-use links
+ok 7 - ONBOARD-03: recovery covers staff and customers with bounded sends and single-use links
+  ---
+  duration_ms: 1213.018
+  type: 'test'
+  ...
+# Subtest: ADR-01: full house addresses identify a single configured locality
+ok 8 - ADR-01: full house addresses identify a single configured locality
+  ---
+  duration_ms: 1.269125
+  type: 'test'
+  ...
+# Subtest: ADR-04: addresses without commas match only explicit locality and city suffixes
+ok 9 - ADR-04: addresses without commas match only explicit locality and city suffixes
+  ---
+  duration_ms: 0.084708
+  type: 'test'
+  ...
+# Subtest: ADR-02: ambiguous, unknown and street-name matches require confirmation
+ok 10 - ADR-02: ambiguous, unknown and street-name matches require confirmation
+  ---
+  duration_ms: 0.171833
+  type: 'test'
+  ...
+# Subtest: ADR-03: changing or deleting an address cannot reuse a previous automatic match
+ok 11 - ADR-03: changing or deleting an address cannot reuse a previous automatic match
+  ---
+  duration_ms: 0.084792
+  type: 'test'
+  ...
+# Subtest: ADR-07: address edits preserve explicitly selected and saved areas
+ok 12 - ADR-07: address edits preserve explicitly selected and saved areas
+  ---
+  duration_ms: 0.181291
+  type: 'test'
+  ...
+# Subtest: ADR-08: an automatic suggestion follows the address and respects current choices
+ok 13 - ADR-08: an automatic suggestion follows the address and respects current choices
+  ---
+  duration_ms: 0.132792
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-ADDRESS-STAY: real Orders parent and confirmation keep one modal, show success, refresh authoritative order and retain Back/Close
+ok 14 - AORD-ADDRESS-STAY: real Orders parent and confirmation keep one modal, show success, refresh authoritative order and retain Back/Close
+  ---
+  duration_ms: 23.051709
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-ADDRESS-RETRY: failed confirmation preserves checked input and modal; double submission is blocked and retry succeeds
+ok 15 - AORD-ADDRESS-RETRY: failed confirmation preserves checked input and modal; double submission is blocked and retry succeeds
+  ---
+  duration_ms: 10.700875
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-ADDRESS-LATE: a delayed order refresh cannot reopen the explicitly closed modal
+ok 16 - AORD-ADDRESS-LATE: a delayed order refresh cannot reopen the explicitly closed modal
+  ---
+  duration_ms: 10.842375
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-ASSIGN-STAY: actual Orders and driver assignment keep one dialog, refresh driver/status, show next delivery action and preserve Close
+ok 17 - AORD-ASSIGN-STAY: actual Orders and driver assignment keep one dialog, refresh driver/status, show next delivery action and preserve Close
+  ---
+  duration_ms: 30.312667
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-ASSIGN-RETRY: denied assignment keeps the same form/modal, shows no success and permits a fresh eligible selection
+ok 18 - AORD-ASSIGN-RETRY: denied assignment keeps the same form/modal, shows no success and permits a fresh eligible selection
+  ---
+  duration_ms: 12.386125
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-STATUS-JOURNEY: one real Orders dialog spans acceptance, preparation, assignment, departure and delivered completion with fresh versions and next forms
+ok 19 - AORD-STATUS-JOURNEY: one real Orders dialog spans acceptance, preparation, assignment, departure and delivered completion with fresh versions and next forms
+  ---
+  duration_ms: 25.432125
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-STATUS-EXCEPTIONS: cancellation and delivery failure stay open with refreshed terminal or recovery actions
+ok 20 - AORD-STATUS-EXCEPTIONS: cancellation and delivery failure stay open with refreshed terminal or recovery actions
+  ---
+  duration_ms: 17.738042
+  type: 'test'
+  ...
+# Subtest: AORD-STATUS-DENIED: departure and completion guards preserve the open form without false success; valid retries refresh in place
+ok 21 - AORD-STATUS-DENIED: departure and completion guards preserve the open form without false success; valid retries refresh in place
+  ---
+  duration_ms: 11.950708
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Canonical journey: order.assisted.create → delivery.coverage.confirm → order.transition:preparing → order.transition:assigned → order.transition:out_for_delivery → delivery.complete
+# Subtest: AORD-CANONICAL-JOURNEY: real phone-order creation, payment handlers, retained in-flight legacy Dispatch and measured/photo refill complete through one retained order dialog
+ok 22 - AORD-CANONICAL-JOURNEY: real phone-order creation, payment handlers, retained in-flight legacy Dispatch and measured/photo refill complete through one retained order dialog
+  ---
+  duration_ms: 1660.5005
+  type: 'test'
+  ...
+# Subtest: HAP-EVIDENCE: retained setting/domain denominator, canonical one-Admin proof and retired QA fixtures bind to the published source
+ok 23 - HAP-EVIDENCE: retained setting/domain denominator, canonical one-Admin proof and retired QA fixtures bind to the published source
+  ---
+  duration_ms: 7422.220667
+  type: 'test'
+  ...
+# Subtest: HAP-SUBMIT: Admin submits an already-reasoned draft without typing a second operational note
+ok 24 - HAP-SUBMIT: Admin submits an already-reasoned draft without typing a second operational note
+  ---
+  duration_ms: 1155.148541
+  type: 'test'
+  ...
+# Subtest: HAP-MANIFEST: qualified Admin reviews own physical discrepancy once and reconciles exact stock; Driver cannot borrow Admin authority
+ok 25 - HAP-MANIFEST: qualified Admin reviews own physical discrepancy once and reconciles exact stock; Driver cannot borrow Admin authority
+  ---
+  duration_ms: 1010.1875
+  type: 'test'
+  ...
+# Subtest: HAP-SERVICE-CASH: Admin records an actual-receipt fixture and verifies once without acquiring technician work authority
+ok 26 - HAP-SERVICE-CASH: Admin records an actual-receipt fixture and verifies once without acquiring technician work authority
+  ---
+  duration_ms: 1386.934958
+  type: 'test'
+  ...
+# Subtest: ACMP-UI01: support desktop and phone layouts fit with bounded content and no default dialog
+ok 27 - ACMP-UI01: support desktop and phone layouts fit with bounded content and no default dialog
+  ---
+  duration_ms: 2.029917
+  type: 'test'
+  ...
+# Subtest: ACMP-UI02: bookings desktop and phone layouts fit with bounded content and no default dialog
+ok 28 - ACMP-UI02: bookings desktop and phone layouts fit with bounded content and no default dialog
+  ---
+  duration_ms: 0.347083
+  type: 'test'
+  ...
+# Subtest: ACMP-UI03: services desktop and phone layouts fit with bounded content and no default dialog
+ok 29 - ACMP-UI03: services desktop and phone layouts fit with bounded content and no default dialog
+  ---
+  duration_ms: 0.293542
+  type: 'test'
+  ...
+# Subtest: ACMP-UI04: quotations desktop and phone layouts fit with bounded content and no default dialog
+ok 30 - ACMP-UI04: quotations desktop and phone layouts fit with bounded content and no default dialog
+  ---
+  duration_ms: 0.304917
+  type: 'test'
+  ...
+# Subtest: ACMP-UI05: finance desktop and phone layouts fit with bounded content and no default dialog
+ok 31 - ACMP-UI05: finance desktop and phone layouts fit with bounded content and no default dialog
+  ---
+  duration_ms: 0.282833
+  type: 'test'
+  ...
+# Subtest: ACMP-UI06: reconciliation desktop and phone layouts fit with bounded content and no default dialog
+ok 32 - ACMP-UI06: reconciliation desktop and phone layouts fit with bounded content and no default dialog
+  ---
+  duration_ms: 0.389291
+  type: 'test'
+  ...
+# Subtest: ACMP-UI07: credits desktop and phone layouts fit with bounded content and no default dialog
+ok 33 - ACMP-UI07: credits desktop and phone layouts fit with bounded content and no default dialog
+  ---
+  duration_ms: 0.26725
+  type: 'test'
+  ...
+# Subtest: ACMP-UI08: reports desktop and phone layouts fit with bounded content and no default dialog
+ok 34 - ACMP-UI08: reports desktop and phone layouts fit with bounded content and no default dialog
+  ---
+  duration_ms: 0.209666
+  type: 'test'
+  ...
+# Subtest: ACMP-INTERACT: recorded browser checks cover canonical lookup, draft guards, focus, document pages and full CSV export
+ok 35 - ACMP-INTERACT: recorded browser checks cover canonical lookup, draft guards, focus, document pages and full CSV export
+  ---
+  duration_ms: 0.702
+  type: 'test'
+  ...
+# Subtest: ACMP-CREDITS: one server pager retains all scoped credit requests and rejects invalid size, role and branch access
+ok 36 - ACMP-CREDITS: one server pager retains all scoped credit requests and rejects invalid size, role and branch access
+  ---
+  duration_ms: 1406.461458
+  type: 'test'
+  ...
+# Subtest: ACMP-DOCS: compact document pages preserve canonical records, totals and status filtering and reject invalid page sizes
+ok 37 - ACMP-DOCS: compact document pages preserve canonical records, totals and status filtering and reject invalid page sizes
+  ---
+  duration_ms: 1373.703416
+  type: 'test'
+  ...
+# Subtest: ACMP-PAGE: record windows retain every loaded record without duplicates or out-of-range blanks
+ok 38 - ACMP-PAGE: record windows retain every loaded record without duplicates or out-of-range blanks
+  ---
+  duration_ms: 4.755792
+  type: 'test'
+  ...
+# Subtest: ACMP-BOOK: staff booking list bounds rows and excludes private details and unselected action forms
+ok 39 - ACMP-BOOK: staff booking list bounds rows and excludes private details and unselected action forms
+  ---
+  duration_ms: 5.684792
+  type: 'test'
+  ...
+# Subtest: ACMP-QUOTE: quotation scope and explicit empty/search states do not display unrelated bookings
+ok 40 - ACMP-QUOTE: quotation scope and explicit empty/search states do not display unrelated bookings
+  ---
+  duration_ms: 2.138209
+  type: 'test'
+  ...
+# Subtest: ACMP-CAT: one catalogue table shows draft state and no public booking card or inline service editor
+ok 41 - ACMP-CAT: one catalogue table shows draft state and no public booking card or inline service editor
+  ---
+  duration_ms: 1.922917
+  type: 'test'
+  ...
+# Subtest: ACMP-FIN: unavailable profits remain distinct from zero and secondary financial details stay out of the overview
+ok 42 - ACMP-FIN: unavailable profits remain distinct from zero and secondary financial details stay out of the overview
+  ---
+  duration_ms: 0.728667
+  type: 'test'
+  ...
+# Subtest: ACMP-DIALOG: secondary workflows do not mount until requested and tabs retain accessible current state
+ok 43 - ACMP-DIALOG: secondary workflows do not mount until requested and tabs retain accessible current state
+  ---
+  duration_ms: 0.258333
+  type: 'test'
+  ...
+# Subtest: ACMP-REPORT: schedule history retains records with bounded tables and one empty state
+ok 44 - ACMP-REPORT: schedule history retains records with bounded tables and one empty state
+  ---
+  duration_ms: 2.159709
+  type: 'test'
+  ...
+# Admin isolated HTTP search60 request total ms: 282
+# Subtest: ADM-HTTP18: admin reads enforce authentication, read-only HTTP methods and a persistent per-user search budget
+ok 45 - ADM-HTTP18: admin reads enforce authentication, read-only HTTP methods and a persistent per-user search budget
+  ---
+  duration_ms: 1399.451542
+  type: 'test'
+  ...
+# Subtest: ADM-BIZ01: dashboard uses canonical scoped records, real statuses and zero-data states
+ok 46 - ADM-BIZ01: dashboard uses canonical scoped records, real statuses and zero-data states
+  ---
+  duration_ms: 1177.2385
+  type: 'test'
+  ...
+# Subtest: ADM-AUTH03: dashboard and search reject customer, forged role and cross-branch scope
+ok 47 - ADM-AUTH03: dashboard and search reject customer, forged role and cross-branch scope
+  ---
+  duration_ms: 934.992959
+  type: 'test'
+  ...
+# Subtest: ADM-SEARCH12: search returns permitted records only and treats wildcards/injection as literal input
+ok 48 - ADM-SEARCH12: search returns permitted records only and treats wildcards/injection as literal input
+  ---
+  duration_ms: 929.82625
+  type: 'test'
+  ...
+# Subtest: ADM-REL01: failed order widget is isolated without discarding other canonical widgets
+ok 49 - ADM-REL01: failed order widget is isolated without discarding other canonical widgets
+  ---
+  duration_ms: 912.250917
+  type: 'test'
+  ...
+# Subtest: ADM-FILTER03: invalid dates, oversized ranges and excessive pages are rejected
+ok 50 - ADM-FILTER03: invalid dates, oversized ranges and excessive pages are rejected
+  ---
+  duration_ms: 850.092541
+  type: 'test'
+  ...
+# Subtest: ADM-BIZ02: receipts exclude unverified collections and match the existing finance definition after reconciliation
+ok 51 - ADM-BIZ02: receipts exclude unverified collections and match the existing finance definition after reconciliation
+  ---
+  duration_ms: 1019.6545
+  type: 'test'
+  ...
+# Subtest: ADM-AUTH01: single canonical login returns actual role, never accepts a requested privilege
+ok 52 - ADM-AUTH01: single canonical login returns actual role, never accepts a requested privilege
+  ---
+  duration_ms: 1025.0545
+  type: 'test'
+  ...
+# Subtest: ADM-NOTIFY12: unread totals are not limited to display rows and links recheck branch and module access
+ok 53 - ADM-NOTIFY12: unread totals are not limited to display rows and links recheck branch and module access
+  ---
+  duration_ms: 950.931
+  type: 'test'
+  ...
+# Subtest: AL-CONTRACT: complete committed navigation/dashboard contracts match every role, empty/populated scopes and pages; normal SQL round trips stay bounded
+ok 54 - AL-CONTRACT: complete committed navigation/dashboard contracts match every role, empty/populated scopes and pages; normal SQL round trips stay bounded
+  ---
+  duration_ms: 1431.177166
+  type: 'test'
+  ...
+# Subtest: AL-FALLBACK: a real SQL failure in the combined read rolls back to its savepoint and retains the original independent widget result
+ok 55 - AL-FALLBACK: a real SQL failure in the combined read rolls back to its savepoint and retains the original independent widget result
+  ---
+  duration_ms: 914.13
+  type: 'test'
+  ...
+# Subtest: AL-SOURCE: exact reviewed read-only repairs retain committed baselines; native, mutation, finance, stock and assignment guards remain unchanged
+ok 56 - AL-SOURCE: exact reviewed read-only repairs retain committed baselines; native, mutation, finance, stock and assignment guards remain unchanged
+  ---
+  duration_ms: 16990.466542
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AL-DASHBOARD-RECOVERY: actual Dashboard settles a stalled response body, enables explicit retry, renders canonical content and clears it on revoked access
+ok 57 - AL-DASHBOARD-RECOVERY: actual Dashboard settles a stalled response body, enables explicit retry, renders canonical content and clears it on revoked access
+  ---
+  duration_ms: 102.763417
+  type: 'test'
+  ...
+# Subtest: AORD-BROWSER: saved desktop/phone observations show a compact summary, one workflow dialog, bounded dimensions and retained interactions
+ok 58 - AORD-BROWSER: saved desktop/phone observations show a compact summary, one workflow dialog, bounded dimensions and retained interactions
+  ---
+  duration_ms: 1.839458
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set `onChange`.
+# Subtest: AORD-SUMMARY: completed order opens one summary dialog with four tabs, no forms, hidden IDs, prep actions or mounted history/invoice
+ok 59 - AORD-SUMMARY: completed order opens one summary dialog with four tabs, no forms, hidden IDs, prep actions or mounted history/invoice
+  ---
+  duration_ms: 139.043041
+  type: 'test'
+  ...
+# Subtest: AORD-ACTIONS: status and role determine available workflows; paid/assigned orders cannot offer additions, finance cannot update delivery and only provisional customers expose messaging
+ok 60 - AORD-ACTIONS: status and role determine available workflows; paid/assigned orders cannot offer additions, finance cannot update delivery and only provisional customers expose messaging
+  ---
+  duration_ms: 0.274
+  type: 'test'
+  ...
+# Subtest: AORD-FORMS: status form shows only relevant fields, communications keep context IDs hidden and private history excludes messaging forms
+ok 61 - AORD-FORMS: status form shows only relevant fields, communications keep context IDs hidden and private history excludes messaging forms
+  ---
+  duration_ms: 3.931583
+  type: 'test'
+  ...
+# Subtest: AORD-HISTORY: timeline retains original notes with eight bounded records and lazy visit evidence
+ok 62 - AORD-HISTORY: timeline retains original notes with eight bounded records and lazy visit evidence
+  ---
+  duration_ms: 1.233959
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-SCOPE: canonical staff provisional flag is scoped, absent from customer payloads and cannot expose another customer's order
+ok 63 - AORD-SCOPE: canonical staff provisional flag is scoped, absent from customer payloads and cannot expose another customer's order
+  ---
+  duration_ms: 1159.8015
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-REFILL-FORM: tanker refill completion requests full supply/photo handover without a customer code or cylinder serial registration
+ok 64 - AORD-REFILL-FORM: tanker refill completion requests full supply/photo handover without a customer code or cylinder serial registration
+  ---
+  duration_ms: 4.079667
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: AORD-PRODUCT-FORM: physical product completion retains the required six-digit customer code and full handover
+ok 65 - AORD-PRODUCT-FORM: physical product completion retains the required six-digit customer code and full handover
+  ---
+  duration_ms: 1.711208
+  type: 'test'
+  ...
+# You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set `onChange`.
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set `onChange`.
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set `onChange`.
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set `onChange`.
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set `onChange`.
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: DAY-MODAL: daily office actions wait for driver start, scale supply and current photo without offering unusable pickup actions
+ok 66 - DAY-MODAL: daily office actions wait for driver start, scale supply and current photo without offering unusable pickup actions
+  ---
+  duration_ms: 7.576083
+  type: 'test'
+  ...
+# You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set `onChange`.
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set `onChange`.
+# Subtest: DAY-MODAL-SETUP: unlinked assigned orders and old load deep links show only daily setup; actual legacy custody is read-only guidance
+ok 67 - DAY-MODAL-SETUP: unlinked assigned orders and old load deep links show only daily setup; actual legacy custody is read-only guidance
+  ---
+  duration_ms: 6.977542
+  type: 'test'
+  ...
+# Subtest: RADD-TRACE: all four approved requirements, critical negative controls and gates have executed evidence; explicit scope changes retain stable predecessor IDs and NO-GO holds
+ok 68 - RADD-TRACE: all four approved requirements, critical negative controls and gates have executed evidence; explicit scope changes retain stable predecessor IDs and NO-GO holds
+  ---
+  duration_ms: 7.325292
+  type: 'test'
+  ...
+# Subtest: RADD-RELEASE: exact bounded published source, local real mutation/lost-response/audit and stable desktop/mobile review pass with GY unchanged
+ok 69 - RADD-RELEASE: exact bounded published source, local real mutation/lost-response/audit and stable desktop/mobile review pass with GY unchanged
+  ---
+  duration_ms: 1887.41625
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: RADD-FORM-E2E: real Admin form selects a customer and credits through canonical API directly; customer balance and readable audit details reflect it
+ok 70 - RADD-FORM-E2E: real Admin form selects a customer and credits through canonical API directly; customer balance and readable audit details reflect it
+  ---
+  duration_ms: 1334.823625
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: RADD-RETRY-UI: lost response recovers committed result; unknown result locks edits and reuses the same key on retry without double submission
+ok 71 - RADD-RETRY-UI: lost response recovers committed result; unknown result locks edits and reuses the same key on retry without double submission
+  ---
+  duration_ms: 35.845917
+  type: 'test'
+  ...
+# Subtest: RADD-E2E: Admin selects public customer and initial branch, adds immediately, sees balance/history, with no approval, setting change or wallet mutation
+ok 72 - RADD-E2E: Admin selects public customer and initial branch, adds immediately, sees balance/history, with no approval, setting change or wallet mutation
+  ---
+  duration_ms: 1311.964042
+  type: 'test'
+  ...
+# Subtest: RADD-REPLAY: duplicate/lost-response retries credit once; changed payload, another actor, another operation and revoked permission cannot reuse the key
+ok 73 - RADD-REPLAY: duplicate/lost-response retries credit once; changed payload, another actor, another operation and revoked permission cannot reuse the key
+  ---
+  duration_ms: 1053.36975
+  type: 'test'
+  ...
+# Subtest: RADD-GUARDS: direct credit denies every non-Admin role, missing verification/key, negative/zero/fraction/overflow, spoofed IDs, invalid customer/branch and extra bypass fields
+ok 74 - RADD-GUARDS: direct credit denies every non-Admin role, missing verification/key, negative/zero/fraction/overflow, spoofed IDs, invalid customer/branch and extra bypass fields
+  ---
+  duration_ms: 1061.398334
+  type: 'test'
+  ...
+# EasyGas incident diagnostic {
+#   reference: '3d30d9d4-7460-4b6f-aba3-99a961df5cdb',
+#   action: 'rewards.add',
+#   sqlState: 'P0001'
+# }
+# Subtest: RADD-ATOMIC: ledger failure rolls back branch, points, audit and operation result; same key succeeds after repair
+ok 75 - RADD-ATOMIC: ledger failure rolls back branch, points, audit and operation result; same key succeeds after repair
+  ---
+  duration_ms: 997.786
+  type: 'test'
+  ...
+# Subtest: RADD-CONCURRENCY: concurrent duplicate requests credit once and separate additions retain both amounts without requiring a settings version
+ok 76 - RADD-CONCURRENCY: concurrent duplicate requests credit once and separate additions retain both amounts without requiring a settings version
+  ---
+  duration_ms: 999.127875
+  type: 'test'
+  ...
+# Subtest: ASACC-DEPLOY: exact reviewed web source, ready demo identity and safe upload boundaries
+ok 77 - ASACC-DEPLOY: exact reviewed web source, ready demo identity and safe upload boundaries
+  ---
+  duration_ms: 6142.476667
+  type: 'test'
+  ...
+# Subtest: ASACC-HOSTED: candidate and stable six-role API checks pass without changing business state
+ok 78 - ASACC-HOSTED: candidate and stable six-role API checks pass without changing business state
+  ---
+  duration_ms: 5.1945
+  type: 'test'
+  ...
+# Subtest: ASACC-NO-MOBILE-BUILD: original native artifacts retained byte-for-byte with original modification times
+ok 79 - ASACC-NO-MOBILE-BUILD: original native artifacts retained byte-for-byte with original modification times
+  ---
+  duration_ms: 16.266209
+  type: 'test'
+  ...
+# Subtest: ASACC-EVIDENCE: seven-role exhaustive coverage, all editor types and exact inactive browser drafts are recorded
+ok 80 - ASACC-EVIDENCE: seven-role exhaustive coverage, all editor types and exact inactive browser drafts are recorded
+  ---
+  duration_ms: 2.526083
+  type: 'test'
+  ...
+# Subtest: ASACC-ROLES: all seven canonical roles, every definition, history/proposal permissions and legacy aliases are authoritative
+ok 81 - ASACC-ROLES: all seven canonical roles, every definition, history/proposal permissions and legacy aliases are authoritative
+  ---
+  duration_ms: 2785.6985
+  type: 'test'
+  ...
+# Subtest: ASACC-EDITORS: every existing definition renders with typed valid data; malformed values are rejected by real proposals
+ok 82 - ASACC-EDITORS: every existing definition renders with typed valid data; malformed values are rejected by real proposals
+  ---
+  duration_ms: 1214.933166
+  type: 'test'
+  ...
+# Subtest: ASACC-LIFECYCLE: manager draft, independent approval, owner versioned restoration, scheduling and stale conflict preserve history
+ok 83 - ASACC-LIFECYCLE: manager draft, independent approval, owner versioned restoration, scheduling and stale conflict preserve history
+  ---
+  duration_ms: 1098.8615
+  type: 'test'
+  ...
+# Subtest: ASACC-EXCEPTIONS: anonymous, inactive/expired/revoked sessions, branch forgery, stale/invalid values, history leaks and readonly restoration are denied
+ok 84 - ASACC-EXCEPTIONS: anonymous, inactive/expired/revoked sessions, branch forgery, stale/invalid values, history leaks and readonly restoration are denied
+  ---
+  duration_ms: 1082.554333
+  type: 'test'
+  ...
+# Subtest: ASACC-HISTORY: view-only/locked histories expose no restoration; busy, failure and server result states remain explicit
+ok 85 - ASACC-HISTORY: view-only/locked histories expose no restoration; busy, failure and server result states remain explicit
+  ---
+  duration_ms: 7.122208
+  type: 'test'
+  ...
+# Subtest: ASACC-CONTENT: malformed service activation, unsafe checklists and incomplete publication remain blocked; valid typed drafts cannot publish or activate
+ok 86 - ASACC-CONTENT: malformed service activation, unsafe checklists and incomplete publication remain blocked; valid typed drafts cannot publish or activate
+  ---
+  duration_ms: 981.797667
+  type: 'test'
+  ...
+# Subtest: ASSET-COVERAGE: every live setting appears exactly once across nine categories; all remaining 71 and payment six retained
+ok 87 - ASSET-COVERAGE: every live setting appears exactly once across nine categories; all remaining 71 and payment six retained
+  ---
+  duration_ms: 11.562875
+  type: 'test'
+  ...
+# Subtest: ASSET-LABELS: current policies, legacy fields and independent operational purposes stay distinct and searchable
+ok 88 - ASSET-LABELS: current policies, legacy fields and independent operational purposes stay distinct and searchable
+  ---
+  duration_ms: 0.476625
+  type: 'test'
+  ...
+# Subtest: ASSET-SECURITY: six-role real service data retain canonical definitions; renamed delivery/catalogue/rewards/safety/access requests remain scoped, draft-only and server-validated
+ok 89 - ASSET-SECURITY: six-role real service data retain canonical definitions; renamed delivery/catalogue/rewards/safety/access requests remain scoped, draft-only and server-validated
+  ---
+  duration_ms: 1157.615375
+  type: 'test'
+  ...
+# Subtest: ASSET-DEPLOY: exact reviewed web source, ready demo identity and safe upload boundaries
+ok 90 - ASSET-DEPLOY: exact reviewed web source, ready demo identity and safe upload boundaries
+  ---
+  duration_ms: 6060.641417
+  type: 'test'
+  ...
+# Subtest: ASSET-HOSTED: candidate and stable six-role API checks pass without changing business state
+ok 91 - ASSET-HOSTED: candidate and stable six-role API checks pass without changing business state
+  ---
+  duration_ms: 4.426208
+  type: 'test'
+  ...
+# Subtest: ASSET-NO-MOBILE-BUILD: original native artifacts retained byte-for-byte with original modification times
+ok 92 - ASSET-NO-MOBILE-BUILD: original native artifacts retained byte-for-byte with original modification times
+  ---
+  duration_ms: 16.032834
+  type: 'test'
+  ...
+# Subtest: ASA-PG: concurrent final Admin decisions serialize one high-risk approval and activation
+ok 93 - ASA-PG: concurrent final Admin decisions serialize one high-risk approval and activation
+  ---
+  duration_ms: 1021.629834
+  type: 'test'
+  ...
+# Subtest: ASA-RELEASE: exact pushed source, four retained database guards, Ready deployment and single Admin audit proof bind to the demo
+ok 94 - ASA-RELEASE: exact pushed source, four retained database guards, Ready deployment and single Admin audit proof bind to the demo
+  ---
+  duration_ms: 8306.929083
+  type: 'test'
+  ...
+# Subtest: ASA-RTM: completion claims bind executed evidence, migration and exact deployed source; whole-suite gaps stay in the denominator
+ok 95 - ASA-RTM: completion claims bind executed evidence, migration and exact deployed source; whole-suite gaps stay in the denominator
+  ---
+  duration_ms: 977.421458
+  type: 'test'
+  ...
+# Subtest: ASA01: Admin policy is unconditional across every definition, staff still cannot self-approve
+ok 96 - ASA01: Admin policy is unconditional across every definition, staff still cannot self-approve
+  ---
+  duration_ms: 1546.210125
+  type: 'test'
+  ...
+# Subtest: ASA02: one Admin decision satisfies risk4 role coverage and own legacy requests; stale and own-privilege changes fail
+ok 97 - ASA02: one Admin decision satisfies risk4 role coverage and own legacy requests; stale and own-privilege changes fail
+  ---
+  duration_ms: 1231.093333
+  type: 'test'
+  ...
+# Subtest: ASA03: direct staff grants need one Admin confirmation and record an audit
+ok 98 - ASA03: direct staff grants need one Admin confirmation and record an audit
+  ---
+  duration_ms: 1175.184375
+  type: 'test'
+  ...
+# Subtest: ASA04: Admin confirms own actual-receipt credit once; Finance still needs another reviewer
+ok 99 - ASA04: Admin confirms own actual-receipt credit once; Finance still needs another reviewer
+  ---
+  duration_ms: 1289.47525
+  type: 'test'
+  ...
+# Subtest: ASA05: Admin approves own bounded delegation, its scope and ceiling stay enforced
+ok 100 - ASA05: Admin approves own bounded delegation, its scope and ceiling stay enforced
+  ---
+  duration_ms: 1159.349041
+  type: 'test'
+  ...
+# Subtest: ASA06: migration permits Admin own catalogue decisions and denies a non-Admin database self-review
+ok 101 - ASA06: migration permits Admin own catalogue decisions and denies a non-Admin database self-review
+  ---
+  duration_ms: 1240.55025
+  type: 'test'
+  ...
+# Subtest: ASA07: Admin approves own exact invoice correction once; issued documents and final decisions stay immutable
+ok 102 - ASA07: Admin approves own exact invoice correction once; issued documents and final decisions stay immutable
+  ---
+  duration_ms: 1290.030709
+  type: 'test'
+  ...
+# Subtest: ASA08: own Admin expense needs no colleague approval; actual recording/payment evidence and replay checks remain
+ok 103 - ASA08: own Admin expense needs no colleague approval; actual recording/payment evidence and replay checks remain
+  ---
+  duration_ms: 1259.185334
+  type: 'test'
+  ...
+# Subtest: ASA09: Admin owns purchase, interbranch transfer and campaign approvals without another person
+ok 104 - ASA09: Admin owns purchase, interbranch transfer and campaign approvals without another person
+  ---
+  duration_ms: 1183.250167
+  type: 'test'
+  ...
+# ✘ [ERROR] Failed to write to output file: write /var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-aud04-XI0RhQ/ui.cjs: no space left on device
+# node:internal/test_runner/harness:99
+#       throw err;
+#       ^
+# Error: Build failed with 1 error:
+# error: Failed to write to output file: write /var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-aud04-XI0RhQ/ui.cjs: no space left on device
+#     at failureErrorWithLog (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/node_modules/esbuild/lib/main.js:1467:15)
+#     at /Users/philipog/.codex/worktrees/aurora-working-app/easygasng/node_modules/esbuild/lib/main.js:926:25
+#     at runOnEndCallbacks (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/node_modules/esbuild/lib/main.js:1307:45)
+#     at buildResponseToResult (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/node_modules/esbuild/lib/main.js:924:7)
+#     at /Users/philipog/.codex/worktrees/aurora-working-app/easygasng/node_modules/esbuild/lib/main.js:951:16
+#     at responseCallbacks.<computed> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/node_modules/esbuild/lib/main.js:603:9)
+#     at handleIncomingPacket (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/node_modules/esbuild/lib/main.js:658:12)
+#     at Socket.readFromStdout (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/node_modules/esbuild/lib/main.js:581:7)
+#     at Socket.emit (node:events:519:28)
+#     at addChunk (node:internal/streams/readable:561:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v22.23.1
+# Subtest: tests/app-ux-audit-20261204.test.ts
+not ok 31 - tests/app-ux-audit-20261204.test.ts
+  ---
+  duration_ms: 392.754417
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/app-ux-audit-20261204.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 7
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: AUD04-SOURCE: exact reviewed predecessor/current source resolves; unknown baseline, altered manifest and modified stylesheet fail closed
+ok 106 - AUD04-SOURCE: exact reviewed predecessor/current source resolves; unknown baseline, altered manifest and modified stylesheet fail closed
+  ---
+  duration_ms: 4735.614541
+  type: 'test'
+  ...
+# Subtest: APC-BROWSER: hosted desktop and phone distinguish requester, review and verified owner approval with retained dual-review history
+ok 107 - APC-BROWSER: hosted desktop and phone distinguish requester, review and verified owner approval with retained dual-review history
+  ---
+  duration_ms: 2.714292
+  type: 'test'
+  ...
+# Subtest: APC-OWNER: legacy saved Admin requests need one verified Admin approval
+ok 108 - APC-OWNER: legacy saved Admin requests need one verified Admin approval
+  ---
+  duration_ms: 1370.820666
+  type: 'test'
+  ...
+# Subtest: APC-PROGRESS: one Admin approval satisfies high-risk role coverage; revoked authority invalidates its proof
+ok 109 - APC-PROGRESS: one Admin approval satisfies high-risk role coverage; revoked authority invalidates its proof
+  ---
+  duration_ms: 952.8945
+  type: 'test'
+  ...
+# Subtest: APC-SECURITY: Admin authority cannot be borrowed; expiry, versions and live-payment evidence still block activation
+ok 110 - APC-SECURITY: Admin authority cannot be borrowed; expiry, versions and live-payment evidence still block activation
+  ---
+  duration_ms: 967.725459
+  type: 'test'
+  ...
+# Subtest: APPROVAL-PAGE01: server pagination covers more than 200 records with stable ordering, filtering, totals and bounded pages
+ok 111 - APPROVAL-PAGE01: server pagination covers more than 200 records with stable ordering, filtering, totals and bounded pages
+  ---
+  duration_ms: 1409.731667
+  type: 'test'
+  ...
+# Subtest: APPROVAL-SCOPE01: pagination and summary enforce branch and view permissions; field roles cannot read requests
+ok 112 - APPROVAL-SCOPE01: pagination and summary enforce branch and view permissions; field roles cannot read requests
+  ---
+  duration_ms: 819.586875
+  type: 'test'
+  ...
+# Subtest: APPROVAL-HTTP01: paginated approvals require authentication and are read only over HTTP
+ok 113 - APPROVAL-HTTP01: paginated approvals require authentication and are read only over HTTP
+  ---
+  duration_ms: 771.611583
+  type: 'test'
+  ...
+# ▲ [WARNING] Import "setNotificationChannelAsync" will always be undefined because there is no matching export in "../../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-accept-ui-MTFDTP/stub.tsx" [import-is-undefined]
+#     apps/mobile/DriverAssignmentAlerts.tsx:105:26:
+#       105 │       await Notifications.setNotificationChannelAsync(channelId, {
+#           ╵                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# ▲ [WARNING] Import "AndroidImportance" will always be undefined because there is no matching export in "../../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-accept-ui-MTFDTP/stub.tsx" [import-is-undefined]
+#     apps/mobile/DriverAssignmentAlerts.tsx:107:34:
+#       107 │         importance: Notifications.AndroidImportance.HIGH,
+#           ╵                                   ~~~~~~~~~~~~~~~~~
+# ▲ [WARNING] Import "AndroidNotificationVisibility" will always be undefined because there is no matching export in "../../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-accept-ui-MTFDTP/stub.tsx" [import-is-undefined]
+#     apps/mobile/DriverAssignmentAlerts.tsx:111:24:
+#       111 │           Notifications.AndroidNotificationVisibility.PRIVATE,
+#           ╵                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# ▲ [WARNING] Import "requestPermissionsAsync" will always be undefined because there is no matching export in "../../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-accept-ui-MTFDTP/stub.tsx" [import-is-undefined]
+#     apps/mobile/DriverAssignmentAlerts.tsx:114:28:
+#       114 │       ? await Notifications.requestPermissionsAsync({
+#           ╵                             ~~~~~~~~~~~~~~~~~~~~~~~
+# ▲ [WARNING] Import "getNotificationChannelAsync" will always be undefined because there is no matching export in "../../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-accept-ui-MTFDTP/stub.tsx" [import-is-undefined]
+#     apps/mobile/DriverAssignmentAlerts.tsx:127:32:
+#       127 │ ...     ? await Notifications.getNotificationChannelAsync(channelId)
+#           ╵                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# ▲ [WARNING] Import "scheduleNotificationAsync" will always be undefined because there is no matching export in "../../../../../../var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-accept-ui-MTFDTP/stub.tsx" [import-is-undefined]
+#     apps/mobile/DriverAssignmentAlerts.tsx:148:24:
+#       148 │     await Notifications.scheduleNotificationAsync({
+#           ╵                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: ACCEPT-UI-mobile: one tap, no text field; busy/double-submit lock, retry key, decline-only reason and honest refresh failure
+ok 114 - ACCEPT-UI-mobile: one tap, no text field; busy/double-submit lock, retry key, decline-only reason and honest refresh failure
+  ---
+  duration_ms: 14.288542
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: ACCEPT-UI-web: one tap, no text field; busy/double-submit lock, retry key, decline-only reason and honest refresh failure
+ok 115 - ACCEPT-UI-web: one tap, no text field; busy/double-submit lock, retry key, decline-only reason and honest refresh failure
+  ---
+  duration_ms: 3.951833
+  type: 'test'
+  ...
+# Subtest: ACCEPT-UI-POPUP: actual driver alert accepts without a field, rechecks current assignment and never writes from Review or dismissal
+ok 116 - ACCEPT-UI-POPUP: actual driver alert accepts without a field, rechecks current assignment and never writes from Review or dismissal
+  ---
+  duration_ms: 5.810959
+  type: 'test'
+  ...
+# Subtest: ACCEPT-SOURCE: exact web/native acceptance scope retains prior baseline proofs and rejects tampered historical source
+ok 117 - ACCEPT-SOURCE: exact web/native acceptance scope retains prior baseline proofs and rejects tampered historical source
+  ---
+  duration_ms: 3736.292584
+  type: 'test'
+  ...
+# Subtest: ACCEPT-01/03: driver acceptance needs no text, retains one audited response and rejects missing decline reason, foreign/stale/expired assignments
+ok 118 - ACCEPT-01/03: driver acceptance needs no text, retains one audited response and rejects missing decline reason, foreign/stale/expired assignments
+  ---
+  duration_ms: 1203.478041
+  type: 'test'
+  ...
+# Subtest: ACCEPT-02/03: technician accepts without text, duplicate retry has one event, decline and authorisation guards remain
+ok 119 - ACCEPT-02/03: technician accepts without text, duplicate retry has one event, decline and authorisation guards remain
+  ---
+  duration_ms: 1131.30675
+  type: 'test'
+  ...
+# Subtest: DAN-PG01: concurrent assignment retries commit one driver notification and rolled-back writes publish none
+
+Node.js v22.23.1

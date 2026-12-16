@@ -106,11 +106,13 @@ export default function DriverWorkspace({
   logout: () => Promise<void>;
   offlineTools?: React.ReactNode;
 }) {
+  const palette = useTheme().colors;
+
   const { colors, dark, preference, setPreference } = useTheme();
   const [tripTab, setTripTab] = useState("Daily gas");
   const [loadReadiness, setLoadReadiness] = useState<{key: string; ready: boolean} | null>(null);
   const insets = useSafeAreaInsets();
-  const headerGreen = "#004c30";
+  const headerGreen = palette.brandSurface;
   const [backgroundPermission, setBackgroundPermission] =
     useState("Not checked");
   const [history, setHistory] = useState<DriverHistory | null>(null);
@@ -603,7 +605,7 @@ export default function DriverWorkspace({
                 <Ionicons
                   name="location-outline"
                   size={21}
-                  color={colors.primary}
+                  color={colors.link}
                   accessible={false}
                 />
                 <View style={{ flex: 1, minWidth: 0 }}>
@@ -1582,7 +1584,7 @@ function DriverLabel({
     >
       <Ionicons
         name={icon}
-        color={colors.primary}
+        color={colors.link}
         size={22}
         accessible={false}
       />

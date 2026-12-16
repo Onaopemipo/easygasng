@@ -13,6 +13,8 @@ type Snapshot = {
 };
 
 export function OwnerOverview({ api, branchManager = false, operationsOnly = false }: { api: (action: string) => Promise<Snapshot>; branchManager?: boolean; operationsOnly?: boolean }) {
+  const palette = useTheme().colors;
+
   const { colors } = useTheme();
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [loading, setLoading] = useState(true);
@@ -52,9 +54,9 @@ export function OwnerOverview({ api, branchManager = false, operationsOnly = fal
         </Pressable>
       ) : (
         <>
-          {operationsOnly ? <Text style={{ color: colors.text, fontSize: 24, fontWeight: "700" }}>Operations Summary</Text> : <View style={{ backgroundColor: "#005B35", padding: 20, borderRadius: 16 }}>
-            <Text style={{ color: "#fff" }}>{branchManager ? "Assigned branch · Orders this month" : "Verified net receipts this month"}</Text>
-            <Text style={{ color: "#fff", fontSize: 28, fontWeight: "700" }}>
+          {operationsOnly ? <Text style={{ color: colors.text, fontSize: 24, fontWeight: "700" }}>Operations Summary</Text> : <View style={{ backgroundColor: palette.actionPrimary, padding: 20, borderRadius: 16 }}>
+            <Text style={{ color: palette.onPrimary }}>{branchManager ? "Assigned branch · Orders this month" : "Verified net receipts this month"}</Text>
+            <Text style={{ color: palette.onPrimary, fontSize: 28, fontWeight: "700" }}>
               {branchManager ? count(snapshot?.orders?.count) : snapshot?.revenue == null ? "Unavailable" : (snapshot.revenue / 100).toLocaleString("en-NG", { style: "currency", currency: "NGN" })}
             </Text>
           </View>}

@@ -1,6 +1,6 @@
 .workspace {
-  --ni-border: var(--border, #e2e8e5);
-  --ni-muted: var(--muted, #68756e);
+  --ni-border: var(--border, var(--eg-border));
+  --ni-muted: var(--muted, var(--eg-text-secondary));
   max-width: 1180px;
   margin: auto;
   padding: 6px 0 55px;
@@ -37,7 +37,7 @@
   font-size: 12px;
   padding: 4px 8px;
   border-radius: 7px;
-  background: var(--accent, #edf7e9);
+  background: var(--accent, var(--eg-surface-secondary));
   color: var(--green);
   line-height: 1.5;
   font-weight: 600;
@@ -51,7 +51,7 @@
   box-shadow: none;
 }
 .panel {
-  background: var(--surface, #fff);
+  background: var(--surface, var(--eg-surface));
   border: 1px solid var(--ni-border);
   border-radius: 14px;
   overflow: hidden;
@@ -188,8 +188,8 @@
 .row.unread {
   background: color-mix(
     in srgb,
-    var(--accent, #edf7e9) 43%,
-    var(--surface, #fff)
+    var(--accent, var(--eg-surface-secondary)) 43%,
+    var(--surface, var(--eg-surface))
   );
   border-left-color: var(--green);
 }
@@ -222,16 +222,16 @@
   color: var(--green);
 }
 .kindIcon.payment {
-  color: #3574b8;
-  background: color-mix(in srgb, #619ce4 13%, var(--surface, #fff));
+  color: var(--eg-link);
+  background: color-mix(in srgb, var(--eg-action-primary) 13%, var(--surface, var(--eg-surface)));
 }
 .kindIcon.support {
-  color: #8465bb;
-  background: color-mix(in srgb, #a68add 13%, var(--surface, #fff));
+  color: var(--eg-link);
+  background: color-mix(in srgb, var(--eg-action-primary) 13%, var(--surface, var(--eg-surface)));
 }
 .kindIcon.reminder {
-  color: var(--warning, #875300);
-  background: color-mix(in srgb, #d8ac55 13%, var(--surface, #fff));
+  color: var(--warning, var(--eg-link));
+  background: color-mix(in srgb, var(--eg-action-primary) 13%, var(--surface, var(--eg-surface)));
 }
 .kindIcon.code {
   color: var(--green);
@@ -342,20 +342,20 @@
   --ni-muted: var(--muted);
   --ni-border: var(--border);
   color: var(--foreground);
-  background: var(--surface, #fff);
+  background: var(--surface, var(--eg-surface));
   width: min(580px, calc(100% - 28px));
   max-height: calc(100dvh - 40px);
   border: 1px solid var(--border);
   border-radius: 17px;
   padding: 0;
-  box-shadow: 0 24px 100px #001b2244;
+  box-shadow: 0 24px 100px var(--eg-shadow);
 }
 .dialog[open] {
   display: flex;
   flex-direction: column;
 }
 .dialog::backdrop {
-  background: #001b2266;
+  background: var(--eg-overlay);
   backdrop-filter: blur(4px);
 }
 .dialogHeader {

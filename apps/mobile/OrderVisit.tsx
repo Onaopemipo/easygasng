@@ -1,3 +1,4 @@
+import { useTheme } from "./theme";
 import {refundMethodNotice,refundMethodConsent} from "../../packages/business-rules/src/refund-method";
 import AssignmentResponseActions from "./AssignmentResponseActions";
 import React, { useState } from "react";
@@ -22,6 +23,8 @@ export default function OrderVisit({
   token: string | null;
   onDone: () => void;
 }) {
+  const palette = useTheme().colors;
+
   const customer = ownsCustomerOrder(user, order);
   const [photos, setPhotos] = useState<any[]>([]),
     [amendments, setAmendments] = useState<any[]>([]),
@@ -48,7 +51,7 @@ export default function OrderVisit({
   return (
     <View style={{ gap: 10, padding: 12 }}>
       <Pressable accessibilityRole="button" onPress={load}>
-        <Text style={{ fontSize: 16, color: "#087a36" }}>
+        <Text style={{ fontSize: 16, color: palette.foreground }}>
           View visit changes, photos and invoice
         </Text>
       </Pressable>

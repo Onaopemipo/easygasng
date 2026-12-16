@@ -126,7 +126,7 @@ export function EasyGasLoader({
       <ActivityIndicator
         accessibilityLabel={accessibilityLabel ?? label}
         style={style}
-        color={colors.primary}
+        color={colors.link}
       />
     );
   return (

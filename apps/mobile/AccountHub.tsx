@@ -38,7 +38,7 @@ export default function AccountHub({
             justifyContent: "center",
           }}
         >
-          <NextText kind="heading" style={{ color: colors.primary }}>
+          <NextText kind="heading" style={{ color: colors.link }}>
             {initials(user.name)}
           </NextText>
         </View>
@@ -107,7 +107,7 @@ export default function AccountHub({
         }}
       >
         <NextIcon name="log-out" />
-        <NextText kind="label" style={{ color: colors.primary }}>
+        <NextText kind="label" style={{ color: colors.link }}>
           Sign out
         </NextText>
       </Pressable>

@@ -429,7 +429,7 @@ export function FieldNextAccount({
         onPress={onSignout}
         style={{ minHeight: 52, padding: 16, alignItems: "center" }}
       >
-        <NextText kind="label" style={{ color: colors.primary }}>
+        <NextText kind="label" style={{ color: colors.link }}>
           Sign out
         </NextText>
       </Pressable>

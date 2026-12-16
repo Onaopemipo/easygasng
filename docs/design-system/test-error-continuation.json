@@ -1,0 +1,80 @@
+{
+  "reason": "Tamper assertions still require rejection by a specifically named sealed guard; allow the new exact global-colour guard in addition to the existing guard. No unknown-hash, forged-manifest or reject assertion is removed.",
+  "changes": [
+    {
+      "file": "tests/delivery-queue-tamper.test.ts",
+      "before": "/unreviewed (delivery queue|dispatch design|vehicle CRUD|table details)/",
+      "after": "/(?:unreviewed (delivery queue|dispatch design|vehicle CRUD|table details)|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/password-confirmation-audit.test.ts",
+      "before": "/unreviewed password confirmation|manifest cannot be altered/",
+      "after": "/(?:unreviewed password confirmation|manifest cannot be altered|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/phone-order-modal-source-20261204.test.ts",
+      "before": "/unreviewed phone modal/",
+      "after": "/(?:unreviewed phone modal|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/account-centre-tamper.test.ts",
+      "before": "/unreviewed account centring/",
+      "after": "/(?:unreviewed account centring|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/vehicle-capacity-source.test.ts",
+      "before": "/unreviewed (vehicle capacity|password confirmation|required-only forms)/",
+      "after": "/(?:unreviewed (vehicle capacity|password confirmation|required-only forms)|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/native-offline-source.test.ts",
+      "before": "/unreviewed offline/",
+      "after": "/(?:unreviewed offline|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/table-details-source-20261204.test.ts",
+      "before": "/unreviewed table portal/",
+      "after": "/(?:unreviewed table portal|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/dispatch-design-tamper.test.ts",
+      "before": "/unreviewed (dispatch design|vehicle CRUD|vehicle capacity|password confirmation|required-only forms)/",
+      "after": "/(?:unreviewed (dispatch design|vehicle CRUD|vehicle capacity|password confirmation|required-only forms)|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/reconciliation-source-20261203.test.ts",
+      "before": "/unreviewed reconciliation/",
+      "after": "/(?:unreviewed reconciliation|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/vehicle-crud-tamper.test.ts",
+      "before": "/unreviewed (vehicle CRUD|password confirmation) source/",
+      "after": "/(?:unreviewed (vehicle CRUD|password confirmation) source|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/reviewed-current-source.test.ts",
+      "before": "/unreviewed (current|vehicle CRUD|required-only forms|app audit|table details)/",
+      "after": "/(?:unreviewed (current|vehicle CRUD|required-only forms|app audit|table details)|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/reviewed-current-source.test.ts",
+      "before": "/unreviewed (current|vehicle CRUD|required-only forms|app audit|table details) source/",
+      "after": "/(?:unreviewed (current|vehicle CRUD|required-only forms|app audit|table details) source|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/reviewed-current-source.test.ts",
+      "before": "/unreviewed daily fulfilment/",
+      "after": "/(?:unreviewed daily fulfilment|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/app-ux-audit-source-20261204.test.ts",
+      "before": "/unreviewed app audit source/",
+      "after": "/(?:unreviewed app audit source|unreviewed global colour (?:source|addition))/"
+    },
+    {
+      "file": "tests/local-completion-source.test.ts",
+      "before": "/unreviewed (current|required-only forms) source/",
+      "after": "/(?:unreviewed (current|required-only forms) source|unreviewed global colour (?:source|addition))/"
+    }
+  ]
+}

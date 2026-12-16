@@ -38,6 +38,10 @@ export function TechnicianBrandHeader({
   unread: number;
   navigate: (page: string) => void;
 }) {
+  const palette = useTheme().colors;
+
+  const s = useSColours();
+
   const { colors, dark } = useTheme(),
     { width } = useWindowDimensions();
   return (
@@ -67,7 +71,7 @@ export function TechnicianBrandHeader({
           style={{
             fontSize: width < 360 ? 16 : 18,
             fontWeight: "800",
-            color: colors.primary,
+            color: colors.link,
           }}
         >
           Technician
@@ -82,13 +86,13 @@ export function TechnicianBrandHeader({
         <Ionicons
           name="notifications-outline"
           size={27}
-          color={colors.primary}
+          color={colors.link}
         />
         {unread > 0 && (
           <View style={s.badge}>
             <Text
               preserveColor
-              style={{ color: "#fff", fontSize: 15, fontWeight: "700" }}
+              style={{ color: palette.errorBackground, fontSize: 15, fontWeight: "700" }}
             >
               {unread > 99 ? "99+" : unread}
             </Text>
@@ -103,7 +107,7 @@ export function TechnicianBrandHeader({
       >
         <Text
           preserveColor
-          style={{ fontWeight: "800", fontSize: 22, color: colors.primary }}
+          style={{ fontWeight: "800", fontSize: 22, color: colors.link }}
         >
           {user.name?.slice(0, 1).toUpperCase() ?? "T"}
         </Text>
@@ -122,6 +126,8 @@ function Hero({
   home?: boolean;
   eyebrow?: string;
 }) {
+  const s = useSColours();
+
   const { colors, dark } = useTheme();
   return (
     <View
@@ -168,6 +174,8 @@ function ActionRow({
   icon: string;
   onPress: () => void;
 }) {
+  const s = useSColours();
+
   const { colors } = useTheme();
   return (
     <Pressable
@@ -184,7 +192,7 @@ function ActionRow({
       ]}
     >
       <View style={[s.actionIcon, { backgroundColor: colors.elevated }]}>
-        <Ionicons name={icon as any} color={colors.primary} size={27} />
+        <Ionicons name={icon as any} color={colors.link} size={27} />
       </View>
       <View style={{ flex: 1 }}>
         <Text
@@ -214,6 +222,8 @@ function Metric({
   tone: string;
   onPress?: () => void;
 }) {
+  const s = useSColours();
+
   const { colors, dark } = useTheme();
   const { width } = useWindowDimensions();
   return (
@@ -234,7 +244,7 @@ function Metric({
         },
       ]}
     >
-      <Ionicons name={icon as any} size={25} color={colors.primary} />
+      <Ionicons name={icon as any} size={25} color={colors.link} />
       <Text
         preserveColor
         style={{ fontSize: 29, fontWeight: "800", color: colors.text }}
@@ -247,7 +257,7 @@ function Metric({
       {onPress && (
         <Ionicons
           name="chevron-forward"
-          color={colors.primary}
+          color={colors.link}
           size={19}
           style={{ position: "absolute", right: 9, bottom: 12 }}
         />
@@ -286,6 +296,10 @@ export function TechnicianScreens({
   entryFilter?: string;
   entryRange?: string;
 }) {
+  const palette = useTheme().colors;
+
+  const s = useSColours();
+
   const { colors, dark, preference, setPreference } = useTheme(),
     [q, setQ] = useState(""),
     [filter, setFilter] = useState(entryFilter),
@@ -420,7 +434,7 @@ export function TechnicianScreens({
         <View style={[s.actionIcon, { backgroundColor: colors.elevated }]}>
           <Ionicons
             name={done ? "checkmark-circle-outline" : "build-outline"}
-            color={colors.primary}
+            color={colors.link}
             size={27}
           />
         </View>
@@ -440,7 +454,7 @@ export function TechnicianScreens({
           <View style={s.line}>
             <Ionicons
               name="location-outline"
-              color={colors.primary}
+              color={colors.link}
               size={18}
             />
             <Copy>
@@ -450,7 +464,7 @@ export function TechnicianScreens({
           <View style={s.line}>
             <Ionicons
               name="calendar-outline"
-              color={colors.primary}
+              color={colors.link}
               size={18}
             />
             <Copy>
@@ -472,7 +486,7 @@ export function TechnicianScreens({
           <Text
             preserveColor
             style={{
-              color: colors.primary,
+              color: colors.link,
               fontWeight: "700",
               fontSize: 15,
               marginTop: 6,
@@ -526,14 +540,14 @@ export function TechnicianScreens({
                 label="Completed · All Time"
                 value={summary.completed}
                 icon="checkmark-circle-outline"
-                tone="#effbea"
+                tone={palette.surfaceSecondary}
               />
               <Metric
                 compact
                 label="Total Jobs"
                 value={summary.total}
                 icon="time-outline"
-                tone="#edf7ff"
+                tone={palette.surfaceSecondary}
               />
               <Metric
                 compact
@@ -546,14 +560,14 @@ export function TechnicianScreens({
                     : Number(summary.rating).toFixed(1)
                 }
                 icon="star-outline"
-                tone="#fff8e7"
+                tone={palette.surfaceSecondary}
               />
               <Metric
                 compact
                 label="History Days"
                 value={period.days}
                 icon="calendar-outline"
-                tone="#f6efff"
+                tone={palette.surfaceSecondary}
               />
             </View>
             <Copy>
@@ -593,7 +607,7 @@ export function TechnicianScreens({
                     fontWeight: "700",
                     fontSize: 15,
                     color:
-                      filter === v ? (dark ? "#10251c" : "#fff") : colors.text,
+                      filter === v ? (dark ? palette.onPrimary : palette.onPrimary) : colors.text,
                   }}
                 >
                   {title} ({count ?? "—"})
@@ -646,7 +660,7 @@ export function TechnicianScreens({
               accessible={false}
               name="options-outline"
               size={26}
-              color={colors.primary}
+              color={colors.link}
             />
           </Pressable>
         </View>
@@ -703,7 +717,7 @@ export function TechnicianScreens({
         {loading && (
           <EasyGasLoader
             accessibilityLabel="Loading authorised jobs"
-            color={colors.primary}
+            color={colors.link}
           />
         )}
         {!!error && (
@@ -739,7 +753,7 @@ export function TechnicianScreens({
                   accessibilityRole="header"
                   style={[
                     s.group,
-                    { backgroundColor: colors.elevated, color: colors.primary },
+                    { backgroundColor: colors.elevated, color: colors.link },
                   ]}
                 >
                   {heading}
@@ -928,7 +942,7 @@ export function TechnicianScreens({
 function label(v: string) {
   return v.charAt(0).toUpperCase() + v.slice(1);
 }
-const s = StyleSheet.create({
+const useSColours = () => { const palette = useTheme().colors; return StyleSheet.create({
   brand: {
     flexDirection: "row",
     alignItems: "center",
@@ -956,7 +970,7 @@ const s = StyleSheet.create({
     top: -3,
     minWidth: 20,
     paddingHorizontal: 3,
-    backgroundColor: "#cc172b",
+    backgroundColor: palette.error,
     borderRadius: 12,
     alignItems: "center",
   },
@@ -1072,4 +1086,4 @@ const s = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-});
+}); };

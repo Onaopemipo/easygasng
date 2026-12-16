@@ -137,8 +137,8 @@ export default function DeliveryPinPicker({
         if (point)
           marker.current = L.circleMarker([point.latitude, point.longitude], {
             radius: 10,
-            color: "#07592e",
-            fillColor: "#87c900",
+            color: "var(--eg-link)",
+            fillColor: "var(--eg-accent)",
             fillOpacity: 1,
           }).addTo(m);
       })
@@ -167,8 +167,8 @@ export default function DeliveryPinPicker({
       marker.current?.remove();
       marker.current = L.circleMarker([point.latitude, point.longitude], {
         radius: 10,
-        color: "#07592e",
-        fillColor: "#87c900",
+        color: "var(--eg-link)",
+        fillColor: "var(--eg-accent)",
         fillOpacity: 1,
       }).addTo(map.current);
       map.current.setView(

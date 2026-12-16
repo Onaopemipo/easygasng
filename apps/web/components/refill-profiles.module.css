@@ -44,7 +44,7 @@
   margin-inline-end: clamp(0px, 5vw, 100px);
 }
 .workspace .eyebrow {
-  color: var(--primary);
+  color: var(--eg-link);
   font-weight: 800;
   font-size: 0.83rem;
   letter-spacing: 0.06em;
@@ -60,8 +60,8 @@
   padding: clamp(14px, 1.65vw, 24px);
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: var(--surface, #fff);
-  box-shadow: 0 4px 14px #10251c07;
+  background: var(--surface, var(--eg-surface));
+  box-shadow: 0 4px 14px var(--eg-shadow);
 }
 .metrics .card,
 .offers,
@@ -94,7 +94,7 @@
   height: 48px;
   flex: none;
   border-radius: 14px;
-  color: var(--primary);
+  color: var(--eg-link);
   background: var(--soft);
 }
 .offers > div,
@@ -113,7 +113,7 @@
 }
 .badge {
   font-size: 0.8rem;
-  color: var(--primary);
+  color: var(--eg-link);
   background: var(--soft);
   border-radius: 20px;
   padding: 4px 11px;
@@ -123,7 +123,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px 24px;
   padding: clamp(14px, 1.8vw, 24px);
-  background: color-mix(in srgb, var(--soft) 38%, var(--surface, #fff));
+  background: color-mix(in srgb, var(--soft) 38%, var(--surface, var(--eg-surface)));
   border-radius: 16px;
   border: 1px solid var(--line);
 }
@@ -155,7 +155,7 @@
 }
 .tips svg,
 .updated svg {
-  color: var(--primary);
+  color: var(--eg-link);
   flex: none;
 }
 .editorFooter {
@@ -255,7 +255,7 @@
   cursor: pointer;
 }
 .offerHelp summary {
-  color: var(--primary);
+  color: var(--eg-link);
   font-weight: 750;
   min-height: 44px;
   display: flex;
@@ -303,7 +303,7 @@
   display: none;
 }
 .activity summary svg {
-  color: var(--primary);
+  color: var(--eg-link);
   flex: none;
 }
 .activity summary small {
@@ -312,7 +312,7 @@
 }
 .activityAction {
   margin-inline-start: auto;
-  color: var(--primary);
+  color: var(--eg-link);
   font-weight: 750;
   display: inline-flex;
   gap: 6px;

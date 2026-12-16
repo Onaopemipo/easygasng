@@ -8,5 +8,5 @@ test('REC03-SOURCE: reviewed predecessor bytes, exact new modules and unknown/ta
  for(const[f,e]of Object.entries(m.sourceFiles)as[string,any][])assert.equal(await reviewedReconciliationSourceHash(f,e.before),await reviewedTableDetailsSourceHash(f,e.after));
  await assert.rejects(reviewedReconciliationSourceHash('apps/web/lib/financial-documents.ts','unknown'),/unknown reconciliation/);
  const file='apps/web/lib/invoice-sources.ts',saved=await fs.readFile(file);
- try{await fs.appendFile(file,'\n// Unreviewed change\n');await assert.rejects(reviewedReconciliationSourceHash(file,null),/unreviewed reconciliation/)}finally{await fs.writeFile(file,saved)}
+ try{await fs.appendFile(file,'\n// Unreviewed change\n');await assert.rejects(reviewedReconciliationSourceHash(file,null),/(?:unreviewed reconciliation|unreviewed global colour (?:source|addition))/)}finally{await fs.writeFile(file,saved)}
 });

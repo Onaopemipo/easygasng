@@ -1,3 +1,4 @@
+import { nativePalettes } from "../../packages/design-system/native";
 import { useFonts } from "expo-font";
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -8,46 +9,8 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { useColorScheme } from "react-native";
 import * as SecureStore from "expo-secure-store";
 export type Preference = "light" | "dark" | "system";
-export const palettes = {
-  light: {
-    background: "#f8faf8",
-    surface: "#ffffff",
-    text: "#142c23",
-    muted: "#61736a",
-    border: "#e1e9e4",
-    primary: "#087a43",
-    accent: "#d1f460",
-    onAccent: "#142c23",
-    elevated: "#edf5ef",
-    button: "#087a43",
-    onButton: "#ffffff",
-    error: "#93431d",
-    success: "#087a43",
-    overlay: "#000000aa",
-    input: "#f8faf8",
-    skeleton: "#e4ebe6",
-    chart: "#087a43",
-  },
-  dark: {
-    background: "#0b2017",
-    surface: "#132c21",
-    text: "#f1f7f3",
-    muted: "#b0c7ba",
-    border: "#2c4839",
-    primary: "#9ddbaf",
-    accent: "#d1f460",
-    onAccent: "#142c23",
-    elevated: "#183c29",
-    button: "#17452d",
-    onButton: "#f1f7f3",
-    error: "#ffcbaa",
-    success: "#9ddbaf",
-    overlay: "#000000cc",
-    input: "#132c21",
-    skeleton: "#2c4839",
-    chart: "#9ddbaf",
-  },
-};
+export const palettes = nativePalettes;
+
 const Context = createContext({
   preference: "system" as Preference,
   dark: false,

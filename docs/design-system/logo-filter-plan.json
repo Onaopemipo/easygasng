@@ -1,0 +1,29 @@
+{
+  "review": "Remove existing CSS artwork recolouring; original image bytes and dimensions retained.",
+  "plans": [
+    {
+      "file": "apps/web/app/aurora.css",
+      "selector": "html[data-theme=\"dark\"] body .workspace-shell .workspace-full-logo",
+      "before": "brightness(0) invert(1)",
+      "after": "none"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"] .brand .logo-mark",
+      "before": "brightness(0) invert(1)",
+      "after": "none"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": "html[data-theme=\"dark\"]\n  :is(.customer-sidebar, .header)\n  :is(.customer-full-logo, .customer-small-logo)",
+      "before": "brightness(0) invert(1)",
+      "after": "none"
+    },
+    {
+      "file": "apps/web/app/theme.css",
+      "selector": ".workspace-shell :is(.workspace-full-logo, .workspace-compact-logo)",
+      "before": "brightness(0) invert(1)",
+      "after": "none"
+    }
+  ]
+}

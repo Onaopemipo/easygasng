@@ -21,37 +21,11 @@ function fontMetrics(fontSize = 15) {
 
 // Explicit defaults cover unstyled labels, notices, controls and navigation.
 // Native accessibility font scaling remains enabled.
-function readable(style: StyleProp<TextStyle>, dark: boolean) {
+function readable(style: StyleProp<TextStyle>, _dark: boolean) {
   const resolved = StyleSheet.flatten(style);
-  const value = resolved?.color;
-  const color =
-    dark &&
-    (!value ||
-      (typeof value === "string" &&
-        ([
-          "#10251c",
-          "#07592e",
-          "#087a36",
-          "#142c20",
-          "#24361f",
-          "#064527",
-          "#153c28",
-          "#173b26",
-          "#1b3024",
-          "#142b20",
-          "#223b2b",
-          "#111",
-          "#000",
-          "black",
-        ].includes(value) ||
-          /^#[456789ab][0-9a-f]{5}$/i.test(value))))
-      ? "#d7efdf"
-      : value;
-  return {
-    color,
-    ...fontMetrics(resolved?.fontSize),
-  };
+  return fontMetrics(resolved?.fontSize);
 }
+
 export const Text = forwardRef<
   React.ComponentRef<typeof NativeText>,
   TextProps & { preserveColor?: boolean }
@@ -59,13 +33,13 @@ export const Text = forwardRef<
   { style, preserveColor = false, allowFontScaling = true, ...props },
   ref,
 ) {
-  const { dark } = useTheme();
+  const { dark, colors } = useTheme();
   return (
     <NativeText
       ref={ref}
       {...props}
       allowFontScaling={allowFontScaling}
-      style={[style, readable(style, dark && !preserveColor)]}
+      style={[{ color: colors.text }, style, readable(style, dark && !preserveColor)]}
     />
   );
 });
@@ -80,8 +54,8 @@ export const TextInput = forwardRef<
       ref={ref}
       keyboardAppearance={dark ? "dark" : "light"}
       {...props}
-      placeholderTextColor={colors.muted}
-      selectionColor={colors.primary}
+      placeholderTextColor={colors.placeholder}
+      selectionColor={colors.selection}
       secureTextEntry={Boolean(props.secureTextEntry) && !visible}
       allowFontScaling={allowFontScaling}
       style={[
@@ -90,7 +64,7 @@ export const TextInput = forwardRef<
           ...fontMetrics(StyleSheet.flatten(style)?.fontSize),
           backgroundColor: colors.input,
           color: colors.text,
-          borderColor: colors.border,
+          borderColor: colors.controlBorder,
         },
         props.secureTextEntry && { paddingRight: 52 },
       ]}

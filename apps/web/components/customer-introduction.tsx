@@ -174,12 +174,12 @@ export default function CustomerIntroduction({ role }: { role?: string }) {
                   preserveAspectRatio="none"
                   focusable="false"
                 >
-                  <path fill="#cef0b0" d="M0 82 C170 98 265 13 500 2 V90 H0Z" />
+                  <path fill={"var(--eg-accent)"} d="M0 82 C170 98 265 13 500 2 V90 H0Z" />
                   <path
-                    fill="#62bd34"
+                    fill={"var(--eg-brand-primary)"}
                     d="M0 86 C177 98 281 24 500 11 V90 H0Z"
                   />
-                  <path fill="#0b5433" d="M0 90 C176 103 329 47 500 36 V90Z" />
+                  <path fill={"var(--eg-brand-forest)"} d="M0 90 C176 103 329 47 500 36 V90Z" />
                 </svg>
               </div>
             </div>

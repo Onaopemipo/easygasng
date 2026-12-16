@@ -67,6 +67,8 @@ const money = (n: any) =>
     ? "Quotation required"
     : `₦${(Number(n) / 100).toLocaleString("en-NG")}`;
 function Button({ text, press }: { text: string; press: () => void }) {
+  const s = useSColours();
+
   return (
     <Pressable accessibilityRole="button" style={s.button} onPress={press}>
       <Text style={s.buttonText}>{text}</Text>
@@ -98,6 +100,8 @@ export default function Services({
   initialServiceId?: string;
   onHelp?: () => void;
 }) {
+  const s = useSColours();
+
   const { colors } = useTheme();
   const [activeBooking, setActiveBooking] = useState<string | null>(null),
     [serviceSheet, setServiceSheet] = useState<string | null>(null);
@@ -207,7 +211,7 @@ export default function Services({
                     onPress={() => setSelected(item)}
                     style={{ minHeight: 44, justifyContent: "center" }}
                   >
-                    <NextText kind="label" style={{ color: colors.primary }}>
+                    <NextText kind="label" style={{ color: colors.link }}>
                       View service & request
                     </NextText>
                   </Pressable>
@@ -521,7 +525,7 @@ function NativeServiceDetail({
         ) : (
           <Ionicons
             name="construct-outline"
-            color={colors.primary}
+            color={colors.link}
             size={30}
             accessible={false}
           />
@@ -579,7 +583,7 @@ function NativeServiceDetail({
             >
               <Ionicons
                 name={icon}
-                color={colors.primary}
+                color={colors.link}
                 size={19}
                 accessible={false}
               />
@@ -1044,6 +1048,8 @@ export function Appointment({
   token: string | null;
   apiUrl: string;
 }) {
+  const s = useSColours();
+
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [slots, setSlots] = useState<any[]>([]),
@@ -1719,6 +1725,10 @@ function BookingPhotos({
   upload: boolean;
   done: () => void;
 }) {
+  const palette = useTheme().colors;
+
+  const s = useSColours();
+
   const [alt, setAlt] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
@@ -1820,7 +1830,7 @@ function BookingPhotos({
             accessibilityLabel="Photograph description, required"
             style={{
               borderWidth: 1,
-              borderColor: "#bbcbbb",
+              borderColor: palette.border,
               borderRadius: 12,
               padding: 12,
             }}
@@ -1848,35 +1858,35 @@ function BookingPhotos({
     </View>
   );
 }
-const s = StyleSheet.create({
+const useSColours = () => { const palette = useTheme().colors; return StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: "800",
-    color: "#073b27",
+    color: palette.link,
     marginBottom: 14,
   },
-  heading: { fontSize: 19, fontWeight: "700", color: "#073b27" },
-  body: { fontSize: 15, lineHeight: 24, color: "#44564a", marginVertical: 7 },
+  heading: { fontSize: 19, fontWeight: "700", color: palette.link },
+  body: { fontSize: 15, lineHeight: 24, color: palette.textSecondary, marginVertical: 7 },
   card: {
     padding: 18,
     borderWidth: 1,
-    borderColor: "#e0e8df",
-    backgroundColor: "#fff",
+    borderColor: palette.border,
+    backgroundColor: palette.surface,
     borderRadius: 20,
     marginVertical: 12,
   },
   panel: {
     padding: 14,
-    backgroundColor: "#f0f6ec",
+    backgroundColor: palette.surface,
     borderRadius: 14,
     marginVertical: 10,
   },
   button: {
     padding: 14,
     borderRadius: 14,
-    backgroundColor: "#07592e",
+    backgroundColor: palette.actionPrimary,
     marginVertical: 7,
     minHeight: 48,
   },
-  buttonText: { color: "white", fontWeight: "700", textAlign: "center" },
-});
+  buttonText: { color: palette.onPrimary, fontWeight: "700", textAlign: "center" },
+}); };

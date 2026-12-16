@@ -52,7 +52,7 @@ test("BS03-TAMPER: altered stylesheet and a forged scope manifest fail closed an
     await assert.rejects(
       () =>
         reviewedBranchSetupDesignSourceHash(file, m.sourceFiles[file].before),
-      /unreviewed branch setup/,
+      /unreviewed (branch setup|global colour source)/,
     );
   } finally {
     await writeFile(file, code);

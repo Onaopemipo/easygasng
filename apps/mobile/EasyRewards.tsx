@@ -23,11 +23,13 @@ import { useTheme } from "./theme";
 import { View, Pressable } from "./surfaces";
 import { FieldCaption, Text as BaseText, TextInput as BaseInput } from "./typography";
 function Text(props: React.ComponentProps<typeof BaseText>) {
+  const palette = useTheme().colors;
+
   const { dark } = useTheme();
   return (
     <BaseText
       {...props}
-      style={[{ color: dark ? "#e9f5ed" : "#102d21" }, props.style]}
+      style={[{ color: dark ? palette.foreground : palette.foreground }, props.style]}
     />
   );
 }
@@ -48,13 +50,13 @@ function TextInput(props: React.ComponentProps<typeof BaseInput>) {
 }
 import { randomUUID } from "expo-crypto";
 type API = (action: string, input?: any) => Promise<any>;
-const card = {
+const useCardColours = () => { const palette = useTheme().colors; return {
   padding: 16,
   borderWidth: 1,
-  borderColor: "#8eb09b",
+  borderColor: palette.border,
   borderRadius: 14,
   marginBottom: 12,
-};
+}; };
 export function NativeEasyRewards({
   api,
   onOffer,
@@ -126,7 +128,7 @@ export function NativeEasyRewards({
         <View style={overviewStyles.grow}>
           <BaseText
             preserveColor
-            style={{ color: colors.primary, fontWeight: "800" }}
+            style={{ color: colors.link, fontWeight: "800" }}
           >
             YOUR EASYGAS
           </BaseText>
@@ -140,7 +142,7 @@ export function NativeEasyRewards({
         <Ionicons
           name="gift-outline"
           size={35}
-          color={colors.primary}
+          color={colors.link}
           accessible={false}
         />
       </View>
@@ -478,6 +480,8 @@ export function NativePartialRefund({
   api: API;
   orderId: string;
 }) {
+  const card = useCardColours();
+
   const { colors } = useTheme();
   const [lines, setLines] = useState<any[]>([]),
     [quantities, setQuantities] = useState<Record<string, string>>({}),
@@ -646,6 +650,10 @@ export function NativeSmartOffers({
   api: API;
   onOffer: (o: any) => void;
 }) {
+  const palette = useTheme().colors;
+
+  const card = useCardColours();
+
   const [offers, setOffers] = useState<any[]>([]),
     [error, setError] = useState("");
   const { dark } = useTheme();
@@ -666,7 +674,7 @@ export function NativeSmartOffers({
     };
   }, []);
   return (
-    <View style={[card, { backgroundColor: dark ? "#071d16" : "#fff" }]}>
+    <View style={[card, { backgroundColor: dark ? palette.surfaceElevated : palette.surface }]}>
       <Text accessibilityRole="header">Smart Refill offers</Text>
       {error ? (
         <Text accessibilityRole="alert">{friendlyMessage(error)}</Text>
@@ -702,6 +710,10 @@ export function NativeRewardSelector({
   onChange: (value: any) => void;
   initialValue?: any;
 }) {
+  const palette = useTheme().colors;
+
+  const card = useCardColours();
+
   const [data, setData] = useState<any>(null),
     [error, setError] = useState(""),
     [points, setPoints] = useState(String(initialValue.rewardPoints ?? "")),
@@ -732,7 +744,7 @@ export function NativeRewardSelector({
       <Text>Reward discounts are disabled. History remains available.</Text>
     );
   return (
-    <View style={[card, { backgroundColor: dark ? "#071d16" : "#fff" }]}>
+    <View style={[card, { backgroundColor: dark ? palette.surfaceElevated : palette.surface }]}>
       <Text>
         {data.availablePoints} available points. Minimum{" "}
         {data.policy.minimumPoints}; eligible subtotal cap{" "}

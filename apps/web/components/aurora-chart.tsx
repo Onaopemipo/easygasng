@@ -3,6 +3,16 @@ import { useEffect, useRef, useState } from "react";
 import { useTheme } from "./theme-provider";
 import type { EChartsCoreOption } from "echarts/core";
 
+/** Resolve only style colour keys. Labels, series data and calculations remain untouched. */
+export function resolveChartColours(value: any, read: (name: string) => string, key = ""): any {
+  if (key === "data" || key === "dataset") return value;
+  if (typeof value === "string" && /^(color|backgroundColor|borderColor|shadowColor)$/.test(key))
+    return value.replace(/var\((--eg-[a-z0-9-]+)\)/g, (_all, name) => read(name));
+  if (Array.isArray(value)) return value.map(item => resolveChartColours(item, read, key));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, resolveChartColours(item, read, name)]));
+  return value;
+}
+
 /** The reference chart engine, supplied only with the caller's authorised data.
  * The server-rendered SVG and textual tables remain available while loading. */
 export function AuroraChart({ option, label, children }: {
@@ -26,13 +36,13 @@ export function AuroraChart({ option, label, children }: {
       const style = getComputedStyle(node);
       const chart = core.init(node, undefined, { renderer: "canvas" });
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const render = () => chart.setOption({
-        backgroundColor: "transparent", color: ["#3385f0", "#a641fa", "#099f69", "#f68d2a", "#0da6d6"],
+      const render = () => chart.setOption(resolveChartColours({
+        backgroundColor: "transparent", color: ["var(--eg-chart1)", "var(--eg-chart2)", "var(--eg-chart3)", "var(--eg-chart4)", "var(--eg-chart5)"],
         textStyle: { fontFamily: '"Plus Jakarta Sans", sans-serif', color: style.color, fontSize: 12 },
         tooltip: { backgroundColor: style.getPropertyValue("--popover").trim(),
           borderColor: style.getPropertyValue("--border").trim(), textStyle: { color: style.color } },
         ...option, animation: !motion.matches,
-      }, { notMerge: true });
+      }, name => style.getPropertyValue(name).trim()), { notMerge: true });
       render();
       const observer = new ResizeObserver(() => chart.resize());
       observer.observe(node);

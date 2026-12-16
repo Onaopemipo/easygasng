@@ -366,7 +366,7 @@
   color: var(--foreground);
   border: 1px solid var(--border);
   border-radius: 9px;
-  box-shadow: 0 8px 30px #0002;
+  box-shadow: 0 8px 30px var(--eg-shadow);
   min-width: 190px;
   max-width: min(300px, calc(100vw - 16px));
   max-height: calc(100vh - 24px);
@@ -631,16 +631,16 @@
   min-width: 34px;
 }
 html[data-theme="dark"] .inventory-compact .iw-state.healthy {
-  background: #153c2b;
-  color: #a2e9be;
+  background: var(--eg-success-background);
+  color: var(--eg-on-primary);
 }
 html[data-theme="dark"] .inventory-compact .iw-state.out {
-  background: #42232a;
-  color: #ffb7c3;
+  background: var(--eg-action-primary);
+  color: var(--eg-on-primary);
 }
 html[data-theme="dark"] .inventory-compact .iw-state.warning {
-  background: #3c331c;
-  color: #ffdd90;
+  background: var(--eg-warning-background);
+  color: var(--eg-on-primary);
 }
 @media (max-width: 1150px) {
   .inv-metrics {

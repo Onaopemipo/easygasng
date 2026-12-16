@@ -55,6 +55,8 @@ export function OwnerWorkspace({ api, mode, scope, onScope, navigate, openWorksp
   navigate: (screen: string) => void;
   openWorkspace: (path: string) => void;
 }) {
+  const palette = useTheme().colors;
+
   const { colors } = useTheme();
   const [sheet, setSheet] = useState<"branch" | "period" | null>(null);
   const [revision, refresh] = useState(0);
@@ -158,8 +160,8 @@ export function OwnerWorkspace({ api, mode, scope, onScope, navigate, openWorksp
     {!data && !error && <EasyGasLoader label="Loading owner records" />}
     {data && mode === "home" && <>
       <View style={{ backgroundColor: colors.primary, borderRadius: 16, padding: 18, gap: 5 }}>
-        <Text preserveColor style={{ color: "#fff" }}>Verified net receipts</Text>
-        <Text preserveColor style={{ color: "#fff", fontWeight: "700", fontSize: 30 }}>{dashboard.revenue == null ? "Unavailable" : gasMoney(dashboard.revenue)}</Text>
+        <Text preserveColor style={{ color: palette.onPrimary }}>Verified net receipts</Text>
+        <Text preserveColor style={{ color: palette.onPrimary, fontWeight: "700", fontSize: 30 }}>{dashboard.revenue == null ? "Unavailable" : gasMoney(dashboard.revenue)}</Text>
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {metric("Verified completed revenue", finance?.verifiedCompletedRevenueKobo, true)}
@@ -185,7 +187,7 @@ export function OwnerWorkspace({ api, mode, scope, onScope, navigate, openWorksp
       {modules.filter(([, , route]) => dashboard.allowed?.includes(route)).map(([label, value, route, icon]) =>
         <Pressable accessibilityRole="button" accessibilityLabel={`${label}, ${value ?? "Unavailable"}`} key={label} onPress={() => openWorkspace("/admin/" + route)}
           style={{ minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10, borderBottomWidth: 1, borderColor: colors.border }}>
-          <Ionicons name={icon} size={20} color={colors.primary} />
+          <Ionicons name={icon} size={20} color={colors.link} />
           <Text style={{ color: colors.text, flex: 1 }}>{label}</Text>
           <Text style={{ color: colors.text, fontWeight: "700" }}>{value ?? "Unavailable"}</Text>
           <Ionicons name="chevron-forward" size={16} color={colors.muted} />

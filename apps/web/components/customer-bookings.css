@@ -3,8 +3,8 @@
   max-width: 1180px;
   margin: auto;
   padding: 12px 0 40px;
-  --bk-line: var(--border, #e2e8e4);
-  --bk-muted: var(--muted, #6b7770);
+  --bk-line: var(--border, var(--eg-border));
+  --bk-muted: var(--muted, var(--eg-text-secondary));
 }
 .bk-heading {
   display: flex;
@@ -206,9 +206,9 @@
 .bk-badge.state-pending_confirmation,
 .bk-badge.state-awaiting_customer_approval,
 .bk-badge.state-awaiting_acknowledgement {
-  color: #99630c;
-  background: color-mix(in srgb, #bf921d 9%, var(--surface));
-  border-color: color-mix(in srgb, #bf921d 23%, var(--surface));
+  color: var(--eg-warning);
+  background: color-mix(in srgb, var(--eg-warning-background) 9%, var(--surface));
+  border-color: color-mix(in srgb, var(--eg-warning-border) 23%, var(--surface));
 }
 .bk-badge.state-completed,
 .bk-badge.state-assigned,
@@ -573,5 +573,5 @@
 :root[data-theme="dark"] .bk-badge.state-pending_confirmation,
 :root[data-theme="dark"] .bk-badge.state-awaiting_customer_approval,
 :root[data-theme="dark"] .bk-badge.state-awaiting_acknowledgement {
-  color: #edc56a;
+  color: var(--eg-warning);
 }

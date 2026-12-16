@@ -13,9 +13,9 @@
   cursor: pointer;
 }
 .customer-intro {
-  --intro-paper: #f8fdf5;
-  --intro-ink: #082d20;
-  --intro-accent: #196823;
+  --intro-paper: var(--eg-surface);
+  --intro-ink: var(--eg-foreground);
+  --intro-accent: var(--eg-accent);
   box-sizing: border-box;
   inset: 0;
   margin: auto;
@@ -25,25 +25,25 @@
   max-height: min(850px, calc(100dvh - 32px));
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid #79a789;
+  border: 1px solid var(--eg-border);
   border-radius: 28px;
   background: var(--intro-paper);
   color: var(--intro-ink);
-  box-shadow: 0 24px 90px #001f1b54;
+  box-shadow: 0 24px 90px var(--eg-shadow);
 }
 .customer-intro::backdrop {
-  background: #041f1bc4;
+  background: var(--eg-overlay);
 }
 body:has(.customer-intro[open]) {
   overflow: hidden;
 }
 :root[data-theme="dark"] .customer-intro {
-  --intro-paper: #063625;
-  --intro-ink: #f5fff3;
-  --intro-accent: #a4ee50;
+  --intro-paper: var(--eg-surface);
+  --intro-ink: var(--eg-foreground);
+  --intro-accent: var(--eg-accent);
 }
 .intro-frame {
-  background: radial-gradient(ellipse at 90% 100%, #61c73720, transparent 65%);
+  background: radial-gradient(ellipse at 90% 100%, color-mix(in srgb,var(--eg-accent) 12.55%,transparent), transparent 65%);
 }
 .intro-bar,
 .intro-actions {
@@ -68,7 +68,7 @@ body:has(.customer-intro[open]) {
 .intro-progress button {
   min-height: 44px;
   border-radius: 30px;
-  border: 1px solid #719e89;
+  border: 1px solid var(--eg-control-border);
   color: var(--intro-ink);
   background: transparent;
   font: inherit;
@@ -111,7 +111,7 @@ body:has(.customer-intro[open]) {
   min-height: 220px;
   overflow: hidden;
   border-radius: 24px 0 0 24px;
-  background: radial-gradient(ellipse at 78% 30%, #3e9e43, #083b26 72%);
+  background: radial-gradient(ellipse at 78% 30%, var(--eg-brand-forest), var(--eg-brand-forest) 72%);
 }
 .intro-art picture,
 .intro-art img,
@@ -142,8 +142,8 @@ body:has(.customer-intro[open]) {
   display: flex;
   align-items: start;
   gap: 9px;
-  background: #50b49113;
-  border: 1px solid #62a38475;
+  background: color-mix(in srgb,var(--eg-brand-forest) 7.45%,transparent);
+  border: 1px solid color-mix(in srgb,var(--eg-control-border) 45.88%,transparent);
   padding: 7px 11px;
   border-radius: 14px;
 }
@@ -177,14 +177,14 @@ body:has(.customer-intro[open]) {
   gap: 6px;
 }
 .intro-next {
-  color: #fff;
-  background: #075330;
-  border-color: #075330;
+  color: var(--eg-on-brand);
+  background: var(--eg-brand-forest);
+  border-color: var(--eg-control-border);
 }
 :root[data-theme="dark"] .intro-next {
-  color: #073721;
-  background: #eaf9df;
-  border-color: #eaf9df;
+  color: var(--eg-foreground);
+  background: var(--eg-surface);
+  border-color: var(--eg-control-border);
 }
 .intro-progress button {
   border: 0;
@@ -196,7 +196,7 @@ body:has(.customer-intro[open]) {
 .intro-progress span {
   width: 10px;
   height: 6px;
-  background: #719e89;
+  background: var(--eg-brand-forest);
   border-radius: 12px;
   transition: width 0.28s ease;
 }
@@ -266,5 +266,5 @@ body:has(.customer-intro[open]) {
   position: sticky;
   bottom: 0;
   background: var(--intro-paper);
-  border-top: 1px solid #62a38450;
+  border-top: 1px solid color-mix(in srgb,var(--eg-control-border) 31.37%,transparent);
 }

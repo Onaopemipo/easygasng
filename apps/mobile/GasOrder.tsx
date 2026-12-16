@@ -660,7 +660,7 @@ export default function GasOrder({
                 justifyContent: "center",
               }}
             >
-              <NextText kind="label" style={{ color: colors.primary }}>
+              <NextText kind="label" style={{ color: colors.link }}>
                 View saved order
               </NextText>
             </Pressable>
@@ -669,7 +669,7 @@ export default function GasOrder({
           <>
             <View style={{ paddingTop: 24, alignItems: "center", gap: 15 }}>
               <NextIcon name="check-circle-2" size={62} />
-              <NextText kind="eyebrow" style={{ color: colors.primary }}>
+              <NextText kind="eyebrow" style={{ color: colors.link }}>
                 {order.payment_status === "verified"
                   ? "PAYMENT CONFIRMED"
                   : "ORDER SAVED"}
@@ -962,7 +962,7 @@ export default function GasOrder({
                 }}
               >
                 <NextIcon name="plus" />
-                <NextText kind="label" style={{ color: colors.primary }}>
+                <NextText kind="label" style={{ color: colors.link }}>
                   Add another cylinder
                 </NextText>
               </Pressable>
@@ -1079,7 +1079,7 @@ export default function GasOrder({
                       onPress={() => setStep(gasEnabled ? 0 : 1)}
                       style={{ minHeight: 44, justifyContent: "center" }}
                     >
-                      <NextText kind="label" style={{ color: colors.primary }}>
+                      <NextText kind="label" style={{ color: colors.link }}>
                         Edit
                       </NextText>
                     </Pressable>
@@ -1167,7 +1167,7 @@ export default function GasOrder({
                       onPress={() => setStep(1)}
                       style={{ minHeight: 44, justifyContent: "center" }}
                     >
-                      <NextText kind="label" style={{ color: colors.primary }}>
+                      <NextText kind="label" style={{ color: colors.link }}>
                         Edit
                       </NextText>
                     </Pressable>
@@ -1258,7 +1258,7 @@ export default function GasOrder({
                   }}
                 >
                   <NextIcon name="gift" />
-                  <NextText kind="label" style={{ color: colors.primary }}>
+                  <NextText kind="label" style={{ color: colors.link }}>
                     Rewards & credits
                   </NextText>
                 </Pressable>

@@ -23,6 +23,8 @@ export default function CustomerHome({
   api: CustomerAPI;
   onOrder?: (id: string) => void;
 }) {
+  const palette = useTheme().colors;
+
   const { colors } = useTheme(),
     { width, fontScale } = useWindowDimensions();
   const orders = useRemote(api, "orders", undefined, !!user),
@@ -52,7 +54,7 @@ export default function CustomerHome({
           minHeight: 246,
           borderRadius: 25,
           padding: compact ? 24 : 25,
-          backgroundColor: "#064d32",
+          backgroundColor: palette.actionPrimary,
           overflow: "hidden",
           marginBottom: 16,
         }}
@@ -67,7 +69,7 @@ export default function CustomerHome({
             right: -64,
             top: 30,
             borderWidth: 1,
-            borderColor: "#8ab28435",
+            borderColor: palette.border,
           }}
         />
         <View
@@ -80,7 +82,7 @@ export default function CustomerHome({
             right: -92,
             top: 2,
             borderWidth: 28,
-            borderColor: "#8ab2840d",
+            borderColor: palette.border,
           }}
         />
         <View
@@ -90,7 +92,7 @@ export default function CustomerHome({
             zIndex: 2,
           }}
         >
-          <NextText kind="eyebrow" style={{ color: "#d5eadb" }}>
+          <NextText kind="eyebrow" style={{ color: palette.onPrimary }}>
             COOKING GAS, DELIVERED
           </NextText>
           <NextText
@@ -99,12 +101,12 @@ export default function CustomerHome({
               lineHeight: 33,
               letterSpacing: -0.8,
               fontWeight: "700",
-              color: "#fff",
+              color: palette.onPrimary,
             }}
           >
             A little refill.{"\n"}A lot less worry.
           </NextText>
-          <NextText style={{ fontSize: 13, lineHeight: 22, color: "#d5eadb" }}>
+          <NextText style={{ fontSize: 13, lineHeight: 22, color: palette.onPrimary }}>
             Choose your quantity.{"\n"}We’ll handle the next steps.
           </NextText>
           <Pressable
@@ -115,12 +117,12 @@ export default function CustomerHome({
               paddingHorizontal: 23,
               paddingVertical: 12,
               borderRadius: 24,
-              backgroundColor: "#d1f460",
+              backgroundColor: palette.actionPrimary,
               alignSelf: "flex-start",
               marginTop: 3,
             }}
           >
-            <NextText kind="label" style={{ color: "#142c23" }}>
+            <NextText kind="label" style={{ color: palette.onPrimary }}>
               Order gas
             </NextText>
           </Pressable>
@@ -211,7 +213,7 @@ export default function CustomerHome({
           onPress={() => navigate("orders")}
           style={{ minHeight: 44, justifyContent: "center" }}
         >
-          <NextText kind="label" style={{ color: colors.primary }}>
+          <NextText kind="label" style={{ color: colors.link }}>
             View all
           </NextText>
         </Pressable>
