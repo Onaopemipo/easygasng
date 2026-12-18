@@ -93,3 +93,10 @@ html[data-theme] body .easyrewards-eyebrow {color:var(--eg-link-hover);}
 
 /* Light delivery coverage uses the qualified foreground for its existing action surface; dark retains its surface foreground. */
 html[data-theme="light"] body .compact-home .coverage-home :is(.eyebrow,h2,p,svg) {color:var(--eg-on-primary);}
+
+/* Transparent logo surface continuation: original alpha artwork and sizing stay intact.
+ * Light surfaces retain brand colours; fixed forest/dark surfaces use the
+ * previously approved inverse silhouette instead of a white backplate. */
+html[data-theme] body :is(.brand .logo-mark,.workspace-sidebar .workspace-full-logo,.workspace-sidebar .workspace-compact-logo,.customer-sidebar .customer-full-logo,.customer-sidebar .customer-small-logo,.eg-auth.eg-auth-access .eg-auth-logo img,.intro-bar img) {background-color:transparent;}
+html[data-theme] body :is(.workspace-shell .workspace-sidebar,.customer-sidebar,.site-footer) :is(.logo-mark,.workspace-full-logo,.workspace-compact-logo,.customer-full-logo,.customer-small-logo) {filter:brightness(0) invert(1);}
+html[data-theme="dark"] body :is(.brand .logo-mark,.eg-auth.eg-auth-access .eg-auth-logo img,.intro-bar img) {filter:brightness(0) invert(1);}

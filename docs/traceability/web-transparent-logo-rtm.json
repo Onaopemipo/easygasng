@@ -16,6 +16,7 @@
         "customer introduction"
       ],
       "implementationFiles": [
+        "apps/web/app/colours.css",
         "apps/web/app/theme.css",
         "apps/web/app/customer-introduction.css"
       ],
@@ -23,104 +24,8 @@
       "securityControl": "Presentation-only. Existing role/branch authority, sessions, business state and production NO-GO preserved.",
       "testFiles": [
         "tests/web-transparent-logo.test.ts",
-        "tests/customer-traceability.test.ts"
-      ],
-      "testIds": [
-        "WLOGO-SOURCE"
-      ],
-      "negativeTests": [],
-      "evidence": [
-        "docs/web-transparent-logo/evidence/regressions.txt",
-        "docs/web-transparent-logo/evidence/prototype-checks.txt",
-        "docs/web-transparent-logo/evidence/assets.json",
-        "docs/web-transparent-logo/evidence/build.txt",
-        "docs/web-transparent-logo/evidence/typecheck.txt",
-        "docs/web-transparent-logo/evidence/browser-observations.json",
-        "docs/web-transparent-logo/evidence/candidate.json",
-        "docs/web-transparent-logo/evidence/stable.json",
-        "docs/web-transparent-logo/evidence/source-integrity.json",
-        "docs/web-transparent-logo/evidence/preservation.json",
-        "docs/web-transparent-logo/evidence/native-preservation.json",
-        "docs/web-transparent-logo/evidence/traceability.txt",
-        "docs/web-transparent-logo/evidence/ci-success.json",
-        "docs/web-transparent-logo/evidence/deploy-all-verification.json"
-      ],
-      "acceptanceGate": "WLOGO-G01",
-      "status": "VERIFIED_COMPLETE",
-      "reason": "Approved existing alpha wordmark, compact icon and introduction artwork reused byte-for-byte; CSS backplates removed on public header/footer, customer sidebar, staff sidebar and introduction.",
-      "testResult": "PASS: full CI on exact deployed source: 1,152/1,152 tests, zero failures/skips; web build/types/audit and native type/dependency/audit (export skipped). 21 focused and six historical prototype checks overlap; 13 actual browser observations, four candidate/seven stable checks, plus seven fresh deploy-all checks. Original artwork/native artifacts retained.",
-      "outstandingWork": "None for the bounded web logo correction. Broader production/device/provider acceptance remains governed by existing matrices; no new mobile binaries."
-    },
-    {
-      "id": "WLOGO-02",
-      "requirement": "Maintain readable light/dark/fixed-green logos, accessible names and responsive sizing",
-      "priority": "P1",
-      "scope": "Web logo presentation only; no API/business/financial/authority changes or native build.",
-      "uiReference": "User rejects white background logo in web dark mode.",
-      "route": [
-        "/",
-        "/login",
-        "/account",
-        "/admin",
-        "customer introduction"
-      ],
-      "implementationFiles": [
-        "apps/web/app/theme.css",
-        "apps/web/app/customer-introduction.css"
-      ],
-      "dataSource": "Existing approved transparent easygas-logo-hd.png, introduction-logo.webp, icon.png and existing web theme preferences.",
-      "securityControl": "Presentation-only. Existing role/branch authority, sessions, business state and production NO-GO preserved.",
-      "testFiles": [
-        "tests/web-transparent-logo.test.ts",
-        "tests/customer-traceability.test.ts"
-      ],
-      "testIds": [
-        "WLOGO-SOURCE"
-      ],
-      "negativeTests": [],
-      "evidence": [
-        "docs/web-transparent-logo/evidence/regressions.txt",
-        "docs/web-transparent-logo/evidence/prototype-checks.txt",
-        "docs/web-transparent-logo/evidence/assets.json",
-        "docs/web-transparent-logo/evidence/build.txt",
-        "docs/web-transparent-logo/evidence/typecheck.txt",
-        "docs/web-transparent-logo/evidence/browser-observations.json",
-        "docs/web-transparent-logo/evidence/candidate.json",
-        "docs/web-transparent-logo/evidence/stable.json",
-        "docs/web-transparent-logo/evidence/source-integrity.json",
-        "docs/web-transparent-logo/evidence/preservation.json",
-        "docs/web-transparent-logo/evidence/native-preservation.json",
-        "docs/web-transparent-logo/evidence/traceability.txt",
-        "docs/web-transparent-logo/evidence/ci-success.json",
-        "docs/web-transparent-logo/evidence/deploy-all-verification.json"
-      ],
-      "acceptanceGate": "WLOGO-G02",
-      "status": "VERIFIED_COMPLETE",
-      "reason": "13 actual hosted observations pass: light/dark public and customer views, fixed-green staff sidebar in both themes, compact staff/customer icons, introduction and 390px phone views. Loaded artwork, accessible names, transparent backgrounds and readable inverse rendering verified; no horizontal overflow.",
-      "testResult": "PASS: full CI on exact deployed source: 1,152/1,152 tests, zero failures/skips; web build/types/audit and native type/dependency/audit (export skipped). 21 focused and six historical prototype checks overlap; 13 actual browser observations, four candidate/seven stable checks, plus seven fresh deploy-all checks. Original artwork/native artifacts retained.",
-      "outstandingWork": "None for the bounded web logo correction. Broader production/device/provider acceptance remains governed by existing matrices; no new mobile binaries."
-    },
-    {
-      "id": "WLOGO-03",
-      "requirement": "Verify and publish the bounded web presentation fix while preserving original artwork and native artifacts",
-      "priority": "P1",
-      "scope": "Web logo presentation only; no API/business/financial/authority changes or native build.",
-      "uiReference": "User rejects white background logo in web dark mode.",
-      "route": [
-        "/",
-        "/login",
-        "/account",
-        "/admin",
-        "customer introduction"
-      ],
-      "implementationFiles": [
-        "apps/web/app/theme.css",
-        "apps/web/app/customer-introduction.css"
-      ],
-      "dataSource": "Existing approved transparent easygas-logo-hd.png, introduction-logo.webp, icon.png and existing web theme preferences.",
-      "securityControl": "Presentation-only. Existing role/branch authority, sessions, business state and production NO-GO preserved.",
-      "testFiles": [
-        "tests/web-transparent-logo.test.ts",
+        "tests/global-colours.test.ts",
+        "tests/colour-acceptance-source.test.ts",
         "tests/customer-traceability.test.ts"
       ],
       "testIds": [
@@ -142,42 +47,157 @@
         "docs/web-transparent-logo/evidence/traceability.txt",
         "docs/web-transparent-logo/evidence/ci-success.json",
         "docs/web-transparent-logo/evidence/deploy-all-verification.json",
-        "docs/web-transparent-logo/evidence/traceability-deploy-all.txt"
+        "docs/design-system/transparent-logo-20261218/plan.json",
+        "docs/design-system/transparent-logo-20261218/source-changes.json",
+        "docs/design-system/transparent-logo-20261218/evidence/focused-tests.txt"
+      ],
+      "acceptanceGate": "WLOGO-G01",
+      "status": "PARTIAL",
+      "reason": "Historical release evidence retained. Later global colour integration reintroduced white logo CSS backplates; current authorised presentation correction and browser/build/release checks in progress.",
+      "testResult": "Current continuation:21/21 existing focused checks pass,0failures/skips; assets/layout/business/native preservation pass. Actual current browser and release acceptance pending. Historical fullCI/browser evidence retained.",
+      "outstandingWork": "Finish and verify current transparent logo continuation; preserve previous evidence and unrelated gates."
+    },
+    {
+      "id": "WLOGO-02",
+      "requirement": "Maintain readable light/dark/fixed-green logos, accessible names and responsive sizing",
+      "priority": "P1",
+      "scope": "Web logo presentation only; no API/business/financial/authority changes or native build.",
+      "uiReference": "User rejects white background logo in web dark mode.",
+      "route": [
+        "/",
+        "/login",
+        "/account",
+        "/admin",
+        "customer introduction"
+      ],
+      "implementationFiles": [
+        "apps/web/app/colours.css",
+        "apps/web/app/theme.css",
+        "apps/web/app/customer-introduction.css"
+      ],
+      "dataSource": "Existing approved transparent easygas-logo-hd.png, introduction-logo.webp, icon.png and existing web theme preferences.",
+      "securityControl": "Presentation-only. Existing role/branch authority, sessions, business state and production NO-GO preserved.",
+      "testFiles": [
+        "tests/web-transparent-logo.test.ts",
+        "tests/global-colours.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [
+        "WLOGO-SOURCE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/web-transparent-logo/evidence/regressions.txt",
+        "docs/web-transparent-logo/evidence/prototype-checks.txt",
+        "docs/web-transparent-logo/evidence/assets.json",
+        "docs/web-transparent-logo/evidence/build.txt",
+        "docs/web-transparent-logo/evidence/typecheck.txt",
+        "docs/web-transparent-logo/evidence/browser-observations.json",
+        "docs/web-transparent-logo/evidence/candidate.json",
+        "docs/web-transparent-logo/evidence/stable.json",
+        "docs/web-transparent-logo/evidence/source-integrity.json",
+        "docs/web-transparent-logo/evidence/preservation.json",
+        "docs/web-transparent-logo/evidence/native-preservation.json",
+        "docs/web-transparent-logo/evidence/traceability.txt",
+        "docs/web-transparent-logo/evidence/ci-success.json",
+        "docs/web-transparent-logo/evidence/deploy-all-verification.json",
+        "docs/design-system/transparent-logo-20261218/plan.json",
+        "docs/design-system/transparent-logo-20261218/source-changes.json",
+        "docs/design-system/transparent-logo-20261218/evidence/focused-tests.txt"
+      ],
+      "acceptanceGate": "WLOGO-G02",
+      "status": "PARTIAL",
+      "reason": "Historical release evidence retained. Later global colour integration reintroduced white logo CSS backplates; current authorised presentation correction and browser/build/release checks in progress.",
+      "testResult": "Current continuation:21/21 existing focused checks pass,0failures/skips; assets/layout/business/native preservation pass. Actual current browser and release acceptance pending. Historical fullCI/browser evidence retained.",
+      "outstandingWork": "Finish and verify current transparent logo continuation; preserve previous evidence and unrelated gates."
+    },
+    {
+      "id": "WLOGO-03",
+      "requirement": "Verify and publish the bounded web presentation fix while preserving original artwork and native artifacts",
+      "priority": "P1",
+      "scope": "Web logo presentation only; no API/business/financial/authority changes or native build.",
+      "uiReference": "User rejects white background logo in web dark mode.",
+      "route": [
+        "/",
+        "/login",
+        "/account",
+        "/admin",
+        "customer introduction"
+      ],
+      "implementationFiles": [
+        "apps/web/app/colours.css",
+        "apps/web/app/theme.css",
+        "apps/web/app/customer-introduction.css"
+      ],
+      "dataSource": "Existing approved transparent easygas-logo-hd.png, introduction-logo.webp, icon.png and existing web theme preferences.",
+      "securityControl": "Presentation-only. Existing role/branch authority, sessions, business state and production NO-GO preserved.",
+      "testFiles": [
+        "tests/web-transparent-logo.test.ts",
+        "tests/global-colours.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [
+        "WLOGO-SOURCE"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/web-transparent-logo/evidence/regressions.txt",
+        "docs/web-transparent-logo/evidence/prototype-checks.txt",
+        "docs/web-transparent-logo/evidence/assets.json",
+        "docs/web-transparent-logo/evidence/build.txt",
+        "docs/web-transparent-logo/evidence/typecheck.txt",
+        "docs/web-transparent-logo/evidence/browser-observations.json",
+        "docs/web-transparent-logo/evidence/candidate.json",
+        "docs/web-transparent-logo/evidence/stable.json",
+        "docs/web-transparent-logo/evidence/source-integrity.json",
+        "docs/web-transparent-logo/evidence/preservation.json",
+        "docs/web-transparent-logo/evidence/native-preservation.json",
+        "docs/web-transparent-logo/evidence/traceability.txt",
+        "docs/web-transparent-logo/evidence/ci-success.json",
+        "docs/web-transparent-logo/evidence/deploy-all-verification.json",
+        "docs/web-transparent-logo/evidence/traceability-deploy-all.txt",
+        "docs/design-system/transparent-logo-20261218/plan.json",
+        "docs/design-system/transparent-logo-20261218/source-changes.json",
+        "docs/design-system/transparent-logo-20261218/evidence/focused-tests.txt"
       ],
       "acceptanceGate": "WLOGO-G03",
-      "status": "VERIFIED_COMPLETE",
-      "reason": "Exact committed source 2731e4e deployed Ready and promoted to the stable demo. All 436 uploaded files verified; four candidate and seven stable checks pass. Original native artifacts and historical prototype proofs retained. No new mobile binaries or business-data changes.",
-      "testResult": "PASS: full CI on exact deployed source: 1,152/1,152 tests, zero failures/skips; web build/types/audit and native type/dependency/audit (export skipped). 21 focused and six historical prototype checks overlap; 13 actual browser observations, four candidate/seven stable checks, plus seven fresh deploy-all checks. Original artwork/native artifacts retained.",
-      "outstandingWork": "None for the bounded web logo correction. Broader production/device/provider acceptance remains governed by existing matrices; no new mobile binaries."
+      "status": "PARTIAL",
+      "reason": "Historical release evidence retained. Later global colour integration reintroduced white logo CSS backplates; current authorised presentation correction and browser/build/release checks in progress.",
+      "testResult": "Current continuation:21/21 existing focused checks pass,0failures/skips; assets/layout/business/native preservation pass. Actual current browser and release acceptance pending. Historical fullCI/browser evidence retained.",
+      "outstandingWork": "Finish and verify current transparent logo continuation; preserve previous evidence and unrelated gates."
     }
   ],
   "gates": [
     {
       "id": "WLOGO-G01",
       "description": "Remove white logo-only backplates across public, customer, staff and introduction web placements",
-      "status": "PASS",
-      "reason": "Approved existing alpha wordmark, compact icon and introduction artwork reused byte-for-byte; CSS backplates removed on public header/footer, customer sidebar, staff sidebar and introduction."
+      "status": "PARTIAL",
+      "reason": "Current correction in progress; historical acceptance retained."
     },
     {
       "id": "WLOGO-G02",
       "description": "Maintain readable light/dark/fixed-green logos, accessible names and responsive sizing",
-      "status": "PASS",
-      "reason": "13 actual hosted observations pass: light/dark public and customer views, fixed-green staff sidebar in both themes, compact staff/customer icons, introduction and 390px phone views. Loaded artwork, accessible names, transparent backgrounds and readable inverse rendering verified; no horizontal overflow."
+      "status": "PARTIAL",
+      "reason": "Current correction in progress; historical acceptance retained."
     },
     {
       "id": "WLOGO-G03",
       "description": "Verify and publish the bounded web presentation fix while preserving original artwork and native artifacts",
-      "status": "PASS",
-      "reason": "Exact committed source 2731e4e deployed Ready and promoted to the stable demo. All 436 uploaded files verified; four candidate and seven stable checks pass. Original native artifacts and historical prototype proofs retained. No new mobile binaries or business-data changes."
+      "status": "PARTIAL",
+      "reason": "Current correction in progress; historical acceptance retained."
     }
   ],
   "coverage": {
     "requirements": {
-      "verified": 3,
+      "verified": 0,
+      "partial": 3,
       "total": 3
     },
     "gates": {
-      "passed": 3,
+      "passed": 0,
+      "partial": 3,
       "total": 3
     },
     "critical": {
@@ -220,6 +240,16 @@
     {
       "date": "2026-11-21",
       "change": "User requested all changes deployed. Confirmed all 436 deployable files at HEAD3750725 equal the existing Ready deployment; only excluded documentation/evidence followed application source2731e4e. Seven fresh stable checks passed; no redundant rebuild or native binary. Full CI now succeeded:1152/1152, zero failures/skips, web/native checks pass and native export skipped. Original in-progress observation retained."
+    },
+    {
+      "date": "2026-12-18",
+      "change": "Use a transparent logo on pages with coloured background. Reopen all three stable WLOGO IDs for actual current acceptance after a later colour integration reintroduced white backplates. Preserve all prior evidence and all native/business/production holds."
     }
-  ]
+  ],
+  "continuation": {
+    "phase": "Transparent coloured-background logos \u2014 18 December 2026",
+    "status": "IN_PROGRESS",
+    "plan": "docs/design-system/transparent-logo-20261218/plan.json",
+    "priorVerifiedReleasePreserved": true
+  }
 }
