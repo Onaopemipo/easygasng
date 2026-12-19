@@ -1,0 +1,22 @@
+{
+  "status": "CI_REPAIR_IN_PROGRESS",
+  "originalRun": 50359036258,
+  "originalConclusion": "cancelled",
+  "passedJobs": 15,
+  "timeoutJobs": [
+    "web (9/16)",
+    "web (16/16)"
+  ],
+  "limitMinutes": 60,
+  "cause": "Repeated asynchronous file reads in the added leaf verifier amplify historical source-guard traversal; no assertion failed.",
+  "baseCommit": "33f23f298f82a73f9d1965d70d829c6b76467b66",
+  "shippingChanges": [],
+  "operatorFiles": {
+    "scripts/lib/reviewed-logo-surfaces-20261218-source.mjs": {
+      "before": "f1625766d95b031b77d0dc08c63576db2dd772eb13869b481c17b514d491b31f",
+      "after": "59426366b4b73656011c0bfb37ff3ef0e56342e5891f3ace606b5333efeac033"
+    }
+  },
+  "security": "All source assertions and historical seals retained. Synchronous stat checks reuse a hash only while inode/device/size/nanosecond mtime/ctime agree. Hash recomputed on any changed identity; unstable reads rejected. Executed7/7checks include same-size edits/restored-mtime and atomic replacement rejection. No application, workflow, native or original manifest changes.",
+  "invalidLocalProbe": "A long source-only probe overlapped a separate intentional tamper test, so its hash rejection is retained privately and excluded as invalid concurrent-mutation evidence. Final focused/full CI run serially per worker."
+}

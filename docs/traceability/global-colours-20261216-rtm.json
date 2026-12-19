@@ -323,7 +323,7 @@
       "negativeTests": [],
       "acceptanceGate": "COL16-G07",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Original public/native imagery and logos are byte-identical to baseline; only existing-size colour backing/template tint behaviour changed.",
+      "reason": "Original public/native imagery and logos are byte-identical to baseline; only existing-size colour backing/template tint behaviour changed. User18December2026 explicitly requests transparent logos on coloured backgrounds. The later web light-backplate/no-filter presentation is superseded only for logos: original alpha assets remain byte-identical; forest/dark web contexts use the previously approved inverse silhouette and light surfaces retain original colours. Current bounded acceptance is tracked byWLOGO-01/02/03.",
       "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
@@ -331,7 +331,13 @@
         "docs/design-system/evidence/contrast.json",
         "docs/design-system/test-results.md",
         "docs/design-system/route-coverage.json",
-        "docs/design-system/web-release-20261217/retained-followup-evidence.json"
+        "docs/design-system/web-release-20261217/retained-followup-evidence.json",
+        "docs/design-system/transparent-logo-20261218/plan.json",
+        "docs/design-system/transparent-logo-20261218/source-changes.json",
+        "docs/design-system/transparent-logo-20261218/evidence/assets.json",
+        "docs/design-system/transparent-logo-20261218/evidence/focused-tests.txt",
+        "docs/design-system/transparent-logo-20261218/evidence/local-browser.json",
+        "docs/design-system/transparent-logo-20261218/README.md"
       ],
       "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance remains separate; this verified pass authorises no operational production activation. Existing demo web release is explicitly authorised.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
@@ -1291,9 +1297,11 @@
         "docs/design-system/no-build-followup-20261217/release/stable-hosted.json",
         "docs/design-system/no-build-followup-20261217/release/cleanup-hosted.json",
         "docs/design-system/no-build-followup-20261217/evidence/live-chart.json",
-        "docs/design-system/no-build-followup-20261217/evidence/live-browser-restoration.json"
+        "docs/design-system/no-build-followup-20261217/evidence/live-browser-restoration.json",
+        "docs/design-system/transparent-logo-20261218/evidence/local-browser.json",
+        "docs/design-system/transparent-logo-20261218/README.md"
       ],
-      "outstandingWork": "Remaining native role/workflow/overlay visual coverage, native largest-text layout repair/retest, physical spoken VoiceOver and pre-paint/state instrumentation remain. Valid invitation, unpaid phone-order and pendingstaff approval web visuals are now executed; final provider/payment/map execution is not certified. Existing dashboard responsive overflow must be repaired in an explicitly changed layout scope and retested. It is recorded as a defect, not a pass or a new-mobile-build dependency.",
+      "outstandingWork": "Remaining native role/workflow/overlay visual coverage, native largest-text layout repair/retest, physical spoken VoiceOver and pre-paint/state instrumentation remain. Valid invitation, unpaid phone-order and pendingstaff approval web visuals are now executed; final provider/payment/map execution is not certified. Existing dashboard responsive overflow must be repaired in an explicitly changed layout scope and retested. It is recorded as a defect, not a pass or a new-mobile-build dependency. An existing collapsed-desktop\u2192390px staff drawer also retains76px width and hides the wordmark; logged during the transparent-logo check. Normal expanded phone drawer logos pass, but this resize layout edge remains uncorrected.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
     },
     {
@@ -1484,7 +1492,7 @@
       "id": "COL16-G07",
       "name": "Original logo and imagery preservation",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Original public/native imagery and logos are byte-identical to baseline; only existing-size colour backing/template tint behaviour changed."
+      "reason": "Original public/native imagery and logos are byte-identical to baseline; only existing-size colour backing/template tint behaviour changed. User18December2026 explicitly requests transparent logos on coloured backgrounds. The later web light-backplate/no-filter presentation is superseded only for logos: original alpha assets remain byte-identical; forest/dark web contexts use the previously approved inverse silhouette and light surfaces retain original colours. Current bounded acceptance is tracked byWLOGO-01/02/03."
     },
     {
       "id": "COL16-G08",
@@ -1666,6 +1674,17 @@
         "docs/design-system/no-build-followup-20261217/evidence/pending-visuals.json",
         "docs/design-system/no-build-followup-20261217/evidence/ios-largest-visual-review.json",
         "docs/design-system/no-build-followup-20261217/evidence/android-session-result.json"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "change": "User requests transparent logos on coloured backgrounds. Existing alpha assets verified unchanged; logo-only web presentation supersedes prior light backplates/no-filter policy. All original COL16 IDs/gates and seven broader partials retained. WLOGO stable IDs reopened for current acceptance;21focused checks and17actual logo contexts pass, with one existing compact\u2192phone drawer layout edge retained. Current web-only CI/publication tracked in WLOGO; no new mobile build/export or business/provider activation.",
+      "evidence": [
+        "docs/design-system/transparent-logo-20261218/plan.json",
+        "docs/design-system/transparent-logo-20261218/source-changes.json",
+        "docs/design-system/transparent-logo-20261218/evidence/local-browser.json",
+        "docs/design-system/transparent-logo-20261218/evidence/assets.json",
+        "docs/traceability/web-transparent-logo-rtm.json"
       ]
     }
   ],
