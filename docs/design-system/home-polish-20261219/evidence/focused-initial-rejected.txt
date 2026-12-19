@@ -1,0 +1,270 @@
+TAP version 13
+# Subtest: AC01-SOURCE: exact two-file presentation continuation retains committed source and rejects unknown hashes
+not ok 1 - AC01-SOURCE: exact two-file presentation continuation retains committed source and rejects unknown hashes
+  ---
+  duration_ms: 12585.530292
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/account-centre-source.test.ts:1:628'
+  failureType: 'testCodeFailure'
+  error: |-
+    apps/web/components/site.tsx unreviewed compact authentication source
+    + actual - expected
+
+    + '3673f644db69951ad39e1b6665358bf554c87dc2c498dfe1dbd92f9765d2920f'
+    - '0d0dd3cc088fb20b32318be48b52167de9554311e3019b822ef717b3022f8dc1'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '0d0dd3cc088fb20b32318be48b52167de9554311e3019b822ef717b3022f8dc1'
+  actual: '3673f644db69951ad39e1b6665358bf554c87dc2c498dfe1dbd92f9765d2920f'
+  operator: 'strictEqual'
+  stack: |-
+    reviewedAuthCompactSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-auth-compact-20261216-source.mjs:17:9)
+    async reviewedAppAuditSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-app-ux-audit-20261204-source.mjs:12:17)
+    async reviewedRequiredFormsSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-required-forms-20261203-source.mjs:18:17)
+    async reviewedAccountCentreSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-account-centre-source.mjs:3:525)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/account-centre-source.test.ts:5:545)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: AC01-AUTH-PRESERVED: authentication remains unchanged; required-only checkout and the explicit Lagos schedule-date continuation are bounded
+not ok 2 - AC01-AUTH-PRESERVED: authentication remains unchanged; required-only checkout and the explicit Lagos schedule-date continuation are bounded
+  ---
+  duration_ms: 284.923959
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/account-centre-source.test.ts:1:1466'
+  failureType: 'testCodeFailure'
+  error: |-
+    apps/web/components/site.tsx unreviewed compact authentication source
+    + actual - expected
+
+    + '3673f644db69951ad39e1b6665358bf554c87dc2c498dfe1dbd92f9765d2920f'
+    - '0d0dd3cc088fb20b32318be48b52167de9554311e3019b822ef717b3022f8dc1'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '0d0dd3cc088fb20b32318be48b52167de9554311e3019b822ef717b3022f8dc1'
+  actual: '3673f644db69951ad39e1b6665358bf554c87dc2c498dfe1dbd92f9765d2920f'
+  operator: 'strictEqual'
+  stack: |-
+    reviewedAuthCompactSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-auth-compact-20261216-source.mjs:17:9)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/account-centre-source.test.ts:6:680)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AURAPP-BUSINESS-UNCHANGED: all 347 existing API, business-rule and database files retain their released hashes
+ok 3 - AURAPP-BUSINESS-UNCHANGED: all 347 existing API, business-rule and database files retain their released hashes
+  ---
+  duration_ms: 59.867833
+  type: 'test'
+  ...
+# Subtest: AURAPP-FORMS-UNCHANGED: existing form controls, event handlers and API call arguments survive the presentation migration
+ok 4 - AURAPP-FORMS-UNCHANGED: existing form controls, event handlers and API call arguments survive the presentation migration
+  ---
+  duration_ms: 94.591792
+  type: 'test'
+  ...
+# Subtest: AURAPP-MENUS: all 46 approved real routes retain their navigation and design family
+ok 5 - AURAPP-MENUS: all 46 approved real routes retain their navigation and design family
+  ---
+  duration_ms: 0.276875
+  type: 'test'
+  ...
+# Subtest: AURAPP-NO-MOCK-RUNTIME: the app loads its own components and local fonts without the prototype client or fake datasets
+ok 6 - AURAPP-NO-MOCK-RUNTIME: the app loads its own components and local fonts without the prototype client or fake datasets
+  ---
+  duration_ms: 2.956167
+  type: 'test'
+  ...
+# Subtest: AURAPP-DIALOG-GUARDS: native-duration dismissal respects reduced motion and waits for exit completion
+ok 7 - AURAPP-DIALOG-GUARDS: native-duration dismissal respects reduced motion and waits for exit completion
+  ---
+  duration_ms: 0.152292
+  type: 'test'
+  ...
+# Subtest: AUTHC17-CONTRACTS: only auth presentation changes; actual submit, session and every other site function retain committed implementation
+ok 8 - AUTHC17-CONTRACTS: only auth presentation changes; actual submit, session and every other site function retain committed implementation
+  ---
+  duration_ms: 78.646292
+  type: 'test'
+  ...
+# Subtest: AUTHC17-SOURCE: approved continuation retains predecessors and rejects unknown hashes, modified styles and forged manifests
+not ok 9 - AUTHC17-SOURCE: approved continuation retains predecessors and rejects unknown hashes, modified styles and forged manifests
+  ---
+  duration_ms: 530.234083
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/auth-compact.test.ts:1:2368'
+  failureType: 'testCodeFailure'
+  error: |-
+    apps/web/components/site.tsx unreviewed compact authentication source
+    + actual - expected
+
+    + '3673f644db69951ad39e1b6665358bf554c87dc2c498dfe1dbd92f9765d2920f'
+    - '0d0dd3cc088fb20b32318be48b52167de9554311e3019b822ef717b3022f8dc1'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '0d0dd3cc088fb20b32318be48b52167de9554311e3019b822ef717b3022f8dc1'
+  actual: '3673f644db69951ad39e1b6665358bf554c87dc2c498dfe1dbd92f9765d2920f'
+  operator: 'strictEqual'
+  stack: |-
+    reviewedAuthCompactSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-auth-compact-20261216-source.mjs:17:9)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/auth-compact.test.ts:22:162)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AQ19-PRESERVE: every existing application, native, asset, route, config, SEO, analytics and security source byte stays intact except one CSS import
+ok 10 - AQ19-PRESERVE: every existing application, native, asset, route, config, SEO, analytics and security source byte stays intact except one CSS import
+  ---
+  duration_ms: 177.40625
+  type: 'test'
+  ...
+# Subtest: AQ19-SOURCE: approved historical continuation fails closed for unknown history, same-size stylesheet tampering and forged manifest
+ok 11 - AQ19-SOURCE: approved historical continuation fails closed for unknown history, same-size stylesheet tampering and forged manifest
+  ---
+  duration_ms: 15.76575
+  type: 'test'
+  ...
+# Subtest: AQ19-MOTION: finite motion respects reduced-motion; presentation uses existing tokens and no remote template imports or hidden controls
+ok 12 - AQ19-MOTION: finite motion respects reduced-motion; presentation uses existing tokens and no remote template imports or hidden controls
+  ---
+  duration_ms: 5.086709
+  type: 'test'
+  ...
+# Subtest: RTM-01–07: every phase matrix has unique requirements, actual implementation and executed evidence, security negatives, gates and honest coverage
+ok 13 - RTM-01–07: every phase matrix has unique requirements, actual implementation and executed evidence, security negatives, gates and honest coverage
+  ---
+  duration_ms: 1929.226292
+  type: 'test'
+  ...
+# Subtest: RTM customer phase retains all 65 IDs, all 15 routes and every CD acceptance gate
+ok 14 - RTM customer phase retains all 65 IDs, all 15 routes and every CD acceptance gate
+  ---
+  duration_ms: 2.348167
+  type: 'test'
+  ...
+# Subtest: COL16-RTM: all 25 approved IDs and gates retain source, authority, security, executed evidence and honest coverage
+ok 15 - COL16-RTM: all 25 approved IDs and gates retain source, authority, security, executed evidence and honest coverage
+  ---
+  duration_ms: 2.285083
+  type: 'test'
+  ...
+# Subtest: COL16-TOKENS: exact approved primitives and complete native semantic parity
+ok 16 - COL16-TOKENS: exact approved primitives and complete native semantic parity
+  ---
+  duration_ms: 1.091417
+  type: 'test'
+  ...
+# Subtest: COL16-GENERATED: CSS output matches canonical typed values in both themes
+ok 17 - COL16-GENERATED: CSS output matches canonical typed values in both themes
+  ---
+  duration_ms: 125.500042
+  type: 'test'
+  ...
+# Subtest: COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+ok 18 - COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+  ---
+  duration_ms: 16755.654917
+  type: 'test'
+  ...
+# Subtest: COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+ok 19 - COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+  ---
+  duration_ms: 113.31925
+  type: 'test'
+  ...
+# Subtest: COL16-LAYOUT: historical dimensions, selectors and motion remain outside the explicit staff phone-drawer override; colour integration stays colour-only
+ok 20 - COL16-LAYOUT: historical dimensions, selectors and motion remain outside the explicit staff phone-drawer override; colour integration stays colour-only
+  ---
+  duration_ms: 370.736958
+  type: 'test'
+  ...
+# Subtest: COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+ok 21 - COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+  ---
+  duration_ms: 417.830625
+  type: 'test'
+  ...
+# Subtest: COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+ok 22 - COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+  ---
+  duration_ms: 0.242042
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-COLD/WARM actual route fallback shows one cold loader, then the complete saved public Home during navigation without a page loader
+ok 23 - HOME-COLD/WARM actual route fallback shows one cold loader, then the complete saved public Home during navigation without a page loader
+  ---
+  duration_ms: 6.666125
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-ROUTES a warm public snapshot is never substituted for account, auth, order, admin or other routes
+ok 24 - HOME-ROUTES a warm public snapshot is never substituted for account, auth, order, admin or other routes
+  ---
+  duration_ms: 3.668625
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-REFRESH actual Site catalogue state restores the public Home on mount, retains it on refresh failure and replaces it only when fresh data succeeds
+ok 25 - HOME-REFRESH actual Site catalogue state restores the public Home on mount, retains it on refresh failure and replaces it only when fresh data succeeds
+  ---
+  duration_ms: 1.449542
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-LATE cancelled old catalogue requests cannot overwrite a newer server-fed homepage
+ok 26 - HOME-LATE cancelled old catalogue requests cannot overwrite a newer server-fed homepage
+  ---
+  duration_ms: 0.625292
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-ANALYTICS actual link preserves public Home SPA continuity but retains hard navigation for private and token/query destinations
+ok 27 - HOME-ANALYTICS actual link preserves public Home SPA continuity but retains hard navigation for private and token/query destinations
+  ---
+  duration_ms: 1.040166
+  type: 'test'
+  ...
+# Subtest: HP19-ROTATION: random pages never repeat or escape bounds; incomplete rows remain reachable; shuffle retains every product
+ok 28 - HP19-ROTATION: random pages never repeat or escape bounds; incomplete rows remain reachable; shuffle retains every product
+  ---
+  duration_ms: 1.133459
+  type: 'test'
+  ...
+# Subtest: HP19-PAUSE: autoplay stops on reduced motion,focus,hover,hidden document,offscreen,pause and single-page catalogues
+ok 29 - HP19-PAUSE: autoplay stops on reduced motion,focus,hover,hidden document,offscreen,pause and single-page catalogues
+  ---
+  duration_ms: 0.075458
+  type: 'test'
+  ...
+# Subtest: HP19-PRESERVE: exact app baseline except approved presentation; all auth,checkout,API,content,footer links and product actions retained
+ok 30 - HP19-PRESERVE: exact app baseline except approved presentation; all auth,checkout,API,content,footer links and product actions retained
+  ---
+  duration_ms: 198.214875
+  type: 'test'
+  ...
+# Subtest: HP19-SOURCE: approved continuation fails closed for unknown history,same-size edits and forged manifests
+ok 31 - HP19-SOURCE: approved continuation fails closed for unknown history,same-size edits and forged manifests
+  ---
+  duration_ms: 4.254083
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 28
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37114.850666

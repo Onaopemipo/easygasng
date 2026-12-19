@@ -1,3 +1,4 @@
+import {reviewedHomePolishSourceHash} from './reviewed-home-polish-20261219-source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -9,7 +10,7 @@ let manifest;
 export async function reviewedCommerceSourceHash(file,incoming){
  const path='docs/design-system/aqverin-20261219/source-changes.json';assert.equal(currentHash(path),seal,'commerce design manifest cannot be altered');const m=manifest??=JSON.parse(readFileSync(path));
  assert.deepEqual(Object.keys(m.sourceFiles),['apps/web/app/aurora.css']);assert.deepEqual(Object.keys(m.operatorFiles),['scripts/lib/reviewed-sidebar-resize-20261219-source.mjs']);assert.deepEqual(Object.keys(m.newFiles),['apps/web/app/commerce.css']);
- for(const[f,e]of Object.entries({...m.sourceFiles,...m.operatorFiles})){const key=m.baseCommit+':'+f;if(!committed.has(key))committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));assert.equal(committed.get(key),e.before,f+' committed commerce predecessor');assert.equal(currentHash(f),e.after,f+' unreviewed commerce source');}
- for(const[f,h]of Object.entries(m.newFiles))assert.equal(currentHash(f),h,f+' unreviewed commerce addition');
- const e=m.sourceFiles[file]??m.operatorFiles[file];if(!e)return incoming;assert(incoming===e.before||incoming===e.after,file+' unknown commerce baseline');return e.after;
+ for(const[f,e]of Object.entries({...m.sourceFiles,...m.operatorFiles})){const key=m.baseCommit+':'+f;if(!committed.has(key))committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));assert.equal(committed.get(key),e.before,f+' committed commerce predecessor');assert.equal(currentHash(f),await reviewedHomePolishSourceHash(f,e.after),f+' unreviewed commerce source');}
+ for(const[f,h]of Object.entries(m.newFiles))assert.equal(currentHash(f),await reviewedHomePolishSourceHash(f,h),f+' unreviewed commerce addition');
+ const e=m.sourceFiles[file]??m.operatorFiles[file];if(!e)return reviewedHomePolishSourceHash(file,incoming);assert(incoming===e.before||incoming===e.after,file+' unknown commerce baseline');return reviewedHomePolishSourceHash(file,e.after);
 }

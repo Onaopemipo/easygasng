@@ -1,5 +1,6 @@
 "use client";
 import { publicHomeCache } from "./public-home-cache";
+import { HomeProductsCarousel } from "./home-products-carousel";
 import { analyticsNavigate } from "../lib/analytics-browser";
 import { CheckoutPaymentMethods } from "./checkout-payment-methods";
 import { SaveCheckoutDetails } from "./save-checkout-details";
@@ -667,28 +668,6 @@ function Home() {
                 <Link className="text-link" href="/products">
                   View all products <ArrowRight size={16} />
                 </Link>
-                <button
-                  className="icon-button"
-                  aria-label="Previous products"
-                  onClick={() =>
-                    document
-                      .getElementById("home-products")
-                      ?.scrollBy({ left: -380, behavior: "auto" })
-                  }
-                >
-                  ←
-                </button>
-                <button
-                  className="icon-button"
-                  aria-label="Next products"
-                  onClick={() =>
-                    document
-                      .getElementById("home-products")
-                      ?.scrollBy({ left: 380, behavior: "auto" })
-                  }
-                >
-                  →
-                </button>
               </div>
             </div>
             <ProductGrid compact />
@@ -866,12 +845,7 @@ function ProductGrid({
       (!compact || p.published) &&
       `${p.name} ${p.description}`.toLowerCase().includes(filter.toLowerCase()),
   );
-  return products.length ? (
-    <div
-      id={compact ? "home-products" : undefined}
-      className={`product-grid ${compact ? "compact" : ""}`}
-    >
-      {products.map((p: any) => (
+  const cards = products.map((p: any) => (
         <article key={p.id} className="product-card">
           <Link href={`/products/${p.id}`} className="product-image-link">
             <ProductArt product={p} />
@@ -899,8 +873,10 @@ function ProductGrid({
             </p>
           )}
         </article>
-      ))}
-    </div>
+      ));
+  return products.length ? (
+    compact ? <HomeProductsCarousel>{cards}</HomeProductsCarousel> :
+      <div className="product-grid">{cards}</div>
   ) : (
     <Empty
       icon={Search}
@@ -2188,9 +2164,9 @@ function ContactDetails() {
 function Footer() {
   const { catalogue } = useShop();
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" aria-label="EasyGas information and support">
       <div className="container footer-main">
-        <div>
+        <div className="footer-brand">
           <Logo />
           <p>More Cooking. Less Worry.</p>
           <p>
@@ -2201,7 +2177,7 @@ function Footer() {
             AFFORDABLE · FLEXIBLE · COMMITTED
           </span>
         </div>
-        <div>
+        <nav className="footer-links" aria-label="Footer quick links">
           <h3>Quick Links</h3>
           <Link href="/">Home</Link>
           <Link href="/products">Products</Link>
@@ -2209,8 +2185,8 @@ function Footer() {
           <Link href="/#how-it-works">How It Works</Link>
           <Link href="/about">About Us</Link>
           <Link href="/business">Business Supply</Link>
-        </div>
-        <div>
+        </nav>
+        <nav className="footer-links" aria-label="Footer services">
           <h3>Our Services</h3>
           <Link href="/gas-order">Home Delivery Gas Refills</Link>
           <Link href="/products">New Cylinder Purchase</Link>
@@ -2220,8 +2196,8 @@ function Footer() {
             </Link>
           ))}
           <Link href="/services">View Service Availability</Link>
-        </div>
-        <div>
+        </nav>
+        <nav className="footer-links" aria-label="Footer support">
           <h3>Support</h3>
           <Link href="/help">FAQs & Safety Tips</Link>
           <Link href="/track">Track Order</Link>
@@ -2233,8 +2209,8 @@ function Footer() {
           </Link>
           <Link href="/terms">Terms & Conditions</Link>
           <Link href="/privacy">Privacy Policy</Link>
-        </div>
-        <div>
+        </nav>
+        <div className="footer-contact">
           <h3>Contact Us</h3>
           <ContactDetails />
           <p>{catalogue?.hours}</p>

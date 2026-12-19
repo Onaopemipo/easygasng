@@ -1,0 +1,292 @@
+{
+  "phase": "Dashboard and homepage polish —19December2026",
+  "requirements": [
+    {
+      "id": "HP19-01",
+      "requirement": "Dashboard at phone and desktop widths",
+      "priority": "P1",
+      "scope": "Resolve actual390px dashboard overflow without clipping/hiding controls",
+      "uiReference": "User19December screenshot and explicit requested dashboard/carousel/banner/footer corrections.",
+      "route": [
+        "/admin"
+      ],
+      "implementationFiles": [
+        "apps/web/app/commerce.css",
+        "apps/web/components/admin-overview.tsx"
+      ],
+      "dataSource": "Existing authorised dashboard API/scope and actual long branch labels.",
+      "securityControl": "Existing auth,roles,branch scope,API validation and all production/provider/import holds unchanged. No new mobile build.",
+      "testFiles": [
+        "tests/home-polish.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/global-colours.test.ts",
+        "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
+        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/home-polish-20261219/plan.json",
+        "docs/design-system/home-polish-20261219/baseline.json",
+        "docs/design-system/home-polish-20261219/source-changes.json",
+        "docs/design-system/home-polish-20261219/evidence/before-live.json",
+        "docs/design-system/home-polish-20261219/evidence/local-browser.json",
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+      ],
+      "acceptanceGate": "HP19-G01",
+      "status": "PARTIAL",
+      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
+      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
+      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+    },
+    {
+      "id": "HP19-02",
+      "requirement": "Accessible automatic product carousel with four desktop cards",
+      "priority": "P1",
+      "scope": "Random automatic product-page rotation,four cards per desktop row,manual and pause controls,no visible horizontal scrollbar",
+      "uiReference": "User19December screenshot and explicit requested dashboard/carousel/banner/footer corrections.",
+      "route": [
+        "/"
+      ],
+      "implementationFiles": [
+        "apps/web/components/home-products-carousel.tsx",
+        "apps/web/lib/home-products-rotation.ts",
+        "apps/web/components/site.tsx",
+        "apps/web/app/commerce.css"
+      ],
+      "dataSource": "Existing public catalogue and original product links/add-to-cart handlers;no inventory/pricing changes.",
+      "securityControl": "Existing auth,roles,branch scope,API validation and all production/provider/import holds unchanged. No new mobile build.",
+      "testFiles": [
+        "tests/home-polish.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/global-colours.test.ts",
+        "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
+        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/home-polish-20261219/plan.json",
+        "docs/design-system/home-polish-20261219/baseline.json",
+        "docs/design-system/home-polish-20261219/source-changes.json",
+        "docs/design-system/home-polish-20261219/evidence/before-live.json",
+        "docs/design-system/home-polish-20261219/evidence/local-browser.json",
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+      ],
+      "acceptanceGate": "HP19-G02",
+      "status": "PARTIAL",
+      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
+      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
+      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+    },
+    {
+      "id": "HP19-03",
+      "requirement": "Readable account-preview banner",
+      "priority": "P1",
+      "scope": "Readable account-preview banner in Light/Dark",
+      "uiReference": "User19December screenshot and explicit requested dashboard/carousel/banner/footer corrections.",
+      "route": [
+        "/"
+      ],
+      "implementationFiles": [
+        "apps/web/app/commerce.css",
+        "apps/web/components/site.tsx"
+      ],
+      "dataSource": "Original account-preview content and approved semantic colour tokens.",
+      "securityControl": "Existing auth,roles,branch scope,API validation and all production/provider/import holds unchanged. No new mobile build.",
+      "testFiles": [
+        "tests/home-polish.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/global-colours.test.ts",
+        "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
+        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/home-polish-20261219/plan.json",
+        "docs/design-system/home-polish-20261219/baseline.json",
+        "docs/design-system/home-polish-20261219/source-changes.json",
+        "docs/design-system/home-polish-20261219/evidence/before-live.json",
+        "docs/design-system/home-polish-20261219/evidence/local-browser.json",
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+      ],
+      "acceptanceGate": "HP19-G03",
+      "status": "PARTIAL",
+      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
+      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
+      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+    },
+    {
+      "id": "HP19-04",
+      "requirement": "Clean responsive footer retaining all business content",
+      "priority": "P1",
+      "scope": "Compact organised footer retaining every link/contact/content",
+      "uiReference": "User19December screenshot and explicit requested dashboard/carousel/banner/footer corrections.",
+      "route": [
+        "public shared footer"
+      ],
+      "implementationFiles": [
+        "apps/web/components/site.tsx",
+        "apps/web/app/commerce.css"
+      ],
+      "dataSource": "Existing footer links,configured contact details,hours and policies.",
+      "securityControl": "Existing auth,roles,branch scope,API validation and all production/provider/import holds unchanged. No new mobile build.",
+      "testFiles": [
+        "tests/home-polish.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/global-colours.test.ts",
+        "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
+        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/home-polish-20261219/plan.json",
+        "docs/design-system/home-polish-20261219/baseline.json",
+        "docs/design-system/home-polish-20261219/source-changes.json",
+        "docs/design-system/home-polish-20261219/evidence/before-live.json",
+        "docs/design-system/home-polish-20261219/evidence/local-browser.json",
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+      ],
+      "acceptanceGate": "HP19-G04",
+      "status": "PARTIAL",
+      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
+      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
+      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+    },
+    {
+      "id": "HP19-05",
+      "requirement": "Preserve application contracts and security",
+      "priority": "P0",
+      "scope": "Preserve business/API/auth/database/brand/SEO/analytics/config/security and existing routes",
+      "uiReference": "User19December screenshot and explicit requested dashboard/carousel/banner/footer corrections.",
+      "route": [
+        "all existing routes"
+      ],
+      "implementationFiles": [
+        "apps/web/components/site.tsx",
+        "scripts/lib/reviewed-home-polish-20261219-source.mjs"
+      ],
+      "dataSource": "Sealed source baseline and existing API/auth/database/brand/config/SEO/analytics.",
+      "securityControl": "Existing auth,roles,branch scope,API validation and all production/provider/import holds unchanged. No new mobile build.",
+      "testFiles": [
+        "tests/home-polish.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/global-colours.test.ts",
+        "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
+        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
+      ],
+      "testIds": [],
+      "negativeTests": [
+        "HP19-SOURCE"
+      ],
+      "evidence": [
+        "docs/design-system/home-polish-20261219/plan.json",
+        "docs/design-system/home-polish-20261219/baseline.json",
+        "docs/design-system/home-polish-20261219/source-changes.json",
+        "docs/design-system/home-polish-20261219/evidence/before-live.json",
+        "docs/design-system/home-polish-20261219/evidence/local-browser.json",
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+      ],
+      "acceptanceGate": "HP19-G05",
+      "status": "PARTIAL",
+      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
+      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
+      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+    },
+    {
+      "id": "HP19-06",
+      "requirement": "Verified web-only push and deployment",
+      "priority": "P1",
+      "scope": "Test,push and deploy existing demo;no new mobile build/export/install",
+      "uiReference": "User19December screenshot and explicit requested dashboard/carousel/banner/footer corrections.",
+      "route": [
+        "existing demo"
+      ],
+      "implementationFiles": [
+        "apps/web/app/commerce.css",
+        "apps/web/components/home-products-carousel.tsx"
+      ],
+      "dataSource": "Committed source,full CI,exact deployed source,hosted/live checks and owned-session cleanup.",
+      "securityControl": "Existing auth,roles,branch scope,API validation and all production/provider/import holds unchanged. No new mobile build.",
+      "testFiles": [
+        "tests/home-polish.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/global-colours.test.ts",
+        "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
+        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/home-polish-20261219/plan.json",
+        "docs/design-system/home-polish-20261219/baseline.json",
+        "docs/design-system/home-polish-20261219/source-changes.json",
+        "docs/design-system/home-polish-20261219/evidence/before-live.json",
+        "docs/design-system/home-polish-20261219/evidence/local-browser.json",
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+      ],
+      "acceptanceGate": "HP19-G06",
+      "status": "PARTIAL",
+      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
+      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
+      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+    }
+  ],
+  "gates": [
+    {
+      "id": "HP19-G01",
+      "status": "PARTIAL",
+      "reason": "Executed acceptance pending."
+    },
+    {
+      "id": "HP19-G02",
+      "status": "PARTIAL",
+      "reason": "Executed acceptance pending."
+    },
+    {
+      "id": "HP19-G03",
+      "status": "PARTIAL",
+      "reason": "Executed acceptance pending."
+    },
+    {
+      "id": "HP19-G04",
+      "status": "PARTIAL",
+      "reason": "Executed acceptance pending."
+    },
+    {
+      "id": "HP19-G05",
+      "status": "PARTIAL",
+      "reason": "Executed acceptance pending."
+    },
+    {
+      "id": "HP19-G06",
+      "status": "PARTIAL",
+      "reason": "Executed acceptance pending."
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "verified": 0,
+    "partial": 6,
+    "excluded": 0
+  },
+  "releaseDecision": "NOT RELEASED; operational production NO-GO unchanged",
+  "changeLog": [
+    {
+      "date": "2026-12-19",
+      "change": "Explicit user scope registered before implementation. Only bounded dashboard overflow may close on actual acceptance;all seven broader COL16partial requirements retained."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Implemented bounded dashboard/home changes.52accepted local browser cases;long QA branch removed,owner signed out,cart cleared,Light/viewport restored,runtime/database stopped. Local production start properly rejected a loopback DB without verified TLS;no security control weakened. Final release pending."
+    }
+  ]
+}

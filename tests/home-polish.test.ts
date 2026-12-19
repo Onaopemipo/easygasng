@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import ts from 'typescript';
+import {productPageStops,randomProductPage,productRotationAllowed,shuffledProductIndexes} from '../apps/web/lib/home-products-rotation';
+import {reviewedHomePolishSourceHash} from '../scripts/lib/reviewed-home-polish-20261219-source.mjs';
+const phase='docs/design-system/home-polish-20261219';
+const hash=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
+test('HP19-ROTATION: random pages never repeat or escape bounds; incomplete rows remain reachable; shuffle retains every product',()=>{
+ for(const pages of [1,2,3,8])for(let current=0;current<pages;current++)for(const draw of [0,.15,.5,.99,1]){const next=randomProductPage(current,pages,()=>draw);assert.ok(next>=0&&next<pages);if(pages>1)assert.notEqual(next,current);}
+ assert.deepEqual(productPageStops(8,4,250,1000),[0,1000]);assert.deepEqual(productPageStops(5,4,250,250),[0,250]);assert.deepEqual(productPageStops(2,4,250,0),[0]);assert.deepEqual(productPageStops(8,1,300,2100),[0,300,600,900,1200,1500,1800,2100]);
+ const mixed=shuffledProductIndexes(8,()=>0);assert.notDeepEqual(mixed,[0,1,2,3,4,5,6,7]);assert.deepEqual([...mixed].sort((a,b)=>a-b),[0,1,2,3,4,5,6,7]);assert.deepEqual(shuffledProductIndexes(0),[]);
+});
+test('HP19-PAUSE: autoplay stops on reduced motion,focus,hover,hidden document,offscreen,pause and single-page catalogues',()=>{
+ const active={enabled:true,reducedMotion:false,focused:false,hovered:false,inView:true,documentVisible:true,pages:2};assert.equal(productRotationAllowed(active),true);
+ for(const override of [{enabled:false},{reducedMotion:true},{focused:true},{hovered:true},{inView:false},{documentVisible:false},{pages:1}])assert.equal(productRotationAllowed({...active,...override}),false);
+});
+function functions(source:string){return Object.fromEntries(ts.createSourceFile('site.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX).statements.filter(ts.isFunctionDeclaration).map(n=>[n.name!.text,n.getText()]));}
+function attributes(source:string,pattern:RegExp){const found:string[]=[];const root=ts.createSourceFile('site.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);function visit(n:ts.Node){if(ts.isJsxAttribute(n)&&pattern.test(n.name.getText(root)))found.push(n.getText(root));ts.forEachChild(n,visit);}visit(root);return found;}
+test('HP19-PRESERVE: exact app baseline except approved presentation; all auth,checkout,API,content,footer links and product actions retained',async()=>{
+ const baseline=JSON.parse(await readFile(phase+'/baseline.json','utf8'));
+ for(const[f,h]of Object.entries(baseline.files))assert.equal(hash(await readFile(f)),await reviewedHomePolishSourceHash(f,h),f);
+ const f='apps/web/components/site.tsx',before=execFileSync('git',['show',baseline.baseCommit+':'+f],{encoding:'utf8'}),after=await readFile(f,'utf8'),old=functions(before),now=functions(after);
+ assert.deepEqual(Object.keys(now),Object.keys(old));assert.deepEqual(Object.keys(old).filter(name=>old[name]!==now[name]),['Home','ProductGrid','Footer']);
+ assert.deepEqual(attributes(now.ProductGrid,/^on[A-Z]|disabled|href|title|aria-label/),attributes(old.ProductGrid,/^on[A-Z]|disabled|href|title|aria-label/));
+ assert.deepEqual(attributes(now.Footer,/^href|target|rel$/),attributes(old.Footer,/^href|target|rel$/));
+ const text=(s:string)=>{const a:string[]=[];const root=ts.createSourceFile('site.tsx',s,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);function v(n:ts.Node){if(ts.isJsxText(n))a.push(n.text.trim().replace(/\s+/g,' '));ts.forEachChild(n,v);}v(root);return a.filter(Boolean);};assert.deepEqual(text(now.Footer),text(old.Footer));
+ assert.equal(execFileSync('git',['diff','--name-only',baseline.baseCommit,'--','apps/mobile','packages','database','.github'],{encoding:'utf8'}),'');
+});
+test('HP19-SOURCE: approved continuation fails closed for unknown history,same-size edits and forged manifests',async()=>{
+ const manifest=phase+'/source-changes.json',raw=await readFile(manifest),m=JSON.parse(raw.toString());const f='apps/web/app/commerce.css';assert.equal(await reviewedHomePolishSourceHash(f,m.sourceFiles[f].before),m.sourceFiles[f].after);await assert.rejects(reviewedHomePolishSourceHash(f,'unknown'),/unknown homepage baseline/);
+ const css=await readFile(f);try{const changed=Buffer.from(css);changed[changed.length-2]=changed[changed.length-2]===32?9:32;await writeFile(f,changed);await assert.rejects(reviewedHomePolishSourceHash('unrelated','same'),/unreviewed homepage source/);}finally{await writeFile(f,css);}
+ try{await writeFile(manifest,Buffer.concat([raw,Buffer.from('\n')]));await assert.rejects(reviewedHomePolishSourceHash('unrelated','same'),/manifest cannot be altered/);}finally{await writeFile(manifest,raw);}
+});

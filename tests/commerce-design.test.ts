@@ -1,3 +1,4 @@
+import {reviewedHomePolishSourceHash} from '../scripts/lib/reviewed-home-polish-20261219-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,stat,utimes} from 'node:fs/promises';
@@ -13,7 +14,7 @@ test('AQ19-PRESERVE: every existing application, native, asset, route, config, S
  for(const [f,h]of Object.entries(b.files)){
   const bytes=await readFile(f);
   if(f==='apps/web/app/aurora.css')assert.equal(hash(bytes.toString().replace(/^@import "\.\/commerce.css";\n/,'')),h,f);
-  else assert.equal(hash(bytes),h,f);
+  else assert.equal(hash(bytes),await reviewedHomePolishSourceHash(f,h),f);
  }
  assert.equal(execFileSync('git',['diff','--name-only',b.baseCommit,'--','apps/mobile'],{encoding:'utf8'}),'');
 });
@@ -27,7 +28,8 @@ test('AQ19-SOURCE: approved historical continuation fails closed for unknown his
  assert.equal(await reviewedCommerceSourceHash('unrelated','same'),'same');
 });
 test('AQ19-MOTION: finite motion respects reduced-motion; presentation uses existing tokens and no remote template imports or hidden controls',async()=>{
- const css=await readFile('apps/web/app/commerce.css','utf8'),ast=postcss.parse(css);assert.doesNotMatch(css,/https?:|@import|infinite|display\s*:\s*none|visibility\s*:\s*hidden|(?:^|[;{])\s*content\s*:/);
+ const css=await readFile('apps/web/app/commerce.css','utf8'),ast=postcss.parse(css);assert.doesNotMatch(css,/https?:|@import|infinite|visibility\s*:\s*hidden|(?:^|[;{])\s*content\s*:/);
+ ast.walkDecls('display',d=>{if(d.value==='none')assert.equal((d.parent as any).selector,'html[data-theme] body .compact-home #home-products::-webkit-scrollbar','Only the explicitly requested native scrollbar is hidden;cards/controls stay present');});
  ast.walkDecls(d=>assert.doesNotMatch(d.value,/#(?:[a-f0-9]{3}){1,2}\b|rgba?\(/i,'Colours must use approved semantic tokens'));
  const reduced:any[]=[];ast.walkAtRules('media',r=>{if(r.params==='(prefers-reduced-motion:reduce)')r.walkDecls(d=>{reduced.push(d.prop+':'+d.value);});});assert.ok(reduced.includes('animation:none'));assert.ok(reduced.includes('transition:none'));assert.ok(css.includes('@view-transition { navigation: auto; }'));
 });
