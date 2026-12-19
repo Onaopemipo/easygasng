@@ -7,7 +7,7 @@
       "requirement": "Remove white logo-only backplates across public, customer, staff and introduction web placements",
       "priority": "P1",
       "scope": "Web logo presentation only; no API/business/financial/authority changes or native build.",
-      "uiReference": "User rejects white background logo in web dark mode.",
+      "uiReference": "18 December user request: Use a transparent logo on pages with coloured background.",
       "route": [
         "/",
         "/login",
@@ -63,12 +63,23 @@
         "docs/design-system/transparent-logo-20261218/evidence/source-preservation.txt",
         "docs/design-system/transparent-logo-20261218/release/deployed-source.json",
         "docs/design-system/transparent-logo-20261218/release/candidate-hosted.json",
-        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json"
+        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50359036258-cancelled.json",
+        "docs/design-system/transparent-logo-20261218/release/operator-repair-equivalence.json",
+        "docs/design-system/transparent-logo-20261218/evidence/ci-repair-focused.txt",
+        "docs/design-system/transparent-logo-20261218/release/ci-50451883163.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-deployment.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/live-browser.json",
+        "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "WLOGO-G01",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Current original alpha assets verified byte-identical with0opaque-white pixels. Three logo-only background/filter rules remove white CSS backplates across shared public/footer/customer/staff/auth/introduction placements.21preservation checks and17rendered logo observations pass.",
-      "testResult": "PASS \u2014 Current continuation:21/21 focused checks pass;17actual logo placement observations pass. Three initial page-state captures rejected. Existing compact-desktop\u2192phone drawer layout defect retained. Current candidate build/fullCI/stable publication pending; historical releases retained. New current-seal verifier5/5 passes, including forged-manifest/current-source rejection and preserved six original review manifests. READY candidate passes5/5 hosted checks;570uploaded web files match33f23f29.",
+      "reason": "Original alpha assets remain byte-identical. Three logo-only CSS background/filter rules remove later white backplates across shared public/footer, account, staff, customer and introduction placements;18actual live logo states confirm the deployed result.",
+      "testResult": "PASS \u2014 bounded logo continuation:21/21 focused checks,7/7 exact-source/tamper checks,17 local and18 live loaded-logo observations, complete CI1760/1760 (17/17jobs), candidate/stable hosted5/5each;6/6owned verifier sessions confirmed unusable. Three initial local page-state captures, an overlapping local tamper probe and an incomplete live aggregate are excluded from acceptance, retained as explained in evidence. Existing collapsed-desktop to phone staff drawer layout defect remains open.",
       "outstandingWork": "No further work for logo-only backplate removal. Current publication is tracked byWLOGO-03; broader responsiveness remains separately open."
     },
     {
@@ -76,7 +87,7 @@
       "requirement": "Maintain readable light/dark/fixed-green logos, accessible names and responsive sizing",
       "priority": "P1",
       "scope": "Web logo presentation only; no API/business/financial/authority changes or native build.",
-      "uiReference": "User rejects white background logo in web dark mode.",
+      "uiReference": "18 December user request: Use a transparent logo on pages with coloured background.",
       "route": [
         "/",
         "/login",
@@ -132,12 +143,23 @@
         "docs/design-system/transparent-logo-20261218/evidence/source-preservation.txt",
         "docs/design-system/transparent-logo-20261218/release/deployed-source.json",
         "docs/design-system/transparent-logo-20261218/release/candidate-hosted.json",
-        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json"
+        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50359036258-cancelled.json",
+        "docs/design-system/transparent-logo-20261218/release/operator-repair-equivalence.json",
+        "docs/design-system/transparent-logo-20261218/evidence/ci-repair-focused.txt",
+        "docs/design-system/transparent-logo-20261218/release/ci-50451883163.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-deployment.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/live-browser.json",
+        "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "WLOGO-G02",
       "status": "PARTIAL",
-      "reason": "17actual loaded-logo observations verify transparent backgrounds, readable inverse rendering, accessible names/links and existing sizes across light/dark, compact and390px normal drawers. A pre-existing collapsed desktop staff sidebar resized to390px remains76px wide and hides its wordmark; this change alters no widths.",
-      "testResult": "Current continuation:21/21 focused checks pass;17actual logo placement observations pass. Three initial page-state captures rejected. Existing compact-desktop\u2192phone drawer layout defect retained. Current candidate build/fullCI/stable publication pending; historical releases retained. New current-seal verifier5/5 passes, including forged-manifest/current-source rejection and preserved six original review manifests. READY candidate passes5/5 hosted checks;570uploaded web files match33f23f29.",
+      "reason": "18actual live observations confirm transparent backgrounds, appropriate inverse/full-colour rendering, original names/links and sizes, including compact icons and normal390px drawers. Existing desktop-collapsed staff navigation resized to390px stays76px wide and hides its wordmark; this correction changes no widths.",
+      "testResult": "PASS \u2014 bounded logo continuation:21/21 focused checks,7/7 exact-source/tamper checks,17 local and18 live loaded-logo observations, complete CI1760/1760 (17/17jobs), candidate/stable hosted5/5each;6/6owned verifier sessions confirmed unusable. Three initial local page-state captures, an overlapping local tamper probe and an incomplete live aggregate are excluded from acceptance, retained as explained in evidence. Existing collapsed-desktop to phone staff drawer layout defect remains open.",
       "outstandingWork": "Repair/retest the existing compact-desktop\u2192phone staff drawer layout. Current transparent-logo change preserves dimensions and does not certify every route/role/state."
     },
     {
@@ -145,7 +167,7 @@
       "requirement": "Verify and publish the bounded web presentation fix while preserving original artwork and native artifacts",
       "priority": "P1",
       "scope": "Web logo presentation only; no API/business/financial/authority changes or native build.",
-      "uiReference": "User rejects white background logo in web dark mode.",
+      "uiReference": "18 December user request: Use a transparent logo on pages with coloured background.",
       "route": [
         "/",
         "/login",
@@ -202,13 +224,24 @@
         "docs/design-system/transparent-logo-20261218/evidence/source-preservation.txt",
         "docs/design-system/transparent-logo-20261218/release/deployed-source.json",
         "docs/design-system/transparent-logo-20261218/release/candidate-hosted.json",
-        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json"
+        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50359036258-cancelled.json",
+        "docs/design-system/transparent-logo-20261218/release/operator-repair-equivalence.json",
+        "docs/design-system/transparent-logo-20261218/evidence/ci-repair-focused.txt",
+        "docs/design-system/transparent-logo-20261218/release/ci-50451883163.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-deployment.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/live-browser.json",
+        "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "WLOGO-G03",
-      "status": "PARTIAL",
-      "reason": "Current570-file candidate is READY and passes5/5hosted checks; first CI50359036258 timed out in2of17jobs after15passed. Operator-only leaf read scheduling repair is under verification; stable alias remains at prior deployment.",
-      "testResult": "Current continuation:21/21 focused checks pass;17actual logo placement observations pass. Three initial page-state captures rejected. Existing compact-desktop\u2192phone drawer layout defect retained. Current candidate build/fullCI/stable publication pending; historical releases retained. New current-seal verifier5/5 passes, including forged-manifest/current-source rejection and preserved six original review manifests. READY candidate passes5/5 hosted checks;570uploaded web files match33f23f29.",
-      "outstandingWork": "Complete full current CI, candidate source/hosted verification, stable promotion, live logo checks and QA session cleanup."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Application source33f23f29 and operator repaira5df0079 pushed. Full CI50451883163 succeeds1760/1760 and17/17jobs. READY candidateBHL promoted only after all CI passed.570remote/current/CI web files match; candidate/stable hosted5/5and18live logo observations pass. Owned QA sessions confirmed invalid and references cleared. No new mobile build/export; original production NO-GO retained.",
+      "testResult": "PASS \u2014 bounded logo continuation:21/21 focused checks,7/7 exact-source/tamper checks,17 local and18 live loaded-logo observations, complete CI1760/1760 (17/17jobs), candidate/stable hosted5/5each;6/6owned verifier sessions confirmed unusable. Three initial local page-state captures, an overlapping local tamper probe and an incomplete live aggregate are excluded from acceptance, retained as explained in evidence. Existing collapsed-desktop to phone staff drawer layout defect remains open.",
+      "outstandingWork": "No further work for this bounded demo web release. Existing responsive sidebar issue is retained underWLOGO-02 and broader COL16 acceptance remains separate."
     }
   ],
   "gates": [
@@ -216,30 +249,30 @@
       "id": "WLOGO-G01",
       "description": "Remove white logo-only backplates across public, customer, staff and introduction web placements",
       "status": "PASS",
-      "reason": "Current original alpha assets verified byte-identical with0opaque-white pixels. Three logo-only background/filter rules remove white CSS backplates across shared public/footer/customer/staff/auth/introduction placements.21preservation checks and17rendered logo observations pass."
+      "reason": "Original alpha assets remain byte-identical. Three logo-only CSS background/filter rules remove later white backplates across shared public/footer, account, staff, customer and introduction placements;18actual live logo states confirm the deployed result."
     },
     {
       "id": "WLOGO-G02",
       "description": "Maintain readable light/dark/fixed-green logos, accessible names and responsive sizing",
       "status": "PARTIAL",
-      "reason": "17actual loaded-logo observations verify transparent backgrounds, readable inverse rendering, accessible names/links and existing sizes across light/dark, compact and390px normal drawers. A pre-existing collapsed desktop staff sidebar resized to390px remains76px wide and hides its wordmark; this change alters no widths."
+      "reason": "18actual live observations confirm transparent backgrounds, appropriate inverse/full-colour rendering, original names/links and sizes, including compact icons and normal390px drawers. Existing desktop-collapsed staff navigation resized to390px stays76px wide and hides its wordmark; this correction changes no widths."
     },
     {
       "id": "WLOGO-G03",
       "description": "Verify and publish the bounded web presentation fix while preserving original artwork and native artifacts",
-      "status": "PARTIAL",
-      "reason": "Current570-file candidate is READY and passes5/5hosted checks; first CI50359036258 timed out in2of17jobs after15passed. Operator-only leaf read scheduling repair is under verification; stable alias remains at prior deployment."
+      "status": "PASS",
+      "reason": "Application source33f23f29 and operator repaira5df0079 pushed. Full CI50451883163 succeeds1760/1760 and17/17jobs. READY candidateBHL promoted only after all CI passed.570remote/current/CI web files match; candidate/stable hosted5/5and18live logo observations pass. Owned QA sessions confirmed invalid and references cleared. No new mobile build/export; original production NO-GO retained."
     }
   ],
   "coverage": {
     "requirements": {
-      "verified": 1,
-      "partial": 2,
+      "verified": 2,
+      "partial": 1,
       "total": 3
     },
     "gates": {
-      "passed": 1,
-      "partial": 2,
+      "passed": 2,
+      "partial": 1,
       "total": 3
     },
     "critical": {
@@ -274,6 +307,24 @@
       "rejectedInitialPageState": 3,
       "retainedLayoutDefects": 1,
       "scope": "Bounded logo contexts, not whole-app acceptance."
+    },
+    "currentFullCI": {
+      "passed": 1760,
+      "failed": 0,
+      "skipped": 0,
+      "total": 1760,
+      "jobs": 17,
+      "run": 50451883163
+    },
+    "currentLiveBrowser": {
+      "passed": 18,
+      "total": 18,
+      "scope": "Loaded logo contexts, not whole-app acceptance."
+    },
+    "currentHosted": {
+      "candidate": 5,
+      "stable": 5,
+      "ownedSessionsConfirmedInvalid": 6
     }
   },
   "changeLog": [
@@ -292,15 +343,23 @@
     {
       "date": "2026-12-18",
       "change": "Use a transparent logo on pages with coloured background. Reopen all three stable WLOGO IDs for actual current acceptance after a later colour integration reintroduced white backplates. Preserve all prior evidence and all native/business/production holds."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Published existing-demo transparent web logos after full repaired CI50451883163 succeeded.2/3WLOGO gates verified,1partial,0excluded; existing compact-desktop to phone drawer defect retained. Original cancelledCI50359036258, source/image/native preservation and all broader holds remain.18actual live logo states and owned-session invalidity/cleanup confirmed."
     }
   ],
   "continuation": {
     "phase": "Transparent coloured-background logos \u2014 18 December 2026",
-    "status": "CI_TIMEOUT_REPAIR_PENDING_STABLE_PUBLICATION",
+    "status": "BOUNDED_WEB_RELEASE_VERIFIED_LAYOUT_GATE_PARTIAL",
     "plan": "docs/design-system/transparent-logo-20261218/plan.json",
     "priorVerifiedReleasePreserved": true,
     "sourceCommit": "33f23f298f82a73f9d1965d70d829c6b76467b66",
-    "ciRun": 50359036258,
-    "report": "docs/design-system/transparent-logo-20261218/README.md"
+    "ciRun": 50451883163,
+    "report": "docs/design-system/transparent-logo-20261218/README.md",
+    "testedCommit": "a5df0079216975d809fac6f9eb1551f4964a3b5c",
+    "priorCancelledRun": 50359036258,
+    "stableDeployment": "dpl_BHLbdCVZJEpMhWQ2J3u9VGgvP58V",
+    "rollbackDeployment": "dpl_AFZdoqS5jvaAx4nteNtagfybAyFt"
   }
 }

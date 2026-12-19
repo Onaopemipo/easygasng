@@ -323,8 +323,8 @@
       "negativeTests": [],
       "acceptanceGate": "COL16-G07",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Original public/native imagery and logos are byte-identical to baseline; only existing-size colour backing/template tint behaviour changed. User18December2026 explicitly requests transparent logos on coloured backgrounds. The later web light-backplate/no-filter presentation is superseded only for logos: original alpha assets remain byte-identical; forest/dark web contexts use the previously approved inverse silhouette and light surfaces retain original colours. Current bounded acceptance is tracked byWLOGO-01/02/03.",
-      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "reason": "Original public/native imagery and all three logo assets remain byte-identical. User18December explicitly supersedes only the web logo backplate/no-filter presentation. Current web logos have transparent backgrounds, inverse white on fixed forest/dark surfaces and original colours on light surfaces. No native files changed.18actual live logo observations pass; WLOGO-02 retains an existing responsive drawer defect.",
+      "testResult": "PASS \u2014 bounded current web continuation; CI1760/1760 and17/17jobs;21focused,7source/tamper,18live logos and candidate/stable hosted5/5each. Original coverage/holds retained.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
@@ -337,7 +337,19 @@
         "docs/design-system/transparent-logo-20261218/evidence/assets.json",
         "docs/design-system/transparent-logo-20261218/evidence/focused-tests.txt",
         "docs/design-system/transparent-logo-20261218/evidence/local-browser.json",
-        "docs/design-system/transparent-logo-20261218/README.md"
+        "docs/design-system/transparent-logo-20261218/README.md",
+        "docs/design-system/transparent-logo-20261218/release/ci-50359036258-cancelled.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json",
+        "docs/design-system/transparent-logo-20261218/release/operator-repair-equivalence.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50451883163.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-deployment.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/live-browser.json",
+        "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt",
+        "docs/design-system/transparent-logo-20261218/evidence/source-preservation.json"
       ],
       "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance remains separate; this verified pass authorises no operational production activation. Existing demo web release is explicitly authorised.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
@@ -1184,8 +1196,8 @@
       "negativeTests": [],
       "acceptanceGate": "COL16-G22",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Fresh pushed-source CI49914437496 at5231d587 passes1760/1760 regressions with0failures/skips; all16 web build/type/audit jobs and native compatibility/dependency/audit job succeed. Native export explicitly skipped. Local focused17/17 and web typecheck pass. Initial local assertion-label failure and prior historical CI evidence retained.",
-      "testResult": "PASS \u2014 1760/1760 tests, 17/17 CI jobs, build/types/audits successful; mobile export skipped.",
+      "reason": "Current pushed operator sourcea5df0079 passes full CI50451883163:1760/1760tests,0failures/skips,all17jobs and required web build/types/audits/native compatibility. Mobile export skipped.21focused and7exact-source/tamper checks pass. Cancelled first run50359036258 retained; leaf verifier I/O repaired without application changes.",
+      "testResult": "PASS \u2014 bounded current web continuation; CI1760/1760 and17/17jobs;21focused,7source/tamper,18live logos and candidate/stable hosted5/5each. Original coverage/holds retained.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
@@ -1221,7 +1233,19 @@
         "docs/design-system/no-build-followup-20261217/evidence/live-chart.json",
         "docs/design-system/no-build-followup-20261217/evidence/live-browser-restoration.json",
         "docs/design-system/no-build-followup-20261217/README.md",
-        "docs/design-system/no-build-followup-20261217/remaining-blockers.json"
+        "docs/design-system/no-build-followup-20261217/remaining-blockers.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50359036258-cancelled.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json",
+        "docs/design-system/transparent-logo-20261218/release/operator-repair-equivalence.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50451883163.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-deployment.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/live-browser.json",
+        "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt",
+        "docs/design-system/transparent-logo-20261218/evidence/source-preservation.json"
       ],
       "outstandingWork": "No further work for this bounded tested-source build gate. Seven broader device/state/visual gates remain partial; operational production NO-GO retained.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
@@ -1346,8 +1370,8 @@
       "negativeTests": [],
       "acceptanceGate": "COL16-G24",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Exact64 reviewed existing files+4 additions sealed;347 backend/business/database pins, original artwork, CSS/native dimensions, handlers/API/storage/navigation and chart-data preservation checks pass. Original source seal and follow-up/web/CI manifests remain byte-identical; separate CI scheduling seal preserves all tests. All570 deployed web files match the final CI source,347 business pins remain unchanged. Exact launch-mod body extracted to a path plugin without a new mobile build. No-build continuation adds one exact reviewed existing web tooltip source change. All570 new deployed web files match5231d587; native/backend/business/database delta is0. New source seal rejects unknown/tampered paths; old five manifest seals remain unchanged.",
-      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "reason": "All570 remote/current/CI web application files match33f23f29 anda5df0079; the only shipping delta is logo background/filter CSS. Original three logo assets, six historical manifests,347business/backend/database pins and native files remain unchanged. Exact-source verifier rejects unknown hashes, forged manifests, current tampering, same-size restored-time edits and atomic replacement. CI-only source verification caching changes no application authority or evidence hashes.",
+      "testResult": "PASS \u2014 bounded current web continuation; CI1760/1760 and17/17jobs;21focused,7source/tamper,18live logos and candidate/stable hosted5/5each. Original coverage/holds retained.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
@@ -1382,7 +1406,19 @@
         "docs/design-system/no-build-followup-20261217/evidence/live-chart.json",
         "docs/design-system/no-build-followup-20261217/evidence/live-browser-restoration.json",
         "docs/design-system/no-build-followup-20261217/README.md",
-        "docs/design-system/no-build-followup-20261217/remaining-blockers.json"
+        "docs/design-system/no-build-followup-20261217/remaining-blockers.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50359036258-cancelled.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json",
+        "docs/design-system/transparent-logo-20261218/release/operator-repair-equivalence.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50451883163.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-deployment.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/live-browser.json",
+        "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt",
+        "docs/design-system/transparent-logo-20261218/evidence/source-preservation.json"
       ],
       "outstandingWork": "No further work for this bounded preservation/token obligation. Full platform/device/commercial acceptance remains separate; this verified pass authorises no operational production activation. Existing demo web release is explicitly authorised.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
@@ -1413,8 +1449,8 @@
       "negativeTests": [],
       "acceptanceGate": "COL16-G25",
       "status": "VERIFIED_COMPLETE",
-      "reason": "New existing-demo web candidate promoted only after complete CI49914437496 success:1760/1760 tests and17/17 jobs. Stable dpl_AFZdoqS5jvaAx4nteNtagfybAyFt is READY; previous dpl_CcBynSYLCLj9HGniuasRVJtbvZht retained as rollback. Candidate/stable hosted5/5 each and verifier cleanup pass. Tooltip4/4 bounded live theme/width cases pass; actual390px dashboard layout failure remains explicitly open. All25requirements/gates retained,18verified/7partial/0excluded. Operational production NO-GO and unrelated holds preserved; no new mobile binary/export.",
-      "testResult": "PASS \u2014 bounded source/token/layout/build evidence; clean full regression run recorded separately.",
+      "reason": "Existing synthetic demo promoted only after complete CI50451883163 success. Stable READY dpl_BHLbdCVZJEpMhWQ2J3u9VGgvP58V; previousAFZ deployment retained as rollback. Candidate/stable hosted5/5each,18live logo contexts and6owned-session invalidity checks pass. All25requirements/gates retained:18verified,7partial,0excluded. Existing dashboard overflow, compact-desktop to phone drawer and native text clipping remain tracked. No new mobile build/export or production activation.",
+      "testResult": "PASS \u2014 bounded current web continuation; CI1760/1760 and17/17jobs;21focused,7source/tamper,18live logos and candidate/stable hosted5/5each. Original coverage/holds retained.",
       "evidence": [
         "docs/design-system/evidence/focused-executed.json",
         "docs/design-system/evidence/browser-executed.json",
@@ -1445,7 +1481,19 @@
         "docs/design-system/no-build-followup-20261217/evidence/live-chart.json",
         "docs/design-system/no-build-followup-20261217/evidence/live-browser-restoration.json",
         "docs/design-system/no-build-followup-20261217/README.md",
-        "docs/design-system/no-build-followup-20261217/remaining-blockers.json"
+        "docs/design-system/no-build-followup-20261217/remaining-blockers.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50359036258-cancelled.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-timeout-repair.json",
+        "docs/design-system/transparent-logo-20261218/release/operator-repair-equivalence.json",
+        "docs/design-system/transparent-logo-20261218/release/ci-50451883163.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-deployment.json",
+        "docs/design-system/transparent-logo-20261218/release/stable-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/live-browser.json",
+        "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
+        "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt",
+        "docs/design-system/transparent-logo-20261218/evidence/source-preservation.json"
       ],
       "outstandingWork": "No further work for this bounded authorised demo publication and rollback handoff. Seven broader acceptance gaps remain open.",
       "uiReference": "User-approved EasyGas_Global_Colour_System_Codex_Prompt.md \u201416 December 2026"
@@ -1492,7 +1540,7 @@
       "id": "COL16-G07",
       "name": "Original logo and imagery preservation",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Original public/native imagery and logos are byte-identical to baseline; only existing-size colour backing/template tint behaviour changed. User18December2026 explicitly requests transparent logos on coloured backgrounds. The later web light-backplate/no-filter presentation is superseded only for logos: original alpha assets remain byte-identical; forest/dark web contexts use the previously approved inverse silhouette and light surfaces retain original colours. Current bounded acceptance is tracked byWLOGO-01/02/03."
+      "reason": "Original public/native imagery and all three logo assets remain byte-identical. User18December explicitly supersedes only the web logo backplate/no-filter presentation. Current web logos have transparent backgrounds, inverse white on fixed forest/dark surfaces and original colours on light surfaces. No native files changed.18actual live logo observations pass; WLOGO-02 retains an existing responsive drawer defect."
     },
     {
       "id": "COL16-G08",
@@ -1582,7 +1630,7 @@
       "id": "COL16-G22",
       "name": "Executed web/native build and test evidence",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Fresh pushed-source CI49914437496 at5231d587 passes1760/1760 regressions with0failures/skips; all16 web build/type/audit jobs and native compatibility/dependency/audit job succeed. Native export explicitly skipped. Local focused17/17 and web typecheck pass. Initial local assertion-label failure and prior historical CI evidence retained."
+      "reason": "Current pushed operator sourcea5df0079 passes full CI50451883163:1760/1760tests,0failures/skips,all17jobs and required web build/types/audits/native compatibility. Mobile export skipped.21focused and7exact-source/tamper checks pass. Cancelled first run50359036258 retained; leaf verifier I/O repaired without application changes."
     },
     {
       "id": "COL16-G23",
@@ -1594,13 +1642,13 @@
       "id": "COL16-G24",
       "name": "Source contracts confirm colour-only changes",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Exact64 reviewed existing files+4 additions sealed;347 backend/business/database pins, original artwork, CSS/native dimensions, handlers/API/storage/navigation and chart-data preservation checks pass. Original source seal and follow-up/web/CI manifests remain byte-identical; separate CI scheduling seal preserves all tests. All570 deployed web files match the final CI source,347 business pins remain unchanged. Exact launch-mod body extracted to a path plugin without a new mobile build. No-build continuation adds one exact reviewed existing web tooltip source change. All570 new deployed web files match5231d587; native/backend/business/database delta is0. New source seal rejects unknown/tampered paths; old five manifest seals remain unchanged."
+      "reason": "All570 remote/current/CI web application files match33f23f29 anda5df0079; the only shipping delta is logo background/filter CSS. Original three logo assets, six historical manifests,347business/backend/database pins and native files remain unchanged. Exact-source verifier rejects unknown hashes, forged manifests, current tampering, same-size restored-time edits and atomic replacement. CI-only source verification caching changes no application authority or evidence hashes."
     },
     {
       "id": "COL16-G25",
       "name": "Rollback and honest GO/NO-GO handoff",
       "status": "VERIFIED_COMPLETE",
-      "reason": "New existing-demo web candidate promoted only after complete CI49914437496 success:1760/1760 tests and17/17 jobs. Stable dpl_AFZdoqS5jvaAx4nteNtagfybAyFt is READY; previous dpl_CcBynSYLCLj9HGniuasRVJtbvZht retained as rollback. Candidate/stable hosted5/5 each and verifier cleanup pass. Tooltip4/4 bounded live theme/width cases pass; actual390px dashboard layout failure remains explicitly open. All25requirements/gates retained,18verified/7partial/0excluded. Operational production NO-GO and unrelated holds preserved; no new mobile binary/export."
+      "reason": "Existing synthetic demo promoted only after complete CI50451883163 success. Stable READY dpl_BHLbdCVZJEpMhWQ2J3u9VGgvP58V; previousAFZ deployment retained as rollback. Candidate/stable hosted5/5each,18live logo contexts and6owned-session invalidity checks pass. All25requirements/gates retained:18verified,7partial,0excluded. Existing dashboard overflow, compact-desktop to phone drawer and native text clipping remain tracked. No new mobile build/export or production activation."
     }
   ],
   "changeLog": [
@@ -1686,6 +1734,10 @@
         "docs/design-system/transparent-logo-20261218/evidence/assets.json",
         "docs/traceability/web-transparent-logo-rtm.json"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Transparent web logo correction published at existing demo after green CI50451883163. Original alpha artwork retained. Only app CSS changed; new leaf operator performance repair retains all assertions and tamper rejection.18live logo states pass; existing collapsed desktop-to-phone drawer defect retained. Original cancelledCI and all seven COL16 partials/denominators preserved; no new mobile build/export."
     }
   ],
   "coverage": {
@@ -1700,7 +1752,7 @@
       "partial": 7
     }
   },
-  "releaseDecision": "Authorised existing synthetic demo web release READY at dpl_AFZdoqS5jvaAx4nteNtagfybAyFt after CI1760/1760; candidate/stable hosted5/5, exact570web source match and owned-session cleanup pass. All25requirements/gates retained:18verified,7partial,0excluded. Four live tooltip checks pass; mobile dashboard overflow and native maximum-text clipping remain defects. No new mobile build/export. Spoken VoiceOver deferred by user; operational production NO-GO and all unrelated holds preserved.",
+  "releaseDecision": "Authorised existing synthetic demo web release READY at dpl_BHLbdCVZJEpMhWQ2J3u9VGgvP58V after CI50451883163 (1760/1760;17/17jobs);570exact web file matches,18live logo states,candidate/stable hosted5/5and owned-session cleanup pass.25requirements/gates retained:18verified,7partial,0excluded. Existing responsive/native visual defects remain tracked. No new mobile build/export. Spoken VoiceOver deferred; operational production NO-GO and all unrelated holds preserved.",
   "completionFollowup": {
     "status": "BOUNDED_ACCEPTANCE_RECORDED_AUTHORISED_DEMO_WEB_DEPLOYED",
     "request": "User explicitly requested completion of all nine partial requirements and actual missing device/accessibility/visual checks.",
