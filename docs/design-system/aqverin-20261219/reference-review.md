@@ -1,0 +1,9 @@
+# Aqverin reference review
+
+Observed public preview19December2026 through the ThemeForest frame and its linked [author demo](https://demo.themesdeveloper.com/aqverin-nextjs). No template repository, licensed source, artwork or dependency was downloaded, copied or modified.
+
+Observed Homepage at1280px and390px, opened Shop navigation, and visited Shop Grid, Product Details, Cart and Checkout. Header: compact light surface with utility icons, softly raised search and rounded account action. Home: large editorial heading, image-led centre and raised right-side action panel; stacked centred mobile hero. Catalogue: inset tinted heading panel, rounded filters and product-image surfaces. Details: image/purchase split; cart/checkout: title band and clearly separated order/form panels. Interaction styles use short150–160ms control transitions and soft shadows. Slideshow/offer controls have visible pause mechanisms. EasyGas has no equivalent fictional AI concierge, sample checkout, tech catalogue or unapproved commercial claims; none will be added.
+
+Implementation map: retain all existing EasyGas DOM, handlers and content; add an original CSS presentation layer using existing semantic brand tokens. Keep current hero cooking artwork, gas order form, catalogue search/categories, real availability/prices, cart/checkout, services, auth and staff/customer surfaces. Preserve existing navigation labels and paths. Use finite entrance motion and native same-origin view transitions where supported; reduced-motion disables new motion. No perpetual autoplay, new AI/product feature, route wrapper or form remount.
+
+The reference exposes no staff operations dashboard or EasyGas-specific flows. Apply its shared surface/hierarchy/motion vocabulary there while preserving the existing information architecture, tables, charts and operational actions. Existing physical-device/native acceptance is separate; no new mobile build.

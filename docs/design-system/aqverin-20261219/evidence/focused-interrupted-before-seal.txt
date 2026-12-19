@@ -1,0 +1,324 @@
+TAP version 13
+# Subtest: AURAPP-BUSINESS-UNCHANGED: all 347 existing API, business-rule and database files retain their released hashes
+ok 1 - AURAPP-BUSINESS-UNCHANGED: all 347 existing API, business-rule and database files retain their released hashes
+  ---
+  duration_ms: 62.025542
+  type: 'test'
+  ...
+# Subtest: AURAPP-FORMS-UNCHANGED: existing form controls, event handlers and API call arguments survive the presentation migration
+ok 2 - AURAPP-FORMS-UNCHANGED: existing form controls, event handlers and API call arguments survive the presentation migration
+  ---
+  duration_ms: 97.75075
+  type: 'test'
+  ...
+# Subtest: AURAPP-MENUS: all 46 approved real routes retain their navigation and design family
+ok 3 - AURAPP-MENUS: all 46 approved real routes retain their navigation and design family
+  ---
+  duration_ms: 0.293292
+  type: 'test'
+  ...
+# Subtest: AURAPP-NO-MOCK-RUNTIME: the app loads its own components and local fonts without the prototype client or fake datasets
+ok 4 - AURAPP-NO-MOCK-RUNTIME: the app loads its own components and local fonts without the prototype client or fake datasets
+  ---
+  duration_ms: 3.306417
+  type: 'test'
+  ...
+# Subtest: AURAPP-DIALOG-GUARDS: native-duration dismissal respects reduced motion and waits for exit completion
+ok 5 - AURAPP-DIALOG-GUARDS: native-duration dismissal respects reduced motion and waits for exit completion
+  ---
+  duration_ms: 0.17925
+  type: 'test'
+  ...
+# Subtest: COL16-FU-DEPENDENCY: only the SDK-required appearance module is added; previous dependencies, integrity metadata and security overrides stay unchanged
+ok 6 - COL16-FU-DEPENDENCY: only the SDK-required appearance module is added; previous dependencies, integrity metadata and security overrides stay unchanged
+  ---
+  duration_ms: 26.874125
+  type: 'test'
+  ...
+# Subtest: COL16-FU-LAYOUT: measured control-border correction adds colour declarations only and retains every previous layout/motion declaration
+ok 7 - COL16-FU-LAYOUT: measured control-border correction adds colour declarations only and retains every previous layout/motion declaration
+  ---
+  duration_ms: 40.889542
+  type: 'test'
+  ...
+# Subtest: COL16-FU-SOURCE: exact next continuation rejects unknown histories, changed CSS/dependencies/operator and forged manifests
+not ok 8 - COL16-FU-SOURCE: exact next continuation rejects unknown histories, changed CSS/dependencies/operator and forged manifests
+  ---
+  duration_ms: 39.984834
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:1:4151'
+  failureType: 'testCodeFailure'
+  error: |-
+    apps/web/app/commerce.css unreviewed commerce addition
+    + actual - expected
+    
+    + '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+    - '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+  actual: '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+  operator: 'strictEqual'
+  stack: |-
+    reviewedCommerceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-commerce-20261219-source.mjs:13:53)
+    reviewedSidebarResizeSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-sidebar-resize-20261219-source.mjs:14:320)
+    reviewedLogoSurfaceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-logo-surfaces-20261218-source.mjs:24:66)
+    reviewedColourWebReleaseSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-web-release-20261217-source.mjs:11:333)
+    async reviewedColourAcceptanceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-acceptance-20261216-source.mjs:11:207)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:8:687)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: COL16-RELEASE-SEAL: exact web-only scope and previous seals are immutable; unknown source histories and forged release manifests are rejected
+not ok 9 - COL16-RELEASE-SEAL: exact web-only scope and previous seals are immutable; unknown source histories and forged release manifests are rejected
+  ---
+  duration_ms: 8.490916
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:1:5853'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /unknown colour web release baseline/. Input:
+    
+    'AssertionError [ERR_ASSERTION]: apps/web/app/commerce.css unreviewed commerce addition\n' +
+      '+ actual - expected\n' +
+      '\n' +
+      "+ '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'\n" +
+      "- '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'\n"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: |-
+    apps/web/app/commerce.css unreviewed commerce addition
+    + actual - expected
+    
+    + '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+    - '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+    
+  stack: |-
+    reviewedCommerceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-commerce-20261219-source.mjs:13:53)
+    reviewedSidebarResizeSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-sidebar-resize-20261219-source.mjs:14:320)
+    reviewedLogoSurfaceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-logo-surfaces-20261218-source.mjs:24:66)
+    reviewedColourWebReleaseSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-web-release-20261217-source.mjs:11:333)
+    async waitForActual (node:assert:644:5)
+    async Function.rejects (node:assert:767:25)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:10:798)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-acceptance-source.test.ts:10:798)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: COL16-CI-PLUGIN: extracted plugin retains the previously exercised launch mod function exactly; shared and nested configs use resolvable string entries
+ok 10 - COL16-CI-PLUGIN: extracted plugin retains the previously exercised launch mod function exactly; shared and nested configs use resolvable string entries
+  ---
+  duration_ms: 156.466875
+  type: 'test'
+  ...
+# Subtest: COL16-CI-HISTORY: historical config hashes traverse the approved continuation; unknown hashes and altered new plugin/manifest fail closed
+not ok 11 - COL16-CI-HISTORY: historical config hashes traverse the approved continuation; unknown hashes and altered new plugin/manifest fail closed
+  ---
+  duration_ms: 68.544666
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-ci-repair.test.ts:1:1975'
+  failureType: 'testCodeFailure'
+  error: |-
+    apps/web/app/commerce.css unreviewed commerce addition
+    + actual - expected
+    
+    + '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+    - '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+  actual: '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+  operator: 'strictEqual'
+  stack: |-
+    reviewedCommerceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-commerce-20261219-source.mjs:13:53)
+    reviewedSidebarResizeSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-sidebar-resize-20261219-source.mjs:14:320)
+    reviewedLogoSurfaceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-logo-surfaces-20261218-source.mjs:24:66)
+    reviewedColourWebReleaseSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-web-release-20261217-source.mjs:11:333)
+    async reviewedColourAcceptanceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-acceptance-20261216-source.mjs:11:207)
+    async reviewedGlobalColourSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-global-colours-20261216-source.mjs:8:107)
+    async reviewedPasswordConfirmationSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-password-confirmation-20261203-source.mjs:4:639)
+    async reviewedCurrentSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-current-source.mjs:17:4324)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-ci-repair.test.ts:21:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: COL16-CI-SCHEDULING: exact timeout/shard continuation preserves historical manifests and rejects unknown workflow hashes or forged scheduling evidence
+not ok 12 - COL16-CI-SCHEDULING: exact timeout/shard continuation preserves historical manifests and rejects unknown workflow hashes or forged scheduling evidence
+  ---
+  duration_ms: 19.974875
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-ci-repair.test.ts:1:3095'
+  failureType: 'testCodeFailure'
+  error: |-
+    apps/web/app/commerce.css unreviewed commerce addition
+    + actual - expected
+    
+    + '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+    - '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+  actual: '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+  operator: 'strictEqual'
+  stack: |-
+    reviewedCommerceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-commerce-20261219-source.mjs:13:53)
+    reviewedSidebarResizeSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-sidebar-resize-20261219-source.mjs:14:320)
+    reviewedLogoSurfaceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-logo-surfaces-20261218-source.mjs:24:66)
+    reviewedNoBuildColourSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-no-build-colours-20261217-source.mjs:6:323)
+    async reviewedCiSchedulingSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-ci-scheduling-20261217-source.mjs:6:364)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/colour-ci-repair.test.ts:27:405)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AQ19-PRESERVE: every existing application, native, asset, route, config, SEO, analytics and security source byte stays intact except one CSS import
+ok 13 - AQ19-PRESERVE: every existing application, native, asset, route, config, SEO, analytics and security source byte stays intact except one CSS import
+  ---
+  duration_ms: 122.122875
+  type: 'test'
+  ...
+# Subtest: AQ19-SOURCE: approved historical continuation fails closed for unknown history, same-size stylesheet tampering and forged manifest
+not ok 14 - AQ19-SOURCE: approved historical continuation fails closed for unknown history, same-size stylesheet tampering and forged manifest
+  ---
+  duration_ms: 12.669334
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/commerce-design.test.ts:1:1183'
+  failureType: 'testCodeFailure'
+  error: |-
+    apps/web/app/commerce.css unreviewed commerce addition
+    + actual - expected
+    
+    + '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+    - '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+  actual: '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+  operator: 'strictEqual'
+  stack: |-
+    reviewedCommerceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-commerce-20261219-source.mjs:13:53)
+    TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/commerce-design.test.ts:22:21)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AQ19-MOTION: finite motion respects reduced-motion; presentation uses existing tokens and no remote template imports or hidden controls
+ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation uses existing tokens and no remote template imports or hidden controls
+  ---
+  duration_ms: 4.043958
+  type: 'test'
+  ...
+# Subtest: COL16-TOKENS: exact approved primitives and complete native semantic parity
+ok 16 - COL16-TOKENS: exact approved primitives and complete native semantic parity
+  ---
+  duration_ms: 1.002292
+  type: 'test'
+  ...
+# Subtest: COL16-GENERATED: CSS output matches canonical typed values in both themes
+ok 17 - COL16-GENERATED: CSS output matches canonical typed values in both themes
+  ---
+  duration_ms: 112.128083
+  type: 'test'
+  ...
+# Subtest: COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+not ok 18 - COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+  ---
+  duration_ms: 65.305166
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/global-colours.test.ts:1:1620'
+  failureType: 'testCodeFailure'
+  error: |-
+    apps/web/app/commerce.css unreviewed commerce addition
+    + actual - expected
+    
+    + '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+    - '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+  actual: '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+  operator: 'strictEqual'
+  stack: |-
+    reviewedCommerceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-commerce-20261219-source.mjs:13:53)
+    reviewedSidebarResizeSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-sidebar-resize-20261219-source.mjs:14:320)
+    reviewedLogoSurfaceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-logo-surfaces-20261218-source.mjs:24:66)
+    reviewedColourWebReleaseSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-web-release-20261217-source.mjs:11:333)
+    async reviewedColourAcceptanceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-acceptance-20261216-source.mjs:11:207)
+    async reviewedGlobalColourSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-global-colours-20261216-source.mjs:8:107)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/global-colours.test.ts:14:182)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+ok 19 - COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+  ---
+  duration_ms: 122.665709
+  type: 'test'
+  ...
+# Subtest: COL16-LAYOUT: historical dimensions, selectors and motion remain outside the explicit staff phone-drawer override; colour integration stays colour-only
+ok 20 - COL16-LAYOUT: historical dimensions, selectors and motion remain outside the explicit staff phone-drawer override; colour integration stays colour-only
+  ---
+  duration_ms: 367.501625
+  type: 'test'
+  ...
+# Subtest: COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+ok 21 - COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+  ---
+  duration_ms: 404.819542
+  type: 'test'
+  ...
+# Subtest: COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+ok 22 - COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+  ---
+  duration_ms: 0.307042
+  type: 'test'
+  ...
+# Subtest: WLOGO-SOURCE: only the two approved CSS continuations advance historical proofs; tampered inputs fail
+not ok 23 - WLOGO-SOURCE: only the two approved CSS continuations advance historical proofs; tampered inputs fail
+  ---
+  duration_ms: 88.413333
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/web-transparent-logo.test.ts:1:308'
+  failureType: 'testCodeFailure'
+  error: |-
+    apps/web/app/commerce.css unreviewed commerce addition
+    + actual - expected
+    
+    + '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+    - '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '68c5e70765f40633cbb388b665240593823e9bdd90a4329307ad123b1c140e5e'
+  actual: '6adffafe41bfd99b146bdd33f761e366474f863b52b6fe581fa72588ccf743b3'
+  operator: 'strictEqual'
+  stack: |-
+    reviewedCommerceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-commerce-20261219-source.mjs:13:53)
+    reviewedSidebarResizeSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-sidebar-resize-20261219-source.mjs:14:320)
+    reviewedLogoSurfaceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-logo-surfaces-20261218-source.mjs:24:66)
+    reviewedColourWebReleaseSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-web-release-20261217-source.mjs:11:333)
+    async reviewedColourAcceptanceSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-colour-acceptance-20261216-source.mjs:11:207)
+    async reviewedGlobalColourSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-global-colours-20261216-source.mjs:8:107)
+    async reviewedPasswordConfirmationSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-password-confirmation-20261203-source.mjs:4:639)
+    async reviewedCurrentSourceHash (file:///Users/philipog/.codex/worktrees/aurora-working-app/easygasng/scripts/lib/reviewed-current-source.mjs:17:4324)
+    async TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/web-transparent-logo.test.ts:11:56)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 16
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3426.843625

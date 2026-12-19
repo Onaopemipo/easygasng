@@ -1,0 +1,587 @@
+TAP version 13
+# Subtest: AURAPP-BUSINESS-UNCHANGED: all 347 existing API, business-rule and database files retain their released hashes
+ok 1 - AURAPP-BUSINESS-UNCHANGED: all 347 existing API, business-rule and database files retain their released hashes
+  ---
+  duration_ms: 61.793083
+  type: 'test'
+  ...
+# Subtest: AURAPP-FORMS-UNCHANGED: existing form controls, event handlers and API call arguments survive the presentation migration
+ok 2 - AURAPP-FORMS-UNCHANGED: existing form controls, event handlers and API call arguments survive the presentation migration
+  ---
+  duration_ms: 114.75975
+  type: 'test'
+  ...
+# Subtest: AURAPP-MENUS: all 46 approved real routes retain their navigation and design family
+ok 3 - AURAPP-MENUS: all 46 approved real routes retain their navigation and design family
+  ---
+  duration_ms: 0.280291
+  type: 'test'
+  ...
+# Subtest: AURAPP-NO-MOCK-RUNTIME: the app loads its own components and local fonts without the prototype client or fake datasets
+ok 4 - AURAPP-NO-MOCK-RUNTIME: the app loads its own components and local fonts without the prototype client or fake datasets
+  ---
+  duration_ms: 2.754
+  type: 'test'
+  ...
+# Subtest: AURAPP-DIALOG-GUARDS: native-duration dismissal respects reduced motion and waits for exit completion
+ok 5 - AURAPP-DIALOG-GUARDS: native-duration dismissal respects reduced motion and waits for exit completion
+  ---
+  duration_ms: 0.164584
+  type: 'test'
+  ...
+# Subtest: COL16-FU-DEPENDENCY: only the SDK-required appearance module is added; previous dependencies, integrity metadata and security overrides stay unchanged
+ok 6 - COL16-FU-DEPENDENCY: only the SDK-required appearance module is added; previous dependencies, integrity metadata and security overrides stay unchanged
+  ---
+  duration_ms: 26.791458
+  type: 'test'
+  ...
+# Subtest: COL16-FU-LAYOUT: measured control-border correction adds colour declarations only and retains every previous layout/motion declaration
+ok 7 - COL16-FU-LAYOUT: measured control-border correction adds colour declarations only and retains every previous layout/motion declaration
+  ---
+  duration_ms: 47.104
+  type: 'test'
+  ...
+# Subtest: COL16-FU-SOURCE: exact next continuation rejects unknown histories, changed CSS/dependencies/operator and forged manifests
+ok 8 - COL16-FU-SOURCE: exact next continuation rejects unknown histories, changed CSS/dependencies/operator and forged manifests
+  ---
+  duration_ms: 503.17875
+  type: 'test'
+  ...
+# Subtest: COL16-RELEASE-SEAL: exact web-only scope and previous seals are immutable; unknown source histories and forged release manifests are rejected
+ok 9 - COL16-RELEASE-SEAL: exact web-only scope and previous seals are immutable; unknown source histories and forged release manifests are rejected
+  ---
+  duration_ms: 7.137209
+  type: 'test'
+  ...
+# Subtest: COL16-CI-PLUGIN: extracted plugin retains the previously exercised launch mod function exactly; shared and nested configs use resolvable string entries
+ok 10 - COL16-CI-PLUGIN: extracted plugin retains the previously exercised launch mod function exactly; shared and nested configs use resolvable string entries
+  ---
+  duration_ms: 162.758792
+  type: 'test'
+  ...
+# Subtest: COL16-CI-HISTORY: historical config hashes traverse the approved continuation; unknown hashes and altered new plugin/manifest fail closed
+ok 11 - COL16-CI-HISTORY: historical config hashes traverse the approved continuation; unknown hashes and altered new plugin/manifest fail closed
+  ---
+  duration_ms: 3515.407542
+  type: 'test'
+  ...
+# Subtest: COL16-CI-SCHEDULING: exact timeout/shard continuation preserves historical manifests and rejects unknown workflow hashes or forged scheduling evidence
+ok 12 - COL16-CI-SCHEDULING: exact timeout/shard continuation preserves historical manifests and rejects unknown workflow hashes or forged scheduling evidence
+  ---
+  duration_ms: 8.369917
+  type: 'test'
+  ...
+# Subtest: AQ19-PRESERVE: every existing application, native, asset, route, config, SEO, analytics and security source byte stays intact except one CSS import
+ok 13 - AQ19-PRESERVE: every existing application, native, asset, route, config, SEO, analytics and security source byte stays intact except one CSS import
+  ---
+  duration_ms: 160.179917
+  type: 'test'
+  ...
+# Subtest: AQ19-SOURCE: approved historical continuation fails closed for unknown history, same-size stylesheet tampering and forged manifest
+ok 14 - AQ19-SOURCE: approved historical continuation fails closed for unknown history, same-size stylesheet tampering and forged manifest
+  ---
+  duration_ms: 14.537541
+  type: 'test'
+  ...
+# Subtest: AQ19-MOTION: finite motion respects reduced-motion; presentation uses existing tokens and no remote template imports or hidden controls
+not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation uses existing tokens and no remote template imports or hidden controls
+  ---
+  duration_ms: 3.726292
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/commerce-design.test.ts:1:2411'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /https?:|@import|infinite|display\s*:\s*none|visibility\s*:\s*hidden|content\s*:/. Input:
+    
+    '/* Original EasyGas presentation, informed by the public Aqverin preview.\n' +
+      ' * No template source/assets, business copy, routes or interaction handlers.\n' +
+      ' * Brand/contrast/status tokens remain defined in the canonical colour system. */\n' +
+      'html[data-theme] body {\n' +
+      '  --commerce-radius: 24px;\n' +
+      '  --commerce-control: 14px;\n' +
+      '  --commerce-ease: cubic-bezier(.22,.61,.36,1);\n' +
+      '  --commerce-shadow: 0 12px 36px var(--eg-shadow);\n' +
+      '  --commerce-soft: 0 3px 12px var(--eg-shadow);\n' +
+      '}\n' +
+      '\n' +
+      '/* Compact storefront chrome. Existing search, location, cart and all links stay. */\n' +
+      'html[data-theme] body .public-header {\n' +
+      '  border-bottom: 1px solid var(--eg-border);\n' +
+      '  background: var(--eg-surface);\n' +
+      '  box-shadow: var(--commerce-soft);\n' +
+      '  z-index: 50;\n' +
+      '}\n' +
+      'html[data-theme] body .public-header .public-header-upper {\n' +
+      '  min-height: 82px;\n' +
+      '  grid-template-columns: 190px minmax(180px,1fr) 200px auto;\n' +
+      '  gap: 20px;\n' +
+      '  padding-block: 12px;\n' +
+      '}\n' +
+      'html[data-theme] body .public-header .logo-mark { width: 178px; max-width: 100%; }\n' +
+      'html[data-theme] body .public-header .public-header-search form {\n' +
+      '  border-radius: 999px;\n' +
+      '  background: var(--eg-surface-secondary);\n' +
+      '  border-color: var(--eg-control-border);\n' +
+      '  padding: 2px 5px 2px 12px;\n' +
+      '  box-shadow: var(--commerce-soft);\n' +
+      '}\n' +
+      'html[data-theme] body .public-header .public-header-search input { min-height: 42px; padding: 8px; }\n' +
+      'html[data-theme] body .public-header .public-header-location { border-radius: 999px; padding: 1px 10px; }\n' +
+      'html[data-theme] body .public-header .public-header-location select { font-size: 13px; min-height: 42px; }\n' +
+      'html[data-theme] body .public-header .public-header-login { border-radius: 999px; min-height: 44px; }\n' +
+      'html[data-theme] body .public-header .public-header-lower {\n' +
+      '  background: var(--eg-surface);\n' +
+      '  color: var(--eg-foreground);\n' +
+      '  border-top: 1px solid var(--eg-border);\n' +
+      '}\n' +
+      'html[data-theme] body .public-header .public-desktop-navigation { min-height: 54px; gap: 4px; padding-block: 4px; }\n' +
+      'html[data-theme] body .public-header .public-desktop-navigation a {\n' +
+      '  min-height: 44px;\n' +
+      '  padding: 8px 12px;\n' +
+      '  border-radius: 999px;\n' +
+      '  font-size: 13px;\n' +
+      '  gap: 7px;\n' +
+      '  color: var(--eg-text-secondary);\n' +
+      '  background: transparent;\n' +
+      '  box-shadow: none;\n' +
+      '}\n' +
+      'html[data-theme] body .public-header .public-desktop-navigation a:is(:hover,.active) {\n' +
+      '  color: var(--eg-link);\n' +
+      '  background: var(--eg-selected);\n' +
+      '}\n' +
+      'html[data-theme] body .public-header .public-desktop-navigation a.active svg { color: var(--eg-link); }\n' +
+      'html[data-theme] body .public-header .public-desktop-navigation .public-business-link {\n' +
+      '  color: var(--eg-on-primary);\n' +
+      '  background: var(--eg-action-primary);\n' +
+      '  border: 0;\n' +
+      '}\n' +
+      'html[data-theme] body .public-header .public-desktop-navigation .public-business-link:hover { background: var(--eg-action-hover); color: var(--eg-on-primary); }\n' +
+      'html[data-theme] body .public-search-results { border-radius: 20px; box-shadow: var(--commerce-shadow); padding: 16px; }\n' +
+      '\n' +
+      '/* Image-led hero with the actual gas-order form, not a template demo widget. */\n' +
+      'html[data-theme] body .compact-home .hero {\n' +
+      '  position: relative;\n' +
+      '  isolation: isolate;\n' +
+      '  background: radial-gradient(ellipse at 55% 35%,var(--eg-selected),transparent 65%),var(--eg-background);\n' +
+      '  border-radius: 0 0 36px 36px;\n' +
+      '  border-bottom: 1px solid var(--eg-border);\n' +
+      '}\n' +
+      'html[data-theme] body .compact-home .hero-layout {\n' +
+      '  grid-template-columns: minmax(0,1.15fr) minmax(300px,.8fr);\n' +
+      '  gap: clamp(32px,7vw,100px);\n' +
+      '  padding-block: 52px 36px;\n' +
+      '  min-height: 610px;\n' +
+      '}\n' +
+      'html[data-theme] body .compact-home .hero-copy { max-width: 580px; padding: 0; }\n' +
+      'html[data-theme] body .compact-home .hero-copy > .eyebrow {\n' +
+      '  display: inline-flex;\n' +
+      '  align-items: center;\n' +
+      '  width: fit-content;\n' +
+      '  padding: 10px 16px;\n' +
+      '  border: 1px solid var(--eg-border);\n' +
+      '  border-radius: 999px;\n' +
+      '  background: var(--eg-surface);\n' +
+      '  box-shadow: var(--commerce-soft);\n' +
+      '  font-size: 11px;\n' +
+      '  letter-spacing: .15em;\n' +
+      '  color: var(--eg-link);\n' +
+      '}\n' +
+      'html[data-theme] body .compact-home .hero h1 { font-size: clamp(38px,4.7vw,66px); line-height: 1.07; letter-spacing: -.055em; margin: 24px 0 18px; }\n' +
+      'html[data-theme] body .compact-home .hero h1 em { color: var(--eg-link); font-style: normal; }\n' +
+      'html[data-theme] body .compact-home .hero h2 { font-size: clamp(18px,2vw,24px); margin-block: 12px; }\n' +
+      'html[data-theme] body .compact-home .hero-copy > p { max-width: 460px; font-size: 15px; line-height: 1.85; }\n' +
+      'html[data-theme] body .compact-home .hero-photo {\n' +
+      '  inset: 24px 22% 110px 34%;\n' +
+      '  border-radius: 48% 48% 40% 40%;\n' +
+      '  background-position: 62% center;\n' +
+      '  opacity: .28;\n' +
+      '  z-index: -2;\n' +
+      '  mask-image: linear-gradient(90deg,transparent,black 40%,black 70%,transparent);\n' +
+      '}\n' +
+      'html[data-theme] body .compact-home .hero-wash { background: linear-gradient(90deg,var(--eg-background),transparent 70%); z-index: -1; }\n' +
+      'html[data-theme] body .compact-home .hero-buttons { gap: 12px; flex-wrap: wrap; margin-block: 22px; }\n' +
+      'html[data-theme] body .compact-home .hero-trust { font-size: 12px; gap: 8px; margin-top: 18px; }\n' +
+      'html[data-theme] body .compact-home .quick-order {\n' +
+      '  width: 100%;\n' +
+      '  min-width: 0;\n' +
+      '  max-width: 420px;\n' +
+      '  justify-self: end;\n' +
+      '  padding: 24px;\n' +
+      '  border: 1px solid var(--eg-border);\n' +
+      '  border-radius: 28px;\n' +
+      '  background: var(--eg-surface);\n' +
+      '  box-shadow: var(--commerce-shadow);\n' +
+      '}\n' +
+      'html[data-theme] body .compact-home .benefits { background: var(--eg-surface); border-block: 1px solid var(--eg-border); border-radius: 0 0 36px 36px; }\n' +
+      'html[data-theme] body .compact-home .benefit-grid { padding-block: 20px; gap: 24px; }\n' +
+      'html[data-theme] body .compact-home .benefit-icon { border-radius: 16px; background: var(--eg-selected); color: var(--eg-link); }\n' +
+      'html[data-theme] body .compact-home .benefit h3 { font-size: 13px; }\n' +
+      'html[data-theme] body .compact-home .benefit p { font-size: 12px; }\n' +
+      '\n' +
+      '/* All existing public sections remain in their original reading/content order. */\n' +
+      'html[data-theme] body .compact-home .home-content { padding-top: 44px; gap: 44px; }\n' +
+      'html[data-theme] body .compact-home .service-home { grid-template-columns: minmax(200px,1fr) minmax(0,3fr); gap: 28px; }\n' +
+      'html[data-theme] body .compact-home .home-service-cards { gap: 18px; }\n' +
+      'html[data-theme] body .compact-home .home-service-card { padding: 20px; border-radius: var(--commerce-radius); box-shadow: var(--commerce-soft); }\n' +
+      'html[data-theme] body .compact-home .home-service-card img { aspect-ratio: 2/1; border-radius: 16px; object-fit: cover; }\n' +
+      'html[data-theme] body .compact-home .section-heading { gap: 16px; margin-bottom: 22px; }\n' +
+      'html[data-theme] body .compact-home .section-heading h2 { letter-spacing: -.04em; font-size: clamp(24px,2.5vw,34px); }\n' +
+      'html[data-theme] body .compact-home .how-it-works .step { padding: 24px; border-radius: var(--commerce-radius); }\n' +
+      'html[data-theme] body .compact-home .coverage-home { padding: 32px; border-radius: 28px; margin-block: 36px; }\n' +
+      'html[data-theme] body .compact-home .home-aside { gap: 24px; }\n' +
+      'html[data-theme] body .compact-home :is(.app-promo,.reward-promo) { border-radius: 28px; }\n' +
+      '\n' +
+      '/* Catalogue/detail/cart/service pages use real data and the existing controls. */\n' +
+      'html[data-theme] body :is(main.public-width,main:not([class])) > .container.page { padding-block: 32px 56px; }\n' +
+      'html[data-theme] body main > .container.page > .page-heading {\n' +
+      '  padding: clamp(24px,4vw,48px);\n' +
+      '  border-radius: 28px;\n' +
+      '  border: 1px solid var(--eg-border);\n' +
+      '  background: radial-gradient(ellipse at 100% 0,var(--eg-selected),transparent 70%),var(--eg-surface);\n' +
+      '  margin-bottom: 28px;\n' +
+      '}\n' +
+      'html[data-theme] body main > .container.page > .page-heading h1 { font-size: clamp(28px,4vw,48px); line-height: 1.13; letter-spacing: -.05em; }\n' +
+      'html[data-theme] body main > .container.page > .page-heading p { max-width: 65ch; line-height: 1.75; color: var(--eg-text-secondary); }\n' +
+      'html[data-theme] body .catalogue-toolbar { padding: 16px; border: 1px solid var(--eg-border); border-radius: 22px; background: var(--eg-surface); box-shadow: var(--commerce-soft); gap: 16px; margin-bottom: 28px; }\n' +
+      'html[data-theme] body .catalogue-toolbar .search-input { border-radius: 14px; }\n' +
+      'html[data-theme] body .category-tabs { gap: 8px; flex-wrap: wrap; }\n' +
+      'html[data-theme] body .category-tabs button { min-height: 44px; border-radius: 999px; padding-inline: 18px; }\n' +
+      'html[data-theme] body .product-grid { gap: 20px; }\n' +
+      'html[data-theme] body .product-card { border: 1px solid var(--eg-border); border-radius: 24px; background: var(--eg-surface); padding: 12px; box-shadow: var(--commerce-soft); min-width: 0; overflow: clip; }\n' +
+      'html[data-theme] body .product-card .product-image-link { display: block; border-radius: 18px; background: var(--eg-surface-secondary); overflow: clip; }\n' +
+      'html[data-theme] body .product-card .product-art { border-radius: 18px; background: var(--eg-surface-secondary); }\n' +
+      'html[data-theme] body .product-card .product-card-bottom { padding: 16px 6px 6px; }\n' +
+      'html[data-theme] body .product-card .add-product { border-radius: 50%; min-width: 44px; min-height: 44px; }\n' +
+      'html[data-theme] body .product-card h3 { line-height: 1.45; }\n' +
+      'html[data-theme] body .compact-home .product-grid.compact { gap: 18px; padding-bottom: 14px; }\n' +
+      'html[data-theme] body .compact-home .product-grid.compact .product-card { flex-basis: calc((100% - 54px)/4); min-width: 210px; }\n' +
+      'html[data-theme] body .compact-home .compact .product-art { height: 180px; }\n' +
+      'html[data-theme] body .product-detail { gap: 36px; align-items: start; margin-top: 24px; }\n' +
+      'html[data-theme] body .product-detail :is(.detail-art,.detail-copy) { padding: clamp(20px,3vw,36px); border: 1px solid var(--eg-border); border-radius: 28px; background: var(--eg-surface); min-width: 0; }\n' +
+      'html[data-theme] body .product-detail .detail-art { background: var(--eg-surface-secondary); }\n' +
+      'html[data-theme] body .product-detail h1 { font-size: clamp(28px,3.2vw,42px); letter-spacing: -.04em; }\n' +
+      'html[data-theme] body .product-detail .detail-price { font-size: 32px; font-weight: 800; }\n' +
+      'html[data-theme] body .checkout-layout { gap: 28px; align-items: start; }\n' +
+      'html[data-theme] body .cart-row { background: var(--eg-surface); border: 1px solid var(--eg-border); border-radius:'... 7534 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    /* Original EasyGas presentation, informed by the public Aqverin preview.
+     * No template source/assets, business copy, routes or interaction handlers.
+     * Brand/contrast/status tokens remain defined in the canonical colour system. */
+    html[data-theme] body {
+      --commerce-radius: 24px;
+      --commerce-control: 14px;
+      --commerce-ease: cubic-bezier(.22,.61,.36,1);
+      --commerce-shadow: 0 12px 36px var(--eg-shadow);
+      --commerce-soft: 0 3px 12px var(--eg-shadow);
+    }
+    
+    /* Compact storefront chrome. Existing search, location, cart and all links stay. */
+    html[data-theme] body .public-header {
+      border-bottom: 1px solid var(--eg-border);
+      background: var(--eg-surface);
+      box-shadow: var(--commerce-soft);
+      z-index: 50;
+    }
+    html[data-theme] body .public-header .public-header-upper {
+      min-height: 82px;
+      grid-template-columns: 190px minmax(180px,1fr) 200px auto;
+      gap: 20px;
+      padding-block: 12px;
+    }
+    html[data-theme] body .public-header .logo-mark { width: 178px; max-width: 100%; }
+    html[data-theme] body .public-header .public-header-search form {
+      border-radius: 999px;
+      background: var(--eg-surface-secondary);
+      border-color: var(--eg-control-border);
+      padding: 2px 5px 2px 12px;
+      box-shadow: var(--commerce-soft);
+    }
+    html[data-theme] body .public-header .public-header-search input { min-height: 42px; padding: 8px; }
+    html[data-theme] body .public-header .public-header-location { border-radius: 999px; padding: 1px 10px; }
+    html[data-theme] body .public-header .public-header-location select { font-size: 13px; min-height: 42px; }
+    html[data-theme] body .public-header .public-header-login { border-radius: 999px; min-height: 44px; }
+    html[data-theme] body .public-header .public-header-lower {
+      background: var(--eg-surface);
+      color: var(--eg-foreground);
+      border-top: 1px solid var(--eg-border);
+    }
+    html[data-theme] body .public-header .public-desktop-navigation { min-height: 54px; gap: 4px; padding-block: 4px; }
+    html[data-theme] body .public-header .public-desktop-navigation a {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      gap: 7px;
+      color: var(--eg-text-secondary);
+      background: transparent;
+      box-shadow: none;
+    }
+    html[data-theme] body .public-header .public-desktop-navigation a:is(:hover,.active) {
+      color: var(--eg-link);
+      background: var(--eg-selected);
+    }
+    html[data-theme] body .public-header .public-desktop-navigation a.active svg { color: var(--eg-link); }
+    html[data-theme] body .public-header .public-desktop-navigation .public-business-link {
+      color: var(--eg-on-primary);
+      background: var(--eg-action-primary);
+      border: 0;
+    }
+    html[data-theme] body .public-header .public-desktop-navigation .public-business-link:hover { background: var(--eg-action-hover); color: var(--eg-on-primary); }
+    html[data-theme] body .public-search-results { border-radius: 20px; box-shadow: var(--commerce-shadow); padding: 16px; }
+    
+    /* Image-led hero with the actual gas-order form, not a template demo widget. */
+    html[data-theme] body .compact-home .hero {
+      position: relative;
+      isolation: isolate;
+      background: radial-gradient(ellipse at 55% 35%,var(--eg-selected),transparent 65%),var(--eg-background);
+      border-radius: 0 0 36px 36px;
+      border-bottom: 1px solid var(--eg-border);
+    }
+    html[data-theme] body .compact-home .hero-layout {
+      grid-template-columns: minmax(0,1.15fr) minmax(300px,.8fr);
+      gap: clamp(32px,7vw,100px);
+      padding-block: 52px 36px;
+      min-height: 610px;
+    }
+    html[data-theme] body .compact-home .hero-copy { max-width: 580px; padding: 0; }
+    html[data-theme] body .compact-home .hero-copy > .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 10px 16px;
+      border: 1px solid var(--eg-border);
+      border-radius: 999px;
+      background: var(--eg-surface);
+      box-shadow: var(--commerce-soft);
+      font-size: 11px;
+      letter-spacing: .15em;
+      color: var(--eg-link);
+    }
+    html[data-theme] body .compact-home .hero h1 { font-size: clamp(38px,4.7vw,66px); line-height: 1.07; letter-spacing: -.055em; margin: 24px 0 18px; }
+    html[data-theme] body .compact-home .hero h1 em { color: var(--eg-link); font-style: normal; }
+    html[data-theme] body .compact-home .hero h2 { font-size: clamp(18px,2vw,24px); margin-block: 12px; }
+    html[data-theme] body .compact-home .hero-copy > p { max-width: 460px; font-size: 15px; line-height: 1.85; }
+    html[data-theme] body .compact-home .hero-photo {
+      inset: 24px 22% 110px 34%;
+      border-radius: 48% 48% 40% 40%;
+      background-position: 62% center;
+      opacity: .28;
+      z-index: -2;
+      mask-image: linear-gradient(90deg,transparent,black 40%,black 70%,transparent);
+    }
+    html[data-theme] body .compact-home .hero-wash { background: linear-gradient(90deg,var(--eg-background),transparent 70%); z-index: -1; }
+    html[data-theme] body .compact-home .hero-buttons { gap: 12px; flex-wrap: wrap; margin-block: 22px; }
+    html[data-theme] body .compact-home .hero-trust { font-size: 12px; gap: 8px; margin-top: 18px; }
+    html[data-theme] body .compact-home .quick-order {
+      width: 100%;
+      min-width: 0;
+      max-width: 420px;
+      justify-self: end;
+      padding: 24px;
+      border: 1px solid var(--eg-border);
+      border-radius: 28px;
+      background: var(--eg-surface);
+      box-shadow: var(--commerce-shadow);
+    }
+    html[data-theme] body .compact-home .benefits { background: var(--eg-surface); border-block: 1px solid var(--eg-border); border-radius: 0 0 36px 36px; }
+    html[data-theme] body .compact-home .benefit-grid { padding-block: 20px; gap: 24px; }
+    html[data-theme] body .compact-home .benefit-icon { border-radius: 16px; background: var(--eg-selected); color: var(--eg-link); }
+    html[data-theme] body .compact-home .benefit h3 { font-size: 13px; }
+    html[data-theme] body .compact-home .benefit p { font-size: 12px; }
+    
+    /* All existing public sections remain in their original reading/content order. */
+    html[data-theme] body .compact-home .home-content { padding-top: 44px; gap: 44px; }
+    html[data-theme] body .compact-home .service-home { grid-template-columns: minmax(200px,1fr) minmax(0,3fr); gap: 28px; }
+    html[data-theme] body .compact-home .home-service-cards { gap: 18px; }
+    html[data-theme] body .compact-home .home-service-card { padding: 20px; border-radius: var(--commerce-radius); box-shadow: var(--commerce-soft); }
+    html[data-theme] body .compact-home .home-service-card img { aspect-ratio: 2/1; border-radius: 16px; object-fit: cover; }
+    html[data-theme] body .compact-home .section-heading { gap: 16px; margin-bottom: 22px; }
+    html[data-theme] body .compact-home .section-heading h2 { letter-spacing: -.04em; font-size: clamp(24px,2.5vw,34px); }
+    html[data-theme] body .compact-home .how-it-works .step { padding: 24px; border-radius: var(--commerce-radius); }
+    html[data-theme] body .compact-home .coverage-home { padding: 32px; border-radius: 28px; margin-block: 36px; }
+    html[data-theme] body .compact-home .home-aside { gap: 24px; }
+    html[data-theme] body .compact-home :is(.app-promo,.reward-promo) { border-radius: 28px; }
+    
+    /* Catalogue/detail/cart/service pages use real data and the existing controls. */
+    html[data-theme] body :is(main.public-width,main:not([class])) > .container.page { padding-block: 32px 56px; }
+    html[data-theme] body main > .container.page > .page-heading {
+      padding: clamp(24px,4vw,48px);
+      border-radius: 28px;
+      border: 1px solid var(--eg-border);
+      background: radial-gradient(ellipse at 100% 0,var(--eg-selected),transparent 70%),var(--eg-surface);
+      margin-bottom: 28px;
+    }
+    html[data-theme] body main > .container.page > .page-heading h1 { font-size: clamp(28px,4vw,48px); line-height: 1.13; letter-spacing: -.05em; }
+    html[data-theme] body main > .container.page > .page-heading p { max-width: 65ch; line-height: 1.75; color: var(--eg-text-secondary); }
+    html[data-theme] body .catalogue-toolbar { padding: 16px; border: 1px solid var(--eg-border); border-radius: 22px; background: var(--eg-surface); box-shadow: var(--commerce-soft); gap: 16px; margin-bottom: 28px; }
+    html[data-theme] body .catalogue-toolbar .search-input { border-radius: 14px; }
+    html[data-theme] body .category-tabs { gap: 8px; flex-wrap: wrap; }
+    html[data-theme] body .category-tabs button { min-height: 44px; border-radius: 999px; padding-inline: 18px; }
+    html[data-theme] body .product-grid { gap: 20px; }
+    html[data-theme] body .product-card { border: 1px solid var(--eg-border); border-radius: 24px; background: var(--eg-surface); padding: 12px; box-shadow: var(--commerce-soft); min-width: 0; overflow: clip; }
+    html[data-theme] body .product-card .product-image-link { display: block; border-radius: 18px; background: var(--eg-surface-secondary); overflow: clip; }
+    html[data-theme] body .product-card .product-art { border-radius: 18px; background: var(--eg-surface-secondary); }
+    html[data-theme] body .product-card .product-card-bottom { padding: 16px 6px 6px; }
+    html[data-theme] body .product-card .add-product { border-radius: 50%; min-width: 44px; min-height: 44px; }
+    html[data-theme] body .product-card h3 { line-height: 1.45; }
+    html[data-theme] body .compact-home .product-grid.compact { gap: 18px; padding-bottom: 14px; }
+    html[data-theme] body .compact-home .product-grid.compact .product-card { flex-basis: calc((100% - 54px)/4); min-width: 210px; }
+    html[data-theme] body .compact-home .compact .product-art { height: 180px; }
+    html[data-theme] body .product-detail { gap: 36px; align-items: start; margin-top: 24px; }
+    html[data-theme] body .product-detail :is(.detail-art,.detail-copy) { padding: clamp(20px,3vw,36px); border: 1px solid var(--eg-border); border-radius: 28px; background: var(--eg-surface); min-width: 0; }
+    html[data-theme] body .product-detail .detail-art { background: var(--eg-surface-secondary); }
+    html[data-theme] body .product-detail h1 { font-size: clamp(28px,3.2vw,42px); letter-spacing: -.04em; }
+    html[data-theme] body .product-detail .detail-price { font-size: 32px; font-weight: 800; }
+    html[data-theme] body .checkout-layout { gap: 28px; align-items: start; }
+    html[data-theme] body .cart-row { background: var(--eg-surface); border: 1px solid var(--eg-border); border-radius: 20px; padding: 20px; margin-bottom: 12px; }
+    html[data-theme] body .order-summary { border-radius: 24px; box-shadow: var(--commerce-soft); }
+    html[data-theme] body .checkout-form { border-radius: 24px; padding: 24px; }
+    html[data-theme] body .service-grid { gap: 20px; }
+    html[data-theme] body .service-grid > :is(article,.surface) { border-radius: 24px; }
+    html[data-theme] body :is(.gas-order-workspace,.service-detail,.easyrewards-page) .surface { border-radius: 24px; }
+    
+    /* Same surface vocabulary in actual customer/staff workflows; no menu rewrite. */
+    html[data-theme] body :is(.admin-content,.customer-main) :is(.surface,.ac-panel,.customer-panel) { border-radius: 22px; box-shadow: var(--commerce-soft); min-width: 0; max-width: 100%; }
+    html[data-theme] body :is(.admin-content,.customer-main) :is(.page-heading,.section-heading) { gap: 16px; }
+    html[data-theme] body :is(.admin-content,.customer-main) h1 { letter-spacing: -.045em; }
+    html[data-theme] body :is(.admin-content,.customer-main) :is(td,th) { overflow-wrap: anywhere; }
+    html[data-theme] body :is(.workspace-shell .admin-header,.customer-workspace .customer-header) { box-shadow: var(--commerce-soft); }
+    html[data-theme] body :is(.modal,.app-alert,.record-details) { border-radius: 24px; box-shadow: var(--commerce-shadow); }
+    html[data-theme] body .eg-auth.eg-auth-access .eg-auth-frame { border-radius: 28px; box-shadow: var(--commerce-shadow); }
+    html[data-theme] body .eg-auth.eg-auth-access .eg-auth-input { border-radius: var(--commerce-control); }
+    html[data-theme] body .site-footer { border-radius: 32px 32px 0 0; margin-top: 24px; }
+    
+    /* Original finite motion. Never gate content on JavaScript or replace routing. */
+    html[data-theme] body .button { border-radius: 999px; min-height: 44px; padding: 12px 20px; }
+    html[data-theme] body :is(.button,.product-card,.home-service-card,.category-tabs button,.icon-button) {
+      transition: transform 180ms var(--commerce-ease),box-shadow 180ms var(--commerce-ease),background-color 160ms ease,color 160ms ease,border-color 160ms ease;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      html[data-theme] body :is(.product-card,.home-service-card):hover { transform: translateY(-4px); box-shadow: var(--commerce-shadow); }
+      html[data-theme] body .button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--commerce-soft); }
+    }
+    html[data-theme] body .button:active:not(:disabled) { transform: translateY(0); }
+    html[data-theme] body :is(.public-width > .container.page,.compact-home .hero-copy,.compact-home .quick-order,.eg-auth-panel) { animation: commerce-enter 260ms var(--commerce-ease) both; }
+    html[data-theme] body :is(.public-search-results,.public-mobile-drawer) { animation: commerce-enter 180ms var(--commerce-ease) both; }
+    @keyframes commerce-enter { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation-duration: 160ms; }
+    ::view-transition-new(root) { animation-duration: 220ms; }
+    
+    @media (max-width:1100px) {
+      html[data-theme] body .public-header .public-header-upper { grid-template-columns: 160px minmax(130px,1fr) auto; gap: 12px; }
+      html[data-theme] body .public-header .public-header-location { grid-column: 2; grid-row: 2; }
+      html[data-theme] body .public-header .public-header-utilities { grid-column: 3; grid-row: 1/3; }
+      html[data-theme] body .compact-home .hero-layout { gap: 28px; }
+      html[data-theme] body .compact-home .service-home { grid-template-columns: 1fr; }
+      html[data-theme] body .compact-home .hero-photo { inset: 30px 26% 130px 15%; }
+    }
+    @media (max-width:767px) {
+      html[data-theme] body .public-header .public-header-upper { min-height: 68px; grid-template-columns: minmax(100px,1fr) auto; gap: 10px; padding-block: 12px; }
+      html[data-theme] body .public-header .logo-mark { width: 138px; }
+      html[data-theme] body .public-header .public-header-utilities { grid-column: 2; grid-row: 1; gap: 4px; }
+      html[data-theme] body .public-header .public-header-search { grid-column: 1/-1; grid-row: 2; }
+      html[data-theme] body .public-header .public-header-location { grid-column: 1/-1; grid-row: 3; width: 100%; }
+      html[data-theme] body .public-header .public-header-login { padding: 10px; }
+      html[data-theme] body .public-header .public-mobile-nav-bar { min-height: 44px; color: var(--eg-foreground); }
+      html[data-theme] body .public-header .public-nav-trigger { min-height: 44px; border-radius: 999px; color: var(--eg-link); background: var(--eg-selected); }
+      html[data-theme] body .compact-home .hero-layout { grid-template-columns: minmax(0,1fr); min-height: 0; padding-block: 36px 28px; gap: 28px; }
+      html[data-theme] body .compact-home .hero-copy { text-align: center; max-width: 580px; margin-inline: auto; }
+      html[data-theme] body .compact-home .hero-copy > .eyebrow { margin-inline: auto; font-size: 10px; letter-spacing: .1em; padding-inline: 12px; }
+      html[data-theme] body .compact-home .hero h1 { font-size: clamp(34px,9vw,50px); margin-top: 22px; }
+      html[data-theme] body .compact-home .hero h1 em { margin-inline: auto; }
+      html[data-theme] body .compact-home .hero-copy > p { font-size: 14px; margin-inline: auto; }
+      html[data-theme] body .compact-home :is(.hero-buttons,.hero-trust) { justify-content: center; }
+      html[data-theme] body .compact-home .hero-photo { inset: 0 0 auto; height: 480px; opacity: .16; border-radius: 0; mask-image: linear-gradient(black,transparent); }
+      html[data-theme] body .compact-home .hero-wash { background: linear-gradient(180deg,transparent,var(--eg-background)); }
+      html[data-theme] body .compact-home .quick-order { justify-self: center; max-width: 500px; padding: 22px; }
+      html[data-theme] body .compact-home .benefit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 12px; padding-block: 22px; }
+      html[data-theme] body .compact-home .home-content { padding-top: 28px; gap: 32px; }
+      html[data-theme] body .compact-home .home-service-cards { grid-template-columns: 1fr; }
+      html[data-theme] body .compact-home .home-service-card img { aspect-ratio: 2.5/1; }
+      html[data-theme] body .compact-home .coverage-home { padding: 24px; border-radius: 24px; }
+      html[data-theme] body .compact-home .product-grid.compact .product-card { min-width: 170px; flex-basis: 72%; }
+      html[data-theme] body .compact-home .compact .product-art { height: 160px; }
+      html[data-theme] body main > .container.page > .page-heading { padding: 24px 20px; border-radius: 24px; }
+      html[data-theme] body .catalogue-toolbar { padding: 14px; }
+      html[data-theme] body .product-grid { gap: 12px; }
+      html[data-theme] body .product-card { padding: 8px; border-radius: 20px; }
+      html[data-theme] body .product-detail { grid-template-columns: minmax(0,1fr); gap: 18px; }
+      html[data-theme] body .checkout-layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
+      html[data-theme] body .cart-row { padding: 16px; }
+      html[data-theme] body .category-tabs button { padding-inline: 14px; }
+      html[data-theme] body .button { padding: 11px 16px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html[data-theme] body :is(.public-width > .container.page,.compact-home .hero-copy,.compact-home .quick-order,.eg-auth-panel,.public-search-results,.public-mobile-drawer) { animation: none; }
+      html[data-theme] body :is(.button,.product-card,.home-service-card,.category-tabs button,.icon-button) { transition: none; transform: none; }
+      ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation: none; }
+    }
+    
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/commerce-design.test.ts:30:93)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: COL16-TOKENS: exact approved primitives and complete native semantic parity
+ok 16 - COL16-TOKENS: exact approved primitives and complete native semantic parity
+  ---
+  duration_ms: 0.972792
+  type: 'test'
+  ...
+# Subtest: COL16-GENERATED: CSS output matches canonical typed values in both themes
+ok 17 - COL16-GENERATED: CSS output matches canonical typed values in both themes
+  ---
+  duration_ms: 113.78725
+  type: 'test'
+  ...
+# Subtest: COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+ok 18 - COL16-SOURCE: exact predecessor/current seal rejects unknown historical hashes and source/manifest tampering
+  ---
+  duration_ms: 7844.017833
+  type: 'test'
+  ...
+# Subtest: COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+ok 19 - COL16-BOUNDARY: all347 authoritative backend/business/database files and all retained review documents remain unchanged
+  ---
+  duration_ms: 93.038542
+  type: 'test'
+  ...
+# Subtest: COL16-LAYOUT: historical dimensions, selectors and motion remain outside the explicit staff phone-drawer override; colour integration stays colour-only
+ok 20 - COL16-LAYOUT: historical dimensions, selectors and motion remain outside the explicit staff phone-drawer override; colour integration stays colour-only
+  ---
+  duration_ms: 363.053625
+  type: 'test'
+  ...
+# Subtest: COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+ok 21 - COL16-CONTRACTS: all changed UI modules preserve handlers, API/navigation/storage calls and native dimensions; original assets stay byte-identical
+  ---
+  duration_ms: 391.246834
+  type: 'test'
+  ...
+# Subtest: COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+ok 22 - COL16-CHARTS: resolves theme-dependent colour styles without mutating data, labels, calculations or caller options
+  ---
+  duration_ms: 0.283583
+  type: 'test'
+  ...
+# Subtest: WLOGO-SOURCE: only the two approved CSS continuations advance historical proofs; tampered inputs fail
+ok 23 - WLOGO-SOURCE: only the two approved CSS continuations advance historical proofs; tampered inputs fail
+  ---
+  duration_ms: 3655.302042
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 22
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18715.304375

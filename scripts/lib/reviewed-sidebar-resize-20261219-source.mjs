@@ -1,3 +1,4 @@
+import {reviewedCommerceSourceHash} from './reviewed-commerce-20261219-source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -10,6 +11,6 @@ let manifest;
 export async function reviewedSidebarResizeSourceHash(file,incoming){
  const path='docs/design-system/sidebar-resize-20261219/source-changes.json';assert.equal(currentHash(path),seal,'sidebar resize manifest cannot be altered');const m=manifest??=JSON.parse(readFileSync(path));
  assert.deepEqual(Object.keys(m.sourceFiles),['apps/web/app/aurora.css']);assert.deepEqual(Object.keys(m.operatorFiles),['scripts/lib/reviewed-colour-acceptance-20261216-source.mjs','scripts/lib/reviewed-logo-surfaces-20261218-source.mjs','tests/global-colours.test.ts']);assert.deepEqual(m.newFiles,{});
- for(const[f,e]of Object.entries({...m.sourceFiles,...m.operatorFiles})){const key=m.baseCommit+':'+f;if(!committed.has(key))committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));assert.equal(committed.get(key),e.before,f+' committed sidebar resize predecessor');assert.equal(currentHash(f),e.after,f+' unreviewed global colour source / unreviewed colour acceptance source / unreviewed sidebar resize source');}
- const e=m.sourceFiles[file]??m.operatorFiles[file];if(!e)return incoming;assert(incoming===e.before||incoming===e.after,file+' unknown sidebar resize baseline');return e.after;
+ for(const[f,e]of Object.entries({...m.sourceFiles,...m.operatorFiles})){const key=m.baseCommit+':'+f;if(!committed.has(key))committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));assert.equal(committed.get(key),e.before,f+' committed sidebar resize predecessor');assert.equal(currentHash(f),await reviewedCommerceSourceHash(f,e.after),f+' unreviewed global colour source / unreviewed colour acceptance source / unreviewed sidebar resize source');}
+ const e=m.sourceFiles[file]??m.operatorFiles[file];if(!e)return reviewedCommerceSourceHash(file,incoming);assert(incoming===e.before||incoming===e.after,file+' unknown sidebar resize baseline');return reviewedCommerceSourceHash(file,e.after);
 }
