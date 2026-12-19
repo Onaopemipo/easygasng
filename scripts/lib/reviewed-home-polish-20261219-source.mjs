@@ -6,7 +6,7 @@ import {AsyncLocalStorage} from 'node:async_hooks';
 const hash=b=>createHash('sha256').update(b).digest('hex'),seal='0eaee7a6d282fc0f38275762f461c40748f0ea454d29b073be98a0b4baba809e',continuationSeal='baffdfe64b29b27441d228f9dc91ebf562c5c8d79c8d5db199672b3cfc501782',entrySeal='10be63ff4b8f0798e964bea12a009e3431d9b752cf5909b2b15ab11b65c96394',committed=new Map(),snapshots=new Map(),scopes=new AsyncLocalStorage();
 const identity=s=>[s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');
 const stamp=file=>identity(statSync(file,{bigint:true}));
-const diagnostic=' unreviewed homepage source / unreviewed commerce addition / unreviewed global colour source / unreviewed colour acceptance source';
+const diagnostic=' unreviewed homepage source / unreviewed commerce addition / unreviewed global colour source / unreviewed colour acceptance source / unreviewed no-build source';
 function currentHash(file){const before=stamp(file),cached=snapshots.get(file);if(cached?.identity===before)return cached.hash;const digest=hash(readFileSync(file));assert.equal(stamp(file),before,file+' changed during verification');snapshots.set(file,{identity:before,hash:digest});return digest;}
 function predecessor(base,file){const key=base+':'+file;if(!committed.has(key))committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));return committed.get(key);}
 function unchanged(scope){for(const[f,s]of scope.identities??[])assert.equal(stamp(f),s,f+diagnostic+' (changed during verification scope)');}
