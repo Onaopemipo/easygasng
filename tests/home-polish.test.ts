@@ -23,7 +23,7 @@ test('HP19-PRESERVE: exact app baseline except approved presentation; all auth,c
  const baseline=JSON.parse(await readFile(phase+'/baseline.json','utf8'));
  for(const[f,h]of Object.entries(baseline.files))assert.equal(hash(await readFile(f)),await reviewedHomePolishSourceHash(f,h),f);
  const f='apps/web/components/site.tsx',before=execFileSync('git',['show',baseline.baseCommit+':'+f],{encoding:'utf8'}),after=await readFile(f,'utf8'),old=functions(before),now=functions(after);
- assert.deepEqual(Object.keys(now),Object.keys(old));assert.deepEqual(Object.keys(old).filter(name=>old[name]!==now[name]),['Home','ProductGrid','Footer']);
+ assert.deepEqual(Object.keys(now),Object.keys(old));const help=JSON.parse(await readFile('docs/design-system/help-centre-20261219/source-changes.json','utf8'));assert.equal(hash(now.ContentPage),help.contentPage.after,'Exact approved help presentation only');now.ContentPage=old.ContentPage;assert.deepEqual(Object.keys(old).filter(name=>old[name]!==now[name]),['Home','ProductGrid','Footer']);
  assert.deepEqual(attributes(now.ProductGrid,/^on[A-Z]|disabled|href|title|aria-label/),attributes(old.ProductGrid,/^on[A-Z]|disabled|href|title|aria-label/));
  assert.deepEqual(attributes(now.Footer,/^href|target|rel$/),attributes(old.Footer,/^href|target|rel$/));
  const text=(s:string)=>{const a:string[]=[];const root=ts.createSourceFile('site.tsx',s,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);function v(n:ts.Node){if(ts.isJsxText(n))a.push(n.text.trim().replace(/\s+/g,' '));ts.forEachChild(n,v);}v(root);return a.filter(Boolean);};assert.deepEqual(text(now.Footer),text(old.Footer));

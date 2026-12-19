@@ -1,6 +1,7 @@
 "use client";
 import { publicHomeCache } from "./public-home-cache";
 import { HomeProductsCarousel } from "./home-products-carousel";
+import { HelpCentre } from "./help-centre";
 import { analyticsNavigate } from "../lib/analytics-browser";
 import { CheckoutPaymentMethods } from "./checkout-payment-methods";
 import { SaveCheckoutDetails } from "./save-checkout-details";
@@ -2044,43 +2045,16 @@ function ContentPage({ path }: { path: string }) {
     );
   if (path === "/help" || path === "/contact")
     return (
-      <div className="container page">
-        <div className="page-heading">
-          <span className="eyebrow">HERE TO HELP</span>
-          <h1>A question? Let’s sort it out.</h1>
-          <p>Find an answer, or send your support request from your account.</p>
-        </div>
-        <div className="help-layout">
-          <section>
-            <div className="surface contact-card">
-              <h2>Contact EasyGas</h2>
-              <ContactDetails />
-            </div>
-            {faqs.map(([q, a]) => (
-              <details className="faq" key={q}>
-                <summary>
-                  {q}
-                  <Plus size={17} />
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </section>
-          <section className="surface">
-            <Headphones size={30} className="green" />
-            <h2>Talk to our team</h2>
-            {sent && <Notice type="success" message="Your support request has been saved. You can follow up from your account." />}
-            {user ? <button className="button" onClick={() => setSupportOpen(true)}>New support request</button> :
-              <p><Link href="/login">Sign in</Link> to send a request.</p>}
-          </section>
-          {supportOpen && user && <Modal title="New support request" onClose={() => setSupportOpen(false)}>
-            <ActionForm contextual action="support.create" title="Request details" submit="Send request"
-              fields={[{ name: "subject", label: "Subject" }, { name: "message", label: "How can we help?", type: "textarea" }]}
-              onDone={() => { setSent(true); setSupportOpen(false); }} />
-          </Modal>}
-
-        </div>
-      </div>
+      <HelpCentre faqs={faqs} contacts={<ContactDetails />} hours={catalogue.hours}
+        notice={sent && <Notice type="success" message="Your support request has been saved. You can follow up from your account." />}
+        supportAction={user ? <button onClick={() => setSupportOpen(true)}>New support request <ArrowRight size={16} aria-hidden="true" /></button> :
+          <Link href="/login">Sign in to send a request <ArrowRight size={16} aria-hidden="true" /></Link>}>
+        {supportOpen && user && <Modal title="New support request" onClose={() => setSupportOpen(false)}>
+          <ActionForm contextual action="support.create" title="Request details" submit="Send request"
+            fields={[{ name: "subject", label: "Subject" }, { name: "message", label: "How can we help?", type: "textarea" }]}
+            onDone={() => { setSent(true); setSupportOpen(false); }} />
+        </Modal>}
+      </HelpCentre>
     );
   if (path === "/delivery")
     return (

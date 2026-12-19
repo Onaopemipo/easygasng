@@ -1,0 +1,160 @@
+{
+  "phase": "Help centre redesign \u2014 19 December 2026",
+  "requirements": [
+    {
+      "id": "HLP19-01",
+      "requirement": "Modern help layout and useful support sidebar",
+      "priority": "P1",
+      "scope": "Compact help header, FAQ panel, contact panel and non-stretched branded sidebar.",
+      "uiReference": "User attached Help page screenshot, 19 December 2026.",
+      "route": [
+        "/help",
+        "/contact"
+      ],
+      "implementationFiles": [
+        "apps/web/components/site.tsx"
+      ],
+      "dataSource": "Existing ContentPage FAQs, configured website contacts and hours.",
+      "securityControl": "No fabricated response promises, availability claims or personal data.",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/help-centre-20261219/plan.json",
+        "docs/design-system/help-centre-20261219/baseline.json"
+      ],
+      "acceptanceGate": "HLP19-G01",
+      "status": "PARTIAL",
+      "reason": "Registered before implementation; actual acceptance pending.",
+      "testResult": "NOT RUN",
+      "outstandingWork": "Implementation and actual browser/build verification."
+    },
+    {
+      "id": "HLP19-02",
+      "requirement": "Preserve support and navigation functionality",
+      "priority": "P1",
+      "scope": "Existing authenticated support modal, ActionForm, success notice and guest login remain functional.",
+      "uiReference": "User attached Help page screenshot, 19 December 2026.",
+      "route": [
+        "/help",
+        "/contact"
+      ],
+      "implementationFiles": [
+        "apps/web/components/site.tsx"
+      ],
+      "dataSource": "ContentPage state and support.create ActionForm; existing customer routes.",
+      "securityControl": "Existing authentication, contextual validation, API contract and submission flow unchanged.",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/help-centre-20261219/plan.json",
+        "docs/design-system/help-centre-20261219/baseline.json"
+      ],
+      "acceptanceGate": "HLP19-G02",
+      "status": "PARTIAL",
+      "reason": "Registered before implementation; actual acceptance pending.",
+      "testResult": "NOT RUN",
+      "outstandingWork": "Implementation and actual browser/build verification."
+    },
+    {
+      "id": "HLP19-03",
+      "requirement": "Responsive and accessible presentation",
+      "priority": "P1",
+      "scope": "Phone, tablet and desktop; Light/Dark; visible focus, native FAQ keyboard controls and reduced motion.",
+      "uiReference": "User attached Help page screenshot, 19 December 2026.",
+      "route": [
+        "/help",
+        "/contact"
+      ],
+      "implementationFiles": [
+        "apps/web/components/site.tsx"
+      ],
+      "dataSource": "Canonical design-system tokens and original accessible components.",
+      "securityControl": "No hidden controls, DOM clipping or motion that overrides reduced-motion preferences.",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/help-centre-20261219/plan.json",
+        "docs/design-system/help-centre-20261219/baseline.json"
+      ],
+      "acceptanceGate": "HLP19-G03",
+      "status": "PARTIAL",
+      "reason": "Registered before implementation; actual acceptance pending.",
+      "testResult": "NOT RUN",
+      "outstandingWork": "Implementation and actual browser/build verification."
+    },
+    {
+      "id": "HLP19-04",
+      "requirement": "Executed verification and honest handoff",
+      "priority": "P1",
+      "scope": "Source preservation, web build/types, actual browser acceptance and traceability.",
+      "uiReference": "User attached Help page screenshot, 19 December 2026.",
+      "route": [
+        "/help",
+        "/contact"
+      ],
+      "implementationFiles": [
+        "apps/web/components/site.tsx"
+      ],
+      "dataSource": "Actual executed source checks, browser screenshots and build results.",
+      "securityControl": "No mobile build; unrelated production NO-GO and all prior coverage denominators retained.",
+      "testFiles": [
+        "tests/customer-traceability.test.ts"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/help-centre-20261219/plan.json",
+        "docs/design-system/help-centre-20261219/baseline.json"
+      ],
+      "acceptanceGate": "HLP19-G04",
+      "status": "PARTIAL",
+      "reason": "Registered before implementation; actual acceptance pending.",
+      "testResult": "NOT RUN",
+      "outstandingWork": "Implementation and actual browser/build verification."
+    }
+  ],
+  "gates": [
+    {
+      "id": "HLP19-G01",
+      "status": "PARTIAL",
+      "reason": "Actual acceptance pending."
+    },
+    {
+      "id": "HLP19-G02",
+      "status": "PARTIAL",
+      "reason": "Actual acceptance pending."
+    },
+    {
+      "id": "HLP19-G03",
+      "status": "PARTIAL",
+      "reason": "Actual acceptance pending."
+    },
+    {
+      "id": "HLP19-G04",
+      "status": "PARTIAL",
+      "reason": "Actual acceptance pending."
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "verified": 0,
+    "partial": 4,
+    "excluded": 0
+  },
+  "releaseDecision": "Implementation pending; operational production NO-GO unchanged.",
+  "changeLog": [
+    {
+      "date": "2026-12-19",
+      "change": "Registered bounded help/contact redesign; preserve prior scope and seven broader partial requirements."
+    }
+  ]
+}
