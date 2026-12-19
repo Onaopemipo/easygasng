@@ -1,5 +1,5 @@
 {
-  "phase": "Sidebar resize repair \u201419December2026",
+  "phase": "Sidebar resize repair —19December2026",
   "requirements": [
     {
       "id": "SIDE19-01",
@@ -22,22 +22,41 @@
         "tests/global-colours.test.ts",
         "tests/aurora-working-app.test.ts",
         "tests/customer-traceability.test.ts",
-        "docs/design-system/sidebar-resize-20261219/verify-source.mjs"
+        "docs/design-system/sidebar-resize-20261219/verify-source.mjs",
+        "docs/design-system/sidebar-resize-20261219/release/verify-hosted.mjs",
+        "docs/design-system/sidebar-resize-20261219/release/cleanup-owned-sessions.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "live-light-compact-to-phone-390",
+        "live-dark-desktop-boundary-901",
+        "SIDE19-DELTA"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/sidebar-resize-20261219/plan.json",
         "docs/design-system/sidebar-resize-20261219/source-changes.json",
         "docs/design-system/sidebar-resize-20261219/evidence/before-live.json",
         "docs/design-system/sidebar-resize-20261219/evidence/focused-tests.txt",
-        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json"
+        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-browser.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-cleanup.json",
+        "docs/design-system/sidebar-resize-20261219/release/dry-upload-proof.json",
+        "docs/design-system/sidebar-resize-20261219/release/deployed-source.json",
+        "docs/design-system/sidebar-resize-20261219/release/before-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/candidate-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/ci-50457002409.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-deployment.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/live-browser.json",
+        "docs/design-system/sidebar-resize-20261219/release/cleanup-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-source-equivalence.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "SIDE19-G01",
-      "status": "PARTIAL",
-      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending.",
-      "testResult": "PASS \u201423focused and7exact-source/tamper checks. Actual before-state reproduced at390px:76px sidebar/0px logo. New local/live browser acceptance and complete CI/deployment still pending.",
-      "outstandingWork": "Reproduce, implement, execute desktop/mobile/theme/focus checks, complete CI, push/deploy and verify live."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "The saved collapsed desktop preference survives reload and desktop/mobile resizing. At390px the drawer is300px with178px wordmark; at320px it is272px under the existing gutter limit. At901/1280/1440px compact desktop remains76px and expanded desktop300px. Actual Light/Dark breakpoint tests pass locally and on the stable deployment.",
+      "testResult": "PASS — 23/23 focused checks and 7/7 exact-source/tamper checks; 25/25 local browser checks (17 layouts, 8 interactions); 26/26 deployed browser checks (18 layouts, 8 interactions). Full CI50457002409 succeeds: 1,760/1,760 tests, zero failures/skips, all17 jobs. Baseline/candidate/stable hosted checks each pass5/5; 570 deployed web source files match committed2937a47e. Six owned verifier sessions revoked and independently confirmed invalid; references cleared. No mobile build/export/install.",
+      "outstandingWork": "No remaining work for this bounded sidebar requirement. All seven broader COL16 partials, separate dashboard overflow, spoken VoiceOver deferral and operational production NO-GO remain tracked independently."
     },
     {
       "id": "SIDE19-02",
@@ -60,22 +79,42 @@
         "tests/global-colours.test.ts",
         "tests/aurora-working-app.test.ts",
         "tests/customer-traceability.test.ts",
-        "docs/design-system/sidebar-resize-20261219/verify-source.mjs"
+        "docs/design-system/sidebar-resize-20261219/verify-source.mjs",
+        "docs/design-system/sidebar-resize-20261219/release/verify-hosted.mjs",
+        "docs/design-system/sidebar-resize-20261219/release/cleanup-owned-sessions.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "live-escape-focus-return",
+        "live-forward-focus-wrap",
+        "live-navigation-closes-drawer",
+        "live-nav-scroll-bottom"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/sidebar-resize-20261219/plan.json",
         "docs/design-system/sidebar-resize-20261219/source-changes.json",
         "docs/design-system/sidebar-resize-20261219/evidence/before-live.json",
         "docs/design-system/sidebar-resize-20261219/evidence/focused-tests.txt",
-        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json"
+        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-browser.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-cleanup.json",
+        "docs/design-system/sidebar-resize-20261219/release/dry-upload-proof.json",
+        "docs/design-system/sidebar-resize-20261219/release/deployed-source.json",
+        "docs/design-system/sidebar-resize-20261219/release/before-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/candidate-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/ci-50457002409.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-deployment.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/live-browser.json",
+        "docs/design-system/sidebar-resize-20261219/release/cleanup-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-source-equivalence.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "SIDE19-G02",
-      "status": "PARTIAL",
-      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending.",
-      "testResult": "PASS \u201423focused and7exact-source/tamper checks. Actual before-state reproduced at390px:76px sidebar/0px logo. New local/live browser acceptance and complete CI/deployment still pending.",
-      "outstandingWork": "Reproduce, implement, execute desktop/mobile/theme/focus checks, complete CI, push/deploy and verify live."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual live keyboard opening, forward/reverse focus wrapping, Escape/focus return, breakpoint closure, visible-backdrop closure, scrolling to final menu items and Orders navigation pass. Light/Dark layouts pass. Existing motion declarations are unchanged; no new OS reduced-motion execution is claimed.",
+      "testResult": "PASS — 23/23 focused checks and 7/7 exact-source/tamper checks; 25/25 local browser checks (17 layouts, 8 interactions); 26/26 deployed browser checks (18 layouts, 8 interactions). Full CI50457002409 succeeds: 1,760/1,760 tests, zero failures/skips, all17 jobs. Baseline/candidate/stable hosted checks each pass5/5; 570 deployed web source files match committed2937a47e. Six owned verifier sessions revoked and independently confirmed invalid; references cleared. No mobile build/export/install.",
+      "outstandingWork": "No remaining work for this bounded sidebar requirement. All seven broader COL16 partials, separate dashboard overflow, spoken VoiceOver deferral and operational production NO-GO remain tracked independently."
     },
     {
       "id": "SIDE19-03",
@@ -98,61 +137,107 @@
         "tests/global-colours.test.ts",
         "tests/aurora-working-app.test.ts",
         "tests/customer-traceability.test.ts",
-        "docs/design-system/sidebar-resize-20261219/verify-source.mjs"
+        "docs/design-system/sidebar-resize-20261219/verify-source.mjs",
+        "docs/design-system/sidebar-resize-20261219/release/verify-hosted.mjs",
+        "docs/design-system/sidebar-resize-20261219/release/cleanup-owned-sessions.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "SIDE19-BOUNDARY",
+        "COL16-H-DATA-PRESERVED",
+        "COL16-H-VALIDATION"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/sidebar-resize-20261219/plan.json",
         "docs/design-system/sidebar-resize-20261219/source-changes.json",
         "docs/design-system/sidebar-resize-20261219/evidence/before-live.json",
         "docs/design-system/sidebar-resize-20261219/evidence/focused-tests.txt",
-        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json"
+        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-browser.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-cleanup.json",
+        "docs/design-system/sidebar-resize-20261219/release/dry-upload-proof.json",
+        "docs/design-system/sidebar-resize-20261219/release/deployed-source.json",
+        "docs/design-system/sidebar-resize-20261219/release/before-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/candidate-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/ci-50457002409.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-deployment.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/live-browser.json",
+        "docs/design-system/sidebar-resize-20261219/release/cleanup-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-source-equivalence.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "SIDE19-G03",
-      "status": "PARTIAL",
-      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending.",
-      "testResult": "PASS \u201423focused and7exact-source/tamper checks. Actual before-state reproduced at390px:76px sidebar/0px logo. New local/live browser acceptance and complete CI/deployment still pending.",
-      "outstandingWork": "Reproduce, implement, execute desktop/mobile/theme/focus checks, complete CI, push/deploy and verify live."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Green source2937a47e is pushed and the existing synthetic demo is READY at7qEF after all17 CI jobs succeeded. All570 uploaded/current/tested web files match; the only shipping delta from the prior release is the approved three-line aurora.css override. Original logo assets, seven historical manifests,347 business/backend/database pins and all native files are preserved. Six owned QA sessions revoked; rollbackBHL retained.",
+      "testResult": "PASS — 23/23 focused checks and 7/7 exact-source/tamper checks; 25/25 local browser checks (17 layouts, 8 interactions); 26/26 deployed browser checks (18 layouts, 8 interactions). Full CI50457002409 succeeds: 1,760/1,760 tests, zero failures/skips, all17 jobs. Baseline/candidate/stable hosted checks each pass5/5; 570 deployed web source files match committed2937a47e. Six owned verifier sessions revoked and independently confirmed invalid; references cleared. No mobile build/export/install.",
+      "outstandingWork": "No remaining work for this bounded sidebar requirement. All seven broader COL16 partials, separate dashboard overflow, spoken VoiceOver deferral and operational production NO-GO remain tracked independently."
     }
   ],
   "gates": [
     {
       "id": "SIDE19-G01",
-      "status": "PARTIAL",
+      "status": "PASS",
       "description": "Desktop compact preference and full-width mobile drawer survive viewport changes",
-      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending."
+      "reason": "The saved collapsed desktop preference survives reload and desktop/mobile resizing. At390px the drawer is300px with178px wordmark; at320px it is272px under the existing gutter limit. At901/1280/1440px compact desktop remains76px and expanded desktop300px. Actual Light/Dark breakpoint tests pass locally and on the stable deployment."
     },
     {
       "id": "SIDE19-G02",
-      "status": "PARTIAL",
+      "status": "PASS",
       "description": "Responsive navigation retains accessible labels, focus, closing, scrolling and themes",
-      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending."
+      "reason": "Actual live keyboard opening, forward/reverse focus wrapping, Escape/focus return, breakpoint closure, visible-backdrop closure, scrolling to final menu items and Orders navigation pass. Light/Dark layouts pass. Existing motion declarations are unchanged; no new OS reduced-motion execution is claimed."
     },
     {
       "id": "SIDE19-G03",
-      "status": "PARTIAL",
+      "status": "PASS",
       "description": "Verify and publish bounded web repair while preserving logo, business and native source",
-      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending."
+      "reason": "Green source2937a47e is pushed and the existing synthetic demo is READY at7qEF after all17 CI jobs succeeded. All570 uploaded/current/tested web files match; the only shipping delta from the prior release is the approved three-line aurora.css override. Original logo assets, seven historical manifests,347 business/backend/database pins and all native files are preserved. Six owned QA sessions revoked; rollbackBHL retained."
     }
   ],
   "coverage": {
     "requirements": {
-      "verified": 0,
-      "partial": 3,
+      "verified": 3,
+      "partial": 0,
       "total": 3
     },
     "gates": {
-      "passed": 0,
-      "partial": 3,
+      "passed": 3,
+      "partial": 0,
       "total": 3
     },
-    "excluded": 0
+    "excluded": 0,
+    "localBrowser": {
+      "passed": 25,
+      "total": 25
+    },
+    "liveBrowser": {
+      "passed": 26,
+      "total": 26
+    },
+    "fullCI": {
+      "passed": 1760,
+      "failed": 0,
+      "skipped": 0,
+      "jobs": 17,
+      "run": 50457002409
+    }
   },
   "changeLog": [
     {
       "date": "2026-12-19",
       "change": "User authorises repair and demo web deployment. WLOGO-02 existing defect retained until actual new acceptance. Desktop preference, original logos, all other partial requirements and production NO-GO preserved."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "All three bounded SIDE19 requirements/gates verified after real local/live responsive and keyboard checks, full CI and stable publication. WLOGO-02 resize defect resolved. All original evidence, broader partial denominators and production NO-GO retained; no mobile build."
     }
-  ]
+  ],
+  "release": {
+    "sourceCommit": "2937a47e48e9317fdc98793b4723bf83b1ba7ff9",
+    "ciRun": 50457002409,
+    "stableDeployment": "dpl_7qEF8vnWFUPmdd7h99jKNFghfwL1",
+    "rollbackDeployment": "dpl_BHLbdCVZJEpMhWQ2J3u9VGgvP58V",
+    "report": "docs/design-system/sidebar-resize-20261219/README.md",
+    "newMobileBuildOrExport": false
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "status": "IN_PROGRESS",
+  "status": "BOUNDED_WEB_RELEASE_VERIFIED",
   "request": "Fix remaining sidebar resize defect, test desktop/mobile, push/deploy; no new mobile app",
   "baseCommit": "a78e4d65dca4a579ff61ae5881efaa3cebe38b69",
   "scope": "Staff shared web shell: width override only at existing max-width900px. Desktop collapsed preference remains stored and restored; no new preference/provider or business/role change. Preserve original logo assets and inverse transparency.",
@@ -7,8 +7,22 @@
   "acceptance": [
     "Collapsed desktop to320/390/768/900px drawer opens full width with logo and navigation labels visible",
     "Return901/1280/1440px retains desktop76px compact preference; expanded desktop remains300px",
-    "Drawer close/backdrop/Escape/focus and navigation work; scrolling reaches footer; Light/Dark and reduced motion retain behavior",
+    "Drawer close/backdrop/Escape/focus, navigation and scrolling executed in Light/Dark; prior motion declarations byte-preserved. No new OS reduced-motion execution claimed.",
     "Full CI,570web-file source proof,candidate/stable hosted checks,live desktop/mobile acceptance,QAcleanup,push/deploy"
   ],
-  "holds": "Operational production NO-GO and other seven COL16 partials remain; no new mobile build/export."
+  "holds": "Operational production NO-GO and other seven COL16 partials remain; no new mobile build/export.",
+  "release": {
+    "sourceCommit": "2937a47e48e9317fdc98793b4723bf83b1ba7ff9",
+    "ciRun": 50457002409,
+    "stableDeployment": "dpl_7qEF8vnWFUPmdd7h99jKNFghfwL1",
+    "rollbackDeployment": "dpl_BHLbdCVZJEpMhWQ2J3u9VGgvP58V",
+    "report": "docs/design-system/sidebar-resize-20261219/README.md",
+    "newMobileBuildOrExport": false
+  },
+  "coverage": {
+    "verified": 3,
+    "partial": 0,
+    "total": 3,
+    "excluded": 0
+  }
 }

@@ -28,3 +28,7 @@ The [first CI run](release/ci-50359036258-cancelled.json) reached its 60-minute 
 [WLOGO-01 and WLOGO-03 are verified; WLOGO-02 remains partial](../../traceability/web-transparent-logo-rtm.md): **2 verified / 1 partial / 3 retained; zero excluded**. The pre-existing staff navigation edge case remains: collapse the desktop sidebar, resize to 390px and open the phone drawer. Its unchanged 76px compact width clips navigation and hides the full wordmark. Normal expanded phone drawers and compact desktop icons pass. This logo correction does not alter widths or certify every route/role/state.
 
 The broader [COL16 matrix](../../traceability/global-colours-20261216-rtm.md) remains **18 verified / 7 partial / 25 retained; zero excluded**. All earlier responsive, native text, accessibility, spoken VoiceOver and operational production NO-GO decisions remain. No new mobile build, bundle export or install was performed. SmartInvoice and unrelated work remain untouched.
+
+## 19 December sidebar follow-up
+
+The then-open WLOGO-02 compact-desktop→phone drawer defect is now resolved by the separately authorised [sidebar repair](../sidebar-resize-20261219/README.md). The current [WLOGO matrix](../../traceability/web-transparent-logo-rtm.md) records3/3 bounded gates verified. All earlier release evidence above is preserved as historical evidence. Seven broader COL16 partials and operational production NO-GO remain; no new mobile build/export.

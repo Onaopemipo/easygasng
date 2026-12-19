@@ -1,9 +1,13 @@
-# Sidebar resize repair
+# Sidebar resize repair traceability
 
-0/3verified,3partial,0excluded. [Plan](../design-system/sidebar-resize-20261219/plan.json). Actual execution and release pending; existing WLOGO-02 defect and all unrelated holds preserved.
+All **3/3 bounded requirements and gates verified; 0 excluded**. Desktop/mobile browser acceptance and live publication completed. No mobile build/export. Seven broader COL16 partials and operational production NO-GO remain.
 
-| ID | Requirement | Status |
-|---|---|---|
-| SIDE19-01 | Desktop compact preference and full-width mobile drawer survive viewport changes | PARTIAL |
-| SIDE19-02 | Responsive navigation retains accessible labels, focus, closing, scrolling and themes | PARTIAL |
-| SIDE19-03 | Verify and publish bounded web repair while preserving logo, business and native source | PARTIAL |
+[Machine matrix](sidebar-resize-20261219-rtm.json) · [Current release evidence](../design-system/sidebar-resize-20261219/README.md) · [Successful CI](https://github.com/Onaopemipo/easygasng/actions/runs/50457002409) · [Live synthetic demo](https://easygas-client-demo.vercel.app)
+
+| ID | Requirement | Status | Executed result | Outstanding work |
+|---|---|---|---|---|
+| SIDE19-01 | Desktop compact preference and full-width mobile drawer survive viewport changes | VERIFIED_COMPLETE | The saved collapsed desktop preference survives reload and desktop/mobile resizing. At390px the drawer is300px with178px wordmark; at320px it is272px under the existing gutter limit. At901/1280/1440px compact desktop remains76px and expanded desktop300px. Actual Light/Dark breakpoint tests pass locally and on the stable deployment. | No remaining work for this bounded sidebar requirement. All seven broader COL16 partials, separate dashboard overflow, spoken VoiceOver deferral and operational production NO-GO remain tracked independently. |
+| SIDE19-02 | Responsive navigation retains accessible labels, focus, closing, scrolling and themes | VERIFIED_COMPLETE | Actual live keyboard opening, forward/reverse focus wrapping, Escape/focus return, breakpoint closure, visible-backdrop closure, scrolling to final menu items and Orders navigation pass. Light/Dark layouts pass. Existing motion declarations are unchanged; no new OS reduced-motion execution is claimed. | No remaining work for this bounded sidebar requirement. All seven broader COL16 partials, separate dashboard overflow, spoken VoiceOver deferral and operational production NO-GO remain tracked independently. |
+| SIDE19-03 | Verify and publish bounded web repair while preserving logo, business and native source | VERIFIED_COMPLETE | Green source2937a47e is pushed and the existing synthetic demo is READY at7qEF after all17 CI jobs succeeded. All570 uploaded/current/tested web files match; the only shipping delta from the prior release is the approved three-line aurora.css override. Original logo assets, seven historical manifests,347 business/backend/database pins and all native files are preserved. Six owned QA sessions revoked; rollbackBHL retained. | No remaining work for this bounded sidebar requirement. All seven broader COL16 partials, separate dashboard overflow, spoken VoiceOver deferral and operational production NO-GO remain tracked independently. |
+
+Current deployment: READY `dpl_7qEF8vnWFUPmdd7h99jKNFghfwL1`, tested source `2937a47e`,570 exact web source files; rollback `dpl_BHLbdCVZJEpMhWQ2J3u9VGgvP58V`. Historical and rejected evidence remain in the machine matrix. Route existence alone is not acceptance.

@@ -1,5 +1,5 @@
 {
-  "phase": "Web transparent logo \u2014 21 November 2026",
+  "phase": "Web transparent logo — 21 November 2026",
   "productionDecision": "Production NO-GO and existing provider/device/import/retain-all gates unchanged; no new mobile binaries",
   "requirements": [
     {
@@ -74,12 +74,23 @@
         "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
         "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
         "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
-        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt"
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-browser.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-cleanup.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json",
+        "docs/design-system/sidebar-resize-20261219/release/deployed-source.json",
+        "docs/design-system/sidebar-resize-20261219/release/ci-50457002409.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-deployment.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/live-browser.json",
+        "docs/design-system/sidebar-resize-20261219/release/cleanup-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-source-equivalence.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "WLOGO-G01",
       "status": "VERIFIED_COMPLETE",
       "reason": "Original alpha assets remain byte-identical. Three logo-only CSS background/filter rules remove later white backplates across shared public/footer, account, staff, customer and introduction placements;18actual live logo states confirm the deployed result.",
-      "testResult": "PASS \u2014 bounded logo continuation:21/21 focused checks,7/7 exact-source/tamper checks,17 local and18 live loaded-logo observations, complete CI1760/1760 (17/17jobs), candidate/stable hosted5/5each;6/6owned verifier sessions confirmed unusable. Three initial local page-state captures, an overlapping local tamper probe and an incomplete live aggregate are excluded from acceptance, retained as explained in evidence. Existing collapsed-desktop to phone staff drawer layout defect remains open.",
+      "testResult": "PASS — bounded logo continuation:21/21 focused checks,7/7 exact-source/tamper checks,17 local and18 live loaded-logo observations, complete CI1760/1760 (17/17jobs), candidate/stable hosted5/5each;6/6owned verifier sessions confirmed unusable. Three initial local page-state captures, an overlapping local tamper probe and an incomplete live aggregate are excluded from acceptance, retained as explained in evidence. The then-open resize defect is now resolved by the19December SIDE19 follow-up; historical evidence is retained. PASS — 23/23 focused checks and 7/7 exact-source/tamper checks; 25/25 local browser checks (17 layouts, 8 interactions); 26/26 deployed browser checks (18 layouts, 8 interactions). Full CI50457002409 succeeds: 1,760/1,760 tests, zero failures/skips, all17 jobs. Baseline/candidate/stable hosted checks each pass5/5; 570 deployed web source files match committed2937a47e. Six owned verifier sessions revoked and independently confirmed invalid; references cleared. No mobile build/export/install.",
       "outstandingWork": "No further work for logo-only backplate removal. Current publication is tracked byWLOGO-03; broader responsiveness remains separately open."
     },
     {
@@ -98,7 +109,8 @@
       "implementationFiles": [
         "apps/web/app/colours.css",
         "apps/web/app/theme.css",
-        "apps/web/app/customer-introduction.css"
+        "apps/web/app/customer-introduction.css",
+        "apps/web/app/aurora.css"
       ],
       "dataSource": "Existing approved transparent easygas-logo-hd.png, introduction-logo.webp, icon.png and existing web theme preferences.",
       "securityControl": "Presentation-only. Existing role/branch authority, sessions, business state and production NO-GO preserved.",
@@ -107,10 +119,13 @@
         "tests/global-colours.test.ts",
         "tests/colour-acceptance-source.test.ts",
         "tests/customer-traceability.test.ts",
-        "docs/design-system/transparent-logo-20261218/verify-source.mjs"
+        "docs/design-system/transparent-logo-20261218/verify-source.mjs",
+        "docs/design-system/sidebar-resize-20261219/verify-source.mjs"
       ],
       "testIds": [
-        "WLOGO-SOURCE"
+        "WLOGO-SOURCE",
+        "live-light-compact-to-phone-390",
+        "live-dark-compact-to-phone-320"
       ],
       "negativeTests": [],
       "evidence": [
@@ -154,13 +169,24 @@
         "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
         "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
         "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
-        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt"
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-browser.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-cleanup.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json",
+        "docs/design-system/sidebar-resize-20261219/release/deployed-source.json",
+        "docs/design-system/sidebar-resize-20261219/release/ci-50457002409.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-deployment.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/live-browser.json",
+        "docs/design-system/sidebar-resize-20261219/release/cleanup-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-source-equivalence.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "WLOGO-G02",
-      "status": "PARTIAL",
-      "reason": "18actual live observations confirm transparent backgrounds, appropriate inverse/full-colour rendering, original names/links and sizes, including compact icons and normal390px drawers. Existing desktop-collapsed staff navigation resized to390px stays76px wide and hides its wordmark; this correction changes no widths.",
-      "testResult": "PASS \u2014 bounded logo continuation:21/21 focused checks,7/7 exact-source/tamper checks,17 local and18 live loaded-logo observations, complete CI1760/1760 (17/17jobs), candidate/stable hosted5/5each;6/6owned verifier sessions confirmed unusable. Three initial local page-state captures, an overlapping local tamper probe and an incomplete live aggregate are excluded from acceptance, retained as explained in evidence. Existing collapsed-desktop to phone staff drawer layout defect remains open.",
-      "outstandingWork": "Repair/retest the existing compact-desktop\u2192phone staff drawer layout. Current transparent-logo change preserves dimensions and does not certify every route/role/state."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "The saved collapsed desktop preference survives reload and desktop/mobile resizing. At390px the drawer is300px with178px wordmark; at320px it is272px under the existing gutter limit. At901/1280/1440px compact desktop remains76px and expanded desktop300px. Actual Light/Dark breakpoint tests pass locally and on the stable deployment. Original alpha artwork, inverse presentation, logo names and links remain unchanged.",
+      "testResult": "PASS — bounded logo continuation:21/21 focused checks,7/7 exact-source/tamper checks,17 local and18 live loaded-logo observations, complete CI1760/1760 (17/17jobs), candidate/stable hosted5/5each;6/6owned verifier sessions confirmed unusable. Three initial local page-state captures, an overlapping local tamper probe and an incomplete live aggregate are excluded from acceptance, retained as explained in evidence. The then-open resize defect is now resolved by the19December SIDE19 follow-up; historical evidence is retained. PASS — 23/23 focused checks and 7/7 exact-source/tamper checks; 25/25 local browser checks (17 layouts, 8 interactions); 26/26 deployed browser checks (18 layouts, 8 interactions). Full CI50457002409 succeeds: 1,760/1,760 tests, zero failures/skips, all17 jobs. Baseline/candidate/stable hosted checks each pass5/5; 570 deployed web source files match committed2937a47e. Six owned verifier sessions revoked and independently confirmed invalid; references cleared. No mobile build/export/install.",
+      "outstandingWork": "No further work for this bounded logo sizing gate. Whole-app/role/state/native acceptance remains separately tracked."
     },
     {
       "id": "WLOGO-03",
@@ -235,13 +261,24 @@
         "docs/design-system/transparent-logo-20261218/release/before-live-logos.json",
         "docs/design-system/transparent-logo-20261218/release/cleanup-hosted-first-attempt.json",
         "docs/design-system/transparent-logo-20261218/release/cleanup-hosted.json",
-        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt"
+        "docs/design-system/transparent-logo-20261218/release/final-matrix-check.txt",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-browser.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/local-cleanup.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json",
+        "docs/design-system/sidebar-resize-20261219/release/deployed-source.json",
+        "docs/design-system/sidebar-resize-20261219/release/ci-50457002409.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-deployment.json",
+        "docs/design-system/sidebar-resize-20261219/release/stable-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/live-browser.json",
+        "docs/design-system/sidebar-resize-20261219/release/cleanup-hosted.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-source-equivalence.json",
+        "docs/design-system/sidebar-resize-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "WLOGO-G03",
       "status": "VERIFIED_COMPLETE",
-      "reason": "Application source33f23f29 and operator repaira5df0079 pushed. Full CI50451883163 succeeds1760/1760 and17/17jobs. READY candidateBHL promoted only after all CI passed.570remote/current/CI web files match; candidate/stable hosted5/5and18live logo observations pass. Owned QA sessions confirmed invalid and references cleared. No new mobile build/export; original production NO-GO retained.",
-      "testResult": "PASS \u2014 bounded logo continuation:21/21 focused checks,7/7 exact-source/tamper checks,17 local and18 live loaded-logo observations, complete CI1760/1760 (17/17jobs), candidate/stable hosted5/5each;6/6owned verifier sessions confirmed unusable. Three initial local page-state captures, an overlapping local tamper probe and an incomplete live aggregate are excluded from acceptance, retained as explained in evidence. Existing collapsed-desktop to phone staff drawer layout defect remains open.",
-      "outstandingWork": "No further work for this bounded demo web release. Existing responsive sidebar issue is retained underWLOGO-02 and broader COL16 acceptance remains separate."
+      "reason": "Application source33f23f29 and operator repaira5df0079 pushed. Full CI50451883163 succeeds1760/1760 and17/17jobs. READY candidateBHL promoted only after all CI passed.570remote/current/CI web files match; candidate/stable hosted5/5and18live logo observations pass. Owned QA sessions confirmed invalid and references cleared. No new mobile build/export; original production NO-GO retained. Current sidebar follow-up: Green source2937a47e is pushed and the existing synthetic demo is READY at7qEF after all17 CI jobs succeeded. All570 uploaded/current/tested web files match; the only shipping delta from the prior release is the approved three-line aurora.css override. Original logo assets, seven historical manifests,347 business/backend/database pins and all native files are preserved. Six owned QA sessions revoked; rollbackBHL retained.",
+      "testResult": "PASS — bounded logo continuation:21/21 focused checks,7/7 exact-source/tamper checks,17 local and18 live loaded-logo observations, complete CI1760/1760 (17/17jobs), candidate/stable hosted5/5each;6/6owned verifier sessions confirmed unusable. Three initial local page-state captures, an overlapping local tamper probe and an incomplete live aggregate are excluded from acceptance, retained as explained in evidence. The then-open resize defect is now resolved by the19December SIDE19 follow-up; historical evidence is retained. PASS — 23/23 focused checks and 7/7 exact-source/tamper checks; 25/25 local browser checks (17 layouts, 8 interactions); 26/26 deployed browser checks (18 layouts, 8 interactions). Full CI50457002409 succeeds: 1,760/1,760 tests, zero failures/skips, all17 jobs. Baseline/candidate/stable hosted checks each pass5/5; 570 deployed web source files match committed2937a47e. Six owned verifier sessions revoked and independently confirmed invalid; references cleared. No mobile build/export/install.",
+      "outstandingWork": "No remaining bounded logo/demo publication work. Seven broader COL16 acceptance gaps remain open."
     }
   ],
   "gates": [
@@ -254,25 +291,25 @@
     {
       "id": "WLOGO-G02",
       "description": "Maintain readable light/dark/fixed-green logos, accessible names and responsive sizing",
-      "status": "PARTIAL",
-      "reason": "18actual live observations confirm transparent backgrounds, appropriate inverse/full-colour rendering, original names/links and sizes, including compact icons and normal390px drawers. Existing desktop-collapsed staff navigation resized to390px stays76px wide and hides its wordmark; this correction changes no widths."
+      "status": "PASS",
+      "reason": "The saved collapsed desktop preference survives reload and desktop/mobile resizing. At390px the drawer is300px with178px wordmark; at320px it is272px under the existing gutter limit. At901/1280/1440px compact desktop remains76px and expanded desktop300px. Actual Light/Dark breakpoint tests pass locally and on the stable deployment. Original transparent logo artwork and accessible names preserved."
     },
     {
       "id": "WLOGO-G03",
       "description": "Verify and publish the bounded web presentation fix while preserving original artwork and native artifacts",
       "status": "PASS",
-      "reason": "Application source33f23f29 and operator repaira5df0079 pushed. Full CI50451883163 succeeds1760/1760 and17/17jobs. READY candidateBHL promoted only after all CI passed.570remote/current/CI web files match; candidate/stable hosted5/5and18live logo observations pass. Owned QA sessions confirmed invalid and references cleared. No new mobile build/export; original production NO-GO retained."
+      "reason": "Application source33f23f29 and operator repaira5df0079 pushed. Full CI50451883163 succeeds1760/1760 and17/17jobs. READY candidateBHL promoted only after all CI passed.570remote/current/CI web files match; candidate/stable hosted5/5and18live logo observations pass. Owned QA sessions confirmed invalid and references cleared. No new mobile build/export; original production NO-GO retained. Current sidebar follow-up: Green source2937a47e is pushed and the existing synthetic demo is READY at7qEF after all17 CI jobs succeeded. All570 uploaded/current/tested web files match; the only shipping delta from the prior release is the approved three-line aurora.css override. Original logo assets, seven historical manifests,347 business/backend/database pins and all native files are preserved. Six owned QA sessions revoked; rollbackBHL retained."
     }
   ],
   "coverage": {
     "requirements": {
-      "verified": 2,
-      "partial": 1,
+      "verified": 3,
+      "partial": 0,
       "total": 3
     },
     "gates": {
-      "passed": 2,
-      "partial": 1,
+      "passed": 3,
+      "partial": 0,
       "total": 3
     },
     "critical": {
@@ -325,6 +362,13 @@
       "candidate": 5,
       "stable": 5,
       "ownedSessionsConfirmedInvalid": 6
+    },
+    "sidebarResizeFollowup": {
+      "localPassed": 25,
+      "livePassed": 26,
+      "run": 50457002409,
+      "ciPassed": 1760,
+      "ownedSessionsConfirmedInvalid": 6
     }
   },
   "changeLog": [
@@ -347,10 +391,14 @@
     {
       "date": "2026-12-19",
       "change": "Published existing-demo transparent web logos after full repaired CI50451883163 succeeded.2/3WLOGO gates verified,1partial,0excluded; existing compact-desktop to phone drawer defect retained. Original cancelledCI50359036258, source/image/native preservation and all broader holds remain.18actual live logo states and owned-session invalidity/cleanup confirmed."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "WLOGO-02 now VERIFIED_COMPLETE after approved sidebar width repair and26 actual deployed responsive/interaction checks. All3 WLOGO requirements/gates verified,0excluded. Historical transparent-logo release evidence preserved; all7 broader COL16 partials retained."
     }
   ],
   "continuation": {
-    "phase": "Transparent coloured-background logos \u2014 18 December 2026",
+    "phase": "Transparent coloured-background logos — 18 December 2026",
     "status": "BOUNDED_WEB_RELEASE_VERIFIED_LAYOUT_GATE_PARTIAL",
     "plan": "docs/design-system/transparent-logo-20261218/plan.json",
     "priorVerifiedReleasePreserved": true,
@@ -361,5 +409,13 @@
     "priorCancelledRun": 50359036258,
     "stableDeployment": "dpl_BHLbdCVZJEpMhWQ2J3u9VGgvP58V",
     "rollbackDeployment": "dpl_AFZdoqS5jvaAx4nteNtagfybAyFt"
+  },
+  "sidebarResizeFollowup": {
+    "sourceCommit": "2937a47e48e9317fdc98793b4723bf83b1ba7ff9",
+    "ciRun": 50457002409,
+    "stableDeployment": "dpl_7qEF8vnWFUPmdd7h99jKNFghfwL1",
+    "rollbackDeployment": "dpl_BHLbdCVZJEpMhWQ2J3u9VGgvP58V",
+    "report": "docs/design-system/sidebar-resize-20261219/README.md",
+    "newMobileBuildOrExport": false
   }
 }
