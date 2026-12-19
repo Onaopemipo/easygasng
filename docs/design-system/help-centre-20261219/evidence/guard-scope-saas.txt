@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: UX29-DATA: financial zero and unknown profit are authoritative values; reads settle together and stay scoped
+ok 1 - UX29-DATA: financial zero and unknown profit are authoritative values; reads settle together and stay scoped
+  ---
+  duration_ms: 1.953458
+  type: 'test'
+  ...
+# Subtest: UX29-ACCESS: no owner financial/approval request for a different role or missing current privilege
+ok 2 - UX29-ACCESS: no owner financial/approval request for a different role or missing current privilege
+  ---
+  duration_ms: 0.12975
+  type: 'test'
+  ...
+# Subtest: UX29-FAILURE: first finance failure is unavailable, same-scope refresh retains labelled prior values; never zero-fills
+ok 3 - UX29-FAILURE: first finance failure is unavailable, same-scope refresh retains labelled prior values; never zero-fills
+  ---
+  duration_ms: 0.746042
+  type: 'test'
+  ...
+# Subtest: UX29-REVOKED: authentication expiry, revoked financial privileges and cancellation never retain old protected values
+ok 4 - UX29-REVOKED: authentication expiry, revoked financial privileges and cancellation never retain old protected values
+  ---
+  duration_ms: 0.383375
+  type: 'test'
+  ...
+# Subtest: UX29-DIALOG: nested scroll locks restore the original body overflow only after the final dialog releases
+ok 5 - UX29-DIALOG: nested scroll locks restore the original body overflow only after the final dialog releases
+  ---
+  duration_ms: 0.1195
+  type: 'test'
+  ...
+# Subtest: UX29-DIALOG-STACK: only the top dialog handles dismissal; out-of-order removal preserves the active child
+ok 6 - UX29-DIALOG-STACK: only the top dialog handles dismissal; out-of-order removal preserves the active child
+  ---
+  duration_ms: 0.080292
+  type: 'test'
+  ...
+# Subtest: UX29-SOURCE: exact approved UI changes preserve all backend, API, schema, business rules and native bytes
+ok 7 - UX29-SOURCE: exact approved UI changes preserve all backend, API, schema, business rules and native bytes
+  ---
+  duration_ms: 995072.094709
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 995245.822709

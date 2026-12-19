@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "sourceCommit": "b1b72ec92a1612328f93ca5ab9a5a50187177d4d",
+  "implementationHashes": {
+    "tests/saas-polish.test.ts": "a3fa3e1d893a3de641b80f4da4786804bb13d1fdad4576e5cea0c2dd6c9ec331",
+    "scripts/lib/reviewed-help-centre-20261219-source.mjs": "1067e5720edfc7b0e679c5ee772191994cfb763a85afeb2dd2b80dcd47595486",
+    "scripts/lib/reviewed-home-polish-20261219-source.mjs": "7f79b35bfbce8e70b20730cbb23378965b2a51c0bd3a3f1ee667dd70da397b59",
+    "docs/design-system/help-centre-20261219/guard-scope-continuation.json": "db085d7a51bdb737f67dc4d096f4740d7b6f7f51a591c6513231901b7767bbfa"
+  },
+  "command": "TSX_DISABLE_CACHE=1 node --import tsx --test --test-concurrency=1 tests/saas-polish.test.ts",
+  "platform": "macOS;Node22.23.1",
+  "durationMs": 995245.822709,
+  "cases": [
+    {
+      "id": "UX29-DATA",
+      "name": "UX29-DATA: financial zero and unknown profit are authoritative values; reads settle together and stay scoped",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-ACCESS",
+      "name": "UX29-ACCESS: no owner financial/approval request for a different role or missing current privilege",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-FAILURE",
+      "name": "UX29-FAILURE: first finance failure is unavailable, same-scope refresh retains labelled prior values; never zero-fills",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-REVOKED",
+      "name": "UX29-REVOKED: authentication expiry, revoked financial privileges and cancellation never retain old protected values",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-DIALOG",
+      "name": "UX29-DIALOG: nested scroll locks restore the original body overflow only after the final dialog releases",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-DIALOG-STACK",
+      "name": "UX29-DIALOG-STACK: only the top dialog handles dismissal; out-of-order removal preserves the active child",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-SOURCE",
+      "name": "UX29-SOURCE: exact approved UI changes preserve all backend, API, schema, business rules and native bytes",
+      "status": "PASS"
+    }
+  ],
+  "allOriginalAssertionsRetained": true,
+  "newMobileBuildOrExport": false,
+  "reviewedFileDenominator": 20,
+  "unchangedAuthorityDenominator": 436
+}

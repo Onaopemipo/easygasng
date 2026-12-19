@@ -1,5 +1,5 @@
 {
-  "phase": "Help centre redesign \u2014 19 December 2026",
+  "phase": "Help centre redesign — 19 December 2026",
   "requirements": [
     {
       "id": "HLP19-01",
@@ -12,24 +12,83 @@
         "/contact"
       ],
       "implementationFiles": [
-        "apps/web/components/site.tsx"
+        "apps/web/components/site.tsx",
+        "apps/web/components/help-centre.tsx",
+        "apps/web/components/help-centre.module.css"
       ],
       "dataSource": "Existing ContentPage FAQs, configured website contacts and hours.",
       "securityControl": "No fabricated response promises, availability claims or personal data.",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        "docs/design-system/help-centre-20261219/verify-source.mjs",
+        "tests/home-polish.test.ts",
+        "tests/auth-compact.test.ts",
+        "tests/global-colours.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/blocker-reconciliation-closure.test.ts",
+        "tests/saas-polish.test.ts",
+        "tests/help-source-scope.test.ts",
+        "docs/design-system/help-centre-20261219/release/verify-hosted.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HLP19-LIGHT-FINAL-1440",
+        "HLP19-CONTACT-FINAL-1440"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/help-centre-20261219/plan.json",
-        "docs/design-system/help-centre-20261219/baseline.json"
+        "docs/design-system/help-centre-20261219/baseline.json",
+        "docs/design-system/help-centre-20261219/source-changes.json",
+        "docs/design-system/help-centre-20261219/test-continuation.json",
+        "docs/design-system/help-centre-20261219/focus-continuation.json",
+        "docs/design-system/help-centre-20261219/guard-scope-continuation.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-security.json",
+        "docs/design-system/help-centre-20261219/release/ci-50513816706-timeout.json",
+        "docs/design-system/help-centre-20261219/ci-resolution-scope.json",
+        "docs/design-system/help-centre-20261219/ci-saas-resolution-scope.json",
+        "docs/design-system/help-centre-20261219/evidence/ci-resolution-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/ci-saas-resolution-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-artifacts.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-artifacts.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-saas.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-saas.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-source.txt",
+        "docs/design-system/help-centre-20261219/release/ci-50506824347-timeout.json",
+        "docs/design-system/help-centre-20261219/release/ci-50513434691-superseded.json",
+        "docs/design-system/help-centre-20261219/release/ci-continuation-equivalence.json",
+        "docs/design-system/help-centre-20261219/evidence/browser.json",
+        "docs/design-system/help-centre-20261219/evidence/source-acceptance.json",
+        "docs/design-system/help-centre-20261219/evidence/source-acceptance.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-focused-tests.txt",
+        "docs/design-system/help-centre-20261219/evidence/web-build.json",
+        "docs/design-system/help-centre-20261219/evidence/build-focus-final.txt",
+        "docs/design-system/help-centre-20261219/evidence/types-focus-final.txt",
+        "docs/design-system/help-centre-20261219/evidence/contrast.json",
+        "docs/design-system/help-centre-20261219/evidence/focus-final.json",
+        "docs/design-system/help-centre-20261219/evidence/rejected-focus.json",
+        "docs/design-system/help-centre-20261219/evidence/manifest-parse-cache.json",
+        "docs/design-system/help-centre-20261219/evidence/reduced-motion-source.json",
+        "docs/design-system/help-centre-20261219/evidence/local-cleanup.json",
+        "docs/design-system/help-centre-20261219/evidence/rejected-dark-contrast.json",
+        "docs/design-system/help-centre-20261219/evidence/compatibility-initial-rejected.txt",
+        "docs/design-system/help-centre-20261219/evidence/source-tests-parallel-rejected.txt",
+        "docs/design-system/help-centre-20261219/release/ci-50520766952.json",
+        "docs/design-system/help-centre-20261219/release/before-hosted.json",
+        "docs/design-system/help-centre-20261219/release/candidate-hosted.json",
+        "docs/design-system/help-centre-20261219/release/stable-hosted.json",
+        "docs/design-system/help-centre-20261219/release/stable-deployment.json",
+        "docs/design-system/help-centre-20261219/release/deployed-source.json",
+        "docs/design-system/help-centre-20261219/release/live-browser.json",
+        "docs/design-system/help-centre-20261219/release/cleanup-hosted.json",
+        "docs/design-system/help-centre-20261219/release/final-source-equivalence.json",
+        "docs/design-system/help-centre-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "HLP19-G01",
-      "status": "PARTIAL",
-      "reason": "Registered before implementation; actual acceptance pending.",
-      "testResult": "NOT RUN",
-      "outstandingWork": "Implementation and actual browser/build verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Compact modern Help and Contact layouts with a non-stretched branded support card, clear request action, useful existing-route shortcuts and configured hours.",
+      "testResult": "PASS — 32 final focused regression cases; 3 exact preservation/negative checks; 28 local browser cases; web build/types; CI 50520766952 1773 tests and 17 jobs; 575 remote hashes; candidate/stable hosted 5/5 each; 9 live checks; 6 owned sessions invalidated.",
+      "outstandingWork": "None for this bounded web Help redesign. Seven broader COL16 partial requirements, physical VoiceOver acceptance and operational production NO-GO remain independently tracked."
     },
     {
       "id": "HLP19-02",
@@ -42,24 +101,85 @@
         "/contact"
       ],
       "implementationFiles": [
-        "apps/web/components/site.tsx"
+        "apps/web/components/site.tsx",
+        "apps/web/components/help-centre.tsx",
+        "apps/web/components/help-centre.module.css"
       ],
       "dataSource": "ContentPage state and support.create ActionForm; existing customer routes.",
       "securityControl": "Existing authentication, contextual validation, API contract and submission flow unchanged.",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        "docs/design-system/help-centre-20261219/verify-source.mjs",
+        "tests/home-polish.test.ts",
+        "tests/auth-compact.test.ts",
+        "tests/global-colours.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/blocker-reconciliation-closure.test.ts",
+        "tests/saas-polish.test.ts",
+        "tests/help-source-scope.test.ts",
+        "docs/design-system/help-centre-20261219/release/verify-hosted.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HLP19-SUPPORT-REQUIRED",
+        "HLP19-SUPPORT-PERSISTED",
+        "HLP19-SUPPORT-ESCAPE-FOCUS",
+        "HLP19-TRACK-AUTH-PRESERVED"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/help-centre-20261219/plan.json",
-        "docs/design-system/help-centre-20261219/baseline.json"
+        "docs/design-system/help-centre-20261219/baseline.json",
+        "docs/design-system/help-centre-20261219/source-changes.json",
+        "docs/design-system/help-centre-20261219/test-continuation.json",
+        "docs/design-system/help-centre-20261219/focus-continuation.json",
+        "docs/design-system/help-centre-20261219/guard-scope-continuation.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-security.json",
+        "docs/design-system/help-centre-20261219/release/ci-50513816706-timeout.json",
+        "docs/design-system/help-centre-20261219/ci-resolution-scope.json",
+        "docs/design-system/help-centre-20261219/ci-saas-resolution-scope.json",
+        "docs/design-system/help-centre-20261219/evidence/ci-resolution-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/ci-saas-resolution-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-artifacts.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-artifacts.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-saas.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-saas.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-source.txt",
+        "docs/design-system/help-centre-20261219/release/ci-50506824347-timeout.json",
+        "docs/design-system/help-centre-20261219/release/ci-50513434691-superseded.json",
+        "docs/design-system/help-centre-20261219/release/ci-continuation-equivalence.json",
+        "docs/design-system/help-centre-20261219/evidence/browser.json",
+        "docs/design-system/help-centre-20261219/evidence/source-acceptance.json",
+        "docs/design-system/help-centre-20261219/evidence/source-acceptance.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-focused-tests.txt",
+        "docs/design-system/help-centre-20261219/evidence/web-build.json",
+        "docs/design-system/help-centre-20261219/evidence/build-focus-final.txt",
+        "docs/design-system/help-centre-20261219/evidence/types-focus-final.txt",
+        "docs/design-system/help-centre-20261219/evidence/contrast.json",
+        "docs/design-system/help-centre-20261219/evidence/focus-final.json",
+        "docs/design-system/help-centre-20261219/evidence/rejected-focus.json",
+        "docs/design-system/help-centre-20261219/evidence/manifest-parse-cache.json",
+        "docs/design-system/help-centre-20261219/evidence/reduced-motion-source.json",
+        "docs/design-system/help-centre-20261219/evidence/local-cleanup.json",
+        "docs/design-system/help-centre-20261219/evidence/rejected-dark-contrast.json",
+        "docs/design-system/help-centre-20261219/evidence/compatibility-initial-rejected.txt",
+        "docs/design-system/help-centre-20261219/evidence/source-tests-parallel-rejected.txt",
+        "docs/design-system/help-centre-20261219/release/ci-50520766952.json",
+        "docs/design-system/help-centre-20261219/release/before-hosted.json",
+        "docs/design-system/help-centre-20261219/release/candidate-hosted.json",
+        "docs/design-system/help-centre-20261219/release/stable-hosted.json",
+        "docs/design-system/help-centre-20261219/release/stable-deployment.json",
+        "docs/design-system/help-centre-20261219/release/deployed-source.json",
+        "docs/design-system/help-centre-20261219/release/live-browser.json",
+        "docs/design-system/help-centre-20261219/release/cleanup-hosted.json",
+        "docs/design-system/help-centre-20261219/release/final-source-equivalence.json",
+        "docs/design-system/help-centre-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "HLP19-G02",
-      "status": "PARTIAL",
-      "reason": "Registered before implementation; actual acceptance pending.",
-      "testResult": "NOT RUN",
-      "outstandingWork": "Implementation and actual browser/build verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Existing modal, required validation, support.create submission and account-linked follow-up were exercised with a disposable local customer request. Guest shortcuts retain authentication and return routes; original backend and forms unchanged.",
+      "testResult": "PASS — 32 final focused regression cases; 3 exact preservation/negative checks; 28 local browser cases; web build/types; CI 50520766952 1773 tests and 17 jobs; 575 remote hashes; candidate/stable hosted 5/5 each; 9 live checks; 6 owned sessions invalidated.",
+      "outstandingWork": "None for this bounded web Help redesign. Seven broader COL16 partial requirements, physical VoiceOver acceptance and operational production NO-GO remain independently tracked."
     },
     {
       "id": "HLP19-03",
@@ -72,24 +192,89 @@
         "/contact"
       ],
       "implementationFiles": [
-        "apps/web/components/site.tsx"
+        "apps/web/components/site.tsx",
+        "apps/web/components/help-centre.tsx",
+        "apps/web/components/help-centre.module.css"
       ],
       "dataSource": "Canonical design-system tokens and original accessible components.",
       "securityControl": "No hidden controls, DOM clipping or motion that overrides reduced-motion preferences.",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        "docs/design-system/help-centre-20261219/verify-source.mjs",
+        "tests/home-polish.test.ts",
+        "tests/auth-compact.test.ts",
+        "tests/global-colours.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/blocker-reconciliation-closure.test.ts",
+        "tests/saas-polish.test.ts",
+        "tests/help-source-scope.test.ts",
+        "docs/design-system/help-centre-20261219/release/verify-hosted.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HLP19-DARK-FINAL-390",
+        "HLP19-FAQ-KEYBOARD-OPEN",
+        "HLP19-ACCESSIBLE-STRUCTURE",
+        "HLP19-CONTRAST",
+        "HLP19-REDUCED-MOTION",
+        "HLP19-FOCUS-LIGHT",
+        "HLP19-FOCUS-DARK-390",
+        "HLP19-FOCUS-CONTRAST"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/help-centre-20261219/plan.json",
-        "docs/design-system/help-centre-20261219/baseline.json"
+        "docs/design-system/help-centre-20261219/baseline.json",
+        "docs/design-system/help-centre-20261219/source-changes.json",
+        "docs/design-system/help-centre-20261219/test-continuation.json",
+        "docs/design-system/help-centre-20261219/focus-continuation.json",
+        "docs/design-system/help-centre-20261219/guard-scope-continuation.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-security.json",
+        "docs/design-system/help-centre-20261219/release/ci-50513816706-timeout.json",
+        "docs/design-system/help-centre-20261219/ci-resolution-scope.json",
+        "docs/design-system/help-centre-20261219/ci-saas-resolution-scope.json",
+        "docs/design-system/help-centre-20261219/evidence/ci-resolution-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/ci-saas-resolution-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-artifacts.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-artifacts.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-saas.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-saas.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-source.txt",
+        "docs/design-system/help-centre-20261219/release/ci-50506824347-timeout.json",
+        "docs/design-system/help-centre-20261219/release/ci-50513434691-superseded.json",
+        "docs/design-system/help-centre-20261219/release/ci-continuation-equivalence.json",
+        "docs/design-system/help-centre-20261219/evidence/browser.json",
+        "docs/design-system/help-centre-20261219/evidence/source-acceptance.json",
+        "docs/design-system/help-centre-20261219/evidence/source-acceptance.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-focused-tests.txt",
+        "docs/design-system/help-centre-20261219/evidence/web-build.json",
+        "docs/design-system/help-centre-20261219/evidence/build-focus-final.txt",
+        "docs/design-system/help-centre-20261219/evidence/types-focus-final.txt",
+        "docs/design-system/help-centre-20261219/evidence/contrast.json",
+        "docs/design-system/help-centre-20261219/evidence/focus-final.json",
+        "docs/design-system/help-centre-20261219/evidence/rejected-focus.json",
+        "docs/design-system/help-centre-20261219/evidence/manifest-parse-cache.json",
+        "docs/design-system/help-centre-20261219/evidence/reduced-motion-source.json",
+        "docs/design-system/help-centre-20261219/evidence/local-cleanup.json",
+        "docs/design-system/help-centre-20261219/evidence/rejected-dark-contrast.json",
+        "docs/design-system/help-centre-20261219/evidence/compatibility-initial-rejected.txt",
+        "docs/design-system/help-centre-20261219/evidence/source-tests-parallel-rejected.txt",
+        "docs/design-system/help-centre-20261219/release/ci-50520766952.json",
+        "docs/design-system/help-centre-20261219/release/before-hosted.json",
+        "docs/design-system/help-centre-20261219/release/candidate-hosted.json",
+        "docs/design-system/help-centre-20261219/release/stable-hosted.json",
+        "docs/design-system/help-centre-20261219/release/stable-deployment.json",
+        "docs/design-system/help-centre-20261219/release/deployed-source.json",
+        "docs/design-system/help-centre-20261219/release/live-browser.json",
+        "docs/design-system/help-centre-20261219/release/cleanup-hosted.json",
+        "docs/design-system/help-centre-20261219/release/final-source-equivalence.json",
+        "docs/design-system/help-centre-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "HLP19-G03",
-      "status": "PARTIAL",
-      "reason": "Registered before implementation; actual acceptance pending.",
-      "testResult": "NOT RUN",
-      "outstandingWork": "Implementation and actual browser/build verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Browser viewport checks cover 320–1440px, both themes, native FAQ keyboard controls, visible focus and labelled landmarks. Initial dark CTA override corrected and repeated; final forest-on-white CTA and support gradient endpoints pass AA. Scoped reduced-motion guard is source-verified; no spoken screen-reader or physical-device certification.",
+      "testResult": "PASS — 32 final focused regression cases; 3 exact preservation/negative checks; 28 local browser cases; web build/types; CI 50520766952 1773 tests and 17 jobs; 575 remote hashes; candidate/stable hosted 5/5 each; 9 live checks; 6 owned sessions invalidated.",
+      "outstandingWork": "None for this bounded web Help redesign. Seven broader COL16 partial requirements, physical VoiceOver acceptance and operational production NO-GO remain independently tracked."
     },
     {
       "id": "HLP19-04",
@@ -102,59 +287,185 @@
         "/contact"
       ],
       "implementationFiles": [
-        "apps/web/components/site.tsx"
+        "apps/web/components/site.tsx",
+        "apps/web/components/help-centre.tsx",
+        "apps/web/components/help-centre.module.css",
+        "scripts/lib/reviewed-help-centre-20261219-source.mjs",
+        "scripts/lib/reviewed-home-polish-20261219-source.mjs"
       ],
       "dataSource": "Actual executed source checks, browser screenshots and build results.",
-      "securityControl": "No mobile build; unrelated production NO-GO and all prior coverage denominators retained.",
+      "securityControl": "No mobile build; unrelated production NO-GO and all prior coverage denominators retained. Guard proofs are private to one async resolution,with closing dev/inode/size/mtimeNs/ctimeNs identity checks andincoming-history validation on every call. Immutable seals andcommitted parent lineage remain pinned;new adversarial cases executed.",
       "testFiles": [
-        "tests/customer-traceability.test.ts"
+        "docs/design-system/help-centre-20261219/verify-source.mjs",
+        "tests/home-polish.test.ts",
+        "tests/auth-compact.test.ts",
+        "tests/global-colours.test.ts",
+        "tests/commerce-design.test.ts",
+        "tests/customer-traceability.test.ts",
+        "tests/blocker-reconciliation-closure.test.ts",
+        "tests/saas-polish.test.ts",
+        "tests/help-source-scope.test.ts",
+        "docs/design-system/help-centre-20261219/release/verify-hosted.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HLP19-PRESERVE",
+        "HLP19-SOURCE-NEGATIVES",
+        "HLP19-WEB-BUILD",
+        "HLP19-WEB-TYPES",
+        "HLP19-CI-SCOPE-STRUCTURE",
+        "HLP19-CI-SAAS-SCOPE-STRUCTURE",
+        "PBR21-ARTIFACTS",
+        "UX29-SOURCE",
+        "HLP19-GUARD-SCOPE-STRUCTURE",
+        "HLP19-GUARD-HISTORY",
+        "HLP19-GUARD-BOUNDARY",
+        "HLP19-GUARD-ISOLATION"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/help-centre-20261219/plan.json",
-        "docs/design-system/help-centre-20261219/baseline.json"
+        "docs/design-system/help-centre-20261219/baseline.json",
+        "docs/design-system/help-centre-20261219/source-changes.json",
+        "docs/design-system/help-centre-20261219/test-continuation.json",
+        "docs/design-system/help-centre-20261219/focus-continuation.json",
+        "docs/design-system/help-centre-20261219/guard-scope-continuation.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-security.json",
+        "docs/design-system/help-centre-20261219/release/ci-50513816706-timeout.json",
+        "docs/design-system/help-centre-20261219/ci-resolution-scope.json",
+        "docs/design-system/help-centre-20261219/ci-saas-resolution-scope.json",
+        "docs/design-system/help-centre-20261219/evidence/ci-resolution-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/ci-saas-resolution-structure.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-artifacts.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-artifacts.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-saas.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-saas.json",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-source.txt",
+        "docs/design-system/help-centre-20261219/release/ci-50506824347-timeout.json",
+        "docs/design-system/help-centre-20261219/release/ci-50513434691-superseded.json",
+        "docs/design-system/help-centre-20261219/release/ci-continuation-equivalence.json",
+        "docs/design-system/help-centre-20261219/evidence/browser.json",
+        "docs/design-system/help-centre-20261219/evidence/source-acceptance.json",
+        "docs/design-system/help-centre-20261219/evidence/source-acceptance.txt",
+        "docs/design-system/help-centre-20261219/evidence/guard-scope-focused-tests.txt",
+        "docs/design-system/help-centre-20261219/evidence/web-build.json",
+        "docs/design-system/help-centre-20261219/evidence/build-focus-final.txt",
+        "docs/design-system/help-centre-20261219/evidence/types-focus-final.txt",
+        "docs/design-system/help-centre-20261219/evidence/contrast.json",
+        "docs/design-system/help-centre-20261219/evidence/focus-final.json",
+        "docs/design-system/help-centre-20261219/evidence/rejected-focus.json",
+        "docs/design-system/help-centre-20261219/evidence/manifest-parse-cache.json",
+        "docs/design-system/help-centre-20261219/evidence/reduced-motion-source.json",
+        "docs/design-system/help-centre-20261219/evidence/local-cleanup.json",
+        "docs/design-system/help-centre-20261219/evidence/rejected-dark-contrast.json",
+        "docs/design-system/help-centre-20261219/evidence/compatibility-initial-rejected.txt",
+        "docs/design-system/help-centre-20261219/evidence/source-tests-parallel-rejected.txt",
+        "docs/design-system/help-centre-20261219/release/ci-50520766952.json",
+        "docs/design-system/help-centre-20261219/release/before-hosted.json",
+        "docs/design-system/help-centre-20261219/release/candidate-hosted.json",
+        "docs/design-system/help-centre-20261219/release/stable-hosted.json",
+        "docs/design-system/help-centre-20261219/release/stable-deployment.json",
+        "docs/design-system/help-centre-20261219/release/deployed-source.json",
+        "docs/design-system/help-centre-20261219/release/live-browser.json",
+        "docs/design-system/help-centre-20261219/release/cleanup-hosted.json",
+        "docs/design-system/help-centre-20261219/release/final-source-equivalence.json",
+        "docs/design-system/help-centre-20261219/release/final-matrix-check.txt"
       ],
       "acceptanceGate": "HLP19-G04",
-      "status": "PARTIAL",
-      "reason": "Registered before implementation; actual acceptance pending.",
-      "testResult": "NOT RUN",
-      "outstandingWork": "Implementation and actual browser/build verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Production web build/types, exact source preservation, full CI, 575 exact uploaded files, candidate/stable hosted APIs, actual live Help layouts and cleanup all pass. No mobile build/export/install; all broader holds preserved.",
+      "testResult": "PASS — 32 final focused regression cases; 3 exact preservation/negative checks; 28 local browser cases; web build/types; CI 50520766952 1773 tests and 17 jobs; 575 remote hashes; candidate/stable hosted 5/5 each; 9 live checks; 6 owned sessions invalidated.",
+      "outstandingWork": "None for this bounded web Help redesign. Seven broader COL16 partial requirements, physical VoiceOver acceptance and operational production NO-GO remain independently tracked."
     }
   ],
   "gates": [
     {
       "id": "HLP19-G01",
-      "status": "PARTIAL",
-      "reason": "Actual acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Compact modern Help and Contact layouts with a non-stretched branded support card, clear request action, useful existing-route shortcuts and configured hours."
     },
     {
       "id": "HLP19-G02",
-      "status": "PARTIAL",
-      "reason": "Actual acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Existing modal, required validation, support.create submission and account-linked follow-up were exercised with a disposable local customer request. Guest shortcuts retain authentication and return routes; original backend and forms unchanged."
     },
     {
       "id": "HLP19-G03",
-      "status": "PARTIAL",
-      "reason": "Actual acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Browser viewport checks cover 320–1440px, both themes, native FAQ keyboard controls, visible focus and labelled landmarks. Initial dark CTA override corrected and repeated; final forest-on-white CTA and support gradient endpoints pass AA. Scoped reduced-motion guard is source-verified; no spoken screen-reader or physical-device certification."
     },
     {
       "id": "HLP19-G04",
-      "status": "PARTIAL",
-      "reason": "Actual acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Production web build/types, exact source preservation, full CI, 575 exact uploaded files, candidate/stable hosted APIs, actual live Help layouts and cleanup all pass. No mobile build/export/install; all broader holds preserved."
     }
   ],
   "coverage": {
     "total": 4,
-    "verified": 0,
-    "partial": 4,
+    "verified": 4,
+    "partial": 0,
     "excluded": 0
   },
-  "releaseDecision": "Implementation pending; operational production NO-GO unchanged.",
+  "releaseDecision": "Authorised synthetic web demo verified; operational production NO-GO unchanged.",
   "changeLog": [
     {
       "date": "2026-12-19",
       "change": "Registered bounded help/contact redesign; preserve prior scope and seven broader partial requirements."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "HLP19-03 reopened for actual on-brand keyboard focus contrast;denominator remains4,zero excluded. Existing rejected focus observation retained."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Actual on-brand focus contrast corrected and independently retested inbothmodes. No old requirement discarded;release gate remains partial pending finalsourceCI/liveacceptance."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Release gate remains PARTIAL after CI timeout. Original full test denominator retained;CI-only per-artifact guarded scope repair records every retained assertion and changes no shipping/native source."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Second timeout retained as incomplete. Fix repeated Help leaf auditing inside a single opaque async resolution;immutable predecessor manifests and final identity controls preserved. Add3 adversarial tests to original1770,expected1773 withzero exclusions. No shipping or native source changes."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Four bounded requirements verified after actual source/build/browser/CI/hosted acceptance. Initial rejected observations retained. All prior requirement IDs, denominators and unrelated holds preserved."
     }
-  ]
+  ],
+  "coverageDetails": {
+    "implementation": {
+      "total": 4,
+      "implemented": 4
+    },
+    "verification": {
+      "total": 4,
+      "verified": 4
+    },
+    "critical": {
+      "total": 0,
+      "verified": 0
+    },
+    "routes": {
+      "total": 2,
+      "verified": 2,
+      "paths": [
+        "/help",
+        "/contact"
+      ]
+    },
+    "gates": {
+      "total": 4,
+      "verified": 4
+    },
+    "excluded": 0
+  },
+  "release": {
+    "sourceCommit": "b1b72ec92a1612328f93ca5ab9a5a50187177d4d",
+    "buildSourceCommit": "21f1658d0ac71528d7013cf41467f09dfa6cfc90",
+    "deployment": "dpl_BhH5htzvLQ5Q8Zw92GTkQujS14vL",
+    "rollbackDeployment": "dpl_CZhBWyMtgSBqzqhi6rqgQBhLSYhv",
+    "ciRun": 50520766952,
+    "newMobileBuildOrExport": false
+  }
 }

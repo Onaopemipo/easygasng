@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "sourceCommit": "b1b72ec92a1612328f93ca5ab9a5a50187177d4d",
+  "implementationHashes": {
+    "scripts/lib/reviewed-help-centre-20261219-source.mjs": "1067e5720edfc7b0e679c5ee772191994cfb763a85afeb2dd2b80dcd47595486",
+    "scripts/lib/reviewed-home-polish-20261219-source.mjs": "7f79b35bfbce8e70b20730cbb23378965b2a51c0bd3a3f1ee667dd70da397b59",
+    "tests/help-source-scope.test.ts": "022c612ddd4cc037c2b0a64dbb50fd93af881b73f3ca9daf6c5b0713534d9e7e"
+  },
+  "command": "TSX_DISABLE_CACHE=1 node --import tsx --test --test-concurrency=1 tests/help-source-scope.test.ts",
+  "cases": [
+    {
+      "id": "HLP19-GUARD-HISTORY",
+      "name": "HLP19-GUARD-HISTORY: every cached incoming hash is checked; null,undefined,unknown predecessors and forged continuation fail closed",
+      "status": "PASS"
+    },
+    {
+      "id": "HLP19-GUARD-BOUNDARY",
+      "name": "HLP19-GUARD-BOUNDARY: same-size restored-mtime edits,atomic replacement and restored manifest bytes invalidate the provisional leaf proof",
+      "status": "PASS"
+    },
+    {
+      "id": "HLP19-GUARD-ISOLATION",
+      "name": "HLP19-GUARD-ISOLATION: concurrent root resolutions cannot share a leaf proof and the original closing boundary remains authoritative",
+      "status": "PASS"
+    }
+  ],
+  "originalSuiteRetained": 1770,
+  "addedCases": 3,
+  "fullExpectedTests": 1773,
+  "newMobileBuildOrExport": false
+}

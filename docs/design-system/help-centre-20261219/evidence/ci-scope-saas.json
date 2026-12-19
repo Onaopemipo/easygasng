@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "sourceCommit": "00e05fb66eaf7aa6923cb677ebcbd73983781f5a",
+  "testFile": "tests/saas-polish.test.ts",
+  "testFileSha256": "a3fa3e1d893a3de641b80f4da4786804bb13d1fdad4576e5cea0c2dd6c9ec331",
+  "command": "node --import tsx --test --test-concurrency=1 tests/saas-polish.test.ts",
+  "platform": "macOS;Node22.23.1",
+  "cases": [
+    {
+      "id": "UX29-DATA",
+      "name": "UX29-DATA: financial zero and unknown profit are authoritative values; reads settle together and stay scoped",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-ACCESS",
+      "name": "UX29-ACCESS: no owner financial/approval request for a different role or missing current privilege",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-FAILURE",
+      "name": "UX29-FAILURE: first finance failure is unavailable, same-scope refresh retains labelled prior values; never zero-fills",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-REVOKED",
+      "name": "UX29-REVOKED: authentication expiry, revoked financial privileges and cancellation never retain old protected values",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-DIALOG",
+      "name": "UX29-DIALOG: nested scroll locks restore the original body overflow only after the final dialog releases",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-DIALOG-STACK",
+      "name": "UX29-DIALOG-STACK: only the top dialog handles dismissal; out-of-order removal preserves the active child",
+      "status": "PASS"
+    },
+    {
+      "id": "UX29-SOURCE",
+      "name": "UX29-SOURCE: exact approved UI changes preserve all backend, API, schema, business rules and native bytes",
+      "status": "PASS"
+    }
+  ],
+  "reviewedFileDenominator": 20,
+  "unchangedAuthorityDenominator": 436,
+  "allOriginalAssertionsRetained": true,
+  "newMobileBuildOrExport": false
+}
