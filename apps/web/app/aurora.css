@@ -225,6 +225,9 @@ body :is(.catalogue-sidebar,.catalogue-filters,.cart-panel,.checkout-card) { bac
   body .admin-command .ac-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 900px) {
+  /* Mobile drawers stay expanded without changing the saved desktop preference. */
+  html[data-theme] body .workspace-shell,
+  html[data-theme] body .workspace-shell.sidebar-compact { --workspace-sidebar-width: min(300px,calc(100vw - 32px)); }
   html[data-theme] body .workspace-shell .admin-main { width: 100%; margin-left: 0; }
   html[data-theme] body .workspace-shell .workspace-sidebar { width: min(300px,calc(100vw - 32px)); transform: translateX(-100%); }
   html[data-theme] body .workspace-shell .workspace-sidebar.is-open { transform: translateX(0); }

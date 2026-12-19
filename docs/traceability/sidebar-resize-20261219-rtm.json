@@ -1,0 +1,158 @@
+{
+  "phase": "Sidebar resize repair \u201419December2026",
+  "requirements": [
+    {
+      "id": "SIDE19-01",
+      "requirement": "Desktop compact preference and full-width mobile drawer survive viewport changes",
+      "priority": "P1",
+      "scope": "Actual breakpoint/width transitions and shared navigation, not all app layouts.",
+      "uiReference": "User19December asks to fix the tracked collapsed-desktop to phone drawer defect.",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "shared staff workspace"
+      ],
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/components/admin-navigation.tsx"
+      ],
+      "dataSource": "Existing900px matchMedia breakpoint,stored easygas.navigation.v1 preferences and existing canonical role/branch navigation.",
+      "securityControl": "No API/database/permission changes; current role scoping,dialogfocus/logout and production NO-GO retained.",
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/aurora-working-app.test.ts",
+        "tests/customer-traceability.test.ts",
+        "docs/design-system/sidebar-resize-20261219/verify-source.mjs"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/sidebar-resize-20261219/plan.json",
+        "docs/design-system/sidebar-resize-20261219/source-changes.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/before-live.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/focused-tests.txt",
+        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json"
+      ],
+      "acceptanceGate": "SIDE19-G01",
+      "status": "PARTIAL",
+      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending.",
+      "testResult": "PASS \u201423focused and7exact-source/tamper checks. Actual before-state reproduced at390px:76px sidebar/0px logo. New local/live browser acceptance and complete CI/deployment still pending.",
+      "outstandingWork": "Reproduce, implement, execute desktop/mobile/theme/focus checks, complete CI, push/deploy and verify live."
+    },
+    {
+      "id": "SIDE19-02",
+      "requirement": "Responsive navigation retains accessible labels, focus, closing, scrolling and themes",
+      "priority": "P1",
+      "scope": "Staff shared sidebar controls and existing role-filtered navigation.",
+      "uiReference": "User19December asks to fix the tracked collapsed-desktop to phone drawer defect.",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "shared staff workspace"
+      ],
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/components/admin-navigation.tsx"
+      ],
+      "dataSource": "Existing900px matchMedia breakpoint,stored easygas.navigation.v1 preferences and existing canonical role/branch navigation.",
+      "securityControl": "No API/database/permission changes; current role scoping,dialogfocus/logout and production NO-GO retained.",
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/aurora-working-app.test.ts",
+        "tests/customer-traceability.test.ts",
+        "docs/design-system/sidebar-resize-20261219/verify-source.mjs"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/sidebar-resize-20261219/plan.json",
+        "docs/design-system/sidebar-resize-20261219/source-changes.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/before-live.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/focused-tests.txt",
+        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json"
+      ],
+      "acceptanceGate": "SIDE19-G02",
+      "status": "PARTIAL",
+      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending.",
+      "testResult": "PASS \u201423focused and7exact-source/tamper checks. Actual before-state reproduced at390px:76px sidebar/0px logo. New local/live browser acceptance and complete CI/deployment still pending.",
+      "outstandingWork": "Reproduce, implement, execute desktop/mobile/theme/focus checks, complete CI, push/deploy and verify live."
+    },
+    {
+      "id": "SIDE19-03",
+      "requirement": "Verify and publish bounded web repair while preserving logo, business and native source",
+      "priority": "P1",
+      "scope": "Existing synthetic demo only; no new mobile app or production activation.",
+      "uiReference": "User19December asks to fix the tracked collapsed-desktop to phone drawer defect.",
+      "route": [
+        "/admin",
+        "/admin/orders",
+        "shared staff workspace"
+      ],
+      "implementationFiles": [
+        "apps/web/app/aurora.css",
+        "apps/web/components/admin-navigation.tsx"
+      ],
+      "dataSource": "Existing900px matchMedia breakpoint,stored easygas.navigation.v1 preferences and existing canonical role/branch navigation.",
+      "securityControl": "No API/database/permission changes; current role scoping,dialogfocus/logout and production NO-GO retained.",
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/aurora-working-app.test.ts",
+        "tests/customer-traceability.test.ts",
+        "docs/design-system/sidebar-resize-20261219/verify-source.mjs"
+      ],
+      "testIds": [],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/sidebar-resize-20261219/plan.json",
+        "docs/design-system/sidebar-resize-20261219/source-changes.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/before-live.json",
+        "docs/design-system/sidebar-resize-20261219/evidence/focused-tests.txt",
+        "docs/design-system/sidebar-resize-20261219/evidence/source-preservation.json"
+      ],
+      "acceptanceGate": "SIDE19-G03",
+      "status": "PARTIAL",
+      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending.",
+      "testResult": "PASS \u201423focused and7exact-source/tamper checks. Actual before-state reproduced at390px:76px sidebar/0px logo. New local/live browser acceptance and complete CI/deployment still pending.",
+      "outstandingWork": "Reproduce, implement, execute desktop/mobile/theme/focus checks, complete CI, push/deploy and verify live."
+    }
+  ],
+  "gates": [
+    {
+      "id": "SIDE19-G01",
+      "status": "PARTIAL",
+      "description": "Desktop compact preference and full-width mobile drawer survive viewport changes",
+      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending."
+    },
+    {
+      "id": "SIDE19-G02",
+      "status": "PARTIAL",
+      "description": "Responsive navigation retains accessible labels, focus, closing, scrolling and themes",
+      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending."
+    },
+    {
+      "id": "SIDE19-G03",
+      "status": "PARTIAL",
+      "description": "Verify and publish bounded web repair while preserving logo, business and native source",
+      "reason": "One staff mobile width variable override added at the existing900px breakpoint; exact old CSS and original desktop preference/source retained. Source preservation tested; rendered acceptance pending."
+    }
+  ],
+  "coverage": {
+    "requirements": {
+      "verified": 0,
+      "partial": 3,
+      "total": 3
+    },
+    "gates": {
+      "passed": 0,
+      "partial": 3,
+      "total": 3
+    },
+    "excluded": 0
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-19",
+      "change": "User authorises repair and demo web deployment. WLOGO-02 existing defect retained until actual new acceptance. Desktop preference, original logos, all other partial requirements and production NO-GO preserved."
+    }
+  ]
+}
