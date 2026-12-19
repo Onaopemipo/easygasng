@@ -1,4 +1,4 @@
-import {reviewedHelpCentreSourceHash,helpCentreProofFiles} from './reviewed-help-centre-20261219-source.mjs';
+import {reviewedHelpCentreSourceHash,helpCentreProofFiles,withHelpCentreVerificationScope} from './reviewed-help-centre-20261219-source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -17,7 +17,7 @@ function unchanged(scope){for(const[f,s]of scope.identities??[])assert.equal(sta
 export async function withHomePolishVerificationScope(run){
  if(scopes.getStore())return run();
  const scope={verified:false,identities:null};
- return scopes.run(scope,async()=>{try{return await run();}finally{unchanged(scope);}});
+ return withHelpCentreVerificationScope(()=>scopes.run(scope,async()=>{try{return await run();}finally{unchanged(scope);}}));
 }
 let manifest,continuation,entryContinuation;
 export async function reviewedHomePolishSourceHash(file,incoming){
