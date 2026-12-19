@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,writeFile,stat,utimes,rename,unlink} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import ts from 'typescript';
 import {productPageStops,randomProductPage,productRotationAllowed,shuffledProductIndexes} from '../apps/web/lib/home-products-rotation';
-import {reviewedHomePolishSourceHash} from '../scripts/lib/reviewed-home-polish-20261219-source.mjs';
+import {reviewedHomePolishSourceHash,withHomePolishVerificationScope} from '../scripts/lib/reviewed-home-polish-20261219-source.mjs';
 const phase='docs/design-system/home-polish-20261219';
 const hash=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
 test('HP19-ROTATION: random pages never repeat or escape bounds; incomplete rows remain reachable; shuffle retains every product',()=>{
@@ -33,4 +33,26 @@ test('HP19-SOURCE: approved continuation fails closed for unknown history,same-s
  const manifest=phase+'/source-changes.json',raw=await readFile(manifest),m=JSON.parse(raw.toString());const f='apps/web/app/commerce.css';assert.equal(await reviewedHomePolishSourceHash(f,m.sourceFiles[f].before),m.sourceFiles[f].after);await assert.rejects(reviewedHomePolishSourceHash(f,'unknown'),/unknown homepage baseline/);
  const css=await readFile(f);try{const changed=Buffer.from(css);changed[changed.length-2]=changed[changed.length-2]===32?9:32;await writeFile(f,changed);await assert.rejects(reviewedHomePolishSourceHash('unrelated','same'),/unreviewed homepage source/);}finally{await writeFile(f,css);}
  try{await writeFile(manifest,Buffer.concat([raw,Buffer.from('\n')]));await assert.rejects(reviewedHomePolishSourceHash('unrelated','same'),/manifest cannot be altered/);}finally{await writeFile(manifest,raw);}
+});
+
+test('HP19-SCOPE-IDENTITY: async proof exit rejects same-size edits with restored mtime,atomic replacement and restored manifests',async()=>{
+ const m=JSON.parse(await readFile(phase+'/source-changes.json','utf8')),f='apps/web/app/commerce.css',original=await readFile(f);
+ for(const kind of ['same-size-restored-mtime','atomic-replacement']){
+  const temp=f+'.hp19-scope-test';
+  try{await assert.rejects(withHomePolishVerificationScope(async()=>{
+   assert.equal(await reviewedHomePolishSourceHash(f,m.sourceFiles[f].before),m.sourceFiles[f].after);
+   if(kind==='atomic-replacement'){await writeFile(temp,original);await rename(temp,f);}else{const metadata=await stat(f),changed=Buffer.from(original);changed[changed.length-2]=changed[changed.length-2]===32?9:32;await writeFile(f,changed);await utimes(f,metadata.atime,metadata.mtime);}
+   // A nested proof is provisional until the outer async scope checks its exit.
+   assert.equal(await reviewedHomePolishSourceHash(f,m.sourceFiles[f].before),m.sourceFiles[f].after);
+  }),/changed during verification scope/);}finally{await writeFile(f,original);await unlink(temp).catch(e=>{if(e.code!=='ENOENT')throw e;});}
+ }
+ const manifest=phase+'/ci-source-continuation.json',raw=await readFile(manifest);
+ try{await assert.rejects(withHomePolishVerificationScope(async()=>{await reviewedHomePolishSourceHash(f,m.sourceFiles[f].before);await writeFile(manifest,Buffer.concat([raw,Buffer.from('\n')]));await writeFile(manifest,raw);}),/changed during verification scope/);}finally{await writeFile(manifest,raw);}
+ assert.equal(await withHomePolishVerificationScope(()=>reviewedHomePolishSourceHash(f,m.sourceFiles[f].before)),m.sourceFiles[f].after);
+});
+test('HP19-SCOPE-ISOLATION: concurrent async resolutions cannot reuse another resolution proof;unknown histories still fail',async()=>{
+ const m=JSON.parse(await readFile(phase+'/source-changes.json','utf8')),f='apps/web/app/commerce.css',raw=await readFile(f);let release!:()=>void,started!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve;}),ready=new Promise<void>(resolve=>{started=resolve;});
+ const first=withHomePolishVerificationScope(async()=>{await reviewedHomePolishSourceHash(f,m.sourceFiles[f].before);started();await gate;return reviewedHomePolishSourceHash(f,m.sourceFiles[f].before);});
+ await ready;
+ try{await writeFile(f,Buffer.concat([raw,Buffer.from('\n')]));await assert.rejects(withHomePolishVerificationScope(()=>reviewedHomePolishSourceHash('unrelated','same')),/unreviewed homepage source/);await writeFile(f,raw);assert.equal(await withHomePolishVerificationScope(()=>reviewedHomePolishSourceHash(f,m.sourceFiles[f].before)),m.sourceFiles[f].after);const rejected=assert.rejects(first,/changed during verification scope/);release();await rejected;await assert.rejects(withHomePolishVerificationScope(()=>reviewedHomePolishSourceHash(f,'unknown')),/unknown homepage baseline/);}finally{await writeFile(f,raw);release();}
 });

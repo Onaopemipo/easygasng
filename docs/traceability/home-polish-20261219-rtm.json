@@ -1,5 +1,5 @@
 {
-  "phase": "Dashboard and homepage polish —19December2026",
+  "phase": "Dashboard and homepage polish \u201419December2026",
   "requirements": [
     {
       "id": "HP19-01",
@@ -182,7 +182,10 @@
         "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
         "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HP19-SCOPE-IDENTITY",
+        "HP19-SCOPE-ISOLATION"
+      ],
       "negativeTests": [
         "HP19-SOURCE"
       ],
@@ -192,11 +195,15 @@
         "docs/design-system/home-polish-20261219/source-changes.json",
         "docs/design-system/home-polish-20261219/evidence/before-live.json",
         "docs/design-system/home-polish-20261219/evidence/local-browser.json",
-        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json",
+        "docs/design-system/home-polish-20261219/ci-source-continuation.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-scope-repair-plan.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-scope-focused.txt",
+        "docs/design-system/home-polish-20261219/evidence/ci-50486949078-timeout-rejected.json"
       ],
       "acceptanceGate": "HP19-G05",
       "status": "PARTIAL",
-      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
+      "reason": "Original source-preservation and local UI checks pass;fullCI rejected on60minute historical-proof timeout. Bounded operator-only resolution scope passes10focused tamper/identity/isolation checks;fullCI and stable acceptance pending.",
       "testResult": "LOCAL BROWSER PASS;release NOT RUN",
       "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
     },
@@ -223,7 +230,10 @@
         "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
         "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HP19-SCOPE-IDENTITY",
+        "HP19-SCOPE-ISOLATION"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/home-polish-20261219/plan.json",
@@ -231,11 +241,15 @@
         "docs/design-system/home-polish-20261219/source-changes.json",
         "docs/design-system/home-polish-20261219/evidence/before-live.json",
         "docs/design-system/home-polish-20261219/evidence/local-browser.json",
-        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json",
+        "docs/design-system/home-polish-20261219/ci-source-continuation.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-scope-repair-plan.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-scope-focused.txt",
+        "docs/design-system/home-polish-20261219/evidence/ci-50486949078-timeout-rejected.json"
       ],
       "acceptanceGate": "HP19-G06",
       "status": "PARTIAL",
-      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
+      "reason": "Original source-preservation and local UI checks pass;fullCI rejected on60minute historical-proof timeout. Bounded operator-only resolution scope passes10focused tamper/identity/isolation checks;fullCI and stable acceptance pending.",
       "testResult": "LOCAL BROWSER PASS;release NOT RUN",
       "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
     }
@@ -287,6 +301,10 @@
     {
       "date": "2026-12-19",
       "change": "Implemented bounded dashboard/home changes.52accepted local browser cases;long QA branch removed,owner signed out,cart cleared,Light/viewport restored,runtime/database stopped. Local production start properly rejected a loopback DB without verified TLS;no security control weakened. Final release pending."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "CI50486949078retained as REJECTED_INCOMPLETE after16successful jobs and one60minute timeout in historical source proofs.10/10focused identity/tamper/isolation checks pass for bounded async-scope repair. Three operator/test files plus sealed operator-only continuation;all573candidate shipping files unchanged. FullCI/live release gates remain open;no mobile build/export/install."
     }
   ]
 }
