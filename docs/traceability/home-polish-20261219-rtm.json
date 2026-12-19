@@ -1,5 +1,5 @@
 {
-  "phase": "Dashboard and homepage polish \u201419December2026",
+  "phase": "Dashboard and homepage polish —19December2026",
   "requirements": [
     {
       "id": "HP19-01",
@@ -24,7 +24,12 @@
         "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
         "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HP19-FINAL-DASHBOARD-ALL-390-LIGHT",
+        "HP19-FINAL-DASHBOARD-ALL-390-DARK",
+        "HP19-LIVE-DASHBOARD-ALL-390-LIGHT",
+        "HP19-LIVE-DASHBOARD-ALL-390-DARK"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/home-polish-20261219/plan.json",
@@ -32,13 +37,35 @@
         "docs/design-system/home-polish-20261219/source-changes.json",
         "docs/design-system/home-polish-20261219/evidence/before-live.json",
         "docs/design-system/home-polish-20261219/evidence/local-browser.json",
-        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json",
+        "docs/design-system/home-polish-20261219/release/ci-50498067732.json",
+        "docs/design-system/home-polish-20261219/release/dry-upload-proof.json",
+        "docs/design-system/home-polish-20261219/release/deployed-source.json",
+        "docs/design-system/home-polish-20261219/release/candidate-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-deployment.json",
+        "docs/design-system/home-polish-20261219/release/live-browser.json",
+        "docs/design-system/home-polish-20261219/release/cleanup-hosted.json",
+        "docs/design-system/home-polish-20261219/release/final-source-equivalence.json",
+        "docs/design-system/home-polish-20261219/release/final-matrix-check.txt",
+        "docs/design-system/home-polish-20261219/evidence/source-acceptance.json",
+        "docs/design-system/home-polish-20261219/evidence/web-build.json",
+        "docs/design-system/home-polish-20261219/evidence/banner-contrast.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-compatibility.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-historical.json",
+        "docs/design-system/home-polish-20261219/release/historical-source-final-ci.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-final.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-final-diagnostic-change.json",
+        "docs/design-system/home-polish-20261219/ci-source-continuation.json",
+        "docs/design-system/home-polish-20261219/ci-entry-continuation.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-scope-repair-plan.json"
       ],
       "acceptanceGate": "HP19-G01",
-      "status": "PARTIAL",
-      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
-      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
-      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Constrained the dashboard implicit grid track with minmax(0,1fr),retaining every filter/option and wrapping scope text. Extra-long local selected/all-branch states pass320–1440px in Light/Dark. Actual hosted original390px all-branch condition now fits;long-label selection also passes. No overflow clipping or control hiding used.",
+      "testResult": "PASS —31initial focused+8diagnostic-compatibility+14final scoped/diagnostic-verification+5historical tests;3traceability checks;build/types;52local browser cases;CI50498067732:1770passed,0failed/skipped,17jobs;candidate/stable5/5each;29live checks;573exact uploaded files;6owned sessions invalidated.",
+      "outstandingWork": "No remaining work for this bounded requirement. Seven broader COL16device/state/accessibility partials and operational production NO-GO remain independently tracked."
     },
     {
       "id": "HP19-02",
@@ -65,7 +92,13 @@
         "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
         "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HP19-ROTATION",
+        "HP19-PAUSE",
+        "HP19-FINAL-AUTOPLAY-SETTLED",
+        "HP19-FINAL-FOCUS-PAUSE",
+        "HP19-LIVE-AUTOPLAY-SETTLED"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/home-polish-20261219/plan.json",
@@ -73,13 +106,35 @@
         "docs/design-system/home-polish-20261219/source-changes.json",
         "docs/design-system/home-polish-20261219/evidence/before-live.json",
         "docs/design-system/home-polish-20261219/evidence/local-browser.json",
-        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json",
+        "docs/design-system/home-polish-20261219/release/ci-50498067732.json",
+        "docs/design-system/home-polish-20261219/release/dry-upload-proof.json",
+        "docs/design-system/home-polish-20261219/release/deployed-source.json",
+        "docs/design-system/home-polish-20261219/release/candidate-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-deployment.json",
+        "docs/design-system/home-polish-20261219/release/live-browser.json",
+        "docs/design-system/home-polish-20261219/release/cleanup-hosted.json",
+        "docs/design-system/home-polish-20261219/release/final-source-equivalence.json",
+        "docs/design-system/home-polish-20261219/release/final-matrix-check.txt",
+        "docs/design-system/home-polish-20261219/evidence/source-acceptance.json",
+        "docs/design-system/home-polish-20261219/evidence/web-build.json",
+        "docs/design-system/home-polish-20261219/evidence/banner-contrast.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-compatibility.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-historical.json",
+        "docs/design-system/home-polish-20261219/release/historical-source-final-ci.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-final.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-final-diagnostic-change.json",
+        "docs/design-system/home-polish-20261219/ci-source-continuation.json",
+        "docs/design-system/home-polish-20261219/ci-entry-continuation.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-scope-repair-plan.json"
       ],
       "acceptanceGate": "HP19-G02",
-      "status": "PARTIAL",
-      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
-      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
-      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Original published products shuffle visually on mount and scroll to a random different page every6seconds while visible. Four whole cards per desktop row,two tablet,one narrow phone;native touch/keyboard scrolling retained without visible horizontal scrollbar. Pause/play/manual arrows,rapid clicks,keyboard focus and actual automatic movement pass. Reduced-motion/offscreen/hidden-document/hover guards have meaningful unit evidence;no new OS/native certification.",
+      "testResult": "PASS —31initial focused+8diagnostic-compatibility+14final scoped/diagnostic-verification+5historical tests;3traceability checks;build/types;52local browser cases;CI50498067732:1770passed,0failed/skipped,17jobs;candidate/stable5/5each;29live checks;573exact uploaded files;6owned sessions invalidated.",
+      "outstandingWork": "No remaining work for this bounded requirement. Seven broader COL16device/state/accessibility partials and operational production NO-GO remain independently tracked."
     },
     {
       "id": "HP19-03",
@@ -104,7 +159,11 @@
         "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
         "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HP19-BANNER-CONTRAST",
+        "HP19-FINAL-HOME-1280-LIGHT",
+        "HP19-FINAL-HOME-1280-DARK"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/home-polish-20261219/plan.json",
@@ -112,13 +171,35 @@
         "docs/design-system/home-polish-20261219/source-changes.json",
         "docs/design-system/home-polish-20261219/evidence/before-live.json",
         "docs/design-system/home-polish-20261219/evidence/local-browser.json",
-        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json",
+        "docs/design-system/home-polish-20261219/release/ci-50498067732.json",
+        "docs/design-system/home-polish-20261219/release/dry-upload-proof.json",
+        "docs/design-system/home-polish-20261219/release/deployed-source.json",
+        "docs/design-system/home-polish-20261219/release/candidate-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-deployment.json",
+        "docs/design-system/home-polish-20261219/release/live-browser.json",
+        "docs/design-system/home-polish-20261219/release/cleanup-hosted.json",
+        "docs/design-system/home-polish-20261219/release/final-source-equivalence.json",
+        "docs/design-system/home-polish-20261219/release/final-matrix-check.txt",
+        "docs/design-system/home-polish-20261219/evidence/source-acceptance.json",
+        "docs/design-system/home-polish-20261219/evidence/web-build.json",
+        "docs/design-system/home-polish-20261219/evidence/banner-contrast.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-compatibility.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-historical.json",
+        "docs/design-system/home-polish-20261219/release/historical-source-final-ci.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-final.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-final-diagnostic-change.json",
+        "docs/design-system/home-polish-20261219/ci-source-continuation.json",
+        "docs/design-system/home-polish-20261219/ci-entry-continuation.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-scope-repair-plan.json"
       ],
       "acceptanceGate": "HP19-G03",
-      "status": "PARTIAL",
-      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
-      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
-      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Both banner heading lines and existing supporting copy use approved white on a solid approved forest background. Actual Light/Dark CSS and screenshots checked;contrast12.34:1. Original content/account link retained.",
+      "testResult": "PASS —31initial focused+8diagnostic-compatibility+14final scoped/diagnostic-verification+5historical tests;3traceability checks;build/types;52local browser cases;CI50498067732:1770passed,0failed/skipped,17jobs;candidate/stable5/5each;29live checks;573exact uploaded files;6owned sessions invalidated.",
+      "outstandingWork": "No remaining work for this bounded requirement. Seven broader COL16device/state/accessibility partials and operational production NO-GO remain independently tracked."
     },
     {
       "id": "HP19-04",
@@ -143,7 +224,11 @@
         "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
         "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
       ],
-      "testIds": [],
+      "testIds": [
+        "HP19-FINAL-FOOTER-VISIBLE",
+        "HP19-LIVE-FOOTER-VISIBLE",
+        "HP19-PRESERVE"
+      ],
       "negativeTests": [],
       "evidence": [
         "docs/design-system/home-polish-20261219/plan.json",
@@ -151,13 +236,35 @@
         "docs/design-system/home-polish-20261219/source-changes.json",
         "docs/design-system/home-polish-20261219/evidence/before-live.json",
         "docs/design-system/home-polish-20261219/evidence/local-browser.json",
-        "docs/design-system/home-polish-20261219/evidence/local-fixture.json"
+        "docs/design-system/home-polish-20261219/evidence/local-fixture.json",
+        "docs/design-system/home-polish-20261219/release/ci-50498067732.json",
+        "docs/design-system/home-polish-20261219/release/dry-upload-proof.json",
+        "docs/design-system/home-polish-20261219/release/deployed-source.json",
+        "docs/design-system/home-polish-20261219/release/candidate-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-deployment.json",
+        "docs/design-system/home-polish-20261219/release/live-browser.json",
+        "docs/design-system/home-polish-20261219/release/cleanup-hosted.json",
+        "docs/design-system/home-polish-20261219/release/final-source-equivalence.json",
+        "docs/design-system/home-polish-20261219/release/final-matrix-check.txt",
+        "docs/design-system/home-polish-20261219/evidence/source-acceptance.json",
+        "docs/design-system/home-polish-20261219/evidence/web-build.json",
+        "docs/design-system/home-polish-20261219/evidence/banner-contrast.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-compatibility.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-historical.json",
+        "docs/design-system/home-polish-20261219/release/historical-source-final-ci.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-final.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-final-diagnostic-change.json",
+        "docs/design-system/home-polish-20261219/ci-source-continuation.json",
+        "docs/design-system/home-polish-20261219/ci-entry-continuation.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-scope-repair-plan.json"
       ],
       "acceptanceGate": "HP19-G04",
-      "status": "PARTIAL",
-      "reason": "Implemented and52bounded browser checks pass;final regression/build/fullCI and exact-source hosted release remain pending.",
-      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
-      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Footer groups use clear spacing and balanced responsive columns;all original destinations,configured contacts,hours and brand copy retained. Previously hidden mobile Contact section restored. Policy/portal links remain visible above fixed mobile navigation and non-home demo notice;actual live visibility/geometry checked.",
+      "testResult": "PASS —31initial focused+8diagnostic-compatibility+14final scoped/diagnostic-verification+5historical tests;3traceability checks;build/types;52local browser cases;CI50498067732:1770passed,0failed/skipped,17jobs;candidate/stable5/5each;29live checks;573exact uploaded files;6owned sessions invalidated.",
+      "outstandingWork": "No remaining work for this bounded requirement. Seven broader COL16device/state/accessibility partials and operational production NO-GO remain independently tracked."
     },
     {
       "id": "HP19-05",
@@ -170,7 +277,10 @@
       ],
       "implementationFiles": [
         "apps/web/components/site.tsx",
-        "scripts/lib/reviewed-home-polish-20261219-source.mjs"
+        "scripts/lib/reviewed-home-polish-20261219-source.mjs",
+        "scripts/lib/reviewed-global-colours-20261216-source.mjs",
+        "scripts/lib/reviewed-current-source.mjs",
+        "scripts/lib/reviewed-sidebar-resize-20261219-source.mjs"
       ],
       "dataSource": "Sealed source baseline and existing API/auth/database/brand/config/SEO/analytics.",
       "securityControl": "Existing auth,roles,branch scope,API validation and all production/provider/import holds unchanged. No new mobile build.",
@@ -180,12 +290,20 @@
         "tests/commerce-design.test.ts",
         "tests/global-colours.test.ts",
         "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
-        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
+        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs",
+        "tests/chart-tooltip-theme.test.ts",
+        "tests/colour-acceptance-source.test.ts"
       ],
       "testIds": [
+        "HP19-PRESERVE",
+        "HP19-SOURCE",
         "HP19-SCOPE-IDENTITY",
         "HP19-SCOPE-ISOLATION",
-        "HP19-SCOPE-ENTRY"
+        "HP19-SCOPE-ENTRY",
+        "NB17-SOURCE",
+        "COL16-H-ROLE-DENIAL",
+        "COL16-H-VALIDATION",
+        "COL16-H-DATA-PRESERVED"
       ],
       "negativeTests": [
         "HP19-SOURCE"
@@ -205,13 +323,30 @@
         "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.txt",
         "docs/design-system/home-polish-20261219/evidence/ci-50493910708-rejected.json",
         "docs/design-system/home-polish-20261219/evidence/ci-final-diagnostic-change.json",
-        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-final.json"
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-final.json",
+        "docs/design-system/home-polish-20261219/release/ci-50498067732.json",
+        "docs/design-system/home-polish-20261219/release/dry-upload-proof.json",
+        "docs/design-system/home-polish-20261219/release/deployed-source.json",
+        "docs/design-system/home-polish-20261219/release/candidate-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-deployment.json",
+        "docs/design-system/home-polish-20261219/release/live-browser.json",
+        "docs/design-system/home-polish-20261219/release/cleanup-hosted.json",
+        "docs/design-system/home-polish-20261219/release/final-source-equivalence.json",
+        "docs/design-system/home-polish-20261219/release/final-matrix-check.txt",
+        "docs/design-system/home-polish-20261219/evidence/source-acceptance.json",
+        "docs/design-system/home-polish-20261219/evidence/web-build.json",
+        "docs/design-system/home-polish-20261219/evidence/banner-contrast.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-compatibility.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-historical.json",
+        "docs/design-system/home-polish-20261219/release/historical-source-final-ci.json"
       ],
       "acceptanceGate": "HP19-G05",
-      "status": "PARTIAL",
-      "reason": "AllboundedUI/source and local5historical proofs pass;final diagnostic-only correction passes14targeted checks. FullCI and live release acceptance remain pending;allprevious rejected/superseded runs retained.",
-      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
-      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Of681baseline application/config/artwork files,679retain exact hashes;the two approved web presentation files changed and two web-only helpers were added. All other site functions,product attributes/cart handlers,footer destinations/content,backend/API/database,auth,SEO/analytics,approved tokens/original artwork,config and native source preserved. Exact source/unknown-history/tamper negatives and hosted role/validation/data-hash checks pass.",
+      "testResult": "PASS —31initial focused+8diagnostic-compatibility+14final scoped/diagnostic-verification+5historical tests;3traceability checks;build/types;52local browser cases;CI50498067732:1770passed,0failed/skipped,17jobs;candidate/stable5/5each;29live checks;573exact uploaded files;6owned sessions invalidated.",
+      "outstandingWork": "No remaining work for this bounded requirement. Seven broader COL16device/state/accessibility partials and operational production NO-GO remain independently tracked."
     },
     {
       "id": "HP19-06",
@@ -234,12 +369,15 @@
         "tests/commerce-design.test.ts",
         "tests/global-colours.test.ts",
         "docs/design-system/home-polish-20261219/release/verify-hosted.mjs",
-        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs"
+        "docs/design-system/home-polish-20261219/release/cleanup-owned-sessions.mjs",
+        "tests/chart-tooltip-theme.test.ts",
+        "tests/colour-acceptance-source.test.ts"
       ],
       "testIds": [
-        "HP19-SCOPE-IDENTITY",
-        "HP19-SCOPE-ISOLATION",
-        "HP19-SCOPE-ENTRY"
+        "HP19-BUILD",
+        "HP19-TYPES",
+        "COL16-H-READY",
+        "HP19-CLEANUP-OWNER"
       ],
       "negativeTests": [],
       "evidence": [
@@ -257,54 +395,75 @@
         "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.txt",
         "docs/design-system/home-polish-20261219/evidence/ci-50493910708-rejected.json",
         "docs/design-system/home-polish-20261219/evidence/ci-final-diagnostic-change.json",
-        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-final.json"
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-final.json",
+        "docs/design-system/home-polish-20261219/release/ci-50498067732.json",
+        "docs/design-system/home-polish-20261219/release/dry-upload-proof.json",
+        "docs/design-system/home-polish-20261219/release/deployed-source.json",
+        "docs/design-system/home-polish-20261219/release/candidate-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-hosted.json",
+        "docs/design-system/home-polish-20261219/release/stable-deployment.json",
+        "docs/design-system/home-polish-20261219/release/live-browser.json",
+        "docs/design-system/home-polish-20261219/release/cleanup-hosted.json",
+        "docs/design-system/home-polish-20261219/release/final-source-equivalence.json",
+        "docs/design-system/home-polish-20261219/release/final-matrix-check.txt",
+        "docs/design-system/home-polish-20261219/evidence/source-acceptance.json",
+        "docs/design-system/home-polish-20261219/evidence/web-build.json",
+        "docs/design-system/home-polish-20261219/evidence/banner-contrast.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-diagnostic-compatibility.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-historical.json",
+        "docs/design-system/home-polish-20261219/release/historical-source-final-ci.json"
       ],
       "acceptanceGate": "HP19-G06",
-      "status": "PARTIAL",
-      "reason": "AllboundedUI/source and local5historical proofs pass;final diagnostic-only correction passes14targeted checks. FullCI and live release acceptance remain pending;allprevious rejected/superseded runs retained.",
-      "testResult": "LOCAL BROWSER PASS;release NOT RUN",
-      "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Complete CI,web build/types,exact573remote source matches,candidate/stable hosted checks,live desktop/phone acceptance and six owned-session invalidity/cleanup checks pass. Existing demo promoted after full CI success;previous READY deployment retained for rollback. No mobile build/export/install or operational production activation.",
+      "testResult": "PASS —31initial focused+8diagnostic-compatibility+14final scoped/diagnostic-verification+5historical tests;3traceability checks;build/types;52local browser cases;CI50498067732:1770passed,0failed/skipped,17jobs;candidate/stable5/5each;29live checks;573exact uploaded files;6owned sessions invalidated.",
+      "outstandingWork": "No remaining work for this bounded requirement. Seven broader COL16device/state/accessibility partials and operational production NO-GO remain independently tracked."
     }
   ],
   "gates": [
     {
       "id": "HP19-G01",
-      "status": "PARTIAL",
-      "reason": "Executed acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Constrained the dashboard implicit grid track with minmax(0,1fr),retaining every filter/option and wrapping scope text. Extra-long local selected/all-branch states pass320–1440px in Light/Dark. Actual hosted original390px all-branch condition now fits;long-label selection also passes. No overflow clipping or control hiding used."
     },
     {
       "id": "HP19-G02",
-      "status": "PARTIAL",
-      "reason": "Executed acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Original published products shuffle visually on mount and scroll to a random different page every6seconds while visible. Four whole cards per desktop row,two tablet,one narrow phone;native touch/keyboard scrolling retained without visible horizontal scrollbar. Pause/play/manual arrows,rapid clicks,keyboard focus and actual automatic movement pass. Reduced-motion/offscreen/hidden-document/hover guards have meaningful unit evidence;no new OS/native certification."
     },
     {
       "id": "HP19-G03",
-      "status": "PARTIAL",
-      "reason": "Executed acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Both banner heading lines and existing supporting copy use approved white on a solid approved forest background. Actual Light/Dark CSS and screenshots checked;contrast12.34:1. Original content/account link retained."
     },
     {
       "id": "HP19-G04",
-      "status": "PARTIAL",
-      "reason": "Executed acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Footer groups use clear spacing and balanced responsive columns;all original destinations,configured contacts,hours and brand copy retained. Previously hidden mobile Contact section restored. Policy/portal links remain visible above fixed mobile navigation and non-home demo notice;actual live visibility/geometry checked."
     },
     {
       "id": "HP19-G05",
-      "status": "PARTIAL",
-      "reason": "Executed acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Of681baseline application/config/artwork files,679retain exact hashes;the two approved web presentation files changed and two web-only helpers were added. All other site functions,product attributes/cart handlers,footer destinations/content,backend/API/database,auth,SEO/analytics,approved tokens/original artwork,config and native source preserved. Exact source/unknown-history/tamper negatives and hosted role/validation/data-hash checks pass."
     },
     {
       "id": "HP19-G06",
-      "status": "PARTIAL",
-      "reason": "Executed acceptance pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Complete CI,web build/types,exact573remote source matches,candidate/stable hosted checks,live desktop/phone acceptance and six owned-session invalidity/cleanup checks pass. Existing demo promoted after full CI success;previous READY deployment retained for rollback. No mobile build/export/install or operational production activation."
     }
   ],
   "coverage": {
     "total": 6,
-    "verified": 0,
-    "partial": 6,
-    "excluded": 0
+    "verified": 6,
+    "partial": 0,
+    "excluded": 0,
+    "localBrowserChecks": 52,
+    "liveBrowserChecks": 29,
+    "ciTests": 1770,
+    "ciJobs": 17
   },
-  "releaseDecision": "NOT RELEASED; operational production NO-GO unchanged",
+  "releaseDecision": "Authorised synthetic web demo verified;operational production NO-GO unchanged",
   "changeLog": [
     {
       "date": "2026-12-19",
@@ -325,6 +484,19 @@
     {
       "date": "2026-12-19",
       "change": "Run50493910708executed1770tests:1769passed,onelegacy negative-test diagnostic mismatch;16jobs passed. Correctly rejected tamper lacked unreviewed no-build phrase. Restored only that diagnostic literal;complete module body equality otherwise proven.14/14focused chart/scope/tamper checks pass. All573shipping files unchanged;fullCI/live gates stay open."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Published after complete CI/source/hosted/live acceptance. Specific390px dashboard defect repaired under explicit user layout scope. All six bounded requirements verified;zero excluded. All25COL16IDs and18verified/7partial retained. No mobile build/export/install."
     }
-  ]
+  ],
+  "release": {
+    "status": "VERIFIED_WEB_RELEASE",
+    "sourceCommit": "020dd2175c53053c1f89412b46567b475836b53c",
+    "ciRun": 50498067732,
+    "deployment": "dpl_CZhBWyMtgSBqzqhi6rqgQBhLSYhv",
+    "rollbackDeployment": "dpl_AUA2ussyeo8dwp3jbjn5Yjo2njrU",
+    "newMobileBuildOrExport": false,
+    "report": "docs/design-system/home-polish-20261219/README.md"
+  }
 }
