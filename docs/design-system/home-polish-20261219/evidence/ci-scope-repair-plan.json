@@ -1,5 +1,5 @@
 {
-  "status": "IMPLEMENTED_PENDING_VALIDATION",
+  "status": "FINAL_ENTRY_SCOPE_PENDING_FULL_CI",
   "rejectedRun": 50486949078,
   "job": 155780956518,
   "cause": "Repeated historical source guard leaf audits;60minute timeout after two successful source tests. No assertion failed.",
@@ -16,5 +16,45 @@
       "after": "d1485f88581834602b5d25bfec621608e2afb7ceb2b3cd855f38c182aa0cb2e8"
     }
   },
-  "controls": "AsyncLocalStorage isolates each resolution. Complete original sealed manifest/predecessor/current-source audits execute once inside it;all call-specific unknown-history checks remain;all protected device/inode/size/nanosecond mtime/ctime identities are checked at exit. Changed or restored source fails closed. Direct leaf calls continue full verification. Original manifests/workflow/native/config untouched."
+  "controls": "AsyncLocalStorage isolates each resolution. Complete original sealed manifest/predecessor/current-source audits execute once inside it;all call-specific unknown-history checks remain;all protected device/inode/size/nanosecond mtime/ctime identities are checked at exit. Changed or restored source fails closed. Direct leaf calls continue full verification. Original manifests/workflow/native/config untouched.",
+  "entryContinuation": "docs/design-system/home-polish-20261219/ci-entry-continuation.json",
+  "entryOperatorChanges": {
+    "scripts/lib/reviewed-current-source.mjs": {
+      "before": "6e95cfe924f9d55ddd1773316ddec587f92aead942a6bd720838afdf1fe0019d",
+      "after": "d747903d79d9f42196eba17daa38d49b8ee752c2f3f4a5a48e1f823c9470f919"
+    },
+    "scripts/lib/reviewed-sidebar-resize-20261219-source.mjs": {
+      "before": "ff56d3b1fc44f6b20ed21e630df258d57d0334569b54f756f6c32607cec9c831",
+      "after": "88f868bc7ef6397b61b8061985224650f633d1025ecf3a123f8e3706c2dcc0ea"
+    },
+    "scripts/lib/reviewed-home-polish-20261219-source.mjs": {
+      "before": "d1485f88581834602b5d25bfec621608e2afb7ceb2b3cd855f38c182aa0cb2e8",
+      "after": "8e6989653308266898f2e0e889acba589795e4d74506da22a4091b778846f844"
+    },
+    "tests/home-polish.test.ts": {
+      "before": "87d601e13dd1285ee5901de3ea974516da19aac802d290dab7b822438ba6b865",
+      "after": "a0a45868b411982b7528af65e1ea2c3939b2417a52123e9f57eb73661bc432b0"
+    }
+  },
+  "focused": {
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.txt"
+  },
+  "partialProbes": [
+    {
+      "path": "docs/design-system/home-polish-20261219/evidence/ci-scope-historical-interrupted.txt",
+      "status": "INTERRUPTED_INCOMPLETE",
+      "acceptedReleaseCount": 0
+    },
+    {
+      "path": "docs/design-system/home-polish-20261219/evidence/ci-entry-historical-interrupted.txt",
+      "status": "INTERRUPTED_INCOMPLETE",
+      "completed": "AL-SOURCE passed158940ms;remaining tests interrupted for final common entry wrapper.",
+      "acceptedReleaseCount": 0
+    }
+  ],
+  "supersededRun": 50493300961
 }

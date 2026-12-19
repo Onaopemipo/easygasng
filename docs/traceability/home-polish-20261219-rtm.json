@@ -184,7 +184,8 @@
       ],
       "testIds": [
         "HP19-SCOPE-IDENTITY",
-        "HP19-SCOPE-ISOLATION"
+        "HP19-SCOPE-ISOLATION",
+        "HP19-SCOPE-ENTRY"
       ],
       "negativeTests": [
         "HP19-SOURCE"
@@ -199,11 +200,13 @@
         "docs/design-system/home-polish-20261219/ci-source-continuation.json",
         "docs/design-system/home-polish-20261219/evidence/ci-scope-repair-plan.json",
         "docs/design-system/home-polish-20261219/evidence/ci-scope-focused.txt",
-        "docs/design-system/home-polish-20261219/evidence/ci-50486949078-timeout-rejected.json"
+        "docs/design-system/home-polish-20261219/evidence/ci-50486949078-timeout-rejected.json",
+        "docs/design-system/home-polish-20261219/ci-entry-continuation.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.txt"
       ],
       "acceptanceGate": "HP19-G05",
       "status": "PARTIAL",
-      "reason": "Original source-preservation and local UI checks pass;fullCI rejected on60minute historical-proof timeout. Bounded operator-only resolution scope passes10focused tamper/identity/isolation checks;fullCI and stable acceptance pending.",
+      "reason": "Original application-preservation and52local UI checks pass. Final operator-only entry scope retains both prior resolver bodies exactly and passes11focused identity/tamper/isolation checks. FullCI,historical proof and live release acceptance remain pending.",
       "testResult": "LOCAL BROWSER PASS;release NOT RUN",
       "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
     },
@@ -232,7 +235,8 @@
       ],
       "testIds": [
         "HP19-SCOPE-IDENTITY",
-        "HP19-SCOPE-ISOLATION"
+        "HP19-SCOPE-ISOLATION",
+        "HP19-SCOPE-ENTRY"
       ],
       "negativeTests": [],
       "evidence": [
@@ -245,11 +249,13 @@
         "docs/design-system/home-polish-20261219/ci-source-continuation.json",
         "docs/design-system/home-polish-20261219/evidence/ci-scope-repair-plan.json",
         "docs/design-system/home-polish-20261219/evidence/ci-scope-focused.txt",
-        "docs/design-system/home-polish-20261219/evidence/ci-50486949078-timeout-rejected.json"
+        "docs/design-system/home-polish-20261219/evidence/ci-50486949078-timeout-rejected.json",
+        "docs/design-system/home-polish-20261219/ci-entry-continuation.json",
+        "docs/design-system/home-polish-20261219/evidence/ci-entry-focused.txt"
       ],
       "acceptanceGate": "HP19-G06",
       "status": "PARTIAL",
-      "reason": "Original source-preservation and local UI checks pass;fullCI rejected on60minute historical-proof timeout. Bounded operator-only resolution scope passes10focused tamper/identity/isolation checks;fullCI and stable acceptance pending.",
+      "reason": "Original application-preservation and52local UI checks pass. Final operator-only entry scope retains both prior resolver bodies exactly and passes11focused identity/tamper/isolation checks. FullCI,historical proof and live release acceptance remain pending.",
       "testResult": "LOCAL BROWSER PASS;release NOT RUN",
       "outstandingWork": "Final regression/build,fullCI,exact uploaded source,candidate/stable acceptance,live mobile/desktop checks and verifier-owned session cleanup."
     }
@@ -305,6 +311,10 @@
     {
       "date": "2026-12-19",
       "change": "CI50486949078retained as REJECTED_INCOMPLETE after16successful jobs and one60minute timeout in historical source proofs.10/10focused identity/tamper/isolation checks pass for bounded async-scope repair. Three operator/test files plus sealed operator-only continuation;all573candidate shipping files unchanged. FullCI/live release gates remain open;no mobile build/export/install."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Final CI-only entry continuation retains the original current-source/sidebar resolver bodies exactly,adds bounded async scope and exit identities.11/11focused checks pass. Incomplete local probes retained/excluded;new fullCI and full historical probe pending. Candidate573shipping files unchanged."
     }
   ]
 }
