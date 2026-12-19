@@ -92,7 +92,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
   failureType: 'testCodeFailure'
   error: |-
     The input was expected to not match the regular expression /https?:|@import|infinite|display\s*:\s*none|visibility\s*:\s*hidden|content\s*:/. Input:
-    
+
     '/* Original EasyGas presentation, informed by the public Aqverin preview.\n' +
       ' * No template source/assets, business copy, routes or interaction handlers.\n' +
       ' * Brand/contrast/status tokens remain defined in the canonical colour system. */\n' +
@@ -263,7 +263,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
       'html[data-theme] body .product-detail .detail-price { font-size: 32px; font-weight: 800; }\n' +
       'html[data-theme] body .checkout-layout { gap: 28px; align-items: start; }\n' +
       'html[data-theme] body .cart-row { background: var(--eg-surface); border: 1px solid var(--eg-border); border-radius:'... 7534 more characters
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected:
@@ -278,7 +278,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
       --commerce-shadow: 0 12px 36px var(--eg-shadow);
       --commerce-soft: 0 3px 12px var(--eg-shadow);
     }
-    
+
     /* Compact storefront chrome. Existing search, location, cart and all links stay. */
     html[data-theme] body .public-header {
       border-bottom: 1px solid var(--eg-border);
@@ -332,7 +332,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
     }
     html[data-theme] body .public-header .public-desktop-navigation .public-business-link:hover { background: var(--eg-action-hover); color: var(--eg-on-primary); }
     html[data-theme] body .public-search-results { border-radius: 20px; box-shadow: var(--commerce-shadow); padding: 16px; }
-    
+
     /* Image-led hero with the actual gas-order form, not a template demo widget. */
     html[data-theme] body .compact-home .hero {
       position: relative;
@@ -392,7 +392,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
     html[data-theme] body .compact-home .benefit-icon { border-radius: 16px; background: var(--eg-selected); color: var(--eg-link); }
     html[data-theme] body .compact-home .benefit h3 { font-size: 13px; }
     html[data-theme] body .compact-home .benefit p { font-size: 12px; }
-    
+
     /* All existing public sections remain in their original reading/content order. */
     html[data-theme] body .compact-home .home-content { padding-top: 44px; gap: 44px; }
     html[data-theme] body .compact-home .service-home { grid-template-columns: minmax(200px,1fr) minmax(0,3fr); gap: 28px; }
@@ -405,7 +405,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
     html[data-theme] body .compact-home .coverage-home { padding: 32px; border-radius: 28px; margin-block: 36px; }
     html[data-theme] body .compact-home .home-aside { gap: 24px; }
     html[data-theme] body .compact-home :is(.app-promo,.reward-promo) { border-radius: 28px; }
-    
+
     /* Catalogue/detail/cart/service pages use real data and the existing controls. */
     html[data-theme] body :is(main.public-width,main:not([class])) > .container.page { padding-block: 32px 56px; }
     html[data-theme] body main > .container.page > .page-heading {
@@ -443,7 +443,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
     html[data-theme] body .service-grid { gap: 20px; }
     html[data-theme] body .service-grid > :is(article,.surface) { border-radius: 24px; }
     html[data-theme] body :is(.gas-order-workspace,.service-detail,.easyrewards-page) .surface { border-radius: 24px; }
-    
+
     /* Same surface vocabulary in actual customer/staff workflows; no menu rewrite. */
     html[data-theme] body :is(.admin-content,.customer-main) :is(.surface,.ac-panel,.customer-panel) { border-radius: 22px; box-shadow: var(--commerce-soft); min-width: 0; max-width: 100%; }
     html[data-theme] body :is(.admin-content,.customer-main) :is(.page-heading,.section-heading) { gap: 16px; }
@@ -454,7 +454,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
     html[data-theme] body .eg-auth.eg-auth-access .eg-auth-frame { border-radius: 28px; box-shadow: var(--commerce-shadow); }
     html[data-theme] body .eg-auth.eg-auth-access .eg-auth-input { border-radius: var(--commerce-control); }
     html[data-theme] body .site-footer { border-radius: 32px 32px 0 0; margin-top: 24px; }
-    
+
     /* Original finite motion. Never gate content on JavaScript or replace routing. */
     html[data-theme] body .button { border-radius: 999px; min-height: 44px; padding: 12px 20px; }
     html[data-theme] body :is(.button,.product-card,.home-service-card,.category-tabs button,.icon-button) {
@@ -471,7 +471,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
     @view-transition { navigation: auto; }
     ::view-transition-old(root) { animation-duration: 160ms; }
     ::view-transition-new(root) { animation-duration: 220ms; }
-    
+
     @media (max-width:1100px) {
       html[data-theme] body .public-header .public-header-upper { grid-template-columns: 160px minmax(130px,1fr) auto; gap: 12px; }
       html[data-theme] body .public-header .public-header-location { grid-column: 2; grid-row: 2; }
@@ -521,7 +521,7 @@ not ok 15 - AQ19-MOTION: finite motion respects reduced-motion; presentation use
       html[data-theme] body :is(.button,.product-card,.home-service-card,.category-tabs button,.icon-button) { transition: none; transform: none; }
       ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation: none; }
     }
-    
+
   operator: 'doesNotMatch'
   stack: |-
     TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/commerce-design.test.ts:30:93)
