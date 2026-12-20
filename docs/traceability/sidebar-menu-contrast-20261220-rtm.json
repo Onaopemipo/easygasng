@@ -1,0 +1,176 @@
+{
+  "phase": "Sidebar menu contrast \u2014 20 December 2026",
+  "requirements": [
+    {
+      "id": "NAV20-01",
+      "requirement": "Readable sidebar interaction colours",
+      "priority": "P1",
+      "scope": "Existing customer sidebar links/icons, active links and footer controls; preserve route targets, group toggles, counts, tooltip styles and all business actions.",
+      "uiReference": "User screenshot of pale Account & Privacy hover on /consumption, 20 December 2026.",
+      "route": [
+        "/account",
+        "/consumption",
+        "/account-settings",
+        "/admin"
+      ],
+      "implementationFiles": [
+        "apps/web/app/colours.css"
+      ],
+      "dataSource": "apps/web/components/customer-workspace.tsx and workspace-sidebar.tsx; canonical packages/design-system/colours.ts tokens; actual browser CSS cascade.",
+      "securityControl": "Presentation only; no auth/role/API/consent/database/environment or native changes. All previous production NO-GO holds preserved.",
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/public-chrome.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
+      ],
+      "testIds": [
+        "NAV20-GUARD",
+        "COL16-SOURCE",
+        "COL16-LAYOUT",
+        "COL16-CONTRACTS",
+        "PFC19-PRESERVE"
+      ],
+      "negativeTests": [
+        "Existing source tampering, history and manifest negatives retained. NAV20 rejects unknown/null/undefined histories, CSS/manifest mutation and a restored mutation at the asynchronous verification boundary."
+      ],
+      "evidence": [
+        "docs/design-system/sidebar-menu-contrast-20261220/plan.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/focused.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/guard.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/preservation.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/build.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/types.txt"
+      ],
+      "acceptanceGate": "NAV20-G01",
+      "status": "PARTIAL",
+      "reason": "CSS-only implementation, web build/types, 16 retained focused tests and 1 new verification-continuation guard pass. Actual browser, CI and hosted release checks pending.",
+      "testResult": "PASS \u2014 17 focused tests and production web build/types; browser and hosted acceptance pending.",
+      "outstandingWork": "Implement, verify actual hover/focus/selected states, CI, push and hosted live acceptance."
+    },
+    {
+      "id": "NAV20-02",
+      "requirement": "Verify desktop/mobile light/dark navigation states",
+      "priority": "P1",
+      "scope": "Existing customer sidebar links/icons, active links and footer controls; preserve route targets, group toggles, counts, tooltip styles and all business actions.",
+      "uiReference": "User screenshot of pale Account & Privacy hover on /consumption, 20 December 2026.",
+      "route": [
+        "/account",
+        "/consumption",
+        "/account-settings",
+        "/admin"
+      ],
+      "implementationFiles": [
+        "apps/web/app/colours.css"
+      ],
+      "dataSource": "apps/web/components/customer-workspace.tsx and workspace-sidebar.tsx; canonical packages/design-system/colours.ts tokens; actual browser CSS cascade.",
+      "securityControl": "Presentation only; no auth/role/API/consent/database/environment or native changes. All previous production NO-GO holds preserved.",
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/public-chrome.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
+      ],
+      "testIds": [
+        "NAV20-GUARD",
+        "COL16-SOURCE",
+        "COL16-LAYOUT",
+        "COL16-CONTRACTS",
+        "PFC19-PRESERVE"
+      ],
+      "negativeTests": [
+        "Existing source tampering, history and manifest negatives retained. NAV20 rejects unknown/null/undefined histories, CSS/manifest mutation and a restored mutation at the asynchronous verification boundary."
+      ],
+      "evidence": [
+        "docs/design-system/sidebar-menu-contrast-20261220/plan.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/focused.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/guard.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/preservation.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/build.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/types.txt"
+      ],
+      "acceptanceGate": "NAV20-G02",
+      "status": "PARTIAL",
+      "reason": "CSS-only implementation, web build/types, 16 retained focused tests and 1 new verification-continuation guard pass. Actual browser, CI and hosted release checks pending.",
+      "testResult": "PASS \u2014 17 focused tests and production web build/types; browser and hosted acceptance pending.",
+      "outstandingWork": "Implement, verify actual hover/focus/selected states, CI, push and hosted live acceptance."
+    },
+    {
+      "id": "NAV20-03",
+      "requirement": "Push and deploy the bounded web correction",
+      "priority": "P1",
+      "scope": "Existing customer sidebar links/icons, active links and footer controls; preserve route targets, group toggles, counts, tooltip styles and all business actions.",
+      "uiReference": "User screenshot of pale Account & Privacy hover on /consumption, 20 December 2026.",
+      "route": [
+        "/account",
+        "/consumption",
+        "/account-settings",
+        "/admin"
+      ],
+      "implementationFiles": [
+        "apps/web/app/colours.css"
+      ],
+      "dataSource": "apps/web/components/customer-workspace.tsx and workspace-sidebar.tsx; canonical packages/design-system/colours.ts tokens; actual browser CSS cascade.",
+      "securityControl": "Presentation only; no auth/role/API/consent/database/environment or native changes. All previous production NO-GO holds preserved.",
+      "testFiles": [
+        "tests/global-colours.test.ts",
+        "tests/colour-acceptance-source.test.ts",
+        "tests/public-chrome.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
+      ],
+      "testIds": [
+        "NAV20-GUARD",
+        "COL16-SOURCE",
+        "COL16-LAYOUT",
+        "COL16-CONTRACTS",
+        "PFC19-PRESERVE"
+      ],
+      "negativeTests": [
+        "Existing source tampering, history and manifest negatives retained. NAV20 rejects unknown/null/undefined histories, CSS/manifest mutation and a restored mutation at the asynchronous verification boundary."
+      ],
+      "evidence": [
+        "docs/design-system/sidebar-menu-contrast-20261220/plan.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/focused.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/guard.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/preservation.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/build.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/types.txt"
+      ],
+      "acceptanceGate": "NAV20-G03",
+      "status": "PARTIAL",
+      "reason": "CSS-only implementation, web build/types, 16 retained focused tests and 1 new verification-continuation guard pass. Actual browser, CI and hosted release checks pending.",
+      "testResult": "PASS \u2014 17 focused tests and production web build/types; browser and hosted acceptance pending.",
+      "outstandingWork": "Implement, verify actual hover/focus/selected states, CI, push and hosted live acceptance."
+    }
+  ],
+  "gates": [
+    {
+      "id": "NAV20-G01",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual implementation and executed evidence pending."
+    },
+    {
+      "id": "NAV20-G02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual implementation and executed evidence pending."
+    },
+    {
+      "id": "NAV20-G03",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Actual implementation and executed evidence pending."
+    }
+  ],
+  "coverage": {
+    "total": 3,
+    "verified": 0,
+    "partial": 3,
+    "excluded": 0
+  },
+  "releaseDecision": "Existing operational production NO-GO and all broader partials unchanged.",
+  "changeLog": [
+    {
+      "date": "2026-12-20",
+      "change": "Three bounded requirements registered; prior matrices/IDs/denominators retained. No new mobile build."
+    }
+  ]
+}

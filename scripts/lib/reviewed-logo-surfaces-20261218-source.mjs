@@ -1,3 +1,4 @@
+import {reviewedSidebarInteractionSourceHash} from './reviewed-sidebar-interaction-20261220-source.mjs';
 import {reviewedSidebarResizeSourceHash} from './reviewed-sidebar-resize-20261219-source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
@@ -20,6 +21,6 @@ let manifest;
 export async function reviewedLogoSurfaceSourceHash(file,incoming){
  const path='docs/design-system/transparent-logo-20261218/source-changes.json';assert.equal(currentHash(path),seal,'logo surface manifest cannot be altered');const m=manifest??=JSON.parse(readFileSync(path));
  assert.deepEqual(Object.keys(m.sourceFiles),['apps/web/app/colours.css']);assert.deepEqual(Object.keys(m.operatorFiles),['scripts/lib/reviewed-colour-web-release-20261217-source.mjs','scripts/lib/reviewed-no-build-colours-20261217-source.mjs','tests/colour-acceptance-source.test.ts']);assert.deepEqual(m.newFiles,{});
- for(const[f,e]of Object.entries({...m.sourceFiles,...m.operatorFiles})){const key=m.baseCommit+':'+f;if(!committed.has(key))committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));assert.equal(committed.get(key),e.before,f+' committed logo surface predecessor');assert.equal(currentHash(f),e.after,f+' unreviewed global colour addition / unreviewed colour acceptance source / unreviewed no-build colour source / unreviewed logo surface source');}
- const e=m.sourceFiles[file]??m.operatorFiles[file];if(!e)return reviewedSidebarResizeSourceHash(file,incoming);assert(incoming===e.before||incoming===e.after,file+' unknown logo surface baseline');return e.after;
+ for(const[f,e]of Object.entries({...m.sourceFiles,...m.operatorFiles})){const key=m.baseCommit+':'+f;if(!committed.has(key))committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));assert.equal(committed.get(key),e.before,f+' committed logo surface predecessor');assert.equal(currentHash(f),reviewedSidebarInteractionSourceHash(f,e.after),f+' unreviewed global colour addition / unreviewed colour acceptance source / unreviewed no-build colour source / unreviewed logo surface source');}
+ const e=m.sourceFiles[file]??m.operatorFiles[file];if(!e)return reviewedSidebarResizeSourceHash(file,incoming);assert(incoming===e.before||incoming===e.after,file+' unknown logo surface baseline');return reviewedSidebarInteractionSourceHash(file,e.after);
 }

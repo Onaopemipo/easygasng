@@ -100,3 +100,16 @@ html[data-theme="light"] body .compact-home .coverage-home :is(.eyebrow,h2,p,svg
 html[data-theme] body :is(.brand .logo-mark,.workspace-sidebar .workspace-full-logo,.workspace-sidebar .workspace-compact-logo,.customer-sidebar .customer-full-logo,.customer-sidebar .customer-small-logo,.eg-auth.eg-auth-access .eg-auth-logo img,.intro-bar img) {background-color:transparent;}
 html[data-theme] body :is(.workspace-shell .workspace-sidebar,.customer-sidebar,.site-footer) :is(.logo-mark,.workspace-full-logo,.workspace-compact-logo,.customer-full-logo,.customer-small-logo) {filter:brightness(0) invert(1);}
 html[data-theme="dark"] body :is(.brand .logo-mark,.eg-auth.eg-auth-access .eg-auth-logo img,.intro-bar img) {filter:brightness(0) invert(1);}
+
+/* Sidebar interaction pairs stay on approved forest surfaces. Labels/icons have
+ * explicit foreground rules because their resting colours do not inherit. */
+html[data-theme] body .customer-sidebar nav a:is(:hover,:focus-visible),
+html[data-theme] body .customer-sidebar .customer-nav-footer > :is(a,button):is(:hover,:focus-visible),
+html[data-theme] body .customer-sidebar :is(.customer-group-toggle,.customer-collapse,.customer-mobile-close):is(:hover,:focus-visible) {
+  background:var(--eg-sidebar-hover);
+  color:var(--eg-sidebar-foreground);
+}
+html[data-theme] body .customer-sidebar nav a:is(:hover,:focus-visible) :is(.customer-nav-label,svg),
+html[data-theme] body .customer-sidebar .customer-nav-footer > :is(a,button):is(:hover,:focus-visible) :is(.customer-nav-label,svg) {
+  color:var(--eg-sidebar-foreground);
+}
