@@ -19,5 +19,7 @@ test('PFC19-GUARD: unknown history, changed controls and forged source manifest 
  try{await writeFile(control,Buffer.concat([original,Buffer.from('\n')]));assert.throws(()=>assertReviewedPublicChrome(),/unreviewed public chrome addition/);}finally{await writeFile(control,original);}
  try{await writeFile(path,Buffer.concat([raw,Buffer.from('\n')]));assert.throws(()=>assertReviewedPublicChrome(),/manifest cannot be altered/);}finally{await writeFile(path,raw);}
  try{await assert.rejects(withHomePolishVerificationScope(async()=>{await reviewedHomePolishSourceHash('unrelated','same');await writeFile(control,Buffer.concat([original,Buffer.from('\n')]));await writeFile(control,original);}),/changed during verification scope/);}finally{await writeFile(control,original);}
+ const clearance=phase+'/sticky-clearance-continuation.json',clearanceRaw=await readFile(clearance);
+ try{await writeFile(clearance,Buffer.concat([clearanceRaw,Buffer.from('\n')]));assert.throws(()=>assertReviewedPublicChrome(),/clearance continuation cannot be altered/);}finally{await writeFile(clearance,clearanceRaw);}
  assertReviewedPublicChrome();
 });

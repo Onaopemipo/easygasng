@@ -63,3 +63,8 @@ body:has([aria-modal="true"]) .public-back-to-top { visibility: hidden; }
   html:has(.public-header) { scroll-behavior: auto; }
   html[data-theme] body .public-back-to-top { transition: none; }
 }
+
+/* Existing public sticky cards must clear the newly pinned masthead too. */
+html[data-theme] body:has(.public-header) :is(aside[aria-label="Support options"], .gas-order-summary) {
+  top: calc(var(--eg-public-header-height, 160px) + 16px);
+}
