@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { lockDialogScroll } from "./dialog-lifecycle";
 import { DialogDraft, RecordPages, WorkspaceDialog, WorkspaceTabs } from "./compact-workspace";
 import { TestimonialRecords, testimonialStatuses } from "./engagement-records";
@@ -23,7 +24,7 @@ export function PublicTestimonials({
 }: {
   initialRows?: any[];
 }) {
-  const [rows, setRows] = useState<any[]>(initialRows),
+  const [rows, setRows] = useRetainedReadState<any[]>("published-feedback", initialRows, undefined, "public-read"),
     [index, setIndex] = useState(0),
     [error, setError] = useState("");
   useEffect(() => {

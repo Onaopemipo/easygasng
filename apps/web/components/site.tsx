@@ -1,4 +1,5 @@
 "use client";
+import { RetainedReadScope, retainedActorIdentity, useRetainedReadState, hasRetainedClient, markRetainedClientReady } from "./retained-read-state";
 import { publicHomeCache } from "./public-home-cache";
 import { HomeProductsCarousel } from "./home-products-carousel";
 import { HelpCentre } from "./help-centre";
@@ -119,10 +120,10 @@ export default function Site({
   initialCatalogue?: any;
 }) {
   const pathname = usePathname();
-  const [catalogue, setCatalogue] = useState<any>(() => initialCatalogue ?? (pathname === "/" ? publicHomeCache.read() : null)),
+  const [catalogue, setCatalogue] = useRetainedReadState<any>(pathname === "/" ? "catalogue:home" : "catalogue:full", () => initialCatalogue ?? (pathname === "/" ? publicHomeCache.read() : null), undefined, "public-catalogue"),
     [user, setUser] = useState<any>(initialUser),
     [cart, setCart] = useState<CartItem[]>([]),
-    [ready, setReady] = useState(false),
+    [ready, setReady] = useState(hasRetainedClient),
     [authSessionCheck, setAuthSessionCheck] = useState(initialUser ? "complete" : "pending"),
     [toast, setToast] = useState(""),
     [error, setError] = useState("");
@@ -133,11 +134,11 @@ export default function Site({
   }, [pathname, catalogue]);
   const authPath = ["/login", "/register", "/forgot-password", "/reset-password", "/verify-email", "/accept-invitation"].includes(pathname);
   useEffect(() => {
-    if (pathname === "/" && initialCatalogue) { setCatalogue(initialCatalogue); setError(""); setHomeRefreshError(""); return; }
+    if (initialCatalogue) { setCatalogue(initialCatalogue); setError(""); setHomeRefreshError(""); return; }
     let live = true;
     api(pathname === "/" ? "catalogue?view=homepage" : "catalogue")
       .then(value => { if (live) { setCatalogue(value); setHomeRefreshError(""); } })
-      .catch((e) => { if (live) { if (pathname === "/" && catalogue) setHomeRefreshError(e.message); else setError(e.message); } });
+      .catch((e) => { if (live) { if (catalogue) setHomeRefreshError(e.message); else setError(e.message); } });
     return () => { live = false; };
   }, [pathname === "/", initialCatalogue]);
   // Hydrate once per mount, independently of catalogue/navigation refreshes.
@@ -145,8 +146,10 @@ export default function Site({
     try {
       setCart(parseShoppingCart(localStorage.getItem("easygas.cart")));
     } catch {}
+    markRetainedClientReady();
     setReady(true);
   }, []);
+  const retainedQuery = useSearchParams().toString();
   const signingOut = useRef(false);
   const workspace =
     !!user &&
@@ -297,6 +300,7 @@ export default function Site({
     signOut,
   };
   return (
+    <RetainedReadScope identity={retainedActorIdentity(user)} route={pathname + "?" + retainedQuery}>
     <Context.Provider value={ctx}>
       {!workspace && !authPath && <Header cataloguePending={!catalogue && !error} />}
       <CustomerFrame workspace={workspace} user={user} onLogout={signOut} cartCount={cart.reduce((n, i) => n + i.quantity, 0)}>
@@ -304,6 +308,7 @@ export default function Site({
           id="main"
           className={authPath ? "account-access-page" : !workspace && publicWidthPaths.has(pathname) ? "public-width" : undefined}
         >
+          {homeRefreshError && pathname !== "/" && <Notice type="error" message={"Showing previously loaded content. Refresh unavailable: " + homeRefreshError} />}
           {pathname === "/about" ? (
             <AboutPage />
           ) : ["/forgot-password", "/reset-password", "/verify-email", "/accept-invitation"].includes(pathname) ? (
@@ -314,7 +319,7 @@ export default function Site({
             } />
           ) : pathname === "/login" || pathname === "/register" ? (
             ready && (user || authSessionCheck === "complete") ? <Auth key={pathname} register={pathname === "/register"} /> : authSessionCheck === "unavailable" ? <div className="container page"><Notice type="error" message="We could not check your session. Reconnect and try again." /><button className="button" onClick={() => window.location.reload()}>Retry session check</button></div> : <Loading label="Checking your session" />
-          ) : (!ready && !(pathname === "/" && catalogue)) || (protectedPath && !user) ? (
+          ) : (!ready && !(catalogue && (pathname === "/" || initialCatalogue))) || (protectedPath && !user) ? (
             <Loading page />
           ) : pathname === "/account" && workspace ? (
             <CustomerDashboard user={user} />
@@ -491,6 +496,7 @@ export default function Site({
         </div>
       )}
     </Context.Provider>
+    </RetainedReadScope>
   );
 }
 const publicWidthPaths = new Set([
@@ -848,7 +854,7 @@ function ProductGrid({
   );
   const cards = products.map((p: any) => (
         <article key={p.id} className="product-card">
-          <Link href={`/products/${p.id}`} className="product-image-link">
+          <Link href={`/products/${p.id}`} className="product-image-link" aria-label={`View ${p.name}`}>
             <ProductArt product={p} />
           </Link>
           <div className="product-card-bottom">
@@ -1691,13 +1697,12 @@ function Cart({ checkout = false }: { checkout?: boolean }) {
 function Account({ section }: { section: string }) {
   const { user, catalogue, toast } = useShop(),
     router = useRouter();
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("account:" + section, null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const trackingOrderId = useSearchParams().get("orderId") ?? "";
   useEffect(() => {
     let active = true;
-    setData(null);
     setError("");
     if (user && !["/rewards", "/refill", "/orders", "/track"].includes(section)) {
       const action = ["/orders", "/track"].includes(section)

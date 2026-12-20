@@ -1,0 +1,78 @@
+TAP version 13
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: LOAD-DEADLINE: stalled headers/body and ignored abort settle once, with no automatic retry; fast success and caller cancellation clear their timers
+ok 1 - LOAD-DEADLINE: stalled headers/body and ignored abort settle once, with no automatic retry; fast success and caller cancellation clear their timers
+  ---
+  duration_ms: 85.058416
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: LOAD-RECOVERY: actual shared API preserves errors/permissions, and scoped hook aborts navigation, rejects late data and retries only on request
+ok 2 - LOAD-RECOVERY: actual shared API preserves errors/permissions, and scoped hook aborts navigation, rejects late data and retries only on request
+  ---
+  duration_ms: 15.071417
+  type: 'test'
+  ...
+# Subtest: RC20-STORE: bounded memory snapshots clone values, expire, evict least recently used entries and reject old auth/mutation tickets
+ok 3 - RC20-STORE: bounded memory snapshots clone values, expire, evict least recently used entries and reject old auth/mutation tickets
+  ---
+  duration_ms: 0.190208
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: RC20-RETURN: remount renders prior authorised rows while a fresh no-store read waits; actor, role, branch and query boundaries never reuse another view
+ok 4 - RC20-RETURN: remount renders prior authorised rows while a fresh no-store read waits; actor, role, branch and query boundaries never reuse another view
+  ---
+  duration_ms: 3.897458
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: RC20-AUTH: permission failure clears every private read and an old session response cannot repopulate or erase a new session
+ok 5 - RC20-AUTH: permission failure clears every private read and an old session response cannot repopulate or erase a new session
+  ---
+  duration_ms: 1.1445
+  type: 'test'
+  ...
+# Subtest: RC20-FRESH-WRITES: no HTTP response is served from presentation memory; each write and read reaches the original API and stale reads cannot become fresh snapshots
+not ok 6 - RC20-FRESH-WRITES: no HTTP response is served from presentation memory; each write and read reaches the original API and stale reads cannot become fresh snapshots
+  ---
+  duration_ms: 2.28425
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/read-loading-recovery.test.ts:1:11498'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    undefined !== 'GET'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'GET'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/read-loading-recovery.test.ts:333:42)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RC20-CROSS-TAB: cross-tab sign-out and restored document re-enter the original server gate, while unrelated storage does not reload
+ok 7 - RC20-CROSS-TAB: cross-tab sign-out and restored document re-enter the original server gate, while unrelated storage does not reload
+  ---
+  duration_ms: 1.643916
+  type: 'test'
+  ...
+# Subtest: RC20-PUBLIC-NAV: public same-origin retention preserves analytics private/query/hash/external boundaries and sends no extra page-view events
+ok 8 - RC20-PUBLIC-NAV: public same-origin retention preserves analytics private/query/hash/external boundaries and sends no extra page-view events
+  ---
+  duration_ms: 4.181958
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 421.494875

@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import { RecordPages, WorkspaceDialog, WorkspaceTabs } from "./compact-workspace";
 import { FieldCaption } from "./field-caption";
@@ -137,7 +138,7 @@ export function ReportActivityTables({ schedules, deliveries }: { schedules: any
 }
 
 function useBusiness() {
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("business-snapshot", null),
     [error, setError] = useState(""),
     [live, setLive] = useState("Connecting"),
     [updated, setUpdated] = useState(0);

@@ -6,7 +6,7 @@ import React, {
   useRef,
   type ComponentProps,
 } from "react";
-import { retainedPublicHomeNavigation } from "../../../packages/business-rules/src/home-navigation";
+import { retainedPublicPageNavigation, prepareRetainedPublicNavigation } from "../lib/retained-public-navigation";
 import { analyticsLoaded, stopAnalytics } from "../lib/analytics-browser";
 
 // Null means a public/customer surface outside the administration shell.
@@ -45,10 +45,12 @@ export default function WorkspaceLink(props: ComponentProps<typeof Link>) {
           },
         });
         const destination = navigationTarget.current || href;
-        if (!prevented && analyticsLoaded() && !retainedPublicHomeNavigation(window.location.href, destination)) {
+        if (!prevented && analyticsLoaded() && !retainedPublicPageNavigation(window.location.href, destination)) {
           event.preventDefault();
           stopAnalytics(window);
           window.location.assign(destination);
+        } else if (!prevented && analyticsLoaded()) {
+          prepareRetainedPublicNavigation(window, destination);
         }
       }}
     />

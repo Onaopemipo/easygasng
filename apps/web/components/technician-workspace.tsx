@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { AssignmentResponseActions } from "./assignment-response-actions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -55,9 +56,7 @@ export default function TechnicianWorkspace({ user }: { user: any }) {
     ? (params.get("view") as WorkspaceView)
     : "home";
   const selected = params.get("bookingId");
-  const [snapshot, setSnapshot] = useState<any>(null),
-    [list, setList] = useState<any>(null),
-    [detail, setDetail] = useState<any>(null);
+  const [detail, setDetail] = useState<any>(null);
   const [q, setQ] = useState(""),
     [filter, setFilter] = useState("active"),
     [period, setPeriod] = useState("30"),
@@ -69,6 +68,8 @@ export default function TechnicianWorkspace({ user }: { user: any }) {
     [revision, setRevision] = useState(0),
     [busy, setBusy] = useState(false),
     [detailPending, setDetailPending] = useState(false);
+  const [snapshot, setSnapshot] = useRetainedReadState<any>("technician-snapshot:" + user.id, null);
+  const [list, setList] = useRetainedReadState<any>("technician-list:" + JSON.stringify([user.id, view, q, filter, period, page]), null);
   const currentGeneration = useRef(0),
     writing = useRef(false);
   const restricted = useRef<Promise<any> | null>(null);
@@ -85,7 +86,6 @@ export default function TechnicianWorkspace({ user }: { user: any }) {
     setQ("");
     setFilter("active");
     setPage(1);
-    setList(null);
   }, [view, user.id]);
   useEffect(() => {
     const controller = new AbortController(),
@@ -622,7 +622,7 @@ export default function TechnicianWorkspace({ user }: { user: any }) {
               </label>
             )}
           </div>
-          {loading ? (
+          {loading && !list ? (
             <Loading />
           ) : list ? (
             <>

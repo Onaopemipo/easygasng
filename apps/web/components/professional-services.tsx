@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import {refundMethodNotice,refundMethodConsent} from "../../../packages/business-rules/src/refund-method";
 import {clearSearchSelection} from "./search-selection";
@@ -329,12 +330,13 @@ export default function ProfessionalServices({
     mode === "technicians" &&
     process.env.NEXT_PUBLIC_EASYGAS_TECHNICIANS_UI !== "legacy" &&
     ["owner", "manager", "finance"].includes(user?.role);
-  const [catalogue, setCatalogue] = useState<any[]>([]),
-    [bookings, setBookings] = useState<any[]>([]),
-    [workspace, setWorkspace] = useState<any>(null),
+  const [catalogue, setCatalogue] = useRetainedReadState<any[]>("services-catalogue:" + mode + ":" + catalogueBranch, [], undefined, publicPage && mode === "catalogue" ? "public-read" : undefined),
+    [bookings, setBookings] = useRetainedReadState<any[]>("services-bookings:" + mode, []),
+    [workspace, setWorkspace] = useRetainedReadState<any>("services-workspace:" + mode, null),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(true),
     [version, setVersion] = useState(0);
+  const [readComplete, setReadComplete] = useRetainedReadState("services-read-complete:" + mode + ":" + catalogueBranch, false, undefined, publicPage && mode === "catalogue" ? "public-read" : undefined);
   const reload = () => setVersion((n) => n + 1);
   useEffect(() => {
     if (redesigned) return;
@@ -355,6 +357,7 @@ export default function ProfessionalServices({
     ])
       .then(([c, b, w]) => {
         if (active) {
+          setReadComplete(true);
           setCatalogue(c);
           setBookings(b);
           setWorkspace(w);
@@ -385,7 +388,7 @@ export default function ProfessionalServices({
     publicPage &&
     mode === "catalogue" &&
     catalogue.some((item) => item.id === serviceId);
-  if (loading && !currentDetail) return <Loading page />;
+  if (loading && !currentDetail && !readComplete) return <Loading page />;
   if (error)
     return (
       <>

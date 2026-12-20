@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import React, { useEffect, useRef, useState } from "react";
 import { FormInput } from "./password-input";
@@ -19,7 +20,7 @@ export default function AuditHistory({ refresh = 0 }: { refresh?: number }) {
     [search, setSearch] = useState(""),
     [page, setPage] = useState(1),
     [pageSize, setPageSize] = useState(25),
-    [data, setData] = useState<Page | null>(null),
+    [data, setData] = useRetainedReadState<Page | null>("audit:" + JSON.stringify([search, page, pageSize]), null),
     [error, setError] = useState(""),
     [retry, setRetry] = useState(0);
   const anchor = useRef<{ key: string; value?: string }>({ key: "" });
@@ -37,7 +38,6 @@ export default function AuditHistory({ refresh = 0 }: { refresh?: number }) {
   }, [query]);
   useEffect(() => {
     let live = true;
-    setData(null);
     setError("");
     const key = JSON.stringify([search, pageSize, refresh, retry]);
     if (anchor.current.key !== key) anchor.current = { key };

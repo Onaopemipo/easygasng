@@ -1,4 +1,5 @@
 "use client";
+import { observeRetainedApi, retainedReadTicket } from "./retained-read-store";
 import { finishAuroraDialogExit } from "./aurora-motion";
 import { withReadDeadline } from "./read-deadline";
 import {
@@ -371,6 +372,7 @@ async function requestApi(
   notify = true,
   verificationContext?: string,
 ) {
+  const readTicket = retainedReadTicket();
   const perform = async (signal?: AbortSignal) => {
     const response = await fetch(
       `/api/${action}`,
@@ -399,6 +401,7 @@ async function requestApi(
           },
     );
     const result = await response.json();
+    observeRetainedApi(action, body, result, response.status, readTicket);
     if (
       response.status === 401 &&
       !["me", "login", "register"].includes(action.split("?")[0])

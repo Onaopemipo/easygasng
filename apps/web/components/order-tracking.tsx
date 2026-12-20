@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
 
 import { FieldCaption } from "./field-caption";
@@ -23,14 +24,14 @@ export function useTrackingOrders(
   orderId = "",
   identity = "",
 ) {
-  const [orders, setOrders] = useState<any[] | null>(null),
+  const [orders, setOrders] = useRetainedReadState<any[] | null>("tracking:" + JSON.stringify([identity, orderId, enabled]), null, value => value && withoutRiderLocations(value)),
     [error, setError] = useState(""),
     [connection, setConnection] = useState("Connecting"),
     [observed, setObserved] = useState("");
   const live = useRef(true);
   const generation = useRef(0);
   const snapshot = useRef(0);
-  const [loadedIdentity, setLoadedIdentity] = useState("");
+  const [loadedIdentity, setLoadedIdentity] = useState(() => JSON.stringify([identity, orderId]));
   const scope = JSON.stringify([identity, orderId]);
   const clearLocations = () => {
     snapshot.current++;
@@ -60,7 +61,6 @@ export function useTrackingOrders(
     if (!enabled) return;
     live.current = true;
     const ownGeneration = ++generation.current;
-    setOrders(null);
     setLoadedIdentity(scope);
     refresh();
     const stream = new EventSource(
@@ -99,7 +99,6 @@ export function useTrackingOrders(
       generation.current++;
       stream.close();
       globalThis.window.removeEventListener("offline", offline);
-      setOrders(null);
     };
   }, [enabled, orderId, identity]);
   return { orders: enabled && loadedIdentity === scope ? orders : null, error, connection, observed, refresh };

@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { ProductHeading } from "./product-workspace";
 import React, { useEffect, useState } from "react";
 import Link from "./workspace-link";
@@ -11,7 +12,7 @@ export function LegalDocument({
   kind?: string;
   compact?: boolean;
 }) {
-  const [rows, setRows] = useState<any[] | null>(null),
+  const [rows, setRows] = useRetainedReadState<any[] | null>("public-policies", null, undefined, "public-read"),
     [error, setError] = useState("");
   useEffect(() => {
     api("policies")
@@ -65,7 +66,7 @@ export function LegalDocument({
   );
 }
 export default function PolicyAdmin({ user }: { user: any }) {
-  const [rows, setRows] = useState<any[]>([]),
+  const [rows, setRows] = useRetainedReadState<any[]>("policies-manage", []),
     [error, setError] = useState(""),
     [version, setVersion] = useState(0);
   useEffect(() => {

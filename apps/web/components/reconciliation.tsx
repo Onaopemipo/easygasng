@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
 import { RecordTable } from "./record-table";
 import React, { useEffect, useState } from "react";
@@ -14,9 +15,9 @@ import {
 import { api, money, Notice, Loading, Empty } from "./ui";
 
 export default function Reconciliation({ user }: { user?: { id: string } }) {
-  const [data, setData] = useState<any>(null),
-    [rows, setRows] = useState<any[]>([]),
-    [cursor, setCursor] = useState<string | null>(null),
+  const [data, setData] = useRetainedReadState<any>("reconciliation-summary", null),
+    [rows, setRows] = useRetainedReadState<any[]>("reconciliation-ledger", []),
+    [cursor, setCursor] = useRetainedReadState<string | null>("reconciliation-cursor", null),
     [error, setError] = useState(""),
     [pageError, setPageError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -25,7 +26,6 @@ export default function Reconciliation({ user }: { user?: { id: string } }) {
   useEffect(() => {
     const controller = new AbortController();
     setError("");
-    setData(null);
     setPageError("");
     Promise.all([
       api("finance.summary", undefined, { signal: controller.signal }),

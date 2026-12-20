@@ -1,11 +1,11 @@
 /* Component colour integration. Dimensions, copy, motion and workflows stay in
  * their existing styles/components. Provider frames/map-owned controls excluded. */
 html[data-theme] body {background:var(--eg-background);color:var(--eg-foreground);}
-html[data-theme] body :is(.button,button.button):not(.secondary):not(.outline):not(.white):not(.danger):not(.orange),
+html[data-theme] body :is(.button,button.button):not(.secondary):not(.outline):not(.white):not(.danger):not(.destructive):not(.orange),
 html[data-theme] body .eg-auth.eg-auth-access .eg-auth-panel form > button.button:not(.secondary) {background:var(--eg-action-primary);color:var(--eg-on-primary);border-color:var(--eg-action-primary);}
-html[data-theme] body :is(.button,button.button):not(.secondary):not(.outline):not(.white):not(.danger):not(.orange):hover:not(:disabled),
+html[data-theme] body :is(.button,button.button):not(.secondary):not(.outline):not(.white):not(.danger):not(.destructive):not(.orange):hover:not(:disabled),
 html[data-theme] body .eg-auth.eg-auth-access .eg-auth-panel form > button.button:not(.secondary):hover:not(:disabled) {background:var(--eg-action-hover);color:var(--eg-on-primary);}
-html[data-theme] body :is(.button,button.button):not(.secondary):not(.outline):not(.white):not(.danger):not(.orange):active:not(:disabled),
+html[data-theme] body :is(.button,button.button):not(.secondary):not(.outline):not(.white):not(.danger):not(.destructive):not(.orange):active:not(:disabled),
 html[data-theme] body .eg-auth.eg-auth-access .eg-auth-panel form > button.button:not(.secondary):active:not(:disabled) {background:var(--eg-action-pressed);color:var(--eg-on-primary);}
 html[data-theme] body :is(.button.secondary,.button.outline,.button.white) {background:var(--eg-surface-secondary);color:var(--eg-foreground);border-color:var(--eg-control-border);}
 html[data-theme] body :is(.button.secondary,.button.outline,.button.white):hover:not(:disabled) {background:var(--eg-selected);color:var(--eg-foreground);}
@@ -113,3 +113,36 @@ html[data-theme] body .customer-sidebar nav a:is(:hover,:focus-visible) :is(.cus
 html[data-theme] body .customer-sidebar .customer-nav-footer > :is(a,button):is(:hover,:focus-visible) :is(.customer-nav-label,svg) {
   color:var(--eg-sidebar-foreground);
 }
+
+/* Retained-page interaction audit: pair each interactive surface with its own
+ * semantic foreground. Resting child colours must not override hovered labels. */
+html[data-theme] body .workspace-shell .workspace-sidebar :is(.workspace-nav-link,.workspace-group-toggle,.workspace-collapse,.workspace-drawer-close,.workspace-footer-link):is(:hover,:focus-visible) {
+  background:var(--eg-sidebar-hover);color:var(--eg-sidebar-foreground);
+}
+html[data-theme] body .workspace-shell .workspace-sidebar :is(.workspace-nav-link,.workspace-group-toggle,.workspace-footer-link):is(:hover,:focus-visible) > :is(svg,.workspace-nav-label) {color:var(--eg-sidebar-foreground);}
+html[data-theme] body :is(.customer-account-menu nav,.workspace-account-menu > div,.staff-menu-panel,.catalogue-menu-panel,.inv-action-menu,.fleet-actions-menu,.day-action-menu > div,[role="menu"]) > :is(a,button,[role="menuitem"]):is(:hover,:focus-visible):not(:disabled):not([aria-disabled="true"]) {
+  background:var(--eg-selected);color:var(--eg-foreground);
+}
+html[data-theme] body :is(.customer-account-menu nav,.workspace-account-menu > div,.staff-menu-panel,.catalogue-menu-panel,.inv-action-menu,.fleet-actions-menu,.day-action-menu > div,[role="menu"]) > :is(a,button,[role="menuitem"]):is(:hover,:focus-visible):not(:disabled) > :is(svg,span:not([class*="badge"]):not([class*="count"])) {color:inherit;}
+html[data-theme] body .public-mobile-drawer nav a:is(:hover,:focus-visible,.active) {background:var(--eg-selected);color:var(--eg-link);}
+html[data-theme] body .public-mobile-drawer nav a:is(:hover,:focus-visible,.active) :is(svg,span) {color:inherit;}
+html[data-theme] body .public-header .public-header-lower .public-desktop-navigation a:focus-visible {background:var(--eg-selected);color:var(--eg-link);}
+html[data-theme] body .public-header .public-header-lower .public-desktop-navigation a.public-business-link:focus-visible {background:var(--eg-action-hover);color:var(--eg-on-primary);}
+html[data-theme] body :is(.compact-tabs,.workflow-tabs,.service-tabs,.inv-view-tabs,.fl-tabs,.finance-tabs,.dc-tabs,.category-tabs) :is(a,button):is(:hover,:focus-visible):not(:disabled) {background:var(--eg-selected);color:var(--eg-link);}
+html[data-theme] body :is(.compact-tabs,.workflow-tabs,.service-tabs,.inv-view-tabs,.fl-tabs,.finance-tabs,.dc-tabs,.category-tabs) :is(a,button):is(:hover,:focus-visible):not(:disabled) > :is(svg,.tab-label) {color:inherit;}
+html[data-theme] body :is(.button.danger,.button.destructive):is(:hover,:focus-visible,:active):not(:disabled) {background:var(--eg-error);color:var(--eg-error-background);border-color:var(--eg-error-border);}
+html[data-theme] body .button.orange:is(:hover,:focus-visible,:active):not(:disabled) {background:var(--eg-brand-orange);color:var(--eg-on-orange);}
+html[data-theme] body .button > :is(svg,.button-label) {color:inherit;}
+
+/* Selected catalogue categories use the action foreground, not page ink. */
+html[data-theme] body .category-tabs button.active:not(:hover):not(:focus-visible) {background:var(--eg-action-primary);color:var(--eg-on-primary);}
+html[data-theme] body .mobile-nav > a {color:var(--eg-text-secondary);}
+html[data-theme] body .mobile-nav > a :is(svg,span) {color:inherit;}
+html[data-theme] body .mobile-nav > a:is(:hover,:focus-visible,.active) {background:var(--eg-selected);color:var(--eg-link);}
+/* The split product action sits on the primary gradient in both modes. */
+html[data-theme] body .catalogue-add .catalogue-menu > summary,
+html[data-theme] body .catalogue-add .catalogue-menu > summary svg {color:var(--eg-on-primary);}
+html[data-theme] body .catalogue-add .catalogue-menu > summary:is(:hover,:focus-visible) {background:var(--eg-action-hover);color:var(--eg-on-primary);}
+/* Apply each readable foreground/background pair together. Keep the existing
+ * transform, border and shadow motion without fading through illegible colours. */
+html[data-theme] body :is(button,.button) {transition-property:transform,box-shadow,border-color;}

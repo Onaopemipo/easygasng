@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import { useEffect, useState } from "react";
 import { api, Notice, money } from "./ui";
@@ -26,8 +27,8 @@ export default function GasDeliveryAdmin({
   refresh: number;
   onRefresh: () => void;
 }) {
-  const [locations, setLocations] = useState<any[]>([]),
-    [stock, setStock] = useState<any[]>([]),
+  const [locations, setLocations] = useRetainedReadState<any[]>("gas-locations:" + scope, []),
+    [stock, setStock] = useRetainedReadState<any[]>("gas-stock:" + scope, []),
     [report, setReport] = useState<any>(null),
     [error, setError] = useState(""),
     [add, setAdd] = useState(false),

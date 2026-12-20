@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { FieldCaption } from "./field-caption";
 import { useEffect, useState, type FormEvent } from "react";
 import { api, Notice } from "./ui";
@@ -11,13 +12,15 @@ export function useSupportRecords(
   revision: number,
   keepPrevious = false,
 ) {
-  const [snapshot, setSnapshot] = useState<{
+  const [snapshot, setSnapshot] = useRetainedReadState<{
     action: string;
     data?: any;
     error?: string;
-  }>();
+  } | undefined>("support:" + action, undefined);
+  const [failure, setFailure] = useState<{ action: string | null; error?: string }>({ action });
   useEffect(() => {
     if (!action) return;
+    setFailure({ action });
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     let busy = false;
@@ -29,9 +32,10 @@ export function useSupportRecords(
         const data = await api(action!, undefined, {
           signal: controller.signal,
         });
-        if (!controller.signal.aborted) setSnapshot({ action: action!, data });
+        if (!controller.signal.aborted) { setFailure({ action }); setSnapshot({ action: action!, data }); }
       } catch (error) {
-        if (!controller.signal.aborted)
+        if (!controller.signal.aborted) {
+          setFailure({ action, error: (error as Error).message });
           setSnapshot((prior) => ({
             action: action!,
             data:
@@ -43,6 +47,7 @@ export function useSupportRecords(
                 : undefined,
             error: (error as Error).message,
           }));
+        }
       } finally {
         busy = false;
         if (!controller.signal.aborted)
@@ -60,6 +65,7 @@ export function useSupportRecords(
       window.removeEventListener("online", refresh);
     };
   }, [action, revision]);
+  if (failure.action === action && failure.error) return { data: snapshot?.action === action ? snapshot.data : undefined, error: failure.error, pending: false };
   return snapshot?.action === action
     ? { ...snapshot, pending: false }
     : {

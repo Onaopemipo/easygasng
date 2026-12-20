@@ -1,4 +1,5 @@
 "use client";
+import { RetainedReadScope, retainedActorIdentity } from "./retained-read-state";
 import { auroraPageFamily } from "../../../packages/business-rules/src/aurora-design";
 import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
 import { RecordTable } from "./record-table";
@@ -224,6 +225,7 @@ export default function Admin({
     }
   }
   return (
+    <RetainedReadScope identity={retainedActorIdentity(user, access?.allowed)} route={"/admin/" + section + "?" + workspaceParams.toString()}>
     <WorkspaceAccess.Provider value={access?.allowed ?? []}>
     <div
       className={`admin-shell workspace-shell ${collapsed ? "sidebar-compact" : ""}`}
@@ -440,6 +442,7 @@ export default function Admin({
       )}
     </div>
     </WorkspaceAccess.Provider>
+    </RetainedReadScope>
   );
 }
 function VerifyForm({ onDone }: { onDone: () => void }) {

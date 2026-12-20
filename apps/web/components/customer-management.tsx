@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
 import { RecordTable } from "./record-table";
 import {clearSearchSelection} from "./search-selection";
@@ -50,7 +51,7 @@ export default function CustomerManagement({searchTarget}:{searchTarget?:string}
   const [dirty, setDirty] = useState(false);
   const [formError, setFormError] = useState("");
   useEffect(() => () => { detailSequence.current++; }, []);
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("customers-directory", null),
     [error, setError] = useState(""),
     [query, setQuery] = useState(""),
     [status, setStatus] = useState("all"),

@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -160,7 +161,6 @@ function IncidentActions({
 }
 
 export default function OperationalIncidents({ refresh }: { refresh: number }) {
-  const [data, setData] = useState<IncidentPage | null>(null);
   const [status, setStatus] = useState<keyof typeof statuses>("all");
   const [severity, setSeverity] = useState<Severity | "all">("all");
   const [search, setSearch] = useState(""),
@@ -171,6 +171,7 @@ export default function OperationalIncidents({ refresh }: { refresh: number }) {
     [error, setError] = useState("");
   const [popup, setPopup] = useState<Popup | null>(null),
     [notice, setNotice] = useState("");
+  const [data, setData] = useRetainedReadState<IncidentPage | null>("incidents:" + JSON.stringify([status, severity, query, page]), null);
   const heading = useRef<HTMLHeadingElement>(null);
   const saveInProgress = useRef(false);
 

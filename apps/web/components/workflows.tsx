@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
 import { RecordTable } from "./record-table";
 import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
@@ -242,7 +243,7 @@ export function ActionForm({
   );
 }
 function useRecords(action: string) {
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("workflow:" + action, null),
     [error, setError] = useState(""),
     [version, setVersion] = useState(0);
   useEffect(() => {

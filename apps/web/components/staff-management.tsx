@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import {clearSearchSelection} from "./search-selection";
 import { useEffect, useState, useRef } from "react";
@@ -33,7 +34,7 @@ export default function StaffManagement({
   refresh?: number;
   searchTarget?: string;
 }) {
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("staff-directory", null),
     [error, setError] = useState(""),
     [query, setQuery] = useState(""),
     [branchFilter, setBranchFilter] = useState(""),

@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { useEffect, useState } from "react";
 import { api, Loading, Notice } from "./ui";
 import { ServiceForm } from "./professional-services";
@@ -11,7 +12,7 @@ export function Compatibility({
   user?: any;
   manage?: boolean;
 }) {
-  const [rows, setRows] = useState<any[] | null>(null),
+  const [rows, setRows] = useRetainedReadState<any[] | null>("compatibility:" + productId + ":" + manage, null, undefined, manage ? undefined : "public-read"),
     [error, setError] = useState(""),
     [version, setVersion] = useState(0);
   const reload = () => setVersion((v) => v + 1);

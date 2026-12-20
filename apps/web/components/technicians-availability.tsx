@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { recordRowActivation } from "./record-table";
 import { useEffect, useRef, useState } from "react";
 import Link from "./workspace-link";
@@ -32,8 +33,7 @@ const local = (v: string) =>
 const pretty = (v: string) => v.replaceAll("_", " ");
 export default function TechniciansAvailability({ user }: { user: any }) {
   const [showFilters, setShowFilters] = useState(false);
-  const [data, setData] = useState<TechnicianWorkspaceData | null>(null),
-    [error, setError] = useState(""),
+  const [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [refresh, setRefresh] = useState(0),
     [q, setQ] = useState(""),
@@ -49,6 +49,7 @@ export default function TechniciansAvailability({ user }: { user: any }) {
     [target, setTarget] = useState<TechnicianDirectoryRow | null>(null),
     [slot, setSlot] = useState<TechnicianScheduleRow | null>(null),
     [message, setMessage] = useState("");
+  const [data, setData] = useRetainedReadState<TechnicianWorkspaceData | null>("technicians:" + JSON.stringify([query, branch, status, qualification, serviceId, date, page, schedulePage]), null);
   const rail = useRef<HTMLElement>(null);
   useEffect(() => {
     const t = setTimeout(() => setQuery(q), 250);

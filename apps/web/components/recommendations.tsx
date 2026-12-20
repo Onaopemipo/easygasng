@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { ProductHeading } from "./product-workspace";
 import React, { useEffect, useState } from "react";
 import Link from "./workspace-link";
@@ -54,13 +55,12 @@ export function Recommendations({ productId }: { productId?: string }) {
   ) : null;
 }
 export default function RecommendationAdmin({ user }: { user: any }) {
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("recommendations-manage", null),
     [error, setError] = useState(""),
     [version, setVersion] = useState(0);
   const reload = () => setVersion((v) => v + 1);
   useEffect(() => {
     const controller = new AbortController();
-    setData(null);
     setError("");
     Promise.all([
       api("recommendations.manage", undefined, { signal: controller.signal }),

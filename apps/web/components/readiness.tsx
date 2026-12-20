@@ -1,15 +1,19 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { ProductHeading } from "./product-workspace";
 import React, { useEffect, useState } from "react";
 import { api, Loading, Notice } from "./ui";
 export default function Readiness() {
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("readiness-last-check", null),
     [error, setError] = useState(""),
-    [version, setVersion] = useState(0);
+    [version, setVersion] = useState(0),
+    [checking, setChecking] = useState(true);
   useEffect(() => {
+    setChecking(true);
     api("production.readiness")
       .then(setData)
-      .catch((e) => setError(e.message));
+      .catch((e) => setError(e.message))
+      .finally(() => setChecking(false));
   }, [version]);
   if (error)
     return (
@@ -39,6 +43,7 @@ export default function Readiness() {
         not authorise deployment or certify safety, compliance or financial
         operations.
       </p>
+      {checking && <p role="status">Showing the previous check while current launch gates are verified.</p>}
       <p>Checked {new Date(data.checkedAt).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</p>
       {data.recordedRelease && (
         <aside

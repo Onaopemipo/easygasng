@@ -29,7 +29,7 @@ await writeFile(
 const entry = path.join(dir, "entry.tsx");
 await writeFile(
   entry,
-  `import React,{useEffect,useState}from'react';import{usePathname,useRouter,api}from'${stub}';import{publicHomeCache}from'${path.resolve("apps/web/components/public-home-cache")}';type CartItem=any;export{publicHomeCache};export{default as Fallback}from'${path.resolve("apps/web/components/home-transition-fallback")}';export{default as PublicLink}from'${path.resolve("apps/web/components/workspace-link")}';export function Catalogue({initialCatalogue=null,initialUser=null}){${actualCatalogue};return <output state={{catalogue,error,homeRefreshError}}/>;}`,
+  `import React,{useEffect,useState}from'react';import{usePathname,useRouter,api}from'${stub}';import{useRetainedReadState,hasRetainedClient}from'${path.resolve("apps/web/components/retained-read-state")}';import{publicHomeCache}from'${path.resolve("apps/web/components/public-home-cache")}';type CartItem=any;export{publicHomeCache};export{default as Fallback}from'${path.resolve("apps/web/components/home-transition-fallback")}';export{default as PublicLink}from'${path.resolve("apps/web/components/workspace-link")}';export function Catalogue({initialCatalogue=null,initialUser=null}){${actualCatalogue};return <output state={{catalogue,error,homeRefreshError}}/>;}`,
 );
 await build({
   entryPoints: [entry],

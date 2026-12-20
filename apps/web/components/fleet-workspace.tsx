@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
@@ -219,11 +220,11 @@ export function FleetWorkspace({
     user.role,
     user.branch_id ?? user.branchId,
   ]);
-  const [snapshot, setSnapshot] = useState<{
+  const [snapshot, setSnapshot] = useRetainedReadState<{
     scope: string;
     data: any;
     updated: string;
-  } | null>(null);
+  } | null>("fleet:" + scope, null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [revision, setRevision] = useState(0);

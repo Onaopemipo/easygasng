@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RelatedOrderButton, RelatedCustomerButton } from "./related-record-details";
 import { RecordTable } from "./record-table";
 import setupStyles from "./branch-setup.module.css";
@@ -39,8 +40,7 @@ import {
 } from "../../../packages/business-rules/src/dispatch-centre";
 
 export default function DispatchCentre({ user }: { user: any }) {
-  const [data, setData] = useState<any>(null),
-    [error, setError] = useState(""),
+  const [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [tab, setTab] = useState<DispatchTab>("queue"),
     [date, setDate] = useState(lagosDate()),
@@ -55,6 +55,8 @@ export default function DispatchCentre({ user }: { user: any }) {
     [reason, setReason] = useState(""),
     [selected, setSelected] = useState(""),
     [working, setWorking] = useState(false);
+  const [status, setStatus] = useState(""), [sort, setSort] = useState("oldest");
+  const [data, setData] = useRetainedReadState<any>("dispatch:" + JSON.stringify([tab, date, q, branch, area, priority, windowFilter, page, status, sort]), null, value => value && ({ ...value, drivers: value.drivers?.map(({ location, ...driver }: any) => driver) }));
   const [workspace, setWorkspace] = useState("today");
   const [operationsView, setOperationsView] = useState("fleet");
   const [vehicleOpen, setVehicleOpen] = useState(false),
@@ -130,8 +132,6 @@ export default function DispatchCentre({ user }: { user: any }) {
   }, [data, fleetLocationsVisible, mapDriver, mapFreshness]);
   const [focusedOrderId, setFocusedOrderId] = useState("");
   const [preparationOrder, setPreparationOrder] = useState<any>(null);
-  const [status, setStatus] = useState(""),
-    [sort, setSort] = useState("oldest");
   const sequence = useRef(0),
     abort = useRef<AbortController | null>(null);
   const query = new URLSearchParams({
@@ -184,7 +184,6 @@ export default function DispatchCentre({ user }: { user: any }) {
     }
   }
   useEffect(() => {
-    setData(null);
     setCandidate(null);
     refresh();
     const timer = setInterval(refresh, 30000);

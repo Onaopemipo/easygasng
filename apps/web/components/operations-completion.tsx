@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { operationNoteRequired } from "../../../packages/business-rules/src/operation-notes";
 import { showFormField, preservedFormValue, requiredFormField } from "../../../packages/business-rules/src/form-simplicity";
 
@@ -319,13 +320,12 @@ export function BulkLPGPanel({
   user: any;
   expanded?: boolean;
 }) {
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("bulk-summary", null),
     [error, setError] = useState(""),
     [tick, setTick] = useState(0);
   useEffect(() => {
     let current = true;
     setError("");
-    setData(null);
     api("bulk.summary")
       .then((value) => {
         if (current) setData(value);
@@ -664,7 +664,7 @@ export function BulkLPGPanel({
 export function DispatchPanel({
   expanded = false,
 }: { expanded?: boolean } = {}) {
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("dispatch-board", null),
     [error, setError] = useState(""),
     [tick, setTick] = useState(0);
   useEffect(() => {
@@ -807,17 +807,16 @@ export function DispatchPanel({
   );
 }
 export function CRMPanel({ user }: { user: any }) {
-  const [data, setData] = useState<any>(null),
-    [error, setError] = useState(""),
+  const [error, setError] = useState(""),
     [tick, setTick] = useState(0),
     [query, setQuery] = useState(""),
     [search, setSearch] = useState(""),
     [loadingMore, setLoadingMore] = useState(false);
+  const [data, setData] = useRetainedReadState<any>("crm:" + query, null);
   const generation = useRef(0);
   useEffect(() => {
     const tag = ++generation.current,
       controller = new AbortController();
-    setData(null);
     setError("");
     api(
       "crm.summary?" + new URLSearchParams({ q: query, limit: "50" }),

@@ -1,10 +1,11 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import {ProductHeading} from "./product-workspace";
 import React, { useEffect, useState } from "react";
 import { api, Loading, Notice, money } from "./ui";
 import { ServiceForm } from "./professional-services";
 export function BundleOffers({ select }: { select: (b: any) => void }) {
-  const [rows, setRows] = useState<any[] | null>(null),
+  const [rows, setRows] = useRetainedReadState<any[] | null>("bundles-public", null, undefined, "public-read"),
     [error, setError] = useState("");
   useEffect(() => {
     api("bundles")
@@ -46,7 +47,7 @@ export function BundleOffers({ select }: { select: (b: any) => void }) {
   );
 }
 export default function BundleAdmin({ user }: { user: any }) {
-  const [rows, setRows] = useState<any[] | null>(null),
+  const [rows, setRows] = useRetainedReadState<any[] | null>("bundles-manage", null),
     [error, setError] = useState(""),
     [version, setVersion] = useState(0);
   const reload = () => setVersion((v) => v + 1);

@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import {refundMethodNotice,refundMethodConsent} from "../../../packages/business-rules/src/refund-method";
 import { FieldCaption } from "./field-caption";
@@ -36,7 +37,7 @@ import {
 } from "../../../packages/business-rules/src/rewards-overview";
 
 export function EasyRewards() {
-  const [data, setData] = useState<RewardsSummary | null>(null);
+  const [data, setData] = useRetainedReadState<RewardsSummary | null>("rewards-summary", null);
   const [checkedAt, setCheckedAt] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -428,7 +429,7 @@ export function EasyRewardsReport() {
     lifecycle.current = new AbortController();
     return () => lifecycle.current?.abort();
   }, []);
-  const [data, setData] = useState<any>(null),
+  const [data, setData] = useRetainedReadState<any>("rewards-report", null),
     [error, setError] = useState(""),
     [revision, setRevision] = useState(0);
   useEffect(() => {

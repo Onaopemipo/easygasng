@@ -1,3 +1,4 @@
+import { dispatch } from "@/lib/service";
 import { cookies } from "next/headers";
 import { actor, AppError } from "@/lib/auth";
 import { getDb } from "@/lib/db";
@@ -86,5 +87,9 @@ export default async function Page({
       throw e;
     }
   }
-  return <Site initialUser={initialUser} />;
+  let initialCatalogue: any = null;
+  if (["products", "services", "about", "help", "contact", "delivery", "how-it-works", "policies", "privacy", "terms", "refund", "cancellation", "service-terms", "warranty", "credit-terms", "loyalty-terms", "business"].includes(slug[0])) {
+    try { initialCatalogue = JSON.parse(JSON.stringify(await dispatch("catalogue", null), (_key, value) => typeof value === "bigint" ? String(value) : value)); } catch { /* Original client retry/error flow remains available. */ }
+  }
+  return <Site initialUser={initialUser} initialCatalogue={initialCatalogue} />;
 }

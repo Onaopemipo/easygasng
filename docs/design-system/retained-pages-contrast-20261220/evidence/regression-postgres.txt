@@ -1,0 +1,477 @@
+TAP version 13
+# EasyGas incident diagnostic {
+#   reference: '7ae29494-0251-47cf-9f00-9846a2a5b238',
+#   action: 'refill.profiles'
+# }
+# {"measurement":"local PGlite order summary milliseconds","samples":10,"median":2.556959000000006,"max":5.732375000000047}
+# Subtest: CD-R: all 15 customer routes are unique and grouped; service descendants and tracking match safely
+ok 1 - CD-R: all 15 customer routes are unique and grouped; service descendants and tracking match safely
+  ---
+  duration_ms: 1032.297417
+  type: 'test'
+  ...
+# Subtest: CD-D: safe login return rejects external, encoded, admin and malformed destinations
+ok 2 - CD-D: safe login return rejects external, encoded, admin and malformed destinations
+  ---
+  duration_ms: 0.379709
+  type: 'test'
+  ...
+# Subtest: CD-G,H: shared cart roundtrip preserves quantities through public/account/login navigation without duplicate products
+ok 3 - CD-G,H: shared cart roundtrip preserves quantities through public/account/login navigation without duplicate products
+  ---
+  duration_ms: 0.65075
+  type: 'test'
+  ...
+# Subtest: CD-J: empty dashboard has zero actual counts and no fabricated records
+ok 4 - CD-J: empty dashboard has zero actual counts and no fabricated records
+  ---
+  duration_ms: 20.456
+  type: 'test'
+  ...
+# Subtest: CD-I,K,V,Z: order summary, actual unread counts, activity and strict identity ownership
+ok 5 - CD-I,K,V,Z: order summary, actual unread counts, activity and strict identity ownership
+  ---
+  duration_ms: 24.396334
+  type: 'test'
+  ...
+# Subtest: CD-L,M,Z: authoritative wallet/reward entries include reversals and remain customer-owned
+ok 6 - CD-L,M,Z: authoritative wallet/reward entries include reversals and remain customer-owned
+  ---
+  duration_ms: 5.279167
+  type: 'test'
+  ...
+# Subtest: CD-O,Q: verified delivered history excludes unpaid/cancelled/other accounts and counts each gas line once
+ok 7 - CD-O,Q: verified delivered history excludes unpaid/cancelled/other accounts and counts each gas line once
+  ---
+  duration_ms: 8.138333
+  type: 'test'
+  ...
+# Subtest: CD-U,Z: default address comes only from active owned backend locations
+ok 8 - CD-U,Z: default address comes only from active owned backend locations
+  ---
+  duration_ms: 11.0915
+  type: 'test'
+  ...
+# Subtest: CD-E,F: revoked and expired sessions cannot retrieve any dashboard source
+ok 9 - CD-E,F: revoked and expired sessions cannot retrieve any dashboard source
+  ---
+  duration_ms: 8.429083
+  type: 'test'
+  ...
+# Subtest: CD-Y: refill source failure does not prevent independent orders, wallet or history responses
+ok 10 - CD-Y: refill source failure does not prevent independent orders, wallet or history responses
+  ---
+  duration_ms: 13.077083
+  type: 'test'
+  ...
+# Subtest: CD-Z: browser-supplied customer IDs cannot widen existing customer API reads
+ok 11 - CD-Z: browser-supplied customer IDs cannot widen existing customer API reads
+  ---
+  duration_ms: 77.486375
+  type: 'test'
+  ...
+# Subtest: CD-63: customer overview query timing is measured on isolated local database
+ok 12 - CD-63: customer overview query timing is measured on isolated local database
+  ---
+  duration_ms: 25.95325
+  type: 'test'
+  ...
+# Subtest: CD-N: all five feedback states are owned; snooze and self-reports suppress obsolete reminders without manufacturing purchases
+ok 13 - CD-N: all five feedback states are owned; snooze and self-reports suppress obsolete reminders without manufacturing purchases
+  ---
+  duration_ms: 252.078708
+  type: 'test'
+  ...
+# Subtest: CNIN-UI01: actual summary list keeps delivery codes and full instructions out of initial markup
+ok 14 - CNIN-UI01: actual summary list keeps delivery codes and full instructions out of initial markup
+  ---
+  duration_ms: 16.65925
+  type: 'test'
+  ...
+# Subtest: CNIN-UI02: notification presentation preserves sandbox/payment meaning and safe destinations
+ok 15 - CNIN-UI02: notification presentation preserves sandbox/payment meaning and safe destinations
+  ---
+  duration_ms: 0.198458
+  type: 'test'
+  ...
+# Subtest: CNIN-UI03: empty search and unread states remain distinct and read items have no duplicate read action
+ok 16 - CNIN-UI03: empty search and unread states remain distinct and read items have no duplicate read action
+  ---
+  duration_ms: 1.438
+  type: 'test'
+  ...
+# Subtest: CORD-01: search and status grouping preserve failed deliveries and all terminal orders
+ok 17 - CORD-01: search and status grouping preserve failed deliveries and all terminal orders
+  ---
+  duration_ms: 0.514959
+  type: 'test'
+  ...
+# Subtest: CORD-02: actual initial page bounds eight orders to six summaries without mounting sensitive details, refund forms or document library
+ok 18 - CORD-02: actual initial page bounds eight orders to six summaries without mounting sensitive details, refund forms or document library
+  ---
+  duration_ms: 12.231333
+  type: 'test'
+  ...
+# Subtest: CORD-03: unknown identity snapshot renders no former customer orders and empty snapshots show a clear first-order state
+ok 19 - CORD-03: unknown identity snapshot renders no former customer orders and empty snapshots show a clear first-order state
+  ---
+  duration_ms: 3.028458
+  type: 'test'
+  ...
+# Subtest: CORD-04: refund labels resolve canonical source IDs privately and never expose technical IDs as customer labels
+ok 20 - CORD-04: refund labels resolve canonical source IDs privately and never expose technical IDs as customer labels
+  ---
+  duration_ms: 0.071583
+  type: 'test'
+  ...
+# Subtest: CORD-05: embedding visit history removes the extra disclosure while preserving the existing staff default
+ok 21 - CORD-05: embedding visit history removes the extra disclosure while preserving the existing staff default
+  ---
+  duration_ms: 1.198458
+  type: 'test'
+  ...
+# Subtest: CSBK-UI01: compact booking summaries label preferred times without mounting contact, payment or reports
+ok 22 - CSBK-UI01: compact booking summaries label preferred times without mounting contact, payment or reports
+  ---
+  duration_ms: 5.678959
+  type: 'test'
+  ...
+# Subtest: CSBK-UI02: service launcher offers booking without loading technician availability or an expanded form
+ok 23 - CSBK-UI02: service launcher offers booking without loading technician availability or an expanded form
+  ---
+  duration_ms: 0.973666
+  type: 'test'
+  ...
+# Subtest: CSBK-API01: requests are accepted with no available technician, reserve no capacity, notify coordination and recover without duplication
+ok 24 - CSBK-API01: requests are accepted with no available technician, reserve no capacity, notify coordination and recover without duplication
+  ---
+  duration_ms: 1209.259583
+  type: 'test'
+  ...
+# Subtest: CSBK-API02: unassigned requests reject invalid time, coverage, stale pricing, inactive service, mixed slot inputs and foreign follow-ups without orphan rows
+ok 25 - CSBK-API02: unassigned requests reject invalid time, coverage, stale pricing, inactive service, mixed slot inputs and foreign follow-ups without orphan rows
+  ---
+  duration_ms: 1000.164458
+  type: 'test'
+  ...
+# Subtest: CSBK-API03: ownership and actual qualified assignment remain mandatory before confirming or progressing a request
+ok 26 - CSBK-API03: ownership and actual qualified assignment remain mandatory before confirming or progressing a request
+  ---
+  duration_ms: 1003.995625
+  type: 'test'
+  ...
+# Subtest: CSBK-API04: preferred-time changes remain unassigned, versioned and noncollectible without technician availability
+ok 27 - CSBK-API04: preferred-time changes remain unassigned, versioned and noncollectible without technician availability
+  ---
+  duration_ms: 983.370667
+  type: 'test'
+  ...
+# Subtest: CSBK-UI03: catalogue keeps customer booking in a dialog and public sign-in retains the requested service
+ok 28 - CSBK-UI03: catalogue keeps customer booking in a dialog and public sign-in retains the requested service
+  ---
+  duration_ms: 2.553167
+  type: 'test'
+  ...
+# EasyGas incident diagnostic {
+#   reference: '4cc41c0b-1e77-4bbd-ba4f-628414aca0ea',
+#   action: 'booking.create'
+# }
+# Subtest: CSBK-API05: lost commit acknowledgement recovers one owned preferred-time request and one preference record
+ok 29 - CSBK-API05: lost commit acknowledgement recovers one owned preferred-time request and one preference record
+  ---
+  duration_ms: 972.154042
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-COLD/WARM actual route fallback shows one cold loader, then the complete saved public Home during navigation without a page loader
+ok 30 - HOME-COLD/WARM actual route fallback shows one cold loader, then the complete saved public Home during navigation without a page loader
+  ---
+  duration_ms: 6.800916
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-ROUTES a warm public snapshot is never substituted for account, auth, order, admin or other routes
+ok 31 - HOME-ROUTES a warm public snapshot is never substituted for account, auth, order, admin or other routes
+  ---
+  duration_ms: 3.864584
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-REFRESH actual Site catalogue state restores the public Home on mount, retains it on refresh failure and replaces it only when fresh data succeeds
+ok 32 - HOME-REFRESH actual Site catalogue state restores the public Home on mount, retains it on refresh failure and replaces it only when fresh data succeeds
+  ---
+  duration_ms: 1.773167
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-LATE cancelled old catalogue requests cannot overwrite a newer server-fed homepage
+ok 33 - HOME-LATE cancelled old catalogue requests cannot overwrite a newer server-fed homepage
+  ---
+  duration_ms: 0.745375
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: HOME-ANALYTICS actual link preserves public Home SPA continuity but retains hard navigation for private and token/query destinations
+ok 34 - HOME-ANALYTICS actual link preserves public Home SPA continuity but retains hard navigation for private and token/query destinations
+  ---
+  duration_ms: 1.190833
+  type: 'test'
+  ...
+# Subtest: F,N: operational dashboard and sales inventory must not expose financial metrics or costs
+ok 35 - F,N: operational dashboard and sales inventory must not expose financial metrics or costs
+  ---
+  duration_ms: 1155.144625
+  type: 'test'
+  ...
+# Subtest: A–E,M: governed corrections preserve reservations, stale counts fail and movements cannot be altered
+ok 36 - A–E,M: governed corrections preserve reservations, stale counts fail and movements cannot be altered
+  ---
+  duration_ms: 988.141792
+  type: 'test'
+  ...
+# Subtest: G,H,L,N,O: branch tampering, protected exports, suspended accounts and forged permissions fail closed
+ok 37 - G,H,L,N,O: branch tampering, protected exports, suspended accounts and forged permissions fail closed
+  ---
+  duration_ms: 900.107209
+  type: 'test'
+  ...
+# Subtest: I,J,P: expenses require independent approval, real payment evidence and append-only reversal
+ok 38 - I,J,P: expenses require independent approval, real payment evidence and append-only reversal
+  ---
+  duration_ms: 1056.383667
+  type: 'test'
+  ...
+# Subtest: controlled transfers reserve, dispatch, partially receive and quarantine damage without duplicate effects
+ok 39 - controlled transfers reserve, dispatch, partially receive and quarantine damage without duplicate effects
+  ---
+  duration_ms: 1000.051167
+  type: 'test'
+  ...
+# Subtest: supplier purchases do not add stock; independently approved partial receipts cannot overreceive
+ok 40 - supplier purchases do not add stock; independently approved partial receipts cannot overreceive
+  ---
+  duration_ms: 961.546208
+  type: 'test'
+  ...
+# Subtest: report availability schedules deduplicate, recheck roles and never claim external delivery
+ok 41 - report availability schedules deduplicate, recheck roles and never claim external delivery
+  ---
+  duration_ms: 1001.633667
+  type: 'test'
+  ...
+# Subtest: K: quarantine release requires current independently documented qualifications; failed qualifications do not change custody
+ok 42 - K: quarantine release requires current independently documented qualifications; failed qualifications do not change custody
+  ---
+  duration_ms: 1307.775042
+  type: 'test'
+  ...
+# Subtest: valuation uses an approved method and complete acquisition movements, never selling prices
+ok 43 - valuation uses an approved method and complete acquisition movements, never selling prices
+  ---
+  duration_ms: 969.078292
+  type: 'test'
+  ...
+# Subtest: E: competing corrections cannot apply stale snapshots or lose updates in serialized PGlite
+ok 44 - E: competing corrections cannot apply stale snapshots or lose updates in serialized PGlite
+  ---
+  duration_ms: 958.595959
+  type: 'test'
+  ...
+# Subtest: stocktake sessions snapshot categories, generate scoped count sheets, reconcile all counts and reject intervening movements
+ok 45 - stocktake sessions snapshot categories, generate scoped count sheets, reconcile all counts and reject intervening movements
+  ---
+  duration_ms: 968.893959
+  type: 'test'
+  ...
+# Subtest: LRT-T012: invalid, future, expired and late observations cannot be published as recent
+ok 46 - LRT-T012: invalid, future, expired and late observations cannot be published as recent
+  ---
+  duration_ms: 1.394875
+  type: 'test'
+  ...
+# Subtest: LRT-T010: scope removal and old snapshots cannot restore rider coordinates
+ok 47 - LRT-T010: scope removal and old snapshots cannot restore rider coordinates
+  ---
+  duration_ms: 0.618208
+  type: 'test'
+  ...
+# Subtest: LRT-T008: owned active stop gets committed GPS and foreign orders, revoked consent and sessions get no coordinates
+ok 48 - LRT-T008: owned active stop gets committed GPS and foreign orders, revoked consent and sessions get no coordinates
+  ---
+  duration_ms: 1203.658666
+  type: 'test'
+  ...
+# Subtest: LRT-T007: fleet reads exclude foreign branches and enforce a per-user owner denial
+ok 49 - LRT-T007: fleet reads exclude foreign branches and enforce a per-user owner denial
+  ---
+  duration_ms: 831.670833
+  type: 'test'
+  ...
+# Subtest: slow initial order read survives repeated polling and settles before the next read
+ok 50 - slow initial order read survives repeated polling and settles before the next read
+  ---
+  duration_ms: 0.831209
+  type: 'test'
+  ...
+# Subtest: a failed read releases the polling lock so a deliberate retry can recover
+ok 51 - a failed read releases the polling lock so a deliberate retry can recover
+  ---
+  duration_ms: 0.1775
+  type: 'test'
+  ...
+# Subtest: TRK-01: committed versioned history is immutable and only owned orders are returned
+ok 52 - TRK-01: committed versioned history is immutable and only owned orders are returned
+  ---
+  duration_ms: 1091.37875
+  type: 'test'
+  ...
+# Subtest: TRK-04: skipped transitions, stale versions, branch and inactive dispatch fail without business effects
+ok 53 - TRK-04: skipped transitions, stale versions, branch and inactive dispatch fail without business effects
+  ---
+  duration_ms: 834.46675
+  type: 'test'
+  ...
+# Subtest: TRK-11: pickup requires assignment and exact quantities; completion requires pickup and actual handover
+ok 54 - TRK-11: pickup requires assignment and exact quantities; completion requires pickup and actual handover
+  ---
+  duration_ms: 871.908208
+  type: 'test'
+  ...
+# Subtest: TRK-12: proof expires, wrong guesses rate limit, and attempt reassignment rotates the code
+ok 55 - TRK-12: proof expires, wrong guesses rate limit, and attempt reassignment rotates the code
+  ---
+  duration_ms: 925.448667
+  type: 'test'
+  ...
+# Subtest: TRK-15: stable retries and ambiguous commit recovery produce one stock, cash and handover effect
+ok 56 - TRK-15: stable retries and ambiguous commit recovery produce one stock, cash and handover effect
+  ---
+  duration_ms: 887.041
+  type: 'test'
+  ...
+# Subtest: TRK-27: held failed deliveries cannot be reissued or cancelled until physical return reconciliation
+ok 57 - TRK-27: held failed deliveries cannot be reissued or cancelled until physical return reconciliation
+  ---
+  duration_ms: 887.280042
+  type: 'test'
+  ...
+# Subtest: TRK-18: outbox publication survives retry without duplicate in-app messages
+ok 58 - TRK-18: outbox publication survives retry without duplicate in-app messages
+  ---
+  duration_ms: 825.329291
+  type: 'test'
+  ...
+# Subtest: TRK-21: snapshots reject older versions and remove revoked assignment records; GPS stays unavailable
+ok 59 - TRK-21: snapshots reject older versions and remove revoked assignment records; GPS stays unavailable
+  ---
+  duration_ms: 0.522458
+  type: 'test'
+  ...
+# Subtest: TRK-09: failed reassignment and rescheduling revalidate capacity with no attempted reservation changes
+ok 60 - TRK-09: failed reassignment and rescheduling revalidate capacity with no attempted reservation changes
+  ---
+  duration_ms: 874.203917
+  type: 'test'
+  ...
+# Subtest: TRK-20: reassigned branch, revoked session and unrelated driver cannot read or mutate assigned delivery
+ok 61 - TRK-20: reassigned branch, revoked session and unrelated driver cannot read or mutate assigned delivery
+  ---
+  duration_ms: 807.560875
+  type: 'test'
+  ...
+# Subtest: TRK-23: API never fabricates GPS, ETA or a proof for an unfulfilled order
+ok 62 - TRK-23: API never fabricates GPS, ETA or a proof for an unfulfilled order
+  ---
+  duration_ms: 813.016
+  type: 'test'
+  ...
+# Subtest: TRK-02: linked support requests verify customer ownership and preserve order branch
+ok 63 - TRK-02: linked support requests verify customer ownership and preserve order branch
+  ---
+  duration_ms: 852.518875
+  type: 'test'
+  ...
+# Subtest: TRK-31: encrypted isolated restore preserves committed tracking, proof, operation outcome and outbox
+ok 64 - TRK-31: encrypted isolated restore preserves committed tracking, proof, operation outcome and outbox
+  ---
+  duration_ms: 2533.590834
+  type: 'test'
+  ...
+# Subtest: TRK-14: assigned driver help opens one branch incident without committing delivery or cash
+ok 65 - TRK-14: assigned driver help opens one branch incident without committing delivery or cash
+  ---
+  duration_ms: 1216.557667
+  type: 'test'
+  ...
+# Subtest: TRK-20S: real authenticated snapshot stream isolates customer orders and closes after session revocation
+ok 66 - TRK-20S: real authenticated snapshot stream isolates customer orders and closes after session revocation
+  ---
+  duration_ms: 1178.311083
+  type: 'test'
+  ...
+# Subtest: TRK-rollback: emergency write stop preserves history and rejects fulfilment with no event or stock effects
+ok 67 - TRK-rollback: emergency write stop preserves history and rejects fulfilment with no event or stock effects
+  ---
+  duration_ms: 1038.678375
+  type: 'test'
+  ...
+# Subtest: TRK-07: a legacy held failed refill cannot be reissued through another order
+ok 68 - TRK-07: a legacy held failed refill cannot be reissued through another order
+  ---
+  duration_ms: 1459.084583
+  type: 'test'
+  ...
+# Subtest: TRK-14F: structured unsafe-cylinder failure creates critical incident and immutable next-step evidence
+ok 69 - TRK-14F: structured unsafe-cylinder failure creates critical incident and immutable next-step evidence
+  ---
+  duration_ms: 916.489167
+  type: 'test'
+  ...
+# Subtest: SUPPORT-C01: list scans all scoped pages; search reaches beyond 100 requests
+ok 70 - SUPPORT-C01: list scans all scoped pages; search reaches beyond 100 requests
+  ---
+  duration_ms: 970.369959
+  type: 'test'
+  ...
+# Subtest: SUPPORT-C02: immutable reply idempotency, message pagination and private-note isolation
+ok 71 - SUPPORT-C02: immutable reply idempotency, message pagination and private-note isolation
+  ---
+  duration_ms: 20.11725
+  type: 'test'
+  ...
+# Subtest: SUPPORT-C03: authenticated image upload, private reads, validation, replay and limits
+ok 72 - SUPPORT-C03: authenticated image upload, private reads, validation, replay and limits
+  ---
+  duration_ms: 58.075292
+  type: 'test'
+  ...
+# Subtest: SUPPORT-C04: Lagos work windows, governed SLA policy, snapshots and one-time escalation
+ok 73 - SUPPORT-C04: Lagos work windows, governed SLA policy, snapshots and one-time escalation
+  ---
+  duration_ms: 29.251166
+  type: 'test'
+  ...
+# Subtest: SUPPORT-C05: concurrent reply and attachment retries commit one record each in PostgreSQL
+ok 74 - SUPPORT-C05: concurrent reply and attachment retries commit one record each in PostgreSQL
+  ---
+  duration_ms: 624.73
+  type: 'test'
+  ...
+1..74
+# tests 74
+# suites 0
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43376.833375

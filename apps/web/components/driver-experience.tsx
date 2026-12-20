@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { AssignmentResponseActions } from "./assignment-response-actions";
 import { FieldCaption } from "./field-caption";
 
@@ -65,14 +66,14 @@ const emptyFilters = { from: "", to: "", outcome: "", page: 1 };
 export default function DriverExperience({ userId }: { userId: string }) {
   const appearance = useTheme();
   const [tab, setTab] = useState<Tab>("Home");
-  const [data, setData] = useState<{
+  const [data, setData] = useRetainedReadState<{
     snapshot: any;
     orders: any[];
     bulk: any;
     confirmedAt: string;
-  } | null>(null);
+  } | null>("driver-read:" + userId, null);
   const [ready, setReady] = useState(false);
-  const [stale, setStale] = useState(false);
+  const [stale, setStale] = useState(true);
   const [error, setError] = useState("");
   const [completionMessage, setCompletionMessage] = useState("");
   const [connectionError, setConnectionError] = useState("");
@@ -152,7 +153,7 @@ export default function DriverExperience({ userId }: { userId: string }) {
   useEffect(() => {
     setCompletionMessage("");
     setTripOpen(false);
-    setData(null);
+    setStale(true);
     setHistory(null);
     setRecord(null);
     setProof(null);

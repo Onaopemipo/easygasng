@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AuroraChart } from "./aurora-chart";
@@ -135,7 +136,7 @@ export default function AdminOverview({ user }: { user: any }) {
   const [branchId, setBranchId] = useState("");
   const [range, setRange] = useState("month"),
     [page, setPage] = useState(1),
-    [snapshot, setSnapshot] = useState<(OverviewSnapshot & { identity: string; query: string }) | null>(null),
+    [snapshot, setSnapshot] = useRetainedReadState<(OverviewSnapshot & { identity: string; query: string }) | null>("overview:" + JSON.stringify([range, page, branchId]), null),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(true),
     [last, setLast] = useState("");

@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import { SectionLoadingFallback } from "./easygas-loader";
 import React, { useEffect, useRef, useState } from "react";
@@ -21,8 +22,7 @@ export function DocumentLibrary({
   manage?: boolean;
   onFinancialChange?: () => void;
 }) {
-  const [data, setData] = useState<any>(null),
-    [error, setError] = useState(""),
+  const [error, setError] = useState(""),
     [search, setSearch] = useState(""),
     [filters, setFilters] = useState({
       search: "",
@@ -36,6 +36,7 @@ export function DocumentLibrary({
     [selected, setSelected] = useState<any>(null),
     [busy, setBusy] = useState(false),
     [revision, setRevision] = useState(0);
+  const [data, setData] = useRetainedReadState<any>("documents:" + JSON.stringify([filters, pageSize, manage]), null);
   const [task,setTask]=useState<InvoiceTask|null>(null);
   const generation = useRef(0);
   useEffect(() => {

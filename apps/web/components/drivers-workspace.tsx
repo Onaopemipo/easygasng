@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -202,7 +203,7 @@ const status = (driver: Driver) =>
       : "Unavailable";
 
 export default function DriversWorkspace({ refresh }: { refresh: number }) {
-  const [directory, setDirectory] = useState<Directory | null>(null);
+  const [directory, setDirectory] = useRetainedReadState<Directory | null>("drivers-directory", null);
   const [selected, setSelected] = useState<Driver | null>(null);
   const [invite, setInvite] = useState(false);
   const [message, setMessage] = useState("");

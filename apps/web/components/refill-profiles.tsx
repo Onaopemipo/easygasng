@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 
 import { FieldCaption } from "./field-caption";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -32,7 +33,7 @@ import { api, Loading, Modal, Notice } from "./ui";
 import styles from "./refill-profiles.module.css";
 
 export function RefillProfiles({ smart = false }: { smart?: boolean } = {}) {
-  const [data, setData] = useState<CookingGasProfilesData | null>(null);
+  const [data, setData] = useRetainedReadState<CookingGasProfilesData | null>("refill-profiles:" + smart, null);
   const [error, setError] = useState("");
   const [refreshing, setRefreshing] = useState(true);
   const [creating, setCreating] = useState(false);

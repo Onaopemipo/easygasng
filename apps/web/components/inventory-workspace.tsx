@@ -1,4 +1,6 @@
 "use client";
+import { observeRetainedApi, retainedReadTicket } from "./retained-read-store";
+import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import "../app/inventory-compact.css";
 import { InventoryActionMenu } from "./inventory-action-menu";
@@ -96,7 +98,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
   const openDialog = (mode: string, key?: string) =>
     setDialog({ scope: snapshotScope, mode, key });
   const activeDialog = dialog?.scope === snapshotScope ? dialog : null;
-  const [snapshot, setSnapshot] = useState<any>(null),
+  const [snapshot, setSnapshot] = useRetainedReadState<any>("inventory:" + snapshotScope, null),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(true),
     [exporting, setExporting] = useState(false),
@@ -142,7 +144,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
   }
   const load = useCallback(
     async (signal?: AbortSignal) => {
-      const n = ++version.current;
+      const n = ++version.current, readTicket = retainedReadTicket();
       setLoading(true);
       try {
         const p = parameters();
@@ -155,6 +157,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
             cache: "no-store",
           }),
           r = await response.json();
+        observeRetainedApi("inventory.workspace", undefined, r, response.status, readTicket);
         if (!response.ok)
           throw Object.assign(new Error(r.error ?? "Inventory unavailable."), {
             status: response.status,
@@ -166,6 +169,7 @@ export default function InventoryWorkspace({ user }: { user: any }) {
             cache: "no-store",
           });
           history = await m.json();
+          observeRetainedApi("inventory.movements", undefined, history, m.status, readTicket);
           if (!m.ok)
             throw Object.assign(new Error(history.error), { status: m.status });
         }

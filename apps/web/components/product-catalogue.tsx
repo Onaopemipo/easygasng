@@ -1,4 +1,5 @@
 "use client";
+import { useRetainedReadState } from "./retained-read-state";
 import {clearSearchSelection} from "./search-selection";
 import { FieldCaption } from "./field-caption";
 import { useEffect, useState, useRef } from "react";
@@ -45,9 +46,7 @@ function group(p: any) {
         : "accessories";
 }
 export default function ProductCatalogue({ user,searchTarget,searchBranch }: { user: any;searchTarget?:string;searchBranch?:string }) {
-  const [data, setData] = useState<any>(null),
-    [gas, setGas] = useState<any>(null),
-    [error, setError] = useState(""),
+  const [error, setError] = useState(""),
     [version, setVersion] = useState(0),
     [query, setQuery] = useState(""),
     [tab, setTab] = useState("all"),
@@ -64,9 +63,11 @@ export default function ProductCatalogue({ user,searchTarget,searchBranch }: { u
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
   const openedSearch=useRef("");
-  const [loadedScope,setLoadedScope]=useState("");
   const owner = user.role === "owner",
     branch = (searchTarget && searchBranch) || location || user.branchId || "lagos";
+  const [data, setData] = useRetainedReadState<any>("products-directory:" + branch, null);
+  const [gas, setGas] = useRetainedReadState<any>("products-gas:" + branch, null);
+  const [loadedScope,setLoadedScope] = useRetainedReadState("products-loaded-scope:" + branch, "");
   useEffect(()=>{if(searchTarget && searchBranch)setLocation(searchBranch);},[searchTarget,searchBranch]);
   useEffect(() => {
     let live = true;
