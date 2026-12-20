@@ -16,7 +16,7 @@
       "implementationFiles": [
         "apps/web/app/colours.css"
       ],
-      "dataSource": "apps/web/components/customer-workspace.tsx and workspace-sidebar.tsx; canonical packages/design-system/colours.ts tokens; actual browser CSS cascade.",
+      "dataSource": "apps/web/components/customer-workspace.tsx and admin-navigation.tsx; canonical packages/design-system/colours.ts tokens; actual browser CSS cascade.",
       "securityControl": "Presentation only; no auth/role/API/consent/database/environment or native changes. All previous production NO-GO holds preserved.",
       "testFiles": [
         "tests/global-colours.test.ts",
@@ -29,24 +29,77 @@
         "COL16-SOURCE",
         "COL16-LAYOUT",
         "COL16-CONTRACTS",
-        "PFC19-PRESERVE"
+        "PFC19-PRESERVE",
+        "NAV20-LOCAL-DESKTOP-LIGHT-HOVER",
+        "NAV20-LOCAL-DESKTOP-LIGHT-FOCUS",
+        "NAV20-LOCAL-CONSUMPTION-HOVER",
+        "NAV20-LOCAL-ACTIVE-HOVER",
+        "NAV20-LOCAL-DESKTOP-DARK-HOVER",
+        "NAV20-LOCAL-DESKTOP-DARK-FOCUS",
+        "NAV20-LOCAL-MOBILE-DARK-HOVER",
+        "NAV20-LOCAL-MOBILE-DARK-FOCUS",
+        "NAV20-LOCAL-MOBILE-ESCAPE",
+        "NAV20-LOCAL-MOBILE-LIGHT-HOVER",
+        "NAV20-LOCAL-MOBILE-LIGHT-FOCUS",
+        "NAV20-LOCAL-SIGNOUT-FOCUS",
+        "NAV20-LOCAL-FOOTER-LINK-FOCUS",
+        "NAV20-LOCAL-COMPACT-HOVER",
+        "NAV20-LOCAL-TABLET-HOVER",
+        "NAV20-LOCAL-LINK-WORKFLOW",
+        "NAV20-LOCAL-320-ACTIVE-HOVER",
+        "NAV20-LOCAL-STAFF-LIGHT-HOVER",
+        "NAV20-LOCAL-STAFF-DARK-HOVER",
+        "NAV20-LIVE-DESKTOP-LIGHT-HOVER",
+        "NAV20-LIVE-DESKTOP-LIGHT-FOCUS",
+        "NAV20-LIVE-DESKTOP-DARK-HOVER",
+        "NAV20-LIVE-DESKTOP-DARK-FOCUS",
+        "NAV20-LIVE-MOBILE-DARK-HOVER",
+        "NAV20-LIVE-MOBILE-DARK-FOCUS",
+        "NAV20-LIVE-MOBILE-LIGHT-HOVER",
+        "NAV20-LIVE-MOBILE-LIGHT-FOCUS",
+        "NAV20-LIVE-KEYBOARD-LINK-WORKFLOW",
+        "NAV20-CI",
+        "NAV20-HOST-AUTH-DENIAL",
+        "NAV20-HOST-PAGES-SECURITY"
       ],
       "negativeTests": [
         "Existing source tampering, history and manifest negatives retained. NAV20 rejects unknown/null/undefined histories, CSS/manifest mutation and a restored mutation at the asynchronous verification boundary."
       ],
       "evidence": [
-        "docs/design-system/sidebar-menu-contrast-20261220/plan.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/before-browser.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/build.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/focused-cases.json",
         "docs/design-system/sidebar-menu-contrast-20261220/evidence/focused.txt",
         "docs/design-system/sidebar-menu-contrast-20261220/evidence/guard.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/local-browser.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/matrix-in-progress.txt",
         "docs/design-system/sidebar-menu-contrast-20261220/evidence/preservation.json",
-        "docs/design-system/sidebar-menu-contrast-20261220/evidence/build.txt",
-        "docs/design-system/sidebar-menu-contrast-20261220/evidence/types.txt"
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/test-preservation.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/types.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/plan.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/before-hosted.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/before-hosted.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/candidate-hosted.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/ci-50595144048.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/dry-upload-proof.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/final-matrix-check.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/final-matrix-rejected.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/live-browser.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/promotion-guard.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/promotion.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/source-export.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/stable-hosted.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/source-changes.json"
       ],
       "acceptanceGate": "NAV20-G01",
-      "status": "PARTIAL",
-      "reason": "CSS-only implementation, web build/types, 16 retained focused tests and 1 new verification-continuation guard pass. Actual browser, CI and hosted release checks pending.",
-      "testResult": "PASS \u2014 17 focused tests and production web build/types; browser and hosted acceptance pending.",
-      "outstandingWork": "Implement, verify actual hover/focus/selected states, CI, push and hosted live acceptance."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual menu label/icon pairs now use canonical forest hover and qualified foreground; keyboard focus remains visible. Existing navigation, selected state, footer actions and mobile drawer workflow retain their handlers and destinations.",
+      "testResult": "PASS \u2014 17 focused tests, web build/types, 19 local browser cases, 9 live browser cases, full CI 50595144048 (1776 tests/17 jobs), 577 exact deployed files and candidate/stable hosted 4/4 each.",
+      "outstandingWork": "None for this bounded menu-contrast request. All prior broader partial requirements and operational production NO-GO remain separate and unchanged."
     },
     {
       "id": "NAV20-02",
@@ -63,7 +116,7 @@
       "implementationFiles": [
         "apps/web/app/colours.css"
       ],
-      "dataSource": "apps/web/components/customer-workspace.tsx and workspace-sidebar.tsx; canonical packages/design-system/colours.ts tokens; actual browser CSS cascade.",
+      "dataSource": "apps/web/components/customer-workspace.tsx and admin-navigation.tsx; canonical packages/design-system/colours.ts tokens; actual browser CSS cascade.",
       "securityControl": "Presentation only; no auth/role/API/consent/database/environment or native changes. All previous production NO-GO holds preserved.",
       "testFiles": [
         "tests/global-colours.test.ts",
@@ -76,24 +129,77 @@
         "COL16-SOURCE",
         "COL16-LAYOUT",
         "COL16-CONTRACTS",
-        "PFC19-PRESERVE"
+        "PFC19-PRESERVE",
+        "NAV20-LOCAL-DESKTOP-LIGHT-HOVER",
+        "NAV20-LOCAL-DESKTOP-LIGHT-FOCUS",
+        "NAV20-LOCAL-CONSUMPTION-HOVER",
+        "NAV20-LOCAL-ACTIVE-HOVER",
+        "NAV20-LOCAL-DESKTOP-DARK-HOVER",
+        "NAV20-LOCAL-DESKTOP-DARK-FOCUS",
+        "NAV20-LOCAL-MOBILE-DARK-HOVER",
+        "NAV20-LOCAL-MOBILE-DARK-FOCUS",
+        "NAV20-LOCAL-MOBILE-ESCAPE",
+        "NAV20-LOCAL-MOBILE-LIGHT-HOVER",
+        "NAV20-LOCAL-MOBILE-LIGHT-FOCUS",
+        "NAV20-LOCAL-SIGNOUT-FOCUS",
+        "NAV20-LOCAL-FOOTER-LINK-FOCUS",
+        "NAV20-LOCAL-COMPACT-HOVER",
+        "NAV20-LOCAL-TABLET-HOVER",
+        "NAV20-LOCAL-LINK-WORKFLOW",
+        "NAV20-LOCAL-320-ACTIVE-HOVER",
+        "NAV20-LOCAL-STAFF-LIGHT-HOVER",
+        "NAV20-LOCAL-STAFF-DARK-HOVER",
+        "NAV20-LIVE-DESKTOP-LIGHT-HOVER",
+        "NAV20-LIVE-DESKTOP-LIGHT-FOCUS",
+        "NAV20-LIVE-DESKTOP-DARK-HOVER",
+        "NAV20-LIVE-DESKTOP-DARK-FOCUS",
+        "NAV20-LIVE-MOBILE-DARK-HOVER",
+        "NAV20-LIVE-MOBILE-DARK-FOCUS",
+        "NAV20-LIVE-MOBILE-LIGHT-HOVER",
+        "NAV20-LIVE-MOBILE-LIGHT-FOCUS",
+        "NAV20-LIVE-KEYBOARD-LINK-WORKFLOW",
+        "NAV20-CI",
+        "NAV20-HOST-AUTH-DENIAL",
+        "NAV20-HOST-PAGES-SECURITY"
       ],
       "negativeTests": [
         "Existing source tampering, history and manifest negatives retained. NAV20 rejects unknown/null/undefined histories, CSS/manifest mutation and a restored mutation at the asynchronous verification boundary."
       ],
       "evidence": [
-        "docs/design-system/sidebar-menu-contrast-20261220/plan.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/before-browser.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/build.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/focused-cases.json",
         "docs/design-system/sidebar-menu-contrast-20261220/evidence/focused.txt",
         "docs/design-system/sidebar-menu-contrast-20261220/evidence/guard.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/local-browser.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/matrix-in-progress.txt",
         "docs/design-system/sidebar-menu-contrast-20261220/evidence/preservation.json",
-        "docs/design-system/sidebar-menu-contrast-20261220/evidence/build.txt",
-        "docs/design-system/sidebar-menu-contrast-20261220/evidence/types.txt"
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/test-preservation.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/types.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/plan.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/before-hosted.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/before-hosted.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/candidate-hosted.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/ci-50595144048.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/dry-upload-proof.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/final-matrix-check.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/final-matrix-rejected.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/live-browser.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/promotion-guard.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/promotion.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/source-export.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/stable-hosted.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/source-changes.json"
       ],
       "acceptanceGate": "NAV20-G02",
-      "status": "PARTIAL",
-      "reason": "CSS-only implementation, web build/types, 16 retained focused tests and 1 new verification-continuation guard pass. Actual browser, CI and hosted release checks pending.",
-      "testResult": "PASS \u2014 17 focused tests and production web build/types; browser and hosted acceptance pending.",
-      "outstandingWork": "Implement, verify actual hover/focus/selected states, CI, push and hosted live acceptance."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual menu label/icon pairs now use canonical forest hover and qualified foreground; keyboard focus remains visible. Existing navigation, selected state, footer actions and mobile drawer workflow retain their handlers and destinations.",
+      "testResult": "PASS \u2014 17 focused tests, web build/types, 19 local browser cases, 9 live browser cases, full CI 50595144048 (1776 tests/17 jobs), 577 exact deployed files and candidate/stable hosted 4/4 each.",
+      "outstandingWork": "None for this bounded menu-contrast request. All prior broader partial requirements and operational production NO-GO remain separate and unchanged."
     },
     {
       "id": "NAV20-03",
@@ -110,7 +216,7 @@
       "implementationFiles": [
         "apps/web/app/colours.css"
       ],
-      "dataSource": "apps/web/components/customer-workspace.tsx and workspace-sidebar.tsx; canonical packages/design-system/colours.ts tokens; actual browser CSS cascade.",
+      "dataSource": "apps/web/components/customer-workspace.tsx and admin-navigation.tsx; canonical packages/design-system/colours.ts tokens; actual browser CSS cascade.",
       "securityControl": "Presentation only; no auth/role/API/consent/database/environment or native changes. All previous production NO-GO holds preserved.",
       "testFiles": [
         "tests/global-colours.test.ts",
@@ -123,47 +229,100 @@
         "COL16-SOURCE",
         "COL16-LAYOUT",
         "COL16-CONTRACTS",
-        "PFC19-PRESERVE"
+        "PFC19-PRESERVE",
+        "NAV20-LOCAL-DESKTOP-LIGHT-HOVER",
+        "NAV20-LOCAL-DESKTOP-LIGHT-FOCUS",
+        "NAV20-LOCAL-CONSUMPTION-HOVER",
+        "NAV20-LOCAL-ACTIVE-HOVER",
+        "NAV20-LOCAL-DESKTOP-DARK-HOVER",
+        "NAV20-LOCAL-DESKTOP-DARK-FOCUS",
+        "NAV20-LOCAL-MOBILE-DARK-HOVER",
+        "NAV20-LOCAL-MOBILE-DARK-FOCUS",
+        "NAV20-LOCAL-MOBILE-ESCAPE",
+        "NAV20-LOCAL-MOBILE-LIGHT-HOVER",
+        "NAV20-LOCAL-MOBILE-LIGHT-FOCUS",
+        "NAV20-LOCAL-SIGNOUT-FOCUS",
+        "NAV20-LOCAL-FOOTER-LINK-FOCUS",
+        "NAV20-LOCAL-COMPACT-HOVER",
+        "NAV20-LOCAL-TABLET-HOVER",
+        "NAV20-LOCAL-LINK-WORKFLOW",
+        "NAV20-LOCAL-320-ACTIVE-HOVER",
+        "NAV20-LOCAL-STAFF-LIGHT-HOVER",
+        "NAV20-LOCAL-STAFF-DARK-HOVER",
+        "NAV20-LIVE-DESKTOP-LIGHT-HOVER",
+        "NAV20-LIVE-DESKTOP-LIGHT-FOCUS",
+        "NAV20-LIVE-DESKTOP-DARK-HOVER",
+        "NAV20-LIVE-DESKTOP-DARK-FOCUS",
+        "NAV20-LIVE-MOBILE-DARK-HOVER",
+        "NAV20-LIVE-MOBILE-DARK-FOCUS",
+        "NAV20-LIVE-MOBILE-LIGHT-HOVER",
+        "NAV20-LIVE-MOBILE-LIGHT-FOCUS",
+        "NAV20-LIVE-KEYBOARD-LINK-WORKFLOW",
+        "NAV20-CI",
+        "NAV20-HOST-AUTH-DENIAL",
+        "NAV20-HOST-PAGES-SECURITY"
       ],
       "negativeTests": [
         "Existing source tampering, history and manifest negatives retained. NAV20 rejects unknown/null/undefined histories, CSS/manifest mutation and a restored mutation at the asynchronous verification boundary."
       ],
       "evidence": [
-        "docs/design-system/sidebar-menu-contrast-20261220/plan.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/before-browser.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/build.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/focused-cases.json",
         "docs/design-system/sidebar-menu-contrast-20261220/evidence/focused.txt",
         "docs/design-system/sidebar-menu-contrast-20261220/evidence/guard.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/local-browser.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/matrix-in-progress.txt",
         "docs/design-system/sidebar-menu-contrast-20261220/evidence/preservation.json",
-        "docs/design-system/sidebar-menu-contrast-20261220/evidence/build.txt",
-        "docs/design-system/sidebar-menu-contrast-20261220/evidence/types.txt"
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/test-preservation.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/evidence/types.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/plan.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/before-hosted.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/before-hosted.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/candidate-hosted.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/ci-50595144048.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/dry-upload-proof.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/final-matrix-check.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/final-matrix-rejected.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/live-browser.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/promotion-guard.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/promotion.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/source-export.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/sidebar-menu-contrast-20261220/release/stable-hosted.txt",
+        "docs/design-system/sidebar-menu-contrast-20261220/source-changes.json"
       ],
       "acceptanceGate": "NAV20-G03",
-      "status": "PARTIAL",
-      "reason": "CSS-only implementation, web build/types, 16 retained focused tests and 1 new verification-continuation guard pass. Actual browser, CI and hosted release checks pending.",
-      "testResult": "PASS \u2014 17 focused tests and production web build/types; browser and hosted acceptance pending.",
-      "outstandingWork": "Implement, verify actual hover/focus/selected states, CI, push and hosted live acceptance."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual menu label/icon pairs now use canonical forest hover and qualified foreground; keyboard focus remains visible. Existing navigation, selected state, footer actions and mobile drawer workflow retain their handlers and destinations.",
+      "testResult": "PASS \u2014 17 focused tests, web build/types, 19 local browser cases, 9 live browser cases, full CI 50595144048 (1776 tests/17 jobs), 577 exact deployed files and candidate/stable hosted 4/4 each.",
+      "outstandingWork": "None for this bounded menu-contrast request. All prior broader partial requirements and operational production NO-GO remain separate and unchanged."
     }
   ],
   "gates": [
     {
       "id": "NAV20-G01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Actual implementation and executed evidence pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual menu label/icon pairs now use canonical forest hover and qualified foreground; keyboard focus remains visible. Existing navigation, selected state, footer actions and mobile drawer workflow retain their handlers and destinations."
     },
     {
       "id": "NAV20-G02",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Actual implementation and executed evidence pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual menu label/icon pairs now use canonical forest hover and qualified foreground; keyboard focus remains visible. Existing navigation, selected state, footer actions and mobile drawer workflow retain their handlers and destinations."
     },
     {
       "id": "NAV20-G03",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Actual implementation and executed evidence pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Actual menu label/icon pairs now use canonical forest hover and qualified foreground; keyboard focus remains visible. Existing navigation, selected state, footer actions and mobile drawer workflow retain their handlers and destinations."
     }
   ],
   "coverage": {
     "total": 3,
-    "verified": 0,
-    "partial": 3,
+    "verified": 3,
+    "partial": 0,
     "excluded": 0
   },
   "releaseDecision": "Existing operational production NO-GO and all broader partials unchanged.",
@@ -171,6 +330,50 @@
     {
       "date": "2026-12-20",
       "change": "Three bounded requirements registered; prior matrices/IDs/denominators retained. No new mobile build."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Three bounded requirements/gates verified against actual local/live interaction states, CI and exact deployed source. Baseline defect retained separately; no broader requirement or NO-GO hold removed."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Final matrix validator initially rejected raw TAP as successful-ID evidence because its text reader accepts spec-reporter logs only. Retained raw TAP and rejected check; normalized all 17 actual passing TAP records into hash-bound structured evidence. No test assertion, parser, requirement or application source changed."
     }
-  ]
+  ],
+  "coverageDetails": {
+    "implementation": {
+      "total": 3,
+      "implemented": 3
+    },
+    "verification": {
+      "total": 3,
+      "verified": 3
+    },
+    "critical": {
+      "total": 0,
+      "verified": 0
+    },
+    "routes": {
+      "total": 4,
+      "verified": 4,
+      "paths": [
+        "/account",
+        "/consumption",
+        "/account-settings",
+        "/admin"
+      ]
+    },
+    "gates": {
+      "total": 3,
+      "verified": 3
+    },
+    "excluded": 0
+  },
+  "release": {
+    "sourceCommit": "b75f98c929e5714ec351ce10f1afa29fba853bf2",
+    "deployment": "dpl_5VcdvCAF6mZNPS5T1zcfi7CsRugq",
+    "rollbackDeployment": "dpl_94kfEkuHqyPYNGwu2yUnhotYpyGn",
+    "ciRun": 50595144048,
+    "newMobileBuildOrExport": false
+  }
 }
