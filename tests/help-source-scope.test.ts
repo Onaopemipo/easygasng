@@ -1,3 +1,4 @@
+import {reviewedPublicChromeSourceHash} from '../scripts/lib/reviewed-public-chrome-20261219-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,stat,utimes,rename,unlink} from 'node:fs/promises';
@@ -10,7 +11,7 @@ test('HLP19-GUARD-HISTORY: every cached incoming hash is checked; null,undefined
  await withHelpCentreVerificationScope(async()=>{assert.equal(reviewedHelpCentreSourceHash(file,e.before),e.after);for(const unknown of ['unknown',null,undefined])assert.throws(()=>reviewedHelpCentreSourceHash(file,unknown),/unknown help baseline/);});
  const path=phase+'/guard-scope-continuation.json',raw=await readFile(path);
  try{await writeFile(path,Buffer.concat([raw,Buffer.from('\n')]));assert.throws(()=>reviewedHelpCentreSourceHash(file,e.before),/help guard scope continuation cannot be altered/);}finally{await writeFile(path,raw);}
- const guard=JSON.parse(raw.toString()),parent='scripts/lib/reviewed-home-polish-20261219-source.mjs';assert.equal(reviewedHelpCentreSourceHash(parent,guard.operatorFiles[parent].before),guard.operatorFiles[parent].after);assert.throws(()=>reviewedHelpCentreSourceHash(parent,'unknown'),/unknown help baseline/);
+ const guard=JSON.parse(raw.toString()),parent='scripts/lib/reviewed-home-polish-20261219-source.mjs';assert.equal(reviewedHelpCentreSourceHash(parent,guard.operatorFiles[parent].before),reviewedPublicChromeSourceHash(parent,guard.operatorFiles[parent].after));assert.throws(()=>reviewedHelpCentreSourceHash(parent,'unknown'),/unknown help baseline/);
  assert.equal(await withHelpCentreVerificationScope(()=>reviewedHelpCentreSourceHash(file,e.before)),e.after);
 });
 test('HLP19-GUARD-BOUNDARY: same-size restored-mtime edits,atomic replacement and restored manifest bytes invalidate the provisional leaf proof',async()=>{

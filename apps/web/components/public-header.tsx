@@ -1,4 +1,5 @@
 "use client";
+import PublicScrollControls from "./public-scroll-controls";
 import { lockDialogScroll } from "./dialog-lifecycle";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "./workspace-link";
@@ -205,6 +206,7 @@ export default function PublicHeader({
   }
   return (
     <>
+      <PublicScrollControls />
       <a href="#main" className="skip">
         Skip to content
       </a>

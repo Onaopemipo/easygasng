@@ -1,0 +1,65 @@
+/* Public chrome only. Consent, routes and business actions keep their owners. */
+html[data-theme] body .public-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+html:has(.public-header) {
+  scroll-padding-top: calc(var(--eg-public-header-height, 160px) + 16px);
+}
+body:has(.public-header) main :is([id], input, select, textarea, button, a, summary) {
+  scroll-margin-top: calc(var(--eg-public-header-height, 160px) + 16px);
+}
+/* The consent settings strip is the footer's final row, not a separate white panel. */
+html[data-theme] body:has(.public-header) .analytics-settings {
+  margin: 0;
+  background: var(--eg-sidebar);
+  color: var(--eg-sidebar-foreground);
+  padding: 8px 20px calc(12px + var(--eg-public-bottom-clearance, 0px) + env(safe-area-inset-bottom, 0px));
+}
+html[data-theme] body:has(.public-header) .analytics-settings .text-link {
+  color: var(--eg-sidebar-foreground);
+  min-height: 44px;
+  padding: 8px 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+html[data-theme] body:has(.public-header):has(.analytics-settings) .site-footer .footer-bottom {
+  padding-bottom: 12px;
+}
+html[data-theme] body:has(.public-header) .analytics-settings :focus-visible {
+  outline: 3px solid var(--eg-brand-lime);
+  outline-offset: 3px;
+}
+html[data-theme] body .public-back-to-top {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(20px + var(--eg-public-bottom-clearance, 0px));
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--eg-control-border);
+  background: var(--eg-action-primary);
+  color: var(--eg-on-primary);
+  box-shadow: 0 4px 16px var(--eg-shadow);
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+html[data-theme] body .public-back-to-top:hover {
+  transform: translateY(-2px);
+  background: var(--eg-action-hover);
+}
+html[data-theme] body .public-back-to-top:focus-visible {
+  outline: 3px solid var(--eg-focus-ring);
+  outline-offset: 4px;
+}
+body:has([aria-modal="true"]) .public-back-to-top { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(.public-header) { scroll-behavior: auto; }
+  html[data-theme] body .public-back-to-top { transition: none; }
+}

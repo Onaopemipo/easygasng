@@ -1,0 +1,232 @@
+{
+  "phase": "Public footer and scroll controls \u2014 19 December 2026",
+  "requirements": [
+    {
+      "id": "PFC19-01",
+      "requirement": "Remove footer bottom whitespace",
+      "priority": "P1",
+      "scope": "Compact branded Cookie settings continuation; retain all consent handlers and essential-only behavior.",
+      "uiReference": "User footer screenshot and fixed-menu/back-to-top request, 19 December 2026.",
+      "route": [
+        "/",
+        "/help",
+        "/contact",
+        "/products"
+      ],
+      "implementationFiles": [
+        "apps/web/components/public-header.tsx",
+        "apps/web/components/public-scroll-controls.tsx",
+        "apps/web/components/public-scroll-controls.css"
+      ],
+      "dataSource": "Existing public header/navigation, analytics consent component and canonical EasyGas colour tokens; actual browser scroll/viewport.",
+      "securityControl": "No backend, identity, API, analytics consent or business workflow changes; production NO-GO unchanged.",
+      "testFiles": [
+        "tests/public-chrome.test.ts",
+        "tests/google-analytics.test.ts",
+        "tests/home-polish.test.ts",
+        "tests/help-source-scope.test.ts"
+      ],
+      "testIds": [
+        "PFC19-PRESERVE",
+        "PFC19-GUARD"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/public-chrome-20261219/plan.json",
+        "docs/design-system/public-chrome-20261219/source-changes.json",
+        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/acceptance.json",
+        "docs/design-system/public-chrome-20261219/evidence/build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
+        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/local-browser.json",
+        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json"
+      ],
+      "acceptanceGate": "PFC19-G01",
+      "status": "PARTIAL",
+      "reason": "Local implementation, production web build,20 focused tests and14 desktop/mobile browser cases pass. Hosted CI and release remain pending.",
+      "testResult": "PASS \u2014 local checks; hosted release acceptance pending.",
+      "outstandingWork": "Complete hosted CI, release candidate and live verification."
+    },
+    {
+      "id": "PFC19-02",
+      "requirement": "Keep the public menu visible while scrolling",
+      "priority": "P1",
+      "scope": "Persistent public masthead across desktop/mobile, measured anchor clearance, existing search/location/cart/login and drawer unchanged.",
+      "uiReference": "User footer screenshot and fixed-menu/back-to-top request, 19 December 2026.",
+      "route": [
+        "/",
+        "/help",
+        "/contact",
+        "/products"
+      ],
+      "implementationFiles": [
+        "apps/web/components/public-header.tsx",
+        "apps/web/components/public-scroll-controls.tsx",
+        "apps/web/components/public-scroll-controls.css"
+      ],
+      "dataSource": "Existing public header/navigation, analytics consent component and canonical EasyGas colour tokens; actual browser scroll/viewport.",
+      "securityControl": "No backend, identity, API, analytics consent or business workflow changes; production NO-GO unchanged.",
+      "testFiles": [
+        "tests/public-chrome.test.ts",
+        "tests/google-analytics.test.ts",
+        "tests/home-polish.test.ts",
+        "tests/help-source-scope.test.ts"
+      ],
+      "testIds": [
+        "PFC19-PRESERVE",
+        "PFC19-GUARD"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/public-chrome-20261219/plan.json",
+        "docs/design-system/public-chrome-20261219/source-changes.json",
+        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/acceptance.json",
+        "docs/design-system/public-chrome-20261219/evidence/build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
+        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/local-browser.json",
+        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json"
+      ],
+      "acceptanceGate": "PFC19-G02",
+      "status": "PARTIAL",
+      "reason": "Local implementation, production web build,20 focused tests and14 desktop/mobile browser cases pass. Hosted CI and release remain pending.",
+      "testResult": "PASS \u2014 local checks; hosted release acceptance pending.",
+      "outstandingWork": "Complete hosted CI, release candidate and live verification."
+    },
+    {
+      "id": "PFC19-03",
+      "requirement": "Accessible back-to-top control",
+      "priority": "P1",
+      "scope": "Show after scrolling; keyboard operable, reduced-motion aware, clear fixed overlays and restore focus near navigation.",
+      "uiReference": "User footer screenshot and fixed-menu/back-to-top request, 19 December 2026.",
+      "route": [
+        "/",
+        "/help",
+        "/contact",
+        "/products"
+      ],
+      "implementationFiles": [
+        "apps/web/components/public-header.tsx",
+        "apps/web/components/public-scroll-controls.tsx",
+        "apps/web/components/public-scroll-controls.css"
+      ],
+      "dataSource": "Existing public header/navigation, analytics consent component and canonical EasyGas colour tokens; actual browser scroll/viewport.",
+      "securityControl": "No backend, identity, API, analytics consent or business workflow changes; production NO-GO unchanged.",
+      "testFiles": [
+        "tests/public-chrome.test.ts",
+        "tests/google-analytics.test.ts",
+        "tests/home-polish.test.ts",
+        "tests/help-source-scope.test.ts"
+      ],
+      "testIds": [
+        "PFC19-PRESERVE",
+        "PFC19-GUARD"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/public-chrome-20261219/plan.json",
+        "docs/design-system/public-chrome-20261219/source-changes.json",
+        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/acceptance.json",
+        "docs/design-system/public-chrome-20261219/evidence/build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
+        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/local-browser.json",
+        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json"
+      ],
+      "acceptanceGate": "PFC19-G03",
+      "status": "PARTIAL",
+      "reason": "Local implementation, production web build,20 focused tests and14 desktop/mobile browser cases pass. Hosted CI and release remain pending.",
+      "testResult": "PASS \u2014 local checks; hosted release acceptance pending.",
+      "outstandingWork": "Complete hosted CI, release candidate and live verification."
+    },
+    {
+      "id": "PFC19-04",
+      "requirement": "Verify and release the bounded web change",
+      "priority": "P1",
+      "scope": "Desktop/mobile light/dark browser checks, existing source/functional regression, CI and hosted release. No mobile build; preserve all unrelated holds.",
+      "uiReference": "User footer screenshot and fixed-menu/back-to-top request, 19 December 2026.",
+      "route": [
+        "/",
+        "/help",
+        "/contact",
+        "/products"
+      ],
+      "implementationFiles": [
+        "apps/web/components/public-header.tsx",
+        "apps/web/components/public-scroll-controls.tsx",
+        "apps/web/components/public-scroll-controls.css"
+      ],
+      "dataSource": "Existing public header/navigation, analytics consent component and canonical EasyGas colour tokens; actual browser scroll/viewport.",
+      "securityControl": "No backend, identity, API, analytics consent or business workflow changes; production NO-GO unchanged.",
+      "testFiles": [
+        "tests/public-chrome.test.ts",
+        "tests/google-analytics.test.ts",
+        "tests/home-polish.test.ts",
+        "tests/help-source-scope.test.ts"
+      ],
+      "testIds": [
+        "PFC19-PRESERVE",
+        "PFC19-GUARD"
+      ],
+      "negativeTests": [],
+      "evidence": [
+        "docs/design-system/public-chrome-20261219/plan.json",
+        "docs/design-system/public-chrome-20261219/source-changes.json",
+        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/acceptance.json",
+        "docs/design-system/public-chrome-20261219/evidence/build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
+        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/local-browser.json",
+        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json"
+      ],
+      "acceptanceGate": "PFC19-G04",
+      "status": "PARTIAL",
+      "reason": "Local implementation, production web build,20 focused tests and14 desktop/mobile browser cases pass. Hosted CI and release remain pending.",
+      "testResult": "PASS \u2014 local checks; hosted release acceptance pending.",
+      "outstandingWork": "Complete hosted CI, release candidate and live verification."
+    }
+  ],
+  "gates": [
+    {
+      "id": "PFC19-G01",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Pending actual implementation and executed evidence."
+    },
+    {
+      "id": "PFC19-G02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Pending actual implementation and executed evidence."
+    },
+    {
+      "id": "PFC19-G03",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Pending actual implementation and executed evidence."
+    },
+    {
+      "id": "PFC19-G04",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "Pending actual implementation and executed evidence."
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "verified": 0,
+    "partial": 4,
+    "excluded": 0
+  },
+  "releaseDecision": "Existing operational production NO-GO unchanged.",
+  "changeLog": [
+    {
+      "date": "2026-12-19",
+      "change": "New bounded four-requirement scope. Prior matrices, IDs and denominators remain intact; no mobile build authorised."
+    }
+  ]
+}
