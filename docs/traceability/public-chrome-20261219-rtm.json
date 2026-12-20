@@ -18,7 +18,7 @@
         "apps/web/components/public-scroll-controls.tsx",
         "apps/web/components/public-scroll-controls.css"
       ],
-      "dataSource": "Existing public header/navigation, analytics consent component and canonical EasyGas colour tokens; actual browser scroll/viewport.",
+      "dataSource": "Existing apps/web/components/public-header.tsx navigation and browser scroll/viewport; apps/web/components/google-analytics.tsx consent control; packages/design-system/colours.ts canonical brand tokens. Existing catalogue, account and backend sources remain unchanged.",
       "securityControl": "No backend, identity, API, analytics consent or business workflow changes; production NO-GO unchanged.",
       "testFiles": [
         "tests/public-chrome.test.ts",
@@ -27,27 +27,74 @@
         "tests/help-source-scope.test.ts"
       ],
       "testIds": [
-        "PFC19-PRESERVE",
-        "PFC19-GUARD"
+        "PFC19-DESKTOP-LIGHT-FOOTER",
+        "PFC19-MOBILE-LIGHT-FOOTER",
+        "PFC19-CONSENT-REOPEN",
+        "PFC19-LIVE-DESKTOP-LIGHT",
+        "PFC19-LIVE-COOKIE-REOPEN",
+        "PFC19-LIVE-DESKTOP-DARK",
+        "PFC19-LIVE-MOBILE-DARK",
+        "PFC19-LIVE-MOBILE-LIGHT",
+        "PFC19-LIVE-CONTACT-MOBILE",
+        "PFC19-LIVE-PRODUCTS-DESKTOP"
       ],
-      "negativeTests": [],
+      "negativeTests": [
+        "PFC19-GUARD: reject unknown/null/undefined histories, changed control source, forged manifests and closing-boundary mutations.",
+        "PFC19-HOST-AUTH-DENIAL: four protected APIs retain anonymous HTTP 401 denial."
+      ],
       "evidence": [
-        "docs/design-system/public-chrome-20261219/plan.json",
-        "docs/design-system/public-chrome-20261219/source-changes.json",
-        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
         "docs/design-system/public-chrome-20261219/evidence/acceptance.json",
         "docs/design-system/public-chrome-20261219/evidence/build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/clearance-evidence-order-rejected.txt",
+        "docs/design-system/public-chrome-20261219/evidence/compatibility-structure.json",
+        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
         "docs/design-system/public-chrome-20261219/evidence/focused.txt",
-        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
-        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/gas-summary-clearance.json",
         "docs/design-system/public-chrome-20261219/evidence/local-browser.json",
-        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json"
+        "docs/design-system/public-chrome-20261219/evidence/local-cleanup.json",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-final-focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json",
+        "docs/design-system/public-chrome-20261219/evidence/rejected-sticky-clearance-mid.json",
+        "docs/design-system/public-chrome-20261219/evidence/rejected-sticky-clearance.json",
+        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
+        "docs/design-system/public-chrome-20261219/evidence/sticky-clearance-final.json",
+        "docs/design-system/public-chrome-20261219/evidence/sticky-continuation-structure.json",
+        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/plan.json",
+        "docs/design-system/public-chrome-20261219/release/before-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/before-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/candidate-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/candidate-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/ci-50590758740.json",
+        "docs/design-system/public-chrome-20261219/release/deployed-source.json",
+        "docs/design-system/public-chrome-20261219/release/dry-upload-proof.json",
+        "docs/design-system/public-chrome-20261219/release/final-matrix-check.txt",
+        "docs/design-system/public-chrome-20261219/release/live-browser.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/before-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/before-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/candidate-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/candidate-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/ci-50589383233-superseded.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/deployed-source.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/dry-upload-proof.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/initial-api-probe-rejected.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/source-export.json",
+        "docs/design-system/public-chrome-20261219/release/promotion-guard.json",
+        "docs/design-system/public-chrome-20261219/release/promotion.txt",
+        "docs/design-system/public-chrome-20261219/release/source-export.json",
+        "docs/design-system/public-chrome-20261219/release/stable-deployment.json",
+        "docs/design-system/public-chrome-20261219/release/stable-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/stable-hosted.txt",
+        "docs/design-system/public-chrome-20261219/source-changes.json",
+        "docs/design-system/public-chrome-20261219/sticky-clearance-continuation.json"
       ],
       "acceptanceGate": "PFC19-G01",
-      "status": "PARTIAL",
-      "reason": "Local implementation, production web build,20 focused tests and14 desktop/mobile browser cases pass. Hosted CI and release remain pending.",
-      "testResult": "PASS \u2014 local checks; hosted release acceptance pending.",
-      "outstandingWork": "Complete hosted CI, release candidate and live verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified in the actual existing web app. Original header handlers,analytics consent,footer content,business/API/auth/native and deployment configuration preserved.",
+      "testResult": "PASS \u2014 20 focused tests, 14 initial local browser cases plus 2 corrected sticky-panel checks, 11 live browser cases, web build/types,CI 50590758740 \u2014 1775 tests/17 jobs, 577 deployed source checks, candidate/stable hosted 4/4 each.",
+      "outstandingWork": "None for this bounded public web chrome request. Existing broader partial requirements and operational production NO-GO remain separate."
     },
     {
       "id": "PFC19-02",
@@ -59,14 +106,15 @@
         "/",
         "/help",
         "/contact",
-        "/products"
+        "/products",
+        "/gas-order"
       ],
       "implementationFiles": [
         "apps/web/components/public-header.tsx",
         "apps/web/components/public-scroll-controls.tsx",
         "apps/web/components/public-scroll-controls.css"
       ],
-      "dataSource": "Existing public header/navigation, analytics consent component and canonical EasyGas colour tokens; actual browser scroll/viewport.",
+      "dataSource": "Existing apps/web/components/public-header.tsx navigation and browser scroll/viewport; apps/web/components/google-analytics.tsx consent control; packages/design-system/colours.ts canonical brand tokens. Existing catalogue, account and backend sources remain unchanged.",
       "securityControl": "No backend, identity, API, analytics consent or business workflow changes; production NO-GO unchanged.",
       "testFiles": [
         "tests/public-chrome.test.ts",
@@ -75,27 +123,72 @@
         "tests/help-source-scope.test.ts"
       ],
       "testIds": [
-        "PFC19-PRESERVE",
-        "PFC19-GUARD"
+        "PFC19-ANCHOR-CLEARANCE",
+        "PFC19-HELP-FOCUS-CLEARANCE",
+        "PFC19-MOBILE-DRAWER-ESCAPE",
+        "PFC19-HELP-STICKY-CLEARANCE",
+        "PFC19-GAS-STICKY-CLEARANCE",
+        "PFC19-LIVE-HELP-STICKY",
+        "PFC19-LIVE-GAS-STICKY",
+        "PFC19-LIVE-MOBILE-DRAWER"
       ],
-      "negativeTests": [],
+      "negativeTests": [
+        "PFC19-GUARD: reject unknown/null/undefined histories, changed control source, forged manifests and closing-boundary mutations.",
+        "PFC19-HOST-AUTH-DENIAL: four protected APIs retain anonymous HTTP 401 denial."
+      ],
       "evidence": [
-        "docs/design-system/public-chrome-20261219/plan.json",
-        "docs/design-system/public-chrome-20261219/source-changes.json",
-        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
         "docs/design-system/public-chrome-20261219/evidence/acceptance.json",
         "docs/design-system/public-chrome-20261219/evidence/build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/clearance-evidence-order-rejected.txt",
+        "docs/design-system/public-chrome-20261219/evidence/compatibility-structure.json",
+        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
         "docs/design-system/public-chrome-20261219/evidence/focused.txt",
-        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
-        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/gas-summary-clearance.json",
         "docs/design-system/public-chrome-20261219/evidence/local-browser.json",
-        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json"
+        "docs/design-system/public-chrome-20261219/evidence/local-cleanup.json",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-final-focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json",
+        "docs/design-system/public-chrome-20261219/evidence/rejected-sticky-clearance-mid.json",
+        "docs/design-system/public-chrome-20261219/evidence/rejected-sticky-clearance.json",
+        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
+        "docs/design-system/public-chrome-20261219/evidence/sticky-clearance-final.json",
+        "docs/design-system/public-chrome-20261219/evidence/sticky-continuation-structure.json",
+        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/plan.json",
+        "docs/design-system/public-chrome-20261219/release/before-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/before-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/candidate-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/candidate-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/ci-50590758740.json",
+        "docs/design-system/public-chrome-20261219/release/deployed-source.json",
+        "docs/design-system/public-chrome-20261219/release/dry-upload-proof.json",
+        "docs/design-system/public-chrome-20261219/release/final-matrix-check.txt",
+        "docs/design-system/public-chrome-20261219/release/live-browser.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/before-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/before-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/candidate-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/candidate-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/ci-50589383233-superseded.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/deployed-source.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/dry-upload-proof.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/initial-api-probe-rejected.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/source-export.json",
+        "docs/design-system/public-chrome-20261219/release/promotion-guard.json",
+        "docs/design-system/public-chrome-20261219/release/promotion.txt",
+        "docs/design-system/public-chrome-20261219/release/source-export.json",
+        "docs/design-system/public-chrome-20261219/release/stable-deployment.json",
+        "docs/design-system/public-chrome-20261219/release/stable-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/stable-hosted.txt",
+        "docs/design-system/public-chrome-20261219/source-changes.json",
+        "docs/design-system/public-chrome-20261219/sticky-clearance-continuation.json"
       ],
       "acceptanceGate": "PFC19-G02",
-      "status": "PARTIAL",
-      "reason": "Local implementation, production web build,20 focused tests and14 desktop/mobile browser cases pass. Hosted CI and release remain pending.",
-      "testResult": "PASS \u2014 local checks; hosted release acceptance pending.",
-      "outstandingWork": "Complete hosted CI, release candidate and live verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified in the actual existing web app. Original header handlers,analytics consent,footer content,business/API/auth/native and deployment configuration preserved.",
+      "testResult": "PASS \u2014 20 focused tests, 14 initial local browser cases plus 2 corrected sticky-panel checks, 11 live browser cases, web build/types,CI 50590758740 \u2014 1775 tests/17 jobs, 577 deployed source checks, candidate/stable hosted 4/4 each.",
+      "outstandingWork": "None for this bounded public web chrome request. Existing broader partial requirements and operational production NO-GO remain separate."
     },
     {
       "id": "PFC19-03",
@@ -114,7 +207,7 @@
         "apps/web/components/public-scroll-controls.tsx",
         "apps/web/components/public-scroll-controls.css"
       ],
-      "dataSource": "Existing public header/navigation, analytics consent component and canonical EasyGas colour tokens; actual browser scroll/viewport.",
+      "dataSource": "Existing apps/web/components/public-header.tsx navigation and browser scroll/viewport; apps/web/components/google-analytics.tsx consent control; packages/design-system/colours.ts canonical brand tokens. Existing catalogue, account and backend sources remain unchanged.",
       "securityControl": "No backend, identity, API, analytics consent or business workflow changes; production NO-GO unchanged.",
       "testFiles": [
         "tests/public-chrome.test.ts",
@@ -123,27 +216,67 @@
         "tests/help-source-scope.test.ts"
       ],
       "testIds": [
-        "PFC19-PRESERVE",
-        "PFC19-GUARD"
+        "PFC19-TOP-KEYBOARD",
+        "PFC19-REDUCED-MOTION-SOURCE",
+        "PFC19-LIVE-TOP-KEYBOARD"
       ],
-      "negativeTests": [],
+      "negativeTests": [
+        "PFC19-GUARD: reject unknown/null/undefined histories, changed control source, forged manifests and closing-boundary mutations.",
+        "PFC19-HOST-AUTH-DENIAL: four protected APIs retain anonymous HTTP 401 denial."
+      ],
       "evidence": [
-        "docs/design-system/public-chrome-20261219/plan.json",
-        "docs/design-system/public-chrome-20261219/source-changes.json",
-        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
         "docs/design-system/public-chrome-20261219/evidence/acceptance.json",
         "docs/design-system/public-chrome-20261219/evidence/build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/clearance-evidence-order-rejected.txt",
+        "docs/design-system/public-chrome-20261219/evidence/compatibility-structure.json",
+        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
         "docs/design-system/public-chrome-20261219/evidence/focused.txt",
-        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
-        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/gas-summary-clearance.json",
         "docs/design-system/public-chrome-20261219/evidence/local-browser.json",
-        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json"
+        "docs/design-system/public-chrome-20261219/evidence/local-cleanup.json",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-final-focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json",
+        "docs/design-system/public-chrome-20261219/evidence/rejected-sticky-clearance-mid.json",
+        "docs/design-system/public-chrome-20261219/evidence/rejected-sticky-clearance.json",
+        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
+        "docs/design-system/public-chrome-20261219/evidence/sticky-clearance-final.json",
+        "docs/design-system/public-chrome-20261219/evidence/sticky-continuation-structure.json",
+        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/plan.json",
+        "docs/design-system/public-chrome-20261219/release/before-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/before-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/candidate-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/candidate-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/ci-50590758740.json",
+        "docs/design-system/public-chrome-20261219/release/deployed-source.json",
+        "docs/design-system/public-chrome-20261219/release/dry-upload-proof.json",
+        "docs/design-system/public-chrome-20261219/release/final-matrix-check.txt",
+        "docs/design-system/public-chrome-20261219/release/live-browser.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/before-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/before-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/candidate-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/candidate-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/ci-50589383233-superseded.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/deployed-source.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/dry-upload-proof.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/initial-api-probe-rejected.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/source-export.json",
+        "docs/design-system/public-chrome-20261219/release/promotion-guard.json",
+        "docs/design-system/public-chrome-20261219/release/promotion.txt",
+        "docs/design-system/public-chrome-20261219/release/source-export.json",
+        "docs/design-system/public-chrome-20261219/release/stable-deployment.json",
+        "docs/design-system/public-chrome-20261219/release/stable-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/stable-hosted.txt",
+        "docs/design-system/public-chrome-20261219/source-changes.json",
+        "docs/design-system/public-chrome-20261219/sticky-clearance-continuation.json"
       ],
       "acceptanceGate": "PFC19-G03",
-      "status": "PARTIAL",
-      "reason": "Local implementation, production web build,20 focused tests and14 desktop/mobile browser cases pass. Hosted CI and release remain pending.",
-      "testResult": "PASS \u2014 local checks; hosted release acceptance pending.",
-      "outstandingWork": "Complete hosted CI, release candidate and live verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified in the actual existing web app. Original header handlers,analytics consent,footer content,business/API/auth/native and deployment configuration preserved.",
+      "testResult": "PASS \u2014 20 focused tests, 14 initial local browser cases plus 2 corrected sticky-panel checks, 11 live browser cases, web build/types,CI 50590758740 \u2014 1775 tests/17 jobs, 577 deployed source checks, candidate/stable hosted 4/4 each.",
+      "outstandingWork": "None for this bounded public web chrome request. Existing broader partial requirements and operational production NO-GO remain separate."
     },
     {
       "id": "PFC19-04",
@@ -155,14 +288,15 @@
         "/",
         "/help",
         "/contact",
-        "/products"
+        "/products",
+        "/gas-order"
       ],
       "implementationFiles": [
         "apps/web/components/public-header.tsx",
         "apps/web/components/public-scroll-controls.tsx",
         "apps/web/components/public-scroll-controls.css"
       ],
-      "dataSource": "Existing public header/navigation, analytics consent component and canonical EasyGas colour tokens; actual browser scroll/viewport.",
+      "dataSource": "Existing apps/web/components/public-header.tsx navigation and browser scroll/viewport; apps/web/components/google-analytics.tsx consent control; packages/design-system/colours.ts canonical brand tokens. Existing catalogue, account and backend sources remain unchanged.",
       "securityControl": "No backend, identity, API, analytics consent or business workflow changes; production NO-GO unchanged.",
       "testFiles": [
         "tests/public-chrome.test.ts",
@@ -172,54 +306,110 @@
       ],
       "testIds": [
         "PFC19-PRESERVE",
-        "PFC19-GUARD"
+        "PFC19-GUARD",
+        "PFC19-WEB-BUILD",
+        "PFC19-SHIPPING-PRESERVATION",
+        "PFC19-COMPATIBILITY-STRUCTURE",
+        "PFC19-CI",
+        "PFC19-HOST-PAGES-SECURITY",
+        "PFC19-LIVE-DESKTOP-LIGHT",
+        "PFC19-LIVE-COOKIE-REOPEN",
+        "PFC19-LIVE-TOP-KEYBOARD",
+        "PFC19-LIVE-DESKTOP-DARK",
+        "PFC19-LIVE-MOBILE-DARK",
+        "PFC19-LIVE-MOBILE-DRAWER",
+        "PFC19-LIVE-MOBILE-LIGHT",
+        "PFC19-LIVE-CONTACT-MOBILE",
+        "PFC19-LIVE-HELP-STICKY",
+        "PFC19-LIVE-GAS-STICKY",
+        "PFC19-LIVE-PRODUCTS-DESKTOP",
+        "PFC19-HOST-AUTH-DENIAL"
       ],
-      "negativeTests": [],
+      "negativeTests": [
+        "PFC19-GUARD: reject unknown/null/undefined histories, changed control source, forged manifests and closing-boundary mutations.",
+        "PFC19-HOST-AUTH-DENIAL: four protected APIs retain anonymous HTTP 401 denial."
+      ],
       "evidence": [
-        "docs/design-system/public-chrome-20261219/plan.json",
-        "docs/design-system/public-chrome-20261219/source-changes.json",
-        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
         "docs/design-system/public-chrome-20261219/evidence/acceptance.json",
         "docs/design-system/public-chrome-20261219/evidence/build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/clearance-evidence-order-rejected.txt",
+        "docs/design-system/public-chrome-20261219/evidence/compatibility-structure.json",
+        "docs/design-system/public-chrome-20261219/evidence/final-focused.txt",
         "docs/design-system/public-chrome-20261219/evidence/focused.txt",
-        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
-        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/gas-summary-clearance.json",
         "docs/design-system/public-chrome-20261219/evidence/local-browser.json",
-        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json"
+        "docs/design-system/public-chrome-20261219/evidence/local-cleanup.json",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-build.txt",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-final-focused.txt",
+        "docs/design-system/public-chrome-20261219/evidence/pre-clearance-types.txt",
+        "docs/design-system/public-chrome-20261219/evidence/reduced-motion.json",
+        "docs/design-system/public-chrome-20261219/evidence/rejected-sticky-clearance-mid.json",
+        "docs/design-system/public-chrome-20261219/evidence/rejected-sticky-clearance.json",
+        "docs/design-system/public-chrome-20261219/evidence/shipping-preservation.json",
+        "docs/design-system/public-chrome-20261219/evidence/sticky-clearance-final.json",
+        "docs/design-system/public-chrome-20261219/evidence/sticky-continuation-structure.json",
+        "docs/design-system/public-chrome-20261219/evidence/types.txt",
+        "docs/design-system/public-chrome-20261219/plan.json",
+        "docs/design-system/public-chrome-20261219/release/before-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/before-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/candidate-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/candidate-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/ci-50590758740.json",
+        "docs/design-system/public-chrome-20261219/release/deployed-source.json",
+        "docs/design-system/public-chrome-20261219/release/dry-upload-proof.json",
+        "docs/design-system/public-chrome-20261219/release/final-matrix-check.txt",
+        "docs/design-system/public-chrome-20261219/release/live-browser.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/before-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/before-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/candidate-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/candidate-hosted.txt",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/ci-50589383233-superseded.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/deployed-source.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/dry-upload-proof.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/initial-api-probe-rejected.json",
+        "docs/design-system/public-chrome-20261219/release/pre-clearance/source-export.json",
+        "docs/design-system/public-chrome-20261219/release/promotion-guard.json",
+        "docs/design-system/public-chrome-20261219/release/promotion.txt",
+        "docs/design-system/public-chrome-20261219/release/source-export.json",
+        "docs/design-system/public-chrome-20261219/release/stable-deployment.json",
+        "docs/design-system/public-chrome-20261219/release/stable-hosted.json",
+        "docs/design-system/public-chrome-20261219/release/stable-hosted.txt",
+        "docs/design-system/public-chrome-20261219/source-changes.json",
+        "docs/design-system/public-chrome-20261219/sticky-clearance-continuation.json"
       ],
       "acceptanceGate": "PFC19-G04",
-      "status": "PARTIAL",
-      "reason": "Local implementation, production web build,20 focused tests and14 desktop/mobile browser cases pass. Hosted CI and release remain pending.",
-      "testResult": "PASS \u2014 local checks; hosted release acceptance pending.",
-      "outstandingWork": "Complete hosted CI, release candidate and live verification."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified in the actual existing web app. Original header handlers,analytics consent,footer content,business/API/auth/native and deployment configuration preserved.",
+      "testResult": "PASS \u2014 20 focused tests, 14 initial local browser cases plus 2 corrected sticky-panel checks, 11 live browser cases, web build/types,CI 50590758740 \u2014 1775 tests/17 jobs, 577 deployed source checks, candidate/stable hosted 4/4 each.",
+      "outstandingWork": "None for this bounded public web chrome request. Existing broader partial requirements and operational production NO-GO remain separate."
     }
   ],
   "gates": [
     {
       "id": "PFC19-G01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Pending actual implementation and executed evidence."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified in the actual existing web app. Original header handlers,analytics consent,footer content,business/API/auth/native and deployment configuration preserved."
     },
     {
       "id": "PFC19-G02",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Pending actual implementation and executed evidence."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified in the actual existing web app. Original header handlers,analytics consent,footer content,business/API/auth/native and deployment configuration preserved."
     },
     {
       "id": "PFC19-G03",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Pending actual implementation and executed evidence."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified in the actual existing web app. Original header handlers,analytics consent,footer content,business/API/auth/native and deployment configuration preserved."
     },
     {
       "id": "PFC19-G04",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "reason": "Pending actual implementation and executed evidence."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Implemented and verified in the actual existing web app. Original header handlers,analytics consent,footer content,business/API/auth/native and deployment configuration preserved."
     }
   ],
   "coverage": {
     "total": 4,
-    "verified": 0,
-    "partial": 4,
+    "verified": 4,
+    "partial": 0,
     "excluded": 0
   },
   "releaseDecision": "Existing operational production NO-GO unchanged.",
@@ -231,6 +421,47 @@
     {
       "date": "2026-12-19",
       "change": "Actual desktop Help panel overlap discovered before release;PFC19-02 now explicitly verifies existing sticky Help/gas-order panels clearing the measured fixed-menu height. Original sealed source manifest retained;exact CSS continuation added. Initial CI/candidate superseded,not promoted."
+    },
+    {
+      "date": "2026-12-19",
+      "change": "Bounded four requirements/gates verified after actual local,CI,deployed-source,hosted and live acceptance. Previous matrices and seven COL16 partials retained; no native build."
     }
-  ]
+  ],
+  "coverageDetails": {
+    "implementation": {
+      "total": 4,
+      "implemented": 4
+    },
+    "verification": {
+      "total": 4,
+      "verified": 4
+    },
+    "critical": {
+      "total": 0,
+      "verified": 0
+    },
+    "routes": {
+      "total": 5,
+      "verified": 5,
+      "paths": [
+        "/",
+        "/help",
+        "/contact",
+        "/products",
+        "/gas-order"
+      ]
+    },
+    "gates": {
+      "total": 4,
+      "verified": 4
+    },
+    "excluded": 0
+  },
+  "release": {
+    "sourceCommit": "9ff88c993d96755d46e1d4c5335786ceae647bf1",
+    "deployment": "dpl_94kfEkuHqyPYNGwu2yUnhotYpyGn",
+    "rollbackDeployment": "dpl_BhH5htzvLQ5Q8Zw92GTkQujS14vL",
+    "ciRun": 50590758740,
+    "newMobileBuildOrExport": false
+  }
 }
