@@ -230,8 +230,8 @@ test("PRICE-LOADER missing initial pricing uses exactly one paired loader and on
 test("PRICE-HOME server-fed home bypasses cart hydration loader and avoids duplicate homepage catalogue request; testimonials fail independently", async () => {
   const s = await readFile("apps/web/components/site.tsx", "utf8"),
     page = await readFile("apps/web/app/page.tsx", "utf8");
-  assert.match(s, /pathname === "\/" && initialCatalogue/);
-  assert.match(s, /!ready && !\(pathname === "\/" && catalogue\)/);
+  assert.match(s, /const \[catalogue, setCatalogue\] = useRetainedReadState/);
+  assert.match(s, /!ready && !\(catalogue && \(pathname === "\/" \|\| initialCatalogue\)\)/);
   assert.match(
     page,
     /dispatch\("testimonials.public", null\).catch\(\(\) => \[\]\)/,

@@ -1,3 +1,4 @@
+import {reviewedRetainedPredecessorSource} from '../scripts/lib/reviewed-retained-pages-20261220-source.mjs';
 import {reviewedGlobalColourSourceHash} from '../scripts/lib/reviewed-global-colours-20261216-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import ts from 'typescript';
 import {reviewedAuthCompactSourceHash} from '../scripts/lib/reviewed-auth-compact-20261216-source.mjs';
 const hash=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
 test('AUTHC17-CONTRACTS: only auth presentation changes; actual submit, session and every other site function retain committed implementation',async()=>{
- const file='apps/web/components/site.tsx',before=execFileSync('git',['show','8ad5783:'+file],{encoding:'utf8'}),after=await fs.readFile(file,'utf8');
+ const file='apps/web/components/site.tsx',before=execFileSync('git',['show','8ad5783:'+file],{encoding:'utf8'}),after=reviewedRetainedPredecessorSource(file,await fs.readFile(file,'utf8'));
  const functions=(text:string)=>Object.fromEntries(ts.createSourceFile(file,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX).statements.filter(ts.isFunctionDeclaration).map(n=>[n.name!.text,n.getText()]));
  const old=functions(before),now=functions(after);assert.deepEqual(Object.keys(now),Object.keys(old));const help=JSON.parse(await fs.readFile('docs/design-system/help-centre-20261219/source-changes.json','utf8'));assert.equal(hash(now.ContentPage),help.contentPage.after,'Exact approved help presentation only');now.ContentPage=old.ContentPage;assert.deepEqual(Object.keys(old).filter(n=>old[n]!==now[n]&&!['Home','ProductGrid','Footer'].includes(n)),['Site','Auth']);assert.equal(now.Site,old.Site.replace('}, [pathname, protectedPath]);','}, [pathname === "/login" || pathname === "/register" ? "/login" : pathname, protectedPath]);'));
  const submit=(source:string)=>{const root=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);const auth=root.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='Auth') as ts.FunctionDeclaration;return auth.body!.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='submit')!.getText();};

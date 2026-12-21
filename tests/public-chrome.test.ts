@@ -1,3 +1,4 @@
+import {reviewedRetainedPagesSourceHash} from '../scripts/lib/reviewed-retained-pages-20261220-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -9,7 +10,7 @@ const phase='docs/design-system/public-chrome-20261219',hash=(b:Buffer|string)=>
 test('PFC19-PRESERVE: original public header and analytics consent workflows remain byte-identical apart from isolated scroll-control mount',async()=>{
  const m=JSON.parse(await readFile(phase+'/source-changes.json','utf8')),file='apps/web/components/public-header.tsx',before=execFileSync('git',['show',m.baseCommit+':'+file],{encoding:'utf8'}),after=await readFile(file,'utf8');
  assert.equal(after.replace('import PublicScrollControls from "./public-scroll-controls";\n','').replace('      <PublicScrollControls />\n',''),before);
- for(const f of ['apps/web/components/google-analytics.tsx','apps/web/lib/analytics-browser.ts','apps/web/components/site.tsx','apps/web/app/layout.tsx','apps/web/components/help-centre.tsx','apps/web/components/help-centre.module.css'])assert.equal(hash(await readFile(f)),hash(execFileSync('git',['show',m.baseCommit+':'+f])),f);
+ for(const f of ['apps/web/components/google-analytics.tsx','apps/web/lib/analytics-browser.ts','apps/web/components/site.tsx','apps/web/app/layout.tsx','apps/web/components/help-centre.tsx','apps/web/components/help-centre.module.css'])assert.equal(hash(await readFile(f)),reviewedRetainedPagesSourceHash(f,hash(execFileSync('git',['show',m.baseCommit+':'+f]))),f);
  assert.equal(execFileSync('git',['diff','--name-only',m.baseCommit,'--','apps/mobile','packages','database','.github'],{encoding:'utf8'}),'');assertReviewedPublicChrome();
 });
 test('PFC19-GUARD: unknown history, changed controls and forged source manifest fail closed, including async closing boundaries',async()=>{

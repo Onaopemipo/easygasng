@@ -1,3 +1,4 @@
+import {reviewedRetainedPagesSourceHash,reviewedRetainedPredecessorSource} from '../scripts/lib/reviewed-retained-pages-20261220-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,stat,utimes,rename,unlink} from 'node:fs/promises';
@@ -21,8 +22,8 @@ function functions(source:string){return Object.fromEntries(ts.createSourceFile(
 function attributes(source:string,pattern:RegExp){const found:string[]=[];const root=ts.createSourceFile('site.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);function visit(n:ts.Node){if(ts.isJsxAttribute(n)&&pattern.test(n.name.getText(root)))found.push(n.getText(root));ts.forEachChild(n,visit);}visit(root);return found;}
 test('HP19-PRESERVE: exact app baseline except approved presentation; all auth,checkout,API,content,footer links and product actions retained',async()=>{
  const baseline=JSON.parse(await readFile(phase+'/baseline.json','utf8'));
- for(const[f,h]of Object.entries(baseline.files))assert.equal(hash(await readFile(f)),await reviewedHomePolishSourceHash(f,h),f);
- const f='apps/web/components/site.tsx',before=execFileSync('git',['show',baseline.baseCommit+':'+f],{encoding:'utf8'}),after=await readFile(f,'utf8'),old=functions(before),now=functions(after);
+ for(const[f,h]of Object.entries(baseline.files)){const bytes=await readFile(f).catch(e=>{if(e.code==='ENOENT')return null;throw e;});assert.equal(bytes===null?null:hash(bytes),await reviewedHomePolishSourceHash(f,h),f);}
+ const f='apps/web/components/site.tsx',before=execFileSync('git',['show',baseline.baseCommit+':'+f],{encoding:'utf8'}),after=reviewedRetainedPredecessorSource(f,await readFile(f,'utf8')),old=functions(before),now=functions(after);
  assert.deepEqual(Object.keys(now),Object.keys(old));const help=JSON.parse(await readFile('docs/design-system/help-centre-20261219/source-changes.json','utf8'));assert.equal(hash(now.ContentPage),help.contentPage.after,'Exact approved help presentation only');now.ContentPage=old.ContentPage;assert.deepEqual(Object.keys(old).filter(name=>old[name]!==now[name]),['Home','ProductGrid','Footer']);
  assert.deepEqual(attributes(now.ProductGrid,/^on[A-Z]|disabled|href|title|aria-label/),attributes(old.ProductGrid,/^on[A-Z]|disabled|href|title|aria-label/));
  assert.deepEqual(attributes(now.Footer,/^href|target|rel$/),attributes(old.Footer,/^href|target|rel$/));
@@ -58,10 +59,10 @@ test('HP19-SCOPE-ISOLATION: concurrent async resolutions cannot reuse another re
 });
 
 test('HP19-SCOPE-ENTRY: entry wrapper retains the complete original resolver and rejects forged operator source or continuation',async()=>{
- const path=phase+'/ci-entry-continuation.json',raw=await readFile(path),m=JSON.parse(raw.toString()),f='scripts/lib/reviewed-current-source.mjs',e=m.operatorFiles[f],before=execFileSync('git',['show',m.baseCommit+':'+f],{encoding:'utf8'}),current=await readFile(f,'utf8');
- assert.equal(current.replace("import {withHomePolishVerificationScope} from './reviewed-home-polish-20261219-source.mjs';\n",'').replace('export async function reviewedCurrentSourceHash(file,incoming){return withHomePolishVerificationScope(()=>resolveCurrentSourceHash(file,incoming));}\nasync function resolveCurrentSourceHash(file,incoming){','export async function reviewedCurrentSourceHash(file,incoming){'),before);
+ const path=phase+'/ci-entry-continuation.json',raw=await readFile(path),m=JSON.parse(raw.toString()),f='scripts/lib/reviewed-current-source.mjs',e=m.operatorFiles[f],before=execFileSync('git',['show',m.baseCommit+':'+f],{encoding:'utf8'}),current=await readFile(f,'utf8'),historicalCurrent=reviewedRetainedPredecessorSource(f,current);
+ assert.equal(historicalCurrent.replace("import {withHomePolishVerificationScope} from './reviewed-home-polish-20261219-source.mjs';\n",'').replace('export async function reviewedCurrentSourceHash(file,incoming){return withHomePolishVerificationScope(()=>resolveCurrentSourceHash(file,incoming));}\nasync function resolveCurrentSourceHash(file,incoming){','export async function reviewedCurrentSourceHash(file,incoming){'),before);
  const sf='scripts/lib/reviewed-sidebar-resize-20261219-source.mjs',sb=execFileSync('git',['show',m.baseCommit+':'+sf],{encoding:'utf8'}),sa=await readFile(sf,'utf8');assert.equal(sa.replace("import {withHomePolishVerificationScope} from './reviewed-home-polish-20261219-source.mjs';\n",'').replace('export async function reviewedSidebarResizeSourceHash(file,incoming){return withHomePolishVerificationScope(()=>resolveSidebarResizeSourceHash(file,incoming));}\nasync function resolveSidebarResizeSourceHash(file,incoming){','export async function reviewedSidebarResizeSourceHash(file,incoming){'),sb);assert.equal(hash(sb),m.operatorFiles[sf].before);assert.equal(hash(sa),m.operatorFiles[sf].after);
- assert.equal(hash(before),e.before);assert.equal(hash(current),e.after);assert.equal(await reviewedHomePolishSourceHash(f,e.before),e.after);await assert.rejects(reviewedHomePolishSourceHash(f,'unknown'),/unknown homepage baseline/);
+ assert.equal(hash(before),e.before);assert.equal(hash(historicalCurrent),e.after);assert.equal(hash(current),reviewedRetainedPagesSourceHash(f,e.after));assert.equal(await reviewedHomePolishSourceHash(f,e.before),reviewedRetainedPagesSourceHash(f,e.after));await assert.rejects(reviewedHomePolishSourceHash(f,'unknown'),/unknown homepage baseline/);
  try{await writeFile(f,current+'\n');await assert.rejects(withHomePolishVerificationScope(()=>reviewedHomePolishSourceHash('unrelated','same')),/unreviewed homepage source/);}finally{await writeFile(f,current);}
  try{await writeFile(path,Buffer.concat([raw,Buffer.from('\n')]));await assert.rejects(withHomePolishVerificationScope(()=>reviewedHomePolishSourceHash('unrelated','same')),/entry manifest cannot be altered/);}finally{await writeFile(path,raw);}
 });

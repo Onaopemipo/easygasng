@@ -27,13 +27,15 @@
         "apps/web/components/site.tsx",
         "apps/web/components/order-tracking.tsx",
         "apps/web/components/refill-profiles.tsx",
-        "apps/web/components/easyrewards.tsx"
+        "apps/web/components/easyrewards.tsx",
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
       ],
       "dataSource": "Existing authorised API reads, canonical navigation/route map, existing server actor/navigation checks and packages/design-system/colours.ts approved tokens.",
       "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening.",
       "testFiles": [
         "tests/read-loading-recovery.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
       ],
       "testIds": [
         "LOAD-DEADLINE",
@@ -47,7 +49,8 @@
         "RC20-PUBLISHED",
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
-        "RC20-STORE"
+        "RC20-STORE",
+        "RC20-GUARD"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -55,7 +58,8 @@
         "RC20-STAFF-BOUNDARY",
         "RC20-PUBLIC-NAV",
         "RC20-PUBLISHED",
-        "RC20-PUBLIC-SERVICES"
+        "RC20-PUBLIC-SERVICES",
+        "RC20-GUARD"
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
@@ -63,13 +67,15 @@
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
         "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
         "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
+        "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
+        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
       ],
       "acceptanceGate": "RC20-G01",
       "status": "PARTIAL",
-      "reason": "Implemented and locally exercised; source-audit continuation was rejected by automatic approval review. Historical checks remain unchanged. Current source has not passed full CI or hosted acceptance.",
+      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
       "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Approve and implement the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
     },
     {
       "id": "RC20-02",
@@ -119,13 +125,15 @@
         "apps/web/components/dispatch-centre.tsx",
         "apps/web/components/document-library.tsx",
         "apps/web/components/technician-workspace.tsx",
-        "apps/web/components/driver-experience.tsx"
+        "apps/web/components/driver-experience.tsx",
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
       ],
       "dataSource": "Existing authorised API reads, canonical navigation/route map, existing server actor/navigation checks and packages/design-system/colours.ts approved tokens.",
       "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening.",
       "testFiles": [
         "tests/read-loading-recovery.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
       ],
       "testIds": [
         "LOAD-DEADLINE",
@@ -139,7 +147,8 @@
         "RC20-PUBLISHED",
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
-        "RC20-STORE"
+        "RC20-STORE",
+        "RC20-GUARD"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -147,7 +156,8 @@
         "RC20-STAFF-BOUNDARY",
         "RC20-PUBLIC-NAV",
         "RC20-PUBLISHED",
-        "RC20-PUBLIC-SERVICES"
+        "RC20-PUBLIC-SERVICES",
+        "RC20-GUARD"
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
@@ -155,13 +165,15 @@
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
         "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
         "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
+        "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
+        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
       ],
       "acceptanceGate": "RC20-G02",
       "status": "PARTIAL",
-      "reason": "Implemented and locally exercised; source-audit continuation was rejected by automatic approval review. Historical checks remain unchanged. Current source has not passed full CI or hosted acceptance.",
+      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
       "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Approve and implement the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
     },
     {
       "id": "RC20-03",
@@ -259,13 +271,15 @@
         "apps/web/components/professional-services.tsx",
         "apps/web/components/testimonials.tsx",
         "apps/web/components/workspace-link.tsx",
-        "apps/web/lib/retained-public-navigation.ts"
+        "apps/web/lib/retained-public-navigation.ts",
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
       ],
       "dataSource": "Existing authorised API reads, canonical navigation/route map, existing server actor/navigation checks and packages/design-system/colours.ts approved tokens.",
       "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening.",
       "testFiles": [
         "tests/read-loading-recovery.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
       ],
       "testIds": [
         "LOAD-DEADLINE",
@@ -279,7 +293,8 @@
         "RC20-PUBLISHED",
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
-        "RC20-STORE"
+        "RC20-STORE",
+        "RC20-GUARD"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -287,7 +302,8 @@
         "RC20-STAFF-BOUNDARY",
         "RC20-PUBLIC-NAV",
         "RC20-PUBLISHED",
-        "RC20-PUBLIC-SERVICES"
+        "RC20-PUBLIC-SERVICES",
+        "RC20-GUARD"
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
@@ -295,13 +311,15 @@
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
         "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
         "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
+        "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
+        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
       ],
       "acceptanceGate": "RC20-G03",
       "status": "PARTIAL",
-      "reason": "Implemented and locally exercised; source-audit continuation was rejected by automatic approval review. Historical checks remain unchanged. Current source has not passed full CI or hosted acceptance.",
+      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
       "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Approve and implement the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
     },
     {
       "id": "RC20-04",
@@ -394,13 +412,15 @@
         "apps/web/components/retained-read-store.ts",
         "apps/web/components/retained-read-state.tsx",
         "apps/web/components/ui.tsx",
-        "apps/web/components/admin.tsx"
+        "apps/web/components/admin.tsx",
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
       ],
       "dataSource": "Existing authorised API reads, canonical navigation/route map, existing server actor/navigation checks and packages/design-system/colours.ts approved tokens.",
       "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening.",
       "testFiles": [
         "tests/read-loading-recovery.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
       ],
       "testIds": [
         "LOAD-DEADLINE",
@@ -414,7 +434,8 @@
         "RC20-PUBLISHED",
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
-        "RC20-STORE"
+        "RC20-STORE",
+        "RC20-GUARD"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -422,7 +443,8 @@
         "RC20-STAFF-BOUNDARY",
         "RC20-PUBLIC-NAV",
         "RC20-PUBLISHED",
-        "RC20-PUBLIC-SERVICES"
+        "RC20-PUBLIC-SERVICES",
+        "RC20-GUARD"
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
@@ -430,13 +452,15 @@
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
         "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
         "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
+        "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
+        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
       ],
       "acceptanceGate": "RC20-G04",
       "status": "PARTIAL",
-      "reason": "Implemented and locally exercised; source-audit continuation was rejected by automatic approval review. Historical checks remain unchanged. Current source has not passed full CI or hosted acceptance.",
+      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
       "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Approve and implement the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
     },
     {
       "id": "RC20-05",
@@ -529,13 +553,15 @@
         "apps/web/components/ui.tsx",
         "apps/web/components/retained-read-store.ts",
         "apps/web/components/customer-data.ts",
-        "apps/web/components/support-controls.tsx"
+        "apps/web/components/support-controls.tsx",
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
       ],
       "dataSource": "Existing authorised API reads, canonical navigation/route map, existing server actor/navigation checks and packages/design-system/colours.ts approved tokens.",
       "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening.",
       "testFiles": [
         "tests/read-loading-recovery.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
       ],
       "testIds": [
         "LOAD-DEADLINE",
@@ -549,7 +575,8 @@
         "RC20-PUBLISHED",
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
-        "RC20-STORE"
+        "RC20-STORE",
+        "RC20-GUARD"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -557,7 +584,8 @@
         "RC20-STAFF-BOUNDARY",
         "RC20-PUBLIC-NAV",
         "RC20-PUBLISHED",
-        "RC20-PUBLIC-SERVICES"
+        "RC20-PUBLIC-SERVICES",
+        "RC20-GUARD"
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
@@ -565,13 +593,15 @@
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
         "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
         "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
+        "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
+        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
       ],
       "acceptanceGate": "RC20-G05",
       "status": "PARTIAL",
-      "reason": "Implemented and locally exercised; source-audit continuation was rejected by automatic approval review. Historical checks remain unchanged. Current source has not passed full CI or hosted acceptance.",
+      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
       "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Approve and implement the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
     },
     {
       "id": "RC20-06",
@@ -662,13 +692,15 @@
       ],
       "implementationFiles": [
         "apps/web/app/colours.css",
-        "apps/web/components/site.tsx"
+        "apps/web/components/site.tsx",
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
       ],
       "dataSource": "Existing authorised API reads, canonical navigation/route map, existing server actor/navigation checks and packages/design-system/colours.ts approved tokens.",
       "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening.",
       "testFiles": [
         "tests/read-loading-recovery.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
       ],
       "testIds": [
         "LOAD-DEADLINE",
@@ -682,7 +714,8 @@
         "RC20-PUBLISHED",
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
-        "RC20-STORE"
+        "RC20-STORE",
+        "RC20-GUARD"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -690,7 +723,8 @@
         "RC20-STAFF-BOUNDARY",
         "RC20-PUBLIC-NAV",
         "RC20-PUBLISHED",
-        "RC20-PUBLIC-SERVICES"
+        "RC20-PUBLIC-SERVICES",
+        "RC20-GUARD"
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
@@ -698,13 +732,15 @@
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
         "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
         "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
+        "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
+        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
       ],
       "acceptanceGate": "RC20-G06",
       "status": "PARTIAL",
-      "reason": "Implemented and locally exercised; source-audit continuation was rejected by automatic approval review. Historical checks remain unchanged. Current source has not passed full CI or hosted acceptance.",
+      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
       "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Approve and implement the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
     },
     {
       "id": "RC20-07",
@@ -795,13 +831,15 @@
       ],
       "implementationFiles": [
         "apps/web/app/colours.css",
-        "apps/web/components/retained-read-state.tsx"
+        "apps/web/components/retained-read-state.tsx",
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
       ],
       "dataSource": "Existing authorised API reads, canonical navigation/route map, existing server actor/navigation checks and packages/design-system/colours.ts approved tokens.",
       "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening.",
       "testFiles": [
         "tests/read-loading-recovery.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
       ],
       "testIds": [
         "LOAD-DEADLINE",
@@ -815,7 +853,8 @@
         "RC20-PUBLISHED",
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
-        "RC20-STORE"
+        "RC20-STORE",
+        "RC20-GUARD"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -823,7 +862,8 @@
         "RC20-STAFF-BOUNDARY",
         "RC20-PUBLIC-NAV",
         "RC20-PUBLISHED",
-        "RC20-PUBLIC-SERVICES"
+        "RC20-PUBLIC-SERVICES",
+        "RC20-GUARD"
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
@@ -831,13 +871,15 @@
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
         "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
         "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
+        "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
+        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
       ],
       "acceptanceGate": "RC20-G07",
       "status": "PARTIAL",
-      "reason": "Implemented and locally exercised; source-audit continuation was rejected by automatic approval review. Historical checks remain unchanged. Current source has not passed full CI or hosted acceptance.",
+      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
       "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Approve and implement the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
     },
     {
       "id": "RC20-08",
@@ -927,13 +969,15 @@
         "/loyalty-terms"
       ],
       "implementationFiles": [
-        "apps/web/components/retained-read-state.tsx"
+        "apps/web/components/retained-read-state.tsx",
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
       ],
       "dataSource": "Existing authorised API reads, canonical navigation/route map, existing server actor/navigation checks and packages/design-system/colours.ts approved tokens.",
       "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening.",
       "testFiles": [
         "tests/read-loading-recovery.test.ts",
-        "tests/customer-traceability.test.ts"
+        "tests/customer-traceability.test.ts",
+        "tests/sidebar-menu-contrast.test.ts"
       ],
       "testIds": [
         "LOAD-DEADLINE",
@@ -947,7 +991,8 @@
         "RC20-PUBLISHED",
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
-        "RC20-STORE"
+        "RC20-STORE",
+        "RC20-GUARD"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -955,7 +1000,8 @@
         "RC20-STAFF-BOUNDARY",
         "RC20-PUBLIC-NAV",
         "RC20-PUBLISHED",
-        "RC20-PUBLIC-SERVICES"
+        "RC20-PUBLIC-SERVICES",
+        "RC20-GUARD"
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
@@ -963,55 +1009,57 @@
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
         "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
         "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
+        "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
+        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
       ],
       "acceptanceGate": "RC20-G08",
       "status": "BLOCKED",
-      "reason": "Implemented and locally exercised; source-audit continuation was rejected by automatic approval review. Historical checks remain unchanged. Current source has not passed full CI or hosted acceptance.",
+      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
       "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Approve and implement the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
     }
   ],
   "gates": [
     {
       "id": "RC20-G01",
       "status": "PARTIAL",
-      "reason": "Executed local evidence recorded; unchanged historical source guards and the rejected continuation block full CI and live acceptance."
+      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
     },
     {
       "id": "RC20-G02",
       "status": "PARTIAL",
-      "reason": "Executed local evidence recorded; unchanged historical source guards and the rejected continuation block full CI and live acceptance."
+      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
     },
     {
       "id": "RC20-G03",
       "status": "PARTIAL",
-      "reason": "Executed local evidence recorded; unchanged historical source guards and the rejected continuation block full CI and live acceptance."
+      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
     },
     {
       "id": "RC20-G04",
       "status": "PARTIAL",
-      "reason": "Executed local evidence recorded; unchanged historical source guards and the rejected continuation block full CI and live acceptance."
+      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
     },
     {
       "id": "RC20-G05",
       "status": "PARTIAL",
-      "reason": "Executed local evidence recorded; unchanged historical source guards and the rejected continuation block full CI and live acceptance."
+      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
     },
     {
       "id": "RC20-G06",
       "status": "PARTIAL",
-      "reason": "Executed local evidence recorded; unchanged historical source guards and the rejected continuation block full CI and live acceptance."
+      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
     },
     {
       "id": "RC20-G07",
       "status": "PARTIAL",
-      "reason": "Executed local evidence recorded; unchanged historical source guards and the rejected continuation block full CI and live acceptance."
+      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
     },
     {
       "id": "RC20-G08",
       "status": "BLOCKED",
-      "reason": "Executed local evidence recorded; unchanged historical source guards and the rejected continuation block full CI and live acceptance."
+      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
     }
   ],
   "coverage": {
@@ -1030,6 +1078,10 @@
     {
       "date": "2026-12-20",
       "change": "Implemented read retention and interaction corrections; 79 route patterns retained in audit, 86 focused tests pass. Historical source-audit continuation rejected by automatic approval review; unchanged guard failures and live release remain blockers. No mobile build."
+    },
+    {
+      "date": "2026-12-21",
+      "change": "User explicitly approved exact-hash source-audit continuation preserving all tamper checks, full CI and Vercel deployment; no mobile build. Implementation and acceptance remain pending."
     }
   ]
 }

@@ -1,3 +1,4 @@
+import {assertRetainedRemoval} from '../scripts/lib/reviewed-retained-pages-20261220-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -6,7 +7,7 @@ test('HOME-MATRIX all approved requirements retain implementation, authoritative
  assert.deepEqual(j.requirements.map((r:any)=>r.id),['HOMEKEEP-01','HOMEKEEP-02','HOMEKEEP-03']);
  for(const r of j.requirements){
   assert.ok(r.authoritativeData.length && r.securityControls && r.reason && r.outstandingWork && r.routes.length && r.uiReference);
-  for(const p of [...r.implementationFiles,...r.testFiles,...r.evidence])assert.ok(existsSync(p),p);
+  for(const p of [...r.implementationFiles,...r.testFiles,...r.evidence])assert.ok(existsSync(p)||assertRetainedRemoval(p),p);
   assert.equal(r.status,'VERIFIED_COMPLETE');
   assert.equal(j.acceptanceGates.find((g:any)=>g.id===r.acceptanceGate)?.status,'PASS');
  }

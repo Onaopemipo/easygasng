@@ -1,3 +1,4 @@
+import {assertRetainedRemoval} from '../scripts/lib/reviewed-retained-pages-20261220-source.mjs';
 import {successfulEvidenceIds} from "./helpers/traceability-evidence";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -42,7 +43,7 @@ test("RTM-01–07: every phase matrix has unique requirements, actual implementa
         ...row.testFiles,
         ...row.evidence,
       ])
-        await access(path);
+        await access(path).catch(e=>{if(e.code==='ENOENT'){assertRetainedRemoval(path);return;}throw e;});
       if (row.status === "VERIFIED_COMPLETE") {
         assert.ok(row.implementationFiles.length);
         assert.match(row.testResult, /^PASS/);

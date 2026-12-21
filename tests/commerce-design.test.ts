@@ -12,9 +12,9 @@ test('AQ19-PRESERVE: every existing application, native, asset, route, config, S
  const b=JSON.parse(await readFile(phase+'/baseline.json','utf8'));
  assert.ok(Object.keys(b.files).length>=680);
  for(const [f,h]of Object.entries(b.files)){
-  const bytes=await readFile(f);
-  if(f==='apps/web/app/aurora.css')assert.equal(hash(bytes.toString().replace(/^@import "\.\/commerce.css";\n/,'')),h,f);
-  else assert.equal(hash(bytes),await reviewedHomePolishSourceHash(f,h),f);
+  const bytes=await readFile(f).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
+  if(f==='apps/web/app/aurora.css')assert.equal(hash(bytes!.toString().replace(/^@import "\.\/commerce.css";\n/,'')),h,f);
+  else assert.equal(bytes===null?null:hash(bytes),await reviewedHomePolishSourceHash(f,h),f);
  }
  assert.equal(execFileSync('git',['diff','--name-only',b.baseCommit,'--','apps/mobile'],{encoding:'utf8'}),'');
 });
