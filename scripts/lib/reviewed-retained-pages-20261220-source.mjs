@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {dirname} from 'node:path';
-const path='docs/design-system/retained-pages-contrast-20261220/source-changes.json',seal='a1c854ecef5d6c1d5b702917d00449ba00aeab41bab096df05a66da9a428cf86';
+const path='docs/design-system/retained-pages-contrast-20261220/source-changes.json',seal='9bd52f51685c43dbe4f921b7df54bca61b047e70f1443530cfa5a0b8f2c76721';
 const hash=b=>createHash('sha256').update(b).digest('hex'),snapshots=new Map(),committed=new Map(),scopes=new AsyncLocalStorage();
 const stamp=f=>{try{const s=lstatSync(f,{bigint:true});assert(s.isFile()&&!s.isSymbolicLink(),f+' must be a regular reviewed file');return [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}catch(e){if(e.code==='ENOENT'){const s=statSync(dirname(f),{bigint:true});return 'absent:'+ [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}throw e;}};
 function digest(f){const identity=stamp(f);assert(!identity.startsWith('absent:'),f+' missing reviewed source');const old=snapshots.get(f);if(old?.identity===identity)return old.hash;const value=hash(readFileSync(f));assert.equal(stamp(f),identity,f+' changed during verification');snapshots.set(f,{identity,hash:value});return value;}
@@ -49,3 +49,7 @@ export function retainedUnreviewedChangedPaths(base,paths){
   return before!==e.before;
  });
 }
+
+// A missing current file is a value only for an exact, independently verified
+// removal. All other missing paths and unreviewed source still fail closed.
+export function retainedCurrentFileHash(file){if(stamp(file).startsWith('absent:')){assertRetainedRemoval(file);return null;}return digest(file);}
