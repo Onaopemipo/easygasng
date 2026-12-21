@@ -105,7 +105,17 @@ test("RC20-PLIST: exact patched tooling override preserves every other lock entr
   assert.deepEqual(Object.keys(lock.packages).sort(),Object.keys(review.lockEntryHashesBefore).sort());
   for(const [path,entry]of Object.entries(lock.packages))if(path==='node_modules/plist')assert.deepEqual(entry,review.reviewedPlistEntry);else assert.equal(sha(entry),review.lockEntryHashesBefore[path],path+' unchanged dependency/integrity/platform metadata');
   assert.equal(lock.packages['node_modules/plist'].version,'5.0.1');assert.match(lock.packages['node_modules/plist'].integrity,/^sha512-/);
-  const simple=require('simple-plist'),original={CFBundleName:'EasyGas',enabled:true,count:3,nested:{label:'Cooking & delivery'},items:['one','two']};
-  assert.deepEqual(simple.parse(simple.stringify(original)),original);assert.equal(typeof require('xcode').project,'function');
-  const plist=require('plist');assert.equal(typeof plist.parse,'function');assert.equal(typeof plist.build,'function');assert.deepEqual(plist.parse(plist.build(original)),original);
+  // Expo/xcode tooling runs in plain Node. The web suite's tsx loader changes
+  // require(ESM) namespace interop; isolate the actual consumer invocation while
+  // retaining every XML/API assertion and checking the ESM named API as well.
+  const script=`
+    const assert=require('node:assert/strict'),{createRequire}=require('node:module'),{pathToFileURL}=require('node:url');
+    const requireMobile=createRequire(process.argv[1]);
+    const simple=requireMobile('simple-plist'),original={CFBundleName:'EasyGas',enabled:true,count:3,nested:{label:'Cooking & delivery'},items:['one','two']};
+    assert.deepEqual(simple.parse(simple.stringify(original)),original);assert.equal(typeof requireMobile('xcode').project,'function');
+    const plist=requireMobile('plist');assert.equal(typeof plist.parse,'function');assert.equal(typeof plist.build,'function');assert.deepEqual(plist.parse(plist.build(original)),original);
+    import(pathToFileURL(requireMobile.resolve('plist')).href).then(esm=>{assert.equal(typeof esm.parse,'function');assert.equal(typeof esm.build,'function');assert.deepEqual(esm.parse(esm.build(original)),original);}).catch(error=>{console.error(error);process.exitCode=1;});
+  `;
+  const result=spawnSync(process.execPath,['-e',script,join(mobile,'package.json')],{timeout:10000,encoding:'utf8'});
+  assert.ifError(result.error);assert.equal(result.status,0,result.stderr);
 });
