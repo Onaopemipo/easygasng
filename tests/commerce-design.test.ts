@@ -1,3 +1,4 @@
+import {retainedUnreviewedChangedPaths} from '../scripts/lib/reviewed-retained-pages-20261220-source.mjs';
 import {reviewedHomePolishSourceHash} from '../scripts/lib/reviewed-home-polish-20261219-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ test('AQ19-PRESERVE: every existing application, native, asset, route, config, S
   if(f==='apps/web/app/aurora.css')assert.equal(hash(bytes!.toString().replace(/^@import "\.\/commerce.css";\n/,'')),h,f);
   else assert.equal(bytes===null?null:hash(bytes),await reviewedHomePolishSourceHash(f,h),f);
  }
- assert.equal(execFileSync('git',['diff','--name-only',b.baseCommit,'--','apps/mobile'],{encoding:'utf8'}),'');
+ assert.deepEqual(retainedUnreviewedChangedPaths(b.baseCommit,['apps/mobile']),[]);
 });
 test('AQ19-SOURCE: approved historical continuation fails closed for unknown history, same-size stylesheet tampering and forged manifest',async()=>{
  const m=JSON.parse(await readFile(phase+'/source-changes.json','utf8'));

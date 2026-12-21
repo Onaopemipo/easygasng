@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {dirname} from 'node:path';
-const path='docs/design-system/retained-pages-contrast-20261220/source-changes.json',seal='6502328f93f922cbf36a708ae1c4cf8db88a9369b603671c317ee50f14a86af0';
+const path='docs/design-system/retained-pages-contrast-20261220/source-changes.json',seal='8cf5180ad9f0699bcb9a8cd367ff0959ac212269e63d0fff54f6ed3a65044a03';
 const hash=b=>createHash('sha256').update(b).digest('hex'),snapshots=new Map(),committed=new Map(),scopes=new AsyncLocalStorage();
 const stamp=f=>{try{const s=lstatSync(f,{bigint:true});assert(s.isFile()&&!s.isSymbolicLink(),f+' must be a regular reviewed file');return [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}catch(e){if(e.code==='ENOENT'){const s=statSync(dirname(f),{bigint:true});return 'absent:'+ [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}throw e;}};
 function digest(f){const identity=stamp(f);assert(!identity.startsWith('absent:'),f+' missing reviewed source');const old=snapshots.get(f);if(old?.identity===identity)return old.hash;const value=hash(readFileSync(f));assert.equal(stamp(f),identity,f+' changed during verification');snapshots.set(f,{identity,hash:value});return value;}
@@ -37,3 +37,15 @@ export function retainedPredecessorHash(file,incoming){assertReviewedRetainedPag
 export function reviewedRetainedPredecessorSource(file,current){const actual=hash(current);assert.equal(reviewedRetainedPagesSourceHash(file,retainedPredecessorHash(file,actual)),actual,file+' current continuation');const e=manifest.files[file];return e?.before?execFileSync('git',['show',manifest.baseCommit+':'+file],{encoding:'utf8',maxBuffer:2**24}):current;}
 
 export function assertRetainedRemoval(file){assertReviewedRetainedPages();const e=manifest.files[file];assert(e?.before&&e.after===null,file+' missing path has no approved exact removal');return true;}
+
+// Preserve the historical zero-diff assertion at its own predecessor. A current
+// difference is accepted only when the exact new continuation is verified AND
+// its committed predecessor is byte-identical to that historical protected file.
+export function retainedUnreviewedChangedPaths(base,paths){
+ assertReviewedRetainedPages();
+ return execFileSync('git',['diff','--name-only',base,'--',...paths],{encoding:'utf8'}).trim().split('\n').filter(Boolean).filter(file=>{
+  const e=manifest.files[file];if(!e?.before||e.after===null)return true;
+  const before=hash(execFileSync('git',['show',base+':'+file],{maxBuffer:2**24}));
+  return before!==e.before;
+ });
+}

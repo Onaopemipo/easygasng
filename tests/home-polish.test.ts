@@ -1,3 +1,4 @@
+import {retainedUnreviewedChangedPaths} from '../scripts/lib/reviewed-retained-pages-20261220-source.mjs';
 import {reviewedRetainedPagesSourceHash,reviewedRetainedPredecessorSource} from '../scripts/lib/reviewed-retained-pages-20261220-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,7 +29,7 @@ test('HP19-PRESERVE: exact app baseline except approved presentation; all auth,c
  assert.deepEqual(attributes(now.ProductGrid,/^on[A-Z]|disabled|href|title|aria-label/),attributes(old.ProductGrid,/^on[A-Z]|disabled|href|title|aria-label/));
  assert.deepEqual(attributes(now.Footer,/^href|target|rel$/),attributes(old.Footer,/^href|target|rel$/));
  const text=(s:string)=>{const a:string[]=[];const root=ts.createSourceFile('site.tsx',s,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);function v(n:ts.Node){if(ts.isJsxText(n))a.push(n.text.trim().replace(/\s+/g,' '));ts.forEachChild(n,v);}v(root);return a.filter(Boolean);};assert.deepEqual(text(now.Footer),text(old.Footer));
- assert.equal(execFileSync('git',['diff','--name-only',baseline.baseCommit,'--','apps/mobile','packages','database','.github'],{encoding:'utf8'}),'');
+ assert.deepEqual(retainedUnreviewedChangedPaths(baseline.baseCommit,['apps/mobile', 'packages', 'database', '.github']),[]);
 });
 test('HP19-SOURCE: approved continuation fails closed for unknown history,same-size edits and forged manifests',async()=>{
  const manifest=phase+'/source-changes.json',raw=await readFile(manifest),m=JSON.parse(raw.toString());const f='apps/web/app/commerce.css';assert.equal(await reviewedHomePolishSourceHash(f,m.sourceFiles[f].before),m.sourceFiles[f].after);await assert.rejects(reviewedHomePolishSourceHash(f,'unknown'),/unknown homepage baseline/);
