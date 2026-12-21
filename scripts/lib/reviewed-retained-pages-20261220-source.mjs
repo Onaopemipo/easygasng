@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {dirname} from 'node:path';
-const path='docs/design-system/retained-pages-contrast-20261220/source-changes.json',seal='7bc865271e0d135626f17043797841ec21b3c6bd01b202a47a6dfee54116ccff';
+const path='docs/design-system/retained-pages-contrast-20261220/source-changes.json',seal='6502328f93f922cbf36a708ae1c4cf8db88a9369b603671c317ee50f14a86af0';
 const hash=b=>createHash('sha256').update(b).digest('hex'),snapshots=new Map(),committed=new Map(),scopes=new AsyncLocalStorage();
 const stamp=f=>{try{const s=lstatSync(f,{bigint:true});assert(s.isFile()&&!s.isSymbolicLink(),f+' must be a regular reviewed file');return [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}catch(e){if(e.code==='ENOENT'){const s=statSync(dirname(f),{bigint:true});return 'absent:'+ [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}throw e;}};
 function digest(f){const identity=stamp(f);assert(!identity.startsWith('absent:'),f+' missing reviewed source');const old=snapshots.get(f);if(old?.identity===identity)return old.hash;const value=hash(readFileSync(f));assert.equal(stamp(f),identity,f+' changed during verification');snapshots.set(f,{identity,hash:value});return value;}

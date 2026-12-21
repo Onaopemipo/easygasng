@@ -94,3 +94,18 @@ test("MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected 
     assert.ok(files.includes(name), name);
   }
 });
+
+// CI tooling security maintenance only; this does not export or build a mobile app.
+test("RC20-PLIST: exact patched tooling override preserves every other lock entry, SDK version and security override; actual XML/xcode APIs remain compatible", () => {
+  const review=JSON.parse(readFileSync(new URL('../docs/design-system/retained-pages-contrast-20261220/plist-security-continuation.json',import.meta.url),'utf8'));
+  const manifest=JSON.parse(readFileSync(join(mobile,'package.json'),'utf8'));
+  assert.equal(manifest.overrides.plist,review.patchedVersion);delete manifest.overrides.plist;assert.deepEqual(manifest,review.manifestBefore);
+  function canonical(value:any):any {return value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):Array.isArray(value)?value.map(canonical):value;}
+  const sha=(value:any)=>createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
+  assert.deepEqual(Object.keys(lock.packages).sort(),Object.keys(review.lockEntryHashesBefore).sort());
+  for(const [path,entry]of Object.entries(lock.packages))if(path==='node_modules/plist')assert.deepEqual(entry,review.reviewedPlistEntry);else assert.equal(sha(entry),review.lockEntryHashesBefore[path],path+' unchanged dependency/integrity/platform metadata');
+  assert.equal(lock.packages['node_modules/plist'].version,'5.0.1');assert.match(lock.packages['node_modules/plist'].integrity,/^sha512-/);
+  const simple=require('simple-plist'),original={CFBundleName:'EasyGas',enabled:true,count:3,nested:{label:'Cooking & delivery'},items:['one','two']};
+  assert.deepEqual(simple.parse(simple.stringify(original)),original);assert.equal(typeof require('xcode').project,'function');
+  const plist=require('plist');assert.equal(typeof plist.parse,'function');assert.equal(typeof plist.build,'function');assert.deepEqual(plist.parse(plist.build(original)),original);
+});

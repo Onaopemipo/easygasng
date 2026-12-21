@@ -1018,6 +1018,43 @@
       "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
       "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
       "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+    },
+    {
+      "id": "RC20-09",
+      "requirement": "Resolve the CI tooling plist security advisory without a new mobile build",
+      "priority": "P1",
+      "scope": "Web-only read presentation retention and existing menu/button contrast. All backend contracts, authority checks, authentication, sensitive mutation/price validation, routes, content, branding, analytics privacy and previous production holds retained.",
+      "uiReference": "User request: retain page data between visits; entire-app menu/button hover/contrast audit in Light/Dark desktop/mobile, push/deploy, no mobile build.",
+      "route": [
+        "CI native dependency checks"
+      ],
+      "implementationFiles": [
+        "apps/mobile/package.json",
+        "apps/mobile/package-lock.json",
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
+      ],
+      "dataSource": "https://github.com/advisories/GHSA-rwwr-mcmf-whxp; npm integrity-pinned plist 5.0.1; existing simple-plist/xcode consumers.",
+      "securityControl": "All audit thresholds, SDK/runtime versions, existing security overrides, historical source seals and non-plist lock entries retained; no mobile build/export/install.",
+      "testFiles": [
+        "tests/mobile-dependencies.test.ts",
+        "tests/sidebar-menu-contrast.test.ts",
+        "tests/colour-acceptance-source.test.ts"
+      ],
+      "testIds": [
+        "RC20-PLIST",
+        "RC20-GUARD"
+      ],
+      "negativeTests": [
+        "RC20-GUARD"
+      ],
+      "evidence": [
+        "docs/design-system/retained-pages-contrast-20261220/plist-security-continuation.json"
+      ],
+      "acceptanceGate": "RC20-G09",
+      "status": "PARTIAL",
+      "reason": "CI 50922353417 exposed a newly reviewed plist advisory. Compatible isolated Node 22 consumer test passed; minimal exact dependency override implemented; installed dependency checks and full CI still required.",
+      "testResult": "Pending installed native tooling checks and full release CI; no native build run.",
+      "outstandingWork": "Pass actual consumer/lockfile assertions, native type/dependency/audit checks and all unchanged web CI jobs. No claim of new mobile binary/device acceptance."
     }
   ],
   "gates": [
@@ -1060,12 +1097,17 @@
       "id": "RC20-G08",
       "status": "BLOCKED",
       "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
+    },
+    {
+      "id": "RC20-G09",
+      "status": "PARTIAL",
+      "reason": "CI 50922353417 exposed a newly reviewed plist advisory. Compatible isolated Node 22 consumer test passed; minimal exact dependency override implemented; installed dependency checks and full CI still required."
     }
   ],
   "coverage": {
-    "total": 8,
+    "total": 9,
     "verified": 0,
-    "partial": 7,
+    "partial": 8,
     "blocked": 1,
     "excluded": 0
   },
@@ -1082,6 +1124,10 @@
     {
       "date": "2026-12-21",
       "change": "User explicitly approved exact-hash source-audit continuation preserving all tamper checks, full CI and Vercel deployment; no mobile build. Implementation and acceptance remain pending."
+    },
+    {
+      "date": "2026-12-21",
+      "change": "Scope extension required by full-CI failure: native tooling only pins plist 5.0.1 for GHSA-rwwr-mcmf-whxp. Only one lock entry changes; existing SDK/application source, binaries, overrides, thresholds and all older acceptance holds remain. RC20-09 added without dropping any requirement; no mobile build."
     }
   ]
 }
