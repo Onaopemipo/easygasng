@@ -32,7 +32,7 @@ export function assertReviewedRetainedPages(){
  }
  close({identities});if(scope)scope.verified=true;
 }
-export function reviewedRetainedPagesSourceHash(file,incoming){assertReviewedRetainedPages();const e=manifest.files[file];if(!e)return reviewedNoBuildPartialsSourceHash(file,incoming);assert(incoming===e.before||incoming===e.after,file+' unknown retained-page baseline');return reviewedNoBuildPartialsSourceHash(file,e.after);}
+export function reviewedRetainedPagesSourceHash(file,incoming){assertReviewedRetainedPages();const e=manifest.files[file];if(!e)return reviewedNoBuildPartialsSourceHash(file,incoming);const latest=reviewedNoBuildPartialsSourceHash(file,e.after);assert(incoming===e.before||incoming===e.after||incoming===latest,file+' unknown retained-page baseline');return latest;}
 // Reverse only an already resolved proof result for older historical witnesses.
 export function retainedPredecessorHash(file,incoming){assertReviewedRetainedPages();const prior=noBuildPartialsPredecessorHash(file,incoming),e=manifest.files[file];return e&&e.after===prior?e.before:prior;}
 // Historical structural assertions still run on their exact committed predecessor;
