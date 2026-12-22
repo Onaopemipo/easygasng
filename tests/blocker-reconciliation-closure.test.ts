@@ -1,3 +1,4 @@
+import {withArchiveVerificationScope} from '../scripts/lib/reviewed-archive-verification-scope.mjs';
 import {retainedCurrentFileHash} from '../scripts/lib/reviewed-retained-pages-20261220-source.mjs';
 import {withHomePolishVerificationScope} from "../scripts/lib/reviewed-home-polish-20261219-source.mjs";
 import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
@@ -13,7 +14,9 @@ test('PBR21-ARTIFACTS: exact committed upload, Ready promotion and current succe
  const [source,candidate,stable,jobs,stats]=await Promise.all(['source-integrity.json','candidate-identity.json','stable-identity.json','ci-final-jobs.json','ci-test-summary.json'].map(json));
  assert.equal(source.fileCount,436);assert.equal(source.files.length,436);assert.equal(candidate.projectId,'prj_cFSaJuN9r4x93RLov1LLVO3cdVA2');assert.equal(candidate.readyState,'READY');assert.equal(stable.id,candidate.id);assert.equal(stable.readyState,'READY');assert.equal(stable.stableAlias,'https://easygas-client-demo.vercel.app');assert.equal(stable.sourceCommit,source.sourceCommit);assert.equal(candidate.sourceCommit,source.sourceCommit);assert.equal(jobs.sourceCommit,source.sourceCommit);assert.equal(stats.sourceCommit,source.sourceCommit);
  assert.equal(jobs.jobs.length,2);assert.ok(jobs.jobs.every((j:any)=>j.conclusion==='success'));assert.equal(stats.failed,0);assert.equal(stats.skipped,0);assert.ok(stats.passed>=1148);assert.equal(stats.passed,stats.total);assert.ok(jobs.jobs.find((j:any)=>j.name==='native').steps.some((s:any)=>s.name.includes('expo export')&&s.conclusion==='skipped'));
+ await withArchiveVerificationScope(source.files.map((f:any)=>f.path),async()=>{
  for(const f of source.files){await withHomePolishVerificationScope(async()=>{assert.doesNotMatch(f.path,/^(apps\/mobile|docs|tests|scripts|outputs|prototypes|\.data|\.github)(\/|$)/);const b=execFileSync('git',['show',source.sourceCommit+':'+f.path],{maxBuffer:32*1024*1024});assert.equal(createHash('sha256').update(b).digest('hex'),f.sha256);assert.equal(retainedCurrentFileHash(f.path),await reviewedCurrentSourceHash(f.path, await reviewedWebLogoSourceHash(f.path,f.sha256)));});}
+ });
 });
 test('PBR21-DISPOSITIONS: all nine original high incidents, the evidence supplement and all12 retained records have verified scoped readback',async()=>{
  const [before,dispositions,final]=await Promise.all(['incidents-before.json','incident-dispositions.json','final-hosted.json'].map(json));

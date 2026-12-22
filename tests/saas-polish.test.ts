@@ -1,3 +1,4 @@
+import {withArchiveVerificationScope} from '../scripts/lib/reviewed-archive-verification-scope.mjs';
 import {withHomePolishVerificationScope} from "../scripts/lib/reviewed-home-polish-20261219-source.mjs";
 import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
 import test from 'node:test';
@@ -36,9 +37,11 @@ test('UX29-SOURCE: exact approved UI changes preserve all backend, API, schema, 
  const {reviewedSaasPolishSourceHash}=await import('../scripts/lib/reviewed-saas-polish-source.mjs');
  assert.equal(Object.keys(review.files).length,20);
  assert(Object.keys(review.files).every((p:string)=>p.startsWith('apps/web/components/')||p.startsWith('apps/web/app/')));
+ const unchanged=JSON.parse(await readFile('docs/saas-polish-20261129/unchanged-authority.json','utf8'));
+ await withArchiveVerificationScope([...Object.keys(review.files),...Object.keys(review.additions),...Object.keys(unchanged.files)],async()=>{
  for(const file of Object.keys(review.files)){await withHomePolishVerificationScope(async()=>{const actual=hash(await readFile(file));const expected=actual===review.workspaceOverlays?.[file]?.mergedSha256?review.workspaceOverlays[file].mergedSha256:review.files[file];assert.equal(await reviewedSaasPolishSourceHash(file,review.baseline[file]),await reviewedCurrentSourceHash(file,expected));});await assert.rejects(()=>withHomePolishVerificationScope(()=>reviewedSaasPolishSourceHash(file,'tampered')),/historical baseline/);}
  for(const [file,sha] of Object.entries(review.additions))assert.equal(hash(await readFile(file)),await reviewedCurrentSourceHash(file, sha));
- const unchanged=JSON.parse(await readFile('docs/saas-polish-20261129/unchanged-authority.json','utf8'));
  for(const file of ['apps/web/lib/auth.ts','apps/web/lib/service.ts','apps/web/lib/db.ts','apps/web/lib/business-reporting.ts','apps/mobile/App.tsx'])assert(unchanged.files[file],file+' protected source must be retained');assert.equal(Object.keys(unchanged.files).length,unchanged.count);
  for(const [file,sha]of Object.entries(unchanged.files)){assert.equal(hash(await readFile(file)),await reviewedCurrentSourceHash(file, sha),file);assert.equal(hash(execFileSync('git',['show',unchanged.baseCommit+':'+file],{maxBuffer:32*1024*1024})),sha,file+' committed source');}
+ });
 });
