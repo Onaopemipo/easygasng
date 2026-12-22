@@ -1,0 +1,91 @@
+TAP version 13
+# Subtest: NB22-BOOT-SAVED: actual bootstrap resolves saved Light/Dark/System before any app effect, without touching unrelated storage
+ok 1 - NB22-BOOT-SAVED: actual bootstrap resolves saved Light/Dark/System before any app effect, without touching unrelated storage
+  ---
+  duration_ms: 2.357709
+  type: 'test'
+  ...
+# Subtest: NB22-BOOT-FAILURE: denied storage, malformed preferences and failed System media queries safely select the existing Light fallback
+ok 2 - NB22-BOOT-FAILURE: denied storage, malformed preferences and failed System media queries safely select the existing Light fallback
+  ---
+  duration_ms: 2.787208
+  type: 'test'
+  ...
+# Subtest: NB22-BOOT-DISABLED: disabled appearance cannot read storage or media and always resolves Light
+ok 3 - NB22-BOOT-DISABLED: disabled appearance cannot read storage or media and always resolves Light
+  ---
+  duration_ms: 0.262792
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: NB22-BOOT-ROUTES: the 79 retained route patterns do not override a selected theme, including System and invalid-value fallback
+ok 4 - NB22-BOOT-ROUTES: the 79 retained route patterns do not override a selected theme, including System and invalid-value fallback
+  ---
+  duration_ms: 1.7145
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: NB22-PROVIDER-READ: actual provider recovers denied storage without an unhandled effect or mismatched resolved root/colour scheme
+ok 5 - NB22-PROVIDER-READ: actual provider recovers denied storage without an unhandled effect or mismatched resolved root/colour scheme
+  ---
+  duration_ms: 5.723292
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: NB22-PROVIDER-WRITE: failed storage writes preserve usable current appearance without claiming persistence, and do not clear unrelated storage
+ok 6 - NB22-PROVIDER-WRITE: failed storage writes preserve usable current appearance without claiming persistence, and do not clear unrelated storage
+  ---
+  duration_ms: 2.683625
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: NB22-PROVIDER-SYSTEM: actual provider follows OS changes in System mode and preserves selected Dark across OS/route changes
+ok 7 - NB22-PROVIDER-SYSTEM: actual provider follows OS changes in System mode and preserves selected Dark across OS/route changes
+  ---
+  duration_ms: 1.915417
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: NB22-PROVIDER-TABS: actual cross-tab preference updates and removals apply; unrelated storage events cannot change appearance
+ok 8 - NB22-PROVIDER-TABS: actual cross-tab preference updates and removals apply; unrelated storage events cannot change appearance
+  ---
+  duration_ms: 1.148
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: NB22-PROVIDER-DISABLED: disabled provider exposes Light and cannot persist a requested Dark selection
+ok 9 - NB22-PROVIDER-DISABLED: disabled provider exposes Light and cannot persist a requested Dark selection
+  ---
+  duration_ms: 0.686208
+  type: 'test'
+  ...
+# Subtest: NB22-PROVIDER-MEDIA-RECOVERY: unavailable OS appearance APIs and legacy subscriptions cannot crash a saved-theme workspace
+not ok 10 - NB22-PROVIDER-MEDIA-RECOVERY: unavailable OS appearance APIs and legacy subscriptions cannot crash a saved-theme workspace
+  ---
+  duration_ms: 2.788333
+  type: 'test'
+  location: '/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/no-build-theme-states.test.ts:1:9174'
+  failureType: 'testCodeFailure'
+  error: 'Media API unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    matchMedia (/Users/philipog/.codex/worktrees/aurora-working-app/easygasng/tests/no-build-theme-states.test.ts:31:626)
+    /private/var/folders/2t/mc_d3z7s3bx0y492lvtwjv1h0000gn/T/easygas-nb22-theme-7cV74l/provider.cjs:23409:19
+    Object.react_stack_bottom_frame (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/native-renderer/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:15755:20)
+    runWithFiberInDEV (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/native-renderer/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:2312:30)
+    commitHookEffectListMount (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/native-renderer/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:9530:29)
+    commitHookPassiveMountEffects (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/native-renderer/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:9617:11)
+    commitPassiveMountOnFiber (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/native-renderer/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:11205:13)
+    recursivelyTraversePassiveMountEffects (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/native-renderer/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:11160:11)
+    commitPassiveMountOnFiber (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/native-renderer/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:11240:11)
+    flushPendingEffects (/Users/philipog/Documents/ChatGPT/Easygas Smart Solution/tests/native-renderer/node_modules/react-test-renderer/cjs/react-test-renderer.development.js:14086:11)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 332.214584

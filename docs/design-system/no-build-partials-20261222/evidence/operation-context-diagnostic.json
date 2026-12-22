@@ -1,0 +1,25 @@
+{
+  "status": "DIAGNOSTIC",
+  "host": "Node26.5.0 with tsx on macOS",
+  "sameStaticAndDynamicArchiveHelper": false,
+  "counts": [
+    {
+      "context": "static/static",
+      "audits": 1
+    },
+    {
+      "context": "static/dynamic",
+      "audits": 2
+    },
+    {
+      "context": "dynamic/static",
+      "audits": 2
+    },
+    {
+      "context": "dynamic/dynamic",
+      "audits": 1
+    }
+  ],
+  "resolution": "SaaS source audit uses one static helper graph; each entry now owns a bounded Home/Retained resolution. Private proof state is not shared globally between module instances or operations.",
+  "acceptance": "Observed host behavior, not an assumption about every Node version. Full CI remains required."
+}

@@ -1,0 +1,44 @@
+# No-build continuation of the seven colour-system partials
+
+This phase repairs a demonstrated web appearance-provider crash and completes bounded source/browser checks against each of the seven original partial IDs. **All 25 requirements remain in scope: 18 verified, 7 partial, 0 excluded.** No mobile application build, export, OTA update or native application-source change was made. Operational production **NO-GO remains unchanged**; only the existing synthetic client-demo web release is authorised.
+
+[Original updated matrix](../../traceability/global-colours-20261216-rtm.json) · [Readable matrix](../../traceability/global-colours-20261216-rtm.md) · [Seven blockers](remaining-blockers.json) · [Approved scope](plan.json)
+
+## Implemented and verified
+
+`apps/web/components/theme-provider.tsx` now handles an unavailable/throwing OS appearance API and legacy media listeners. Before the change, the actual provider test fails on a thrown `matchMedia`. The corrected provider preserves saved Light/Dark preferences, uses the existing Light fallback when System appearance is unavailable, and releases available listeners safely. Existing preference keys/values, normal OS handling, routes, authentication and business calls are preserved. [Rejected before result](evidence/media-api-before.txt)
+
+- **60/60 affected checks**, 0 failures/skips:10 web bootstrap/provider tests, 6 native TSX behavior contracts in a Node host, 2 source/archive guard cases, 14 predecessor regressions, 10 archive/authority/controller checks, 15 canonical/contrast/traceability checks and 3 CI-repair regressions. These include rejected unknown hashes, forged seals, restored edits, atomic replacement, recursive/unfinished/expired proofs, failed-audit retry and concurrent isolation. [Executed IDs and hashed raw log](evidence/final-source-tests.json)
+- **8 actual baseline browser observations**:Light/Dark sign-in at 390px/1440px; required-field focus; reveal/mask; actual dated chart alternatives; table headers; desktop Dark/mobile Light nested order/customer details, geometry and Escape return. These ran on the prior stable source while candidate CI ran and are explicitly not credited as new-source deployed acceptance. No business action was submitted; the owned QA session was signed out. [Observations and rejected probes](evidence/baseline-browser.json)
+- **4/4 measured baseline web text pairs** pass 4.5:1. These are bounded computed flat-text pairs, not a whole-app AA certificate. [Measurements](evidence/web-pairs.json)
+- **347 authoritative business/backend/database files** remain byte-identical. Native source, palettes/assets, backend/API/auth, environment and workflow configuration remain unchanged. Original 18 unrelated rows/gates are semantically identical to the baseline. [Preservation](evidence/preservation.json)
+
+The exact 16-input continuation preserves the previous source manifests, thresholds and assertions. The reviewer is separately pinned to the checked-out Git commit. All 135 original assertions in the affected archive and immutable-audit operators are retained; one operator equality is advanced through the explicit sealed latest-source mapping. Unknown history, byte edits, forged seals, same-size/restored-time changes and atomic replacement still fail closed. [Assertion preservation](evidence/archive-assertions-preserved.json)
+
+Initial full CI 235 passed 16 jobs but `web (16/16)` reached the unchanged 60-minute limit after 113 logged passes, with no assertion failure. Its 32-minute archive verification and repeated authority/immutable audits were the bottleneck. That candidate was **never promoted**. The rejected run and original source448 seal are retained. [Rejected CI235](release/ci-51000638304-rejected.json) · [Original unpromoted candidate](revisions/source-44828a83/release/status.json)
+
+The repair bounds proof reuse to one live source resolution or explicit archive/authority operation. It retains each caller's historical-hash checks, captures all tracked proof dependencies once at first use, and checks their identities at exit. Private symbols prevent caller-forged cache keys; in-flight, failed, recursive, expired and concurrent proofs are tested. No acceptance survives the operation. A mixed static/dynamic helper load was aligned without sharing private state globally. CI timeouts, shard count and assertions are unchanged. Observed local affected tests pass 60/60 in 199 seconds; this is not a substitute for full CI. [Context diagnostic](evidence/operation-context-diagnostic.json)
+
+Node component fixtures are source-test evidence; they are not a mobile build, export or installed-device acceptance.
+
+## Remaining acceptance blockers
+
+| Original requirement | Bounded progress | Acceptance still open |
+|---|---|---|
+| COL16-06 Bootstrap | 10 actual web bootstrap/provider contracts; throwing/legacy OS API recovery implemented. | Pre-hydration first-paint frames and remaining role/storage-failure visual states need appropriate capture instrumentation. Settled renders and Node tests do not substitute for first-paint evidence. |
+| COL16-09 Controls | Actual native field/password/pressed/feedback source contracts and bounded web auth states. | Remaining installed native keyboard/loading/error/pressed/role combinations; modelled NextButton pressed contrast needs a native remedy and later installed acceptance. |
+| COL16-10 Overlays | Actual web nested dialog keyboard/geometry checks; native queue/cancel/nested-accessibility source contracts. | Installed native menus/sheets/dialogs/toasts and assistive focus/speech traversal. Requested announcements in a stub do not prove spoken output. |
+| COL16-11 Tables/charts | Actual 30 dated counts by Enter, semantic recent-order headers and no dashboard document overflow in bounded layouts. | Remaining native staff table/badge/assistive and full chart/grid role/state coverage. Historical390px overflow and tooltip corrections are already fixed and verified. |
+| COL16-12 Contrast |4 measured web text pairs; native state diagnostics. | **2 modelled native NextButton pressed failures: 3.698:1 Light, 4.071:1 Dark against 4.5:1.** Remaining artwork/non-text/native interactive and role/state measurements. |
+| COL16-13 Focus/text | Actual web Enter/Escape/focus ring; native labels/states/overlay source contracts. | Known maximum-text native defect: five truncated bottom-tab labels and My Account heading. Requires layout correction and later installed retest. Full TalkBack/native keyboard traversal remains open; spoken VoiceOver remains explicitly deferred by the user. |
+| COL16-23 Visual evidence | Bounded observations, test logs, exact-source and release provenance, with rejected cases retained. | Remaining native role/workflow/overlay/maximum-text visuals, physical spoken VoiceOver, pre-paint instrumentation and external-provider/payment/map execution. |
+
+The native pressed-state proposal is to retain enabled-button text opacity and use the existing semantic `actionPressed` surface with `onPrimary` text, followed by actual installed-state contrast verification. It has **not** been applied or represented as accepted in this web-only phase. [Model diagnostics](evidence/native-model-contrast.json)
+
+Additional native acceptance can use existing artifacts without a new application build **if** the source-bound Android APK and executable iOS prebuilt test manifest/controlled fixtures are restored. The dedicated Android read-only emulator boots, but its installed APK hash differs from the retained accepted artifact ; 0 new Android UI cases are credited. The dedicated iOS installation matches its retained binary; its previous `.xctestrun` manifest is absent and controlled fixtures are not running ; 0 new iOS UI cases are credited. The Android QA instance was stopped without saving its read-only snapshot; the dedicated iOS simulator was left shut down. SmartInvoice and other devices/settings were untouched. [Device provenance](evidence/device-provenance.json)
+
+## Release gates
+
+Implementation commit:`98130f141e31d07df69afc66694f1aaf5e77144d` on `codex/no-build-partials-20261222`. The repaired full CI must pass all 17 unchanged jobs, 1806 web tests and 4 native dependency checks, with the Expo export step skipped. Exact accepted CI/source/deployment identifiers will be recorded in `plan.json` and the final release evidence after those gates pass. This checkpoint is **full-CI pending**, not a deployment-complete claim.
+
+The earlier candidate's 579 uploaded source inputs and 4 read-only hosted checks passed, but its cancelled full CI prevents promotion. Those facts are retained under the source448 revision. The repaired source requires a fresh exact-source candidate, green full CI, source/archive comparison, hosted checks and fresh live web acceptance before publication. Operational production NO-GO and all seven broader acceptance holds remain unchanged.
