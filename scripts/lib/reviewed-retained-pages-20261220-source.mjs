@@ -65,7 +65,8 @@ export function withRetainedResolutionProof(token,files,verify){
  assert.equal(typeof token,'symbol','proof key must be a private Symbol');
  const scope=scopes.getStore();if(!scope)return verify();assert(!scope.closed,'verification scope already closed');
  if(scope.proofs.has(token))return;
- const identities=files.map(file=>[file,stamp(file)]);
+ const paths=typeof files==='function'?files():files;
+ const identities=paths.map(file=>[file,stamp(file)]);
  for(const[file,identity]of identities){if(scope.extraIdentities.has(file))assert.equal(identity,scope.extraIdentities.get(file),file+' changed during verification scope');else scope.extraIdentities.set(file,identity);}
  const result=verify();assert(!result||typeof result.then!=='function','leaf proof must complete synchronously');close({identities});scope.proofs.add(token);return result;
 }

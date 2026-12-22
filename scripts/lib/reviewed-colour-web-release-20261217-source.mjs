@@ -1,3 +1,4 @@
+import {withHomePolishVerificationScope} from './reviewed-home-polish-20261219-source.mjs';
 import {withArchiveImmutableProof} from './reviewed-archive-verification-scope.mjs';
 const immutableProof=Symbol('private reviewed-colour-web-release-20261217-source.mjs');
 import {reviewedRetainedPagesSourceHash} from './reviewed-retained-pages-20261220-source.mjs';
@@ -8,7 +9,8 @@ import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const seal='32038868e60bbbf15032b98ce743c6fd4197da4d6a6d874db427d35f26a947e2';
 const committed=new Map();
-export async function reviewedColourWebReleaseSourceHash(file,incoming){
+export async function reviewedColourWebReleaseSourceHash(file,incoming){return withHomePolishVerificationScope(()=>resolveReviewedColourWebReleaseSourceHash(file,incoming));}
+async function resolveReviewedColourWebReleaseSourceHash(file,incoming){
  const raw=await readFile('docs/design-system/web-release-20261217/source-changes.json');assert.equal(hash(raw),seal,'colour web release manifest cannot be altered');const m=JSON.parse(raw);
  assert.deepEqual(Object.keys(m.sourceFiles),['apps/web/app/colours.css'],'unknown colour web release scope');
  await withArchiveImmutableProof(immutableProof,async()=>{

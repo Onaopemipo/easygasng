@@ -1,3 +1,4 @@
+import {withHomePolishVerificationScope} from './reviewed-home-polish-20261219-source.mjs';
 import {withArchiveImmutableProof} from './reviewed-archive-verification-scope.mjs';
 const immutableProof=Symbol('private reviewed-logo-surfaces-20261218-source.mjs');
 import {reviewedSidebarInteractionSourceHash} from './reviewed-sidebar-interaction-20261220-source.mjs';
@@ -20,7 +21,8 @@ function currentHash(file){
  snapshots.set(file,{identity:before,hash:digest});return digest;
 }
 let manifest;
-export async function reviewedLogoSurfaceSourceHash(file,incoming){
+export async function reviewedLogoSurfaceSourceHash(file,incoming){return withHomePolishVerificationScope(()=>resolveReviewedLogoSurfaceSourceHash(file,incoming));}
+async function resolveReviewedLogoSurfaceSourceHash(file,incoming){
  const path='docs/design-system/transparent-logo-20261218/source-changes.json';assert.equal(currentHash(path),seal,'logo surface manifest cannot be altered');const m=manifest??=JSON.parse(readFileSync(path));
  assert.deepEqual(Object.keys(m.sourceFiles),['apps/web/app/colours.css']);assert.deepEqual(Object.keys(m.operatorFiles),['scripts/lib/reviewed-colour-web-release-20261217-source.mjs','scripts/lib/reviewed-no-build-colours-20261217-source.mjs','tests/colour-acceptance-source.test.ts']);assert.deepEqual(m.newFiles,{});
  await withArchiveImmutableProof(immutableProof,async()=>{

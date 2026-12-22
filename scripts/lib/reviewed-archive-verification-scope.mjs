@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {withHomePolishVerificationScope} from './reviewed-home-polish-20261219-source.mjs';
 import {withRetainedResolutionProof,withRetainedAsyncResolutionProof} from './reviewed-retained-pages-20261220-source.mjs';
 import {assertReviewedNoBuildPartials} from './reviewed-no-build-partials-20261222-source.mjs';
-const archives=new AsyncLocalStorage();
+const archives=new AsyncLocalStorage(),inventoryProof=Symbol('private operation proof inventory');
 // Every current tracked proof source/document is included, not just archive files.
 // Inventory is fresh per operation. Unexpected index kinds/stages fail closed.
 function proofInputs(){
@@ -27,6 +27,9 @@ export function withArchiveVerificationScope(files,run){
 }
 export function withArchiveImmutableProof(token,verify){
  assert.equal(typeof token,'symbol','proof key must be a private Symbol');
- const scope=archives.getStore();if(!scope)return verify();assert(!scope.closed,'archive verification scope already closed');
- return withRetainedAsyncResolutionProof(token,proofInputs,verify);
+ const scope=archives.getStore();assert(!scope?.closed,'archive verification scope already closed');
+ // In an existing source resolution, inventory is captured once. With no live
+ // resolution the retained APIs execute the original audit without caching.
+ withRetainedResolutionProof(inventoryProof,proofInputs,()=>{});
+ return withRetainedAsyncResolutionProof(token,[],verify);
 }
