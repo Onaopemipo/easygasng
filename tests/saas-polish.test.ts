@@ -1,3 +1,4 @@
+import {reviewedSaasPolishSourceHash} from '../scripts/lib/reviewed-saas-polish-source.mjs';
 import {withArchiveVerificationScope} from '../scripts/lib/reviewed-archive-verification-scope.mjs';
 import {withHomePolishVerificationScope} from "../scripts/lib/reviewed-home-polish-20261219-source.mjs";
 import {reviewedCurrentSourceHash} from "../scripts/lib/reviewed-current-source.mjs";
@@ -34,7 +35,6 @@ test('UX29-SOURCE: exact approved UI changes preserve all backend, API, schema, 
  const {readFile}=await import('node:fs/promises'),{createHash}=await import('node:crypto'),{execFileSync}=await import('node:child_process');
  const hash=(b:any)=>createHash('sha256').update(b).digest('hex');
  const review=JSON.parse(await readFile('docs/saas-polish-20261129/reviewed-source-changes.json','utf8'));
- const {reviewedSaasPolishSourceHash}=await import('../scripts/lib/reviewed-saas-polish-source.mjs');
  assert.equal(Object.keys(review.files).length,20);
  assert(Object.keys(review.files).every((p:string)=>p.startsWith('apps/web/components/')||p.startsWith('apps/web/app/')));
  const unchanged=JSON.parse(await readFile('docs/saas-polish-20261129/unchanged-authority.json','utf8'));

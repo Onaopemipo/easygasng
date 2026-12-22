@@ -7,6 +7,7 @@ import {AsyncLocalStorage} from 'node:async_hooks';
 import {dirname} from 'node:path';
 const path='docs/design-system/retained-pages-contrast-20261220/source-changes.json',seal='5b08061f760f15153f6da44c079b1da0c202e16e4708144c211128de2adb15c0';
 const hash=b=>createHash('sha256').update(b).digest('hex'),snapshots=new Map(),committed=new Map(),scopes=new AsyncLocalStorage();
+const proofExecutions=new AsyncLocalStorage();
 const stamp=f=>{try{const s=lstatSync(f,{bigint:true});assert(s.isFile()&&!s.isSymbolicLink(),f+' must be a regular reviewed file');return [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}catch(e){if(e.code==='ENOENT'){const s=statSync(dirname(f),{bigint:true});return 'absent:'+ [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}throw e;}};
 function digest(f){const identity=stamp(f);assert(!identity.startsWith('absent:'),f+' missing reviewed source');const old=snapshots.get(f);if(old?.identity===identity)return old.hash;const value=hash(readFileSync(f));assert.equal(stamp(f),identity,f+' changed during verification');snapshots.set(f,{identity,hash:value});return value;}
 const diagnostic=' unreviewed retained-page source / unreviewed global colour addition / unreviewed global colour source / unreviewed colour acceptance source / unreviewed homepage source / unreviewed commerce addition / unreviewed no-build source / unreviewed help source / unreviewed public chrome source';
@@ -74,11 +75,13 @@ export function withRetainedResolutionProof(token,files,verify){
 export async function withRetainedAsyncResolutionProof(token,files,verify){
  assert.equal(typeof token,'symbol','proof key must be a private Symbol');
  const scope=scopes.getStore();if(!scope)return verify();assert(!scope.closed,'verification scope already closed');
+ assert(!proofExecutions.getStore()?.has(token),'recursive immutable proof dependency');
  if(scope.proofs.has(token))return;if(scope.pendingProofs.has(token))return scope.pendingProofs.get(token);
  const paths=typeof files==='function'?files():files;
  const identities=paths.map(file=>[file,stamp(file)]);
  for(const[file,identity]of identities){if(scope.extraIdentities.has(file))assert.equal(identity,scope.extraIdentities.get(file),file+' changed during verification scope');else scope.extraIdentities.set(file,identity);}
- const pending=Promise.resolve().then(verify).then(()=>{assert(!scope.closed,'verification scope already closed');close({identities});scope.proofs.add(token);});
+ const owners=new Set(proofExecutions.getStore()??[]);owners.add(token);
+ const pending=Promise.resolve().then(()=>proofExecutions.run(owners,verify)).then(()=>{assert(!scope.closed,'verification scope already closed');close({identities});scope.proofs.add(token);});
  scope.pendingProofs.set(token,pending);
  try{return await pending;}finally{scope.pendingProofs.delete(token);}
 }

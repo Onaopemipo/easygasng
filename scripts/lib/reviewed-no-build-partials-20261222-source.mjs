@@ -3,7 +3,7 @@ import {readFileSync,lstatSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {AsyncLocalStorage} from 'node:async_hooks';
-const path='docs/design-system/no-build-partials-20261222/source-changes.json',seal='9e834faa732a055d2b9f96689755a1d842ea042c0c39c27243966437eaebcd46';
+const path='docs/design-system/no-build-partials-20261222/source-changes.json',seal='21d3bd2773c7dbd9553882cc1f7713eb63ab7b5d92de165a9024e699e06401ac';
 const root='scripts/lib/reviewed-no-build-partials-20261222-source.mjs';
 const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const hash=b=>createHash('sha256').update(b).digest('hex'),snapshots=new Map(),committed=new Map(),scopes=new AsyncLocalStorage();
