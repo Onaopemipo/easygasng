@@ -121,12 +121,18 @@ test("NR22-PRESSED: real enabled primary/secondary rest and pressed labels retai
               style.backgroundColor,
               secondary
                 ? pressed
-                  ? c.elevated
+                  ? c.surfaceSecondary
                   : c.surface
                 : pressed
                   ? c.actionPressed
                   : c.button,
             );
+            if (pressed)
+              assert.notEqual(
+                style.backgroundColor,
+                p.props.style({ pressed: false }).backgroundColor,
+                "Pressed feedback must remain visible",
+              );
             const ratio = contrast(fg, style.backgroundColor);
             assert.ok(
               ratio >= 4.5,

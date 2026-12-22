@@ -11,6 +11,7 @@ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'easygas-nb22-native-'));after(
 await fs.writeFile(path.join(dir,'hosts.tsx'),`import React from 'react';import {nativePalettes}from ${JSON.stringify(path.resolve('packages/design-system/native.ts'))};
 export const useTheme=()=>({colors:nativePalettes[globalThis.__nb22Mode??'light'],dark:globalThis.__nb22Mode==='dark'});
 export const View='View',Text='Text',TextInput='TextInput',Pressable='Pressable',ScrollView='ScrollView',Modal='Modal';
+export const useWindowDimensions=()=>({width:390,height:844,scale:3,fontScale:1});
 export const Platform={get OS(){return globalThis.__nb22OS??'ios';}};
 export const StyleSheet={create:x=>x,flatten:x=>Array.isArray(x)?Object.assign({},...x.filter(Boolean).map(StyleSheet.flatten)):x??{},absoluteFill:{position:'absolute',top:0,left:0,right:0,bottom:0}};
 export const AccessibilityInfo={announceForAccessibility:s=>globalThis.__nb22Announcements.push(s)};export const Keyboard={dismiss:()=>globalThis.__nb22KeyboardDismissals++};

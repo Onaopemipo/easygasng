@@ -132,7 +132,7 @@ export function NextButton({
         borderRadius: 16,
         backgroundColor: secondary
           ? !disabled && pressed
-            ? colors.elevated
+            ? colors.surfaceSecondary
             : colors.surface
           : !disabled && pressed
             ? colors.actionPressed
