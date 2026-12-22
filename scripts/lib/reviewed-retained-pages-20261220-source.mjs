@@ -16,7 +16,7 @@ let manifest;
 export function retainedPagesProofFiles(){const m=readManifest();return [...new Set([path,'scripts/lib/reviewed-retained-pages-20261220-source.mjs',...Object.keys(m.files),...noBuildPartialsProofFiles()])];}
 function readManifest(){assert.equal(digest(path),seal,'retained pages manifest cannot be altered');return manifest??=JSON.parse(readFileSync(path));}
 function close(scope){for(const[f,s]of [...(scope.identities??[]),...(scope.extraIdentities??[])])assert.equal(stamp(f),s,f+' changed during verification scope');}
-export async function withRetainedPagesVerificationScope(run){const existing=scopes.getStore();if(existing){assert(!existing.closed,'verification scope already closed');return run();}const scope={verified:false,identities:null,proofs:new Set(),extraIdentities:new Map(),closed:false};return withNoBuildPartialsVerificationScope(()=>scopes.run(scope,async()=>{try{return await run();}finally{try{close(scope);}finally{scope.closed=true;}}}));}
+export async function withRetainedPagesVerificationScope(run){const existing=scopes.getStore();if(existing){assert(!existing.closed,'verification scope already closed');return run();}const scope={verified:false,identities:null,proofs:new Set(),pendingProofs:new Map(),extraIdentities:new Map(),closed:false};return withNoBuildPartialsVerificationScope(()=>scopes.run(scope,async()=>{try{return await run();}finally{try{assert.equal(scope.pendingProofs.size,0,'verification scope has unfinished asynchronous proofs');close(scope);}finally{scope.closed=true;}}}));}
 export function assertReviewedRetainedPages(){
  const scope=scopes.getStore();assert(!scope?.closed,'verification scope already closed');if(scope?.verified)return;
  assert.equal(digest(rootPath),rootHash(),'retained-page reviewer differs from checked-out commit');
@@ -67,4 +67,18 @@ export function withRetainedResolutionProof(token,files,verify){
  const identities=files.map(file=>[file,stamp(file)]);
  for(const[file,identity]of identities){if(scope.extraIdentities.has(file))assert.equal(identity,scope.extraIdentities.get(file),file+' changed during verification scope');else scope.extraIdentities.set(file,identity);}
  const result=verify();assert(!result||typeof result.then!=='function','leaf proof must complete synchronously');close({identities});scope.proofs.add(token);return result;
+}
+
+// Async immutable audits use the same private-key and first-seen boundary rules.
+// Reuse is confined to one live resolution; every caller still checks its input.
+export async function withRetainedAsyncResolutionProof(token,files,verify){
+ assert.equal(typeof token,'symbol','proof key must be a private Symbol');
+ const scope=scopes.getStore();if(!scope)return verify();assert(!scope.closed,'verification scope already closed');
+ if(scope.proofs.has(token))return;if(scope.pendingProofs.has(token))return scope.pendingProofs.get(token);
+ const paths=typeof files==='function'?files():files;
+ const identities=paths.map(file=>[file,stamp(file)]);
+ for(const[file,identity]of identities){if(scope.extraIdentities.has(file))assert.equal(identity,scope.extraIdentities.get(file),file+' changed during verification scope');else scope.extraIdentities.set(file,identity);}
+ const pending=Promise.resolve().then(verify).then(()=>{assert(!scope.closed,'verification scope already closed');close({identities});scope.proofs.add(token);});
+ scope.pendingProofs.set(token,pending);
+ try{return await pending;}finally{scope.pendingProofs.delete(token);}
 }

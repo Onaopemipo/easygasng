@@ -1,4 +1,4 @@
-import {withArchiveVerificationScope} from '../scripts/lib/reviewed-archive-verification-scope.mjs';
+import {withArchiveVerificationScope,withArchiveImmutableProof} from '../scripts/lib/reviewed-archive-verification-scope.mjs';
 import {mkdtemp,rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -47,5 +47,16 @@ test('NB22-ARCHIVE: whole-operation bounds reject edits to earlier inputs, resto
   await withArchiveVerificationScope([a,b],async()=>{later=(async()=>{await delayed;return withArchiveVerificationScope([a,b],()=>reviewedCurrentSourceHash(f,m.files[f].before));})();});
   const closed=assert.rejects(later,/closed/);resume();await closed;
   await withArchiveVerificationScope([a,b],async()=>{assert.equal(hash(await readFile(a)),hash(bytes));assert.equal(await reviewedCurrentSourceHash(f,m.files[f].before),m.files[f].after);});
+  const {reviewedGlobalColourSourceHash}=await import('../scripts/lib/reviewed-global-colours-20261216-source.mjs');
+  const globalManifest=JSON.parse(await readFile('docs/design-system/source-changes.json','utf8')),palette='packages/design-system/colours.ts',paletteBytes=await readFile(palette),paletteBefore=globalManifest.newFiles[palette];assert(paletteBefore);
+  let immutableAudits=0;const owned=Symbol('private test audit');
+  await withArchiveVerificationScope([a,b],async()=>{await Promise.all([withArchiveImmutableProof(owned,async()=>{immutableAudits++;await Promise.resolve();}),withArchiveImmutableProof(owned,async()=>{immutableAudits++;})]);assert.equal(immutableAudits,1);await reviewedGlobalColourSourceHash(palette,paletteBefore);await assert.rejects(reviewedGlobalColourSourceHash(palette,'unknown'),/unknown global colour addition/);});
+  await withArchiveVerificationScope([a,b],()=>withArchiveImmutableProof(owned,async()=>{immutableAudits++;}));assert.equal(immutableAudits,2,'No async audit acceptance survives an operation');
+  const deep='docs/design-system/completion-followup/source-changes.json',deepBytes=await readFile(deep);
+  try{await assert.rejects(withArchiveVerificationScope([a,b],async()=>{await reviewedGlobalColourSourceHash(palette,paletteBefore);const st=await stat(deep);await writeFile(deep,Buffer.concat([deepBytes,Buffer.from('\n')]));await writeFile(deep,deepBytes);await utimes(deep,st.atime,st.mtime);await reviewedGlobalColourSourceHash(palette,paletteBefore);}),/changed during verification scope/);}finally{await writeFile(deep,deepBytes);}
+  try{await assert.rejects(withArchiveVerificationScope([palette],async()=>{await withArchiveImmutableProof(Symbol('private global colour additions'),async()=>{});await writeFile(palette,Buffer.concat([paletteBytes,Buffer.from('\n')]));try{await assert.rejects(reviewedGlobalColourSourceHash('unrelated','same'),/unreviewed/);}finally{await writeFile(palette,paletteBytes);}}),/changed during verification scope/);}finally{await writeFile(palette,paletteBytes);}
+  let complete!:()=>void,pending!:Promise<unknown>;const unfinished=new Promise<void>(r=>complete=r);
+  await assert.rejects(withArchiveVerificationScope([a,b],async()=>{pending=withArchiveImmutableProof(Symbol('unfinished audit'),()=>unfinished);}),/unfinished asynchronous proofs/);
+  const unfinishedReject=assert.rejects(pending,/closed/);complete();await unfinishedReject;
  }finally{await rm(dir,{recursive:true,force:true});}
 });
