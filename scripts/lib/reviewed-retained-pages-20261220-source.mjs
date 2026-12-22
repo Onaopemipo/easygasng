@@ -27,7 +27,8 @@ export function assertReviewedRetainedPages(){
   const key=m.baseCommit+':'+f;
   if(!committed.has(key)){if(e.before===null){assert.equal(execFileSync('git',['ls-tree',m.baseCommit,'--',f],{encoding:'utf8'}),'',f+' addition must not exist in predecessor');committed.set(key,null);}else committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));}
   assert.equal(committed.get(key),e.before,f+' committed retained-page predecessor');
-  if(e.after===null)assert(stamp(f).startsWith('absent:'),f+' reviewed removal must remain absent');else assert.equal(digest(f),e.after,f+diagnostic);
+  const expected=reviewedNoBuildPartialsSourceHash(f,e.after);
+  if(expected===null)assert(stamp(f).startsWith('absent:'),f+' reviewed removal must remain absent');else assert.equal(digest(f),expected,f+diagnostic);
  }
  close({identities});if(scope)scope.verified=true;
 }
