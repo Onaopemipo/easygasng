@@ -1,3 +1,4 @@
+import {assertReviewedNativeRemedies,nativeRemediesProofFiles,reviewedNativeRemediesSourceHash,nativeRemediesPredecessorHash,reviewedNativeRemediesPredecessorSource} from './reviewed-native-remedies-20261222-source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,lstatSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -12,18 +13,19 @@ function digest(f){const identity=stamp(f),prior=snapshots.get(f);if(prior?.iden
 function original(commit,file,absent=false){const key=commit+':'+file;if(!committed.has(key)){if(absent){assert.equal(execFileSync('git',['ls-tree',commit,'--',file],{encoding:'utf8'}),'',file+' unreviewed addition predecessor');committed.set(key,null);}else committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));}return committed.get(key);}
 let manifest;
 function readManifest(){assert.equal(digest(path),seal,'NB22 source manifest cannot be altered');return manifest??=JSON.parse(readFileSync(path));}
-export function noBuildPartialsProofFiles(){return[path,root,...Object.keys(readManifest().files)];}
+export function noBuildPartialsProofFiles(){return[path,root,...Object.keys(readManifest().files),...nativeRemediesProofFiles()];}
 function close(scope){for(const[f,s]of scope.identities??[])assert.equal(stamp(f),s,f+' changed during verification scope');}
 export async function withNoBuildPartialsVerificationScope(run){const current=scopes.getStore();if(current){assert(!current.closed,'NB22 verification scope already closed');return run();}const scope={verified:false,identities:null,closed:false};return scopes.run(scope,async()=>{try{return await run();}finally{try{close(scope);}finally{scope.closed=true;}}});}
 export function assertReviewedNoBuildPartials(){
  const scope=scopes.getStore();assert(!scope?.closed,'NB22 verification scope already closed');if(scope?.verified)return;
  assert.equal(digest(root),original(head,root),'NB22 reviewer differs from checked-out commit');
+ assertReviewedNativeRemedies();
  const m=readManifest();assert.equal(m.version,1);assert.equal(m.baseCommit,'5e02bf47260c2a33cd7d503daa7aa2c1d75ae7ff');
  const identities=noBuildPartialsProofFiles().map(f=>[f,stamp(f)]);if(scope)scope.identities=identities;
  for(const[f,e]of Object.entries(m.files)){assert.equal(original(m.baseCommit,f,e.before===null),e.before,f+' committed NB22 predecessor');assert.equal(digest(f),e.after,f+' unreviewed NB22 source / unreviewed colour acceptance source / unreviewed global colour source / unreviewed global colour addition / unreviewed no-build colour source / CI repair source');}
  close({identities});if(scope)scope.verified=true;
 }
-export function reviewedNoBuildPartialsSourceHash(file,incoming){assertReviewedNoBuildPartials();const e=manifest.files[file];if(!e)return incoming;assert(incoming===e.before||incoming===e.after,file+' unknown NB22 source baseline');return e.after;}
+export function reviewedNoBuildPartialsSourceHash(file,incoming){assertReviewedNoBuildPartials();const e=manifest.files[file];if(!e)return reviewedNativeRemediesSourceHash(file,incoming);assert(incoming===e.before||incoming===e.after,file+' unknown NB22 source baseline');return reviewedNativeRemediesSourceHash(file,e.after);}
 // Reverse only computed proof results for earlier historical witnesses.
-export function noBuildPartialsPredecessorHash(file,incoming){assertReviewedNoBuildPartials();const e=manifest.files[file];return e?.after===incoming?e.before:incoming;}
-export function reviewedNoBuildPartialsPredecessorSource(file,current){assertReviewedNoBuildPartials();const e=manifest.files[file];if(!e)return current;assert.equal(hash(current),e.after,file+' unreviewed NB22 predecessor-source request');return e.before?execFileSync('git',['show',manifest.baseCommit+':'+file],{encoding:'utf8',maxBuffer:2**24}):current;}
+export function noBuildPartialsPredecessorHash(file,incoming){assertReviewedNoBuildPartials();const prior=nativeRemediesPredecessorHash(file,incoming),e=manifest.files[file];return e?.after===prior?e.before:prior;}
+export function reviewedNoBuildPartialsPredecessorSource(file,current){assertReviewedNoBuildPartials();const e=manifest.files[file];if(!e)return reviewedNativeRemediesPredecessorSource(file,current);assert.equal(hash(current),e.after,file+' unreviewed NB22 predecessor-source request');return e.before?execFileSync('git',['show',manifest.baseCommit+':'+file],{encoding:'utf8',maxBuffer:2**24}):current;}

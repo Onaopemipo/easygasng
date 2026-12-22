@@ -5,6 +5,7 @@ import {
   Text,
   Pressable,
   StyleSheet,
+  useWindowDimensions,
   type TextProps,
   type ViewStyle,
   type StyleProp,
@@ -129,10 +130,16 @@ export function NextButton({
         paddingVertical: 13,
         paddingHorizontal: compact ? 18 : 24,
         borderRadius: 16,
-        backgroundColor: secondary ? colors.surface : colors.button,
+        backgroundColor: secondary
+          ? !disabled && pressed
+            ? colors.elevated
+            : colors.surface
+          : !disabled && pressed
+            ? colors.actionPressed
+            : colors.button,
         borderWidth: secondary ? 1 : 0,
         borderColor: colors.border,
-        opacity: disabled ? 0.48 : pressed ? 0.8 : 1,
+        opacity: disabled ? 0.48 : 1,
       })}
     >
       <NextText
@@ -446,6 +453,7 @@ export function NextHeader({
     <View
       style={{
         minHeight: 69,
+        flexShrink: 0,
         paddingHorizontal: 22,
         paddingVertical: 10,
         flexDirection: "row",
@@ -494,7 +502,7 @@ export function NextHeader({
           >
             <NextIcon name="chevron-left" color={colors.text} />
           </Pressable>
-          <NextText kind="label" numberOfLines={1} style={{ flex: 1 }}>
+          <NextText kind="label" style={{ flex: 1, minWidth: 0 }}>
             {title || "Your EasyGas"}
           </NextText>
           {onWork && (
@@ -523,13 +531,18 @@ export function NextTabs({
   onNavigate: (screen: string) => void;
 }) {
   const { colors } = useTheme();
+  const { fontScale } = useWindowDimensions();
+  // Larger text uses multiple rows so full labels keep their OS font scaling.
+  const largeLabels = fontScale >= 1.5;
   return (
     <View
       style={{
         minHeight: 68,
+        flexShrink: 0,
         paddingVertical: 8,
         paddingHorizontal: 9,
         flexDirection: "row",
+        flexWrap: largeLabels ? "wrap" : "nowrap",
         gap: 3,
         borderTopWidth: StyleSheet.hairlineWidth,
         borderColor: colors.border,
@@ -544,7 +557,10 @@ export function NextTabs({
           accessibilityState={{ selected: active === t.screen }}
           onPress={() => onNavigate(t.screen)}
           style={({ pressed }) => ({
-            flex: 1,
+            flexBasis: largeLabels ? "45%" : 0,
+            flexGrow: 1,
+            flexShrink: 1,
+            minWidth: 0,
             minHeight: 50,
             alignItems: "center",
             justifyContent: "center",
@@ -567,8 +583,9 @@ export function NextTabs({
           />
           <NextText
             kind="small"
-            numberOfLines={1}
             style={{
+              alignSelf: "stretch",
+              textAlign: "center",
               fontSize: 12,
               lineHeight: 16,
               fontWeight: active === t.screen ? "700" : "500",
@@ -727,6 +744,7 @@ export function useNextDock(
 }
 const styles = StyleSheet.create({
   iconButton: {
+    flexShrink: 0,
     minWidth: 44,
     minHeight: 44,
     alignItems: "center",
