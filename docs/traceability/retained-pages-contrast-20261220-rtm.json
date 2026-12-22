@@ -50,7 +50,24 @@
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
         "RC20-STORE",
-        "RC20-GUARD"
+        "RC20-GUARD",
+        "RC20-CI",
+        "RC20-HOST-READY",
+        "RC20-HOST-CATALOGUE",
+        "RC20-HOST-AUTH-DENIAL",
+        "RC20-HOST-PAGES-SECURITY",
+        "RC20-LIVE-CUSTOMER-DESKTOP-DARK",
+        "RC20-LIVE-CUSTOMER-DESKTOP-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-DARK"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -63,19 +80,25 @@
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/continuation-acceptance.json",
         "docs/design-system/retained-pages-contrast-20261220/route-audit.json",
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
         "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
-        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/final-preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/ci-50932020213.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/source-export.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/live-browser.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/remaining-blockers.json"
       ],
       "acceptanceGate": "RC20-G01",
-      "status": "PARTIAL",
-      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
-      "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed.",
+      "testResult": "PASS \u2014 86 earlier focused cases, 35 final source/dependency cases, all 1788 web tests and 17 CI jobs in run 50932020213, mobile export skipped, 579 exact uploaded source files, candidate/stable hosted 4/4 each and 12 actual stable browser cases. Source/runtime inputs match the final CI commit.",
+      "outstandingWork": "None for this bounded web release. Seven prior COL16 partial requirements and operational production NO-GO remain open in their original matrix; see release/remaining-blockers.json. No new mobile app build, export or device certification."
     },
     {
       "id": "RC20-02",
@@ -148,7 +171,24 @@
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
         "RC20-STORE",
-        "RC20-GUARD"
+        "RC20-GUARD",
+        "RC20-CI",
+        "RC20-HOST-READY",
+        "RC20-HOST-CATALOGUE",
+        "RC20-HOST-AUTH-DENIAL",
+        "RC20-HOST-PAGES-SECURITY",
+        "RC20-LIVE-CUSTOMER-DESKTOP-DARK",
+        "RC20-LIVE-CUSTOMER-DESKTOP-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-DARK"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -161,19 +201,25 @@
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/continuation-acceptance.json",
         "docs/design-system/retained-pages-contrast-20261220/route-audit.json",
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
         "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
-        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/final-preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/ci-50932020213.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/source-export.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/live-browser.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/remaining-blockers.json"
       ],
       "acceptanceGate": "RC20-G02",
-      "status": "PARTIAL",
-      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
-      "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed.",
+      "testResult": "PASS \u2014 86 earlier focused cases, 35 final source/dependency cases, all 1788 web tests and 17 CI jobs in run 50932020213, mobile export skipped, 579 exact uploaded source files, candidate/stable hosted 4/4 each and 12 actual stable browser cases. Source/runtime inputs match the final CI commit.",
+      "outstandingWork": "None for this bounded web release. Seven prior COL16 partial requirements and operational production NO-GO remain open in their original matrix; see release/remaining-blockers.json. No new mobile app build, export or device certification."
     },
     {
       "id": "RC20-03",
@@ -294,7 +340,24 @@
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
         "RC20-STORE",
-        "RC20-GUARD"
+        "RC20-GUARD",
+        "RC20-CI",
+        "RC20-HOST-READY",
+        "RC20-HOST-CATALOGUE",
+        "RC20-HOST-AUTH-DENIAL",
+        "RC20-HOST-PAGES-SECURITY",
+        "RC20-LIVE-CUSTOMER-DESKTOP-DARK",
+        "RC20-LIVE-CUSTOMER-DESKTOP-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-DARK"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -307,19 +370,25 @@
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/continuation-acceptance.json",
         "docs/design-system/retained-pages-contrast-20261220/route-audit.json",
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
         "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
-        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/final-preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/ci-50932020213.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/source-export.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/live-browser.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/remaining-blockers.json"
       ],
       "acceptanceGate": "RC20-G03",
-      "status": "PARTIAL",
-      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
-      "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed.",
+      "testResult": "PASS \u2014 86 earlier focused cases, 35 final source/dependency cases, all 1788 web tests and 17 CI jobs in run 50932020213, mobile export skipped, 579 exact uploaded source files, candidate/stable hosted 4/4 each and 12 actual stable browser cases. Source/runtime inputs match the final CI commit.",
+      "outstandingWork": "None for this bounded web release. Seven prior COL16 partial requirements and operational production NO-GO remain open in their original matrix; see release/remaining-blockers.json. No new mobile app build, export or device certification."
     },
     {
       "id": "RC20-04",
@@ -435,7 +504,24 @@
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
         "RC20-STORE",
-        "RC20-GUARD"
+        "RC20-GUARD",
+        "RC20-CI",
+        "RC20-HOST-READY",
+        "RC20-HOST-CATALOGUE",
+        "RC20-HOST-AUTH-DENIAL",
+        "RC20-HOST-PAGES-SECURITY",
+        "RC20-LIVE-CUSTOMER-DESKTOP-DARK",
+        "RC20-LIVE-CUSTOMER-DESKTOP-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-DARK"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -448,19 +534,25 @@
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/continuation-acceptance.json",
         "docs/design-system/retained-pages-contrast-20261220/route-audit.json",
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
         "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
-        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/final-preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/ci-50932020213.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/source-export.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/live-browser.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/remaining-blockers.json"
       ],
       "acceptanceGate": "RC20-G04",
-      "status": "PARTIAL",
-      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
-      "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed.",
+      "testResult": "PASS \u2014 86 earlier focused cases, 35 final source/dependency cases, all 1788 web tests and 17 CI jobs in run 50932020213, mobile export skipped, 579 exact uploaded source files, candidate/stable hosted 4/4 each and 12 actual stable browser cases. Source/runtime inputs match the final CI commit.",
+      "outstandingWork": "None for this bounded web release. Seven prior COL16 partial requirements and operational production NO-GO remain open in their original matrix; see release/remaining-blockers.json. No new mobile app build, export or device certification."
     },
     {
       "id": "RC20-05",
@@ -576,7 +668,24 @@
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
         "RC20-STORE",
-        "RC20-GUARD"
+        "RC20-GUARD",
+        "RC20-CI",
+        "RC20-HOST-READY",
+        "RC20-HOST-CATALOGUE",
+        "RC20-HOST-AUTH-DENIAL",
+        "RC20-HOST-PAGES-SECURITY",
+        "RC20-LIVE-CUSTOMER-DESKTOP-DARK",
+        "RC20-LIVE-CUSTOMER-DESKTOP-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-DARK"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -589,19 +698,25 @@
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/continuation-acceptance.json",
         "docs/design-system/retained-pages-contrast-20261220/route-audit.json",
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
         "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
-        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/final-preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/ci-50932020213.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/source-export.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/live-browser.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/remaining-blockers.json"
       ],
       "acceptanceGate": "RC20-G05",
-      "status": "PARTIAL",
-      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
-      "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed.",
+      "testResult": "PASS \u2014 86 earlier focused cases, 35 final source/dependency cases, all 1788 web tests and 17 CI jobs in run 50932020213, mobile export skipped, 579 exact uploaded source files, candidate/stable hosted 4/4 each and 12 actual stable browser cases. Source/runtime inputs match the final CI commit.",
+      "outstandingWork": "None for this bounded web release. Seven prior COL16 partial requirements and operational production NO-GO remain open in their original matrix; see release/remaining-blockers.json. No new mobile app build, export or device certification."
     },
     {
       "id": "RC20-06",
@@ -715,7 +830,24 @@
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
         "RC20-STORE",
-        "RC20-GUARD"
+        "RC20-GUARD",
+        "RC20-CI",
+        "RC20-HOST-READY",
+        "RC20-HOST-CATALOGUE",
+        "RC20-HOST-AUTH-DENIAL",
+        "RC20-HOST-PAGES-SECURITY",
+        "RC20-LIVE-CUSTOMER-DESKTOP-DARK",
+        "RC20-LIVE-CUSTOMER-DESKTOP-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-DARK"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -728,19 +860,25 @@
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/continuation-acceptance.json",
         "docs/design-system/retained-pages-contrast-20261220/route-audit.json",
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
         "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
-        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/final-preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/ci-50932020213.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/source-export.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/live-browser.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/remaining-blockers.json"
       ],
       "acceptanceGate": "RC20-G06",
-      "status": "PARTIAL",
-      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
-      "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed.",
+      "testResult": "PASS \u2014 86 earlier focused cases, 35 final source/dependency cases, all 1788 web tests and 17 CI jobs in run 50932020213, mobile export skipped, 579 exact uploaded source files, candidate/stable hosted 4/4 each and 12 actual stable browser cases. Source/runtime inputs match the final CI commit.",
+      "outstandingWork": "None for this bounded web release. Seven prior COL16 partial requirements and operational production NO-GO remain open in their original matrix; see release/remaining-blockers.json. No new mobile app build, export or device certification."
     },
     {
       "id": "RC20-07",
@@ -854,7 +992,24 @@
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
         "RC20-STORE",
-        "RC20-GUARD"
+        "RC20-GUARD",
+        "RC20-CI",
+        "RC20-HOST-READY",
+        "RC20-HOST-CATALOGUE",
+        "RC20-HOST-AUTH-DENIAL",
+        "RC20-HOST-PAGES-SECURITY",
+        "RC20-LIVE-CUSTOMER-DESKTOP-DARK",
+        "RC20-LIVE-CUSTOMER-DESKTOP-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-DARK"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -867,19 +1022,25 @@
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/continuation-acceptance.json",
         "docs/design-system/retained-pages-contrast-20261220/route-audit.json",
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
         "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
-        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/final-preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/ci-50932020213.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/source-export.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/live-browser.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/remaining-blockers.json"
       ],
       "acceptanceGate": "RC20-G07",
-      "status": "PARTIAL",
-      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
-      "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed.",
+      "testResult": "PASS \u2014 86 earlier focused cases, 35 final source/dependency cases, all 1788 web tests and 17 CI jobs in run 50932020213, mobile export skipped, 579 exact uploaded source files, candidate/stable hosted 4/4 each and 12 actual stable browser cases. Source/runtime inputs match the final CI commit.",
+      "outstandingWork": "None for this bounded web release. Seven prior COL16 partial requirements and operational production NO-GO remain open in their original matrix; see release/remaining-blockers.json. No new mobile app build, export or device certification."
     },
     {
       "id": "RC20-08",
@@ -970,14 +1131,23 @@
       ],
       "implementationFiles": [
         "apps/web/components/retained-read-state.tsx",
-        "scripts/lib/reviewed-retained-pages-20261220-source.mjs"
+        "scripts/lib/reviewed-retained-pages-20261220-source.mjs",
+        "scripts/lib/reviewed-current-source.mjs",
+        "scripts/lib/reviewed-sidebar-interaction-20261220-source.mjs",
+        "scripts/lib/reviewed-public-chrome-20261219-source.mjs",
+        "scripts/lib/reviewed-home-polish-20261219-source.mjs",
+        "scripts/lib/reviewed-help-centre-20261219-source.mjs"
       ],
       "dataSource": "Existing authorised API reads, canonical navigation/route map, existing server actor/navigation checks and packages/design-system/colours.ts approved tokens.",
-      "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening.",
+      "securityControl": "Private read snapshots in bounded browser memory only; clear on auth/session/authority change. Mutations, reauthentication, checkout quotes and security reads remain uncached. No backend, native, environment or analytics-privacy weakening. Exact predecessor/replacement/addition/removal hashes and original sealed manifests retained. Unknown histories, forged manifests, restored edits, atomic replacement and concurrent async boundaries reject; only private leaf proof keys reuse within one closing resolution.",
       "testFiles": [
         "tests/read-loading-recovery.test.ts",
         "tests/customer-traceability.test.ts",
-        "tests/sidebar-menu-contrast.test.ts"
+        "tests/sidebar-menu-contrast.test.ts",
+        "tests/blocker-reconciliation-closure.test.ts",
+        "tests/public-chrome.test.ts",
+        "tests/home-polish.test.ts",
+        "tests/help-source-scope.test.ts"
       ],
       "testIds": [
         "LOAD-DEADLINE",
@@ -992,7 +1162,27 @@
         "RC20-RETURN",
         "RC20-STAFF-BOUNDARY",
         "RC20-STORE",
-        "RC20-GUARD"
+        "RC20-GUARD",
+        "PBR21-ARTIFACTS",
+        "PBR21-DISPOSITIONS",
+        "PBR21-CLOSURE",
+        "RC20-CI",
+        "RC20-HOST-READY",
+        "RC20-HOST-CATALOGUE",
+        "RC20-HOST-AUTH-DENIAL",
+        "RC20-HOST-PAGES-SECURITY",
+        "RC20-LIVE-CUSTOMER-DESKTOP-DARK",
+        "RC20-LIVE-CUSTOMER-DESKTOP-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-LIGHT",
+        "RC20-LIVE-CUSTOMER-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-DARK",
+        "RC20-LIVE-PUBLIC-MOBILE-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-LIGHT",
+        "RC20-LIVE-PUBLIC-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-DARK",
+        "RC20-LIVE-OWNER-DESKTOP-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-LIGHT",
+        "RC20-LIVE-OWNER-MOBILE-DARK"
       ],
       "negativeTests": [
         "RC20-AUTH",
@@ -1005,25 +1195,31 @@
       ],
       "evidence": [
         "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/continuation-acceptance.json",
         "docs/design-system/retained-pages-contrast-20261220/route-audit.json",
         "docs/design-system/retained-pages-contrast-20261220/preservation.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/guard-blockers.txt",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/final-logout.json",
-        "docs/design-system/retained-pages-contrast-20261220/evidence/public-services.json",
         "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
-        "docs/design-system/retained-pages-contrast-20261220/SOURCE-AUDIT-CONTINUATION.md"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/final-preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/ci-50932020213.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/source-export.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/live-browser.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/remaining-blockers.json"
       ],
       "acceptanceGate": "RC20-G08",
-      "status": "BLOCKED",
-      "reason": "Exact-hash source-audit continuation explicitly approved; implementation, negative tests, full CI and hosted acceptance pending.",
-      "testResult": "86 focused tests passed (74 PostgreSQL/customer/order/support/finance regressions + 12 retention/recovery tests), zero failures/skips in those acceptance runs. Existing source guards fail; full CI/live release not accepted.",
-      "outstandingWork": "Implement the approved the exact-hash source-audit continuation; pass all negative/source checks and full CI; validate and promote the web-only deployment. Credential/provider success states and prior broader production/device/accessibility holds are not certified by this phase."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed.",
+      "testResult": "PASS \u2014 86 earlier focused cases, 35 final source/dependency cases, all 1788 web tests and 17 CI jobs in run 50932020213, mobile export skipped, 579 exact uploaded source files, candidate/stable hosted 4/4 each and 12 actual stable browser cases. Source/runtime inputs match the final CI commit.",
+      "outstandingWork": "None for this bounded web release. Seven prior COL16 partial requirements and operational production NO-GO remain open in their original matrix; see release/remaining-blockers.json. No new mobile app build, export or device certification."
     },
     {
       "id": "RC20-09",
       "requirement": "Resolve the CI tooling plist security advisory without a new mobile build",
       "priority": "P1",
-      "scope": "Web-only read presentation retention and existing menu/button contrast. All backend contracts, authority checks, authentication, sensitive mutation/price validation, routes, content, branding, analytics privacy and previous production holds retained.",
+      "scope": "CI tooling only: one plist override and one lock entry. Existing SDK/runtime versions, native application code, original security overrides and audit thresholds remain unchanged. No mobile app build or export.",
       "uiReference": "User request: retain page data between visits; entire-app menu/button hover/contrast audit in Light/Dark desktop/mobile, push/deploy, no mobile build.",
       "route": [
         "CI native dependency checks"
@@ -1042,73 +1238,89 @@
       ],
       "testIds": [
         "RC20-PLIST",
-        "RC20-GUARD"
+        "RC20-GUARD",
+        "RC20-CI"
       ],
       "negativeTests": [
         "RC20-GUARD"
       ],
       "evidence": [
-        "docs/design-system/retained-pages-contrast-20261220/plist-security-continuation.json"
+        "docs/design-system/retained-pages-contrast-20261220/evidence/functional-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/continuation-acceptance.json",
+        "docs/design-system/retained-pages-contrast-20261220/route-audit.json",
+        "docs/design-system/retained-pages-contrast-20261220/preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/source-changes.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/final-preservation.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/ci-50932020213.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/source-export.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/deployed-source.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/candidate-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-hosted.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/stable-deployment.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/live-browser.json",
+        "docs/design-system/retained-pages-contrast-20261220/release/remaining-blockers.json",
+        "docs/design-system/retained-pages-contrast-20261220/plist-security-continuation.json",
+        "docs/design-system/retained-pages-contrast-20261220/evidence/native-audit-final.json"
       ],
       "acceptanceGate": "RC20-G09",
-      "status": "PARTIAL",
-      "reason": "CI 50922353417 exposed a newly reviewed plist advisory. Compatible isolated Node 22 consumer test passed; minimal exact dependency override implemented; installed dependency checks and full CI still required.",
-      "testResult": "Pending installed native tooling checks and full release CI; no native build run.",
-      "outstandingWork": "Pass actual consumer/lockfile assertions, native type/dependency/audit checks and all unchanged web CI jobs. No claim of new mobile binary/device acceptance."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed.",
+      "testResult": "PASS \u2014 86 earlier focused cases, 35 final source/dependency cases, all 1788 web tests and 17 CI jobs in run 50932020213, mobile export skipped, 579 exact uploaded source files, candidate/stable hosted 4/4 each and 12 actual stable browser cases. Source/runtime inputs match the final CI commit.",
+      "outstandingWork": "None for this bounded web release. Seven prior COL16 partial requirements and operational production NO-GO remain open in their original matrix; see release/remaining-blockers.json. No new mobile app build, export or device certification."
     }
   ],
   "gates": [
     {
       "id": "RC20-G01",
-      "status": "PARTIAL",
-      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed."
     },
     {
       "id": "RC20-G02",
-      "status": "PARTIAL",
-      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed."
     },
     {
       "id": "RC20-G03",
-      "status": "PARTIAL",
-      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed."
     },
     {
       "id": "RC20-G04",
-      "status": "PARTIAL",
-      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed."
     },
     {
       "id": "RC20-G05",
-      "status": "PARTIAL",
-      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed."
     },
     {
       "id": "RC20-G06",
-      "status": "PARTIAL",
-      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed."
     },
     {
       "id": "RC20-G07",
-      "status": "PARTIAL",
-      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed."
     },
     {
       "id": "RC20-G08",
-      "status": "BLOCKED",
-      "reason": "Exact-hash continuation approved and under test; full CI and hosted acceptance remain pending."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed."
     },
     {
       "id": "RC20-G09",
-      "status": "PARTIAL",
-      "reason": "CI 50922353417 exposed a newly reviewed plist advisory. Compatible isolated Node 22 consumer test passed; minimal exact dependency override implemented; installed dependency checks and full CI still required."
+      "status": "VERIFIED_COMPLETE",
+      "reason": "Bounded web read-retention and semantic hover/focus changes accepted against actual functional, source, browser, hosted and full CI evidence. The separate plist tooling-only fix retains all other dependency metadata and security overrides. No earlier production or device acceptance hold is removed."
     }
   ],
   "coverage": {
     "total": 9,
-    "verified": 0,
-    "partial": 8,
-    "blocked": 1,
+    "verified": 9,
+    "partial": 0,
+    "blocked": 0,
     "excluded": 0
   },
   "releaseDecision": "Existing operational production NO-GO and all broader partial requirements remain unchanged.",
@@ -1128,6 +1340,26 @@
     {
       "date": "2026-12-21",
       "change": "Scope extension required by full-CI failure: native tooling only pins plist 5.0.1 for GHSA-rwwr-mcmf-whxp. Only one lock entry changes; existing SDK/application source, binaries, overrides, thresholds and all older acceptance holds remain. RC20-09 added without dropping any requirement; no mobile build."
+    },
+    {
+      "date": "2026-12-21",
+      "change": "The native job passed but web test-loader ESM interop exposed an invocation mismatch. RC20-PLIST retains every lockfile/XML/API assertion and now executes actual Expo/xcode consumers in an isolated plain Node child, including named ESM API checks. Both Node/tsx suite entry points and all28 source/tamper cases pass. Final source f2f633a705548b2dc641042267d1ee9c62440fca; full CI50926001771 pending."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Preserved all original PBR21 artifact assertions while handling only the sealed exact loader removal; unknown missing paths fail. Leaf proof reuse is restricted to private Symbols and one closing resolution. Full unchanged CI 234 and exact-hash Vercel candidate pending acceptance. No mobile build/export."
+    },
+    {
+      "date": "2026-12-22",
+      "change": "Nine bounded requirements/gates verified against exact committed/deployed inputs, full unchanged CI, actual local/live read-only desktop/mobile Light/Dark observations and strict source/tamper checks. All earlier matrices and seven broader partial requirements retained. No mobile app build/export/install."
     }
-  ]
+  ],
+  "release": {
+    "sourceCommit": "1bb45281c0c17e2702895cdc82c9d749098f6e75",
+    "deployment": "dpl_C8Rku2mASULR3YQxdxrnRDjgrvVi",
+    "rollbackDeployment": "dpl_5VcdvCAF6mZNPS5T1zcfi7CsRugq",
+    "ciRun": 50932020213,
+    "newMobileBuildOrExport": false,
+    "operationalProductionDecision": "NO-GO unchanged; client demo release"
+  }
 }
