@@ -33,21 +33,35 @@ export function ThemeProvider({
     [ready, setReady] = useState(false);
   const resolved = enabled ? resolvedTheme(theme, systemDark, path) : "light";
   useEffect(() => {
-    const media = matchMedia("(prefers-color-scheme: dark)");
-    setSystemDark(media.matches);
+    let media: MediaQueryList | undefined;
+    try {
+      media = matchMedia("(prefers-color-scheme: dark)");
+    } catch {}
+    setSystemDark(media?.matches ?? false);
     try {
       setPreference(themePreference(localStorage.getItem("easygas.theme")));
     } catch {}
     setReady(true);
-    const update = () => setSystemDark(media.matches);
+    const update = () => setSystemDark(media?.matches ?? false);
     const storage = (e: StorageEvent) => {
       if (e.key === "easygas.theme" || e.key === null)
         setPreference(themePreference(e.newValue));
     };
-    media.addEventListener("change", update);
+    let unsubscribe = () => {};
+    try {
+      if (typeof media?.addEventListener === "function") {
+        media.addEventListener("change", update);
+        unsubscribe = () => media?.removeEventListener("change", update);
+      } else if (typeof media?.addListener === "function") {
+        media.addListener(update);
+        unsubscribe = () => media?.removeListener(update);
+      }
+    } catch {}
     window.addEventListener("storage", storage);
     return () => {
-      media.removeEventListener("change", update);
+      try {
+        unsubscribe();
+      } catch {}
       window.removeEventListener("storage", storage);
     };
   }, []);

@@ -1,3 +1,4 @@
+import {assertReviewedNoBuildPartials,noBuildPartialsProofFiles,withNoBuildPartialsVerificationScope,reviewedNoBuildPartialsSourceHash,noBuildPartialsPredecessorHash,reviewedNoBuildPartialsPredecessorSource} from './reviewed-no-build-partials-20261222-source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync,lstatSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -12,15 +13,16 @@ const diagnostic=' unreviewed retained-page source / unreviewed global colour ad
 const rootPath='scripts/lib/reviewed-retained-pages-20261220-source.mjs',rootCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const rootHash=()=>{const key=rootCommit+':'+rootPath;if(!committed.has(key))committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));return committed.get(key);};
 let manifest;
-export function retainedPagesProofFiles(){const m=readManifest();return [path,'scripts/lib/reviewed-retained-pages-20261220-source.mjs',...Object.keys(m.files)];}
+export function retainedPagesProofFiles(){const m=readManifest();return [...new Set([path,'scripts/lib/reviewed-retained-pages-20261220-source.mjs',...Object.keys(m.files),...noBuildPartialsProofFiles()])];}
 function readManifest(){assert.equal(digest(path),seal,'retained pages manifest cannot be altered');return manifest??=JSON.parse(readFileSync(path));}
 function close(scope){for(const[f,s]of [...(scope.identities??[]),...(scope.extraIdentities??[])])assert.equal(stamp(f),s,f+' changed during verification scope');}
-export async function withRetainedPagesVerificationScope(run){const existing=scopes.getStore();if(existing){assert(!existing.closed,'verification scope already closed');return run();}const scope={verified:false,identities:null,proofs:new Set(),extraIdentities:new Map(),closed:false};return scopes.run(scope,async()=>{try{return await run();}finally{try{close(scope);}finally{scope.closed=true;}}});}
+export async function withRetainedPagesVerificationScope(run){const existing=scopes.getStore();if(existing){assert(!existing.closed,'verification scope already closed');return run();}const scope={verified:false,identities:null,proofs:new Set(),extraIdentities:new Map(),closed:false};return withNoBuildPartialsVerificationScope(()=>scopes.run(scope,async()=>{try{return await run();}finally{try{close(scope);}finally{scope.closed=true;}}}));}
 export function assertReviewedRetainedPages(){
  const scope=scopes.getStore();assert(!scope?.closed,'verification scope already closed');if(scope?.verified)return;
  assert.equal(digest(rootPath),rootHash(),'retained-page reviewer differs from checked-out commit');
  const m=readManifest();assert.equal(m.baseCommit,'14f2c4fd36ff100dd665bb289f53d68381989a64');assert.equal(m.version,1);
  const identities=retainedPagesProofFiles().map(f=>[f,stamp(f)]);if(scope)scope.identities=identities;
+ assertReviewedNoBuildPartials();
  for(const[f,e]of Object.entries(m.files)){
   const key=m.baseCommit+':'+f;
   if(!committed.has(key)){if(e.before===null){assert.equal(execFileSync('git',['ls-tree',m.baseCommit,'--',f],{encoding:'utf8'}),'',f+' addition must not exist in predecessor');committed.set(key,null);}else committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));}
@@ -29,12 +31,12 @@ export function assertReviewedRetainedPages(){
  }
  close({identities});if(scope)scope.verified=true;
 }
-export function reviewedRetainedPagesSourceHash(file,incoming){assertReviewedRetainedPages();const e=manifest.files[file];if(!e)return incoming;assert(incoming===e.before||incoming===e.after,file+' unknown retained-page baseline');return e.after;}
+export function reviewedRetainedPagesSourceHash(file,incoming){assertReviewedRetainedPages();const e=manifest.files[file];if(!e)return reviewedNoBuildPartialsSourceHash(file,incoming);assert(incoming===e.before||incoming===e.after,file+' unknown retained-page baseline');return reviewedNoBuildPartialsSourceHash(file,e.after);}
 // Reverse only an already resolved proof result for older historical witnesses.
-export function retainedPredecessorHash(file,incoming){assertReviewedRetainedPages();const e=manifest.files[file];return e&&e.after===incoming?e.before:incoming;}
+export function retainedPredecessorHash(file,incoming){assertReviewedRetainedPages();const prior=noBuildPartialsPredecessorHash(file,incoming),e=manifest.files[file];return e&&e.after===prior?e.before:prior;}
 // Historical structural assertions still run on their exact committed predecessor;
 // the complete current file must first pass the independently sealed continuation.
-export function reviewedRetainedPredecessorSource(file,current){const actual=hash(current);assert.equal(reviewedRetainedPagesSourceHash(file,retainedPredecessorHash(file,actual)),actual,file+' current continuation');const e=manifest.files[file];return e?.before?execFileSync('git',['show',manifest.baseCommit+':'+file],{encoding:'utf8',maxBuffer:2**24}):current;}
+export function reviewedRetainedPredecessorSource(file,current){const actual=hash(current);assert.equal(reviewedRetainedPagesSourceHash(file,retainedPredecessorHash(file,actual)),actual,file+' current continuation');const e=manifest.files[file];return e?.before?execFileSync('git',['show',manifest.baseCommit+':'+file],{encoding:'utf8',maxBuffer:2**24}):reviewedNoBuildPartialsPredecessorSource(file,current);}
 
 export function assertRetainedRemoval(file){assertReviewedRetainedPages();const e=manifest.files[file];assert(e?.before&&e.after===null,file+' missing path has no approved exact removal');return true;}
 
