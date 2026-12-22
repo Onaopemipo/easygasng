@@ -32,5 +32,11 @@ test('RC20-GUARD: exact source continuation rejects unknown hashes, additions, r
  let start!:()=>void,release!:()=>void;const ready=new Promise<void>(r=>start=r),gate=new Promise<void>(r=>release=r);
  const first=withRetainedPagesVerificationScope(async()=>{assertReviewedRetainedPages();start();await gate;});await ready;
  try{await writeFile(f,Buffer.concat([original,Buffer.from('\n')]));await assert.rejects(withRetainedPagesVerificationScope(async()=>assertReviewedRetainedPages()),/unreviewed retained-page source/);await writeFile(f,original);assertReviewedRetainedPages();const rejected=assert.rejects(first,/changed during verification scope/);release();await rejected;}finally{await writeFile(f,original);release();}
+ const {withRetainedResolutionProof}=await import('../scripts/lib/reviewed-retained-pages-20261220-source.mjs');
+ const css='apps/web/app/colours.css',cssBytes=await readFile(css),proof=Symbol('test-only');let audits=0;
+ await withRetainedPagesVerificationScope(async()=>{withRetainedResolutionProof(proof,[css],()=>{audits++;});withRetainedResolutionProof(proof,[css],()=>{audits++;});});assert.equal(audits,1);
+ await withRetainedPagesVerificationScope(async()=>{withRetainedResolutionProof(proof,[css],()=>{audits++;});});assert.equal(audits,2,'No proof acceptance survives its resolution');
+ try{await assert.rejects(withRetainedPagesVerificationScope(async()=>{withRetainedResolutionProof(proof,[css],()=>{});await writeFile(css,Buffer.concat([cssBytes,Buffer.from('\n')]));await writeFile(css,cssBytes);withRetainedResolutionProof(proof,[css],()=>{});}),/changed during verification scope/);}finally{await writeFile(css,cssBytes);}
+ try{await withRetainedPagesVerificationScope(async()=>{withRetainedResolutionProof(Symbol('SidebarInteraction'),[],()=>{});await writeFile(css,Buffer.concat([cssBytes,Buffer.from('\n')]));assert.throws(()=>reviewedSidebarInteractionSourceHash('unrelated','same'),/unreviewed/);});}finally{await writeFile(css,cssBytes);}
  assertReviewedRetainedPages();
 });

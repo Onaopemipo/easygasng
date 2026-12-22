@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {dirname} from 'node:path';
-const path='docs/design-system/retained-pages-contrast-20261220/source-changes.json',seal='9bd52f51685c43dbe4f921b7df54bca61b047e70f1443530cfa5a0b8f2c76721';
+const path='docs/design-system/retained-pages-contrast-20261220/source-changes.json',seal='5b08061f760f15153f6da44c079b1da0c202e16e4708144c211128de2adb15c0';
 const hash=b=>createHash('sha256').update(b).digest('hex'),snapshots=new Map(),committed=new Map(),scopes=new AsyncLocalStorage();
 const stamp=f=>{try{const s=lstatSync(f,{bigint:true});assert(s.isFile()&&!s.isSymbolicLink(),f+' must be a regular reviewed file');return [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}catch(e){if(e.code==='ENOENT'){const s=statSync(dirname(f),{bigint:true});return 'absent:'+ [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}throw e;}};
 function digest(f){const identity=stamp(f);assert(!identity.startsWith('absent:'),f+' missing reviewed source');const old=snapshots.get(f);if(old?.identity===identity)return old.hash;const value=hash(readFileSync(f));assert.equal(stamp(f),identity,f+' changed during verification');snapshots.set(f,{identity,hash:value});return value;}
@@ -14,10 +14,10 @@ const rootHash=()=>{const key=rootCommit+':'+rootPath;if(!committed.has(key))com
 let manifest;
 export function retainedPagesProofFiles(){const m=readManifest();return [path,'scripts/lib/reviewed-retained-pages-20261220-source.mjs',...Object.keys(m.files)];}
 function readManifest(){assert.equal(digest(path),seal,'retained pages manifest cannot be altered');return manifest??=JSON.parse(readFileSync(path));}
-function close(scope){for(const[f,s]of scope.identities??[])assert.equal(stamp(f),s,f+' changed during verification scope');}
-export async function withRetainedPagesVerificationScope(run){if(scopes.getStore())return run();const scope={verified:false,identities:null};return scopes.run(scope,async()=>{try{return await run();}finally{close(scope);}});}
+function close(scope){for(const[f,s]of [...(scope.identities??[]),...(scope.extraIdentities??[])])assert.equal(stamp(f),s,f+' changed during verification scope');}
+export async function withRetainedPagesVerificationScope(run){const existing=scopes.getStore();if(existing){assert(!existing.closed,'verification scope already closed');return run();}const scope={verified:false,identities:null,proofs:new Set(),extraIdentities:new Map(),closed:false};return scopes.run(scope,async()=>{try{return await run();}finally{try{close(scope);}finally{scope.closed=true;}}});}
 export function assertReviewedRetainedPages(){
- const scope=scopes.getStore();if(scope?.verified)return;
+ const scope=scopes.getStore();assert(!scope?.closed,'verification scope already closed');if(scope?.verified)return;
  assert.equal(digest(rootPath),rootHash(),'retained-page reviewer differs from checked-out commit');
  const m=readManifest();assert.equal(m.baseCommit,'14f2c4fd36ff100dd665bb289f53d68381989a64');assert.equal(m.version,1);
  const identities=retainedPagesProofFiles().map(f=>[f,stamp(f)]);if(scope)scope.identities=identities;
@@ -53,3 +53,15 @@ export function retainedUnreviewedChangedPaths(base,paths){
 // A missing current file is a value only for an exact, independently verified
 // removal. All other missing paths and unreviewed source still fail closed.
 export function retainedCurrentFileHash(file){if(stamp(file).startsWith('absent:')){assertRetainedRemoval(file);return null;}return digest(file);}
+
+// Keys are private Symbols owned by the leaf verifier, never exported strings.
+// Only the repeated immutable leaf audit is reused. Each caller still validates
+// its incoming history; all first-seen proof identities close at resolution exit.
+export function withRetainedResolutionProof(token,files,verify){
+ assert.equal(typeof token,'symbol','proof key must be a private Symbol');
+ const scope=scopes.getStore();if(!scope)return verify();assert(!scope.closed,'verification scope already closed');
+ if(scope.proofs.has(token))return;
+ const identities=files.map(file=>[file,stamp(file)]);
+ for(const[file,identity]of identities){if(scope.extraIdentities.has(file))assert.equal(identity,scope.extraIdentities.get(file),file+' changed during verification scope');else scope.extraIdentities.set(file,identity);}
+ const result=verify();assert(!result||typeof result.then!=='function','leaf proof must complete synchronously');close({identities});scope.proofs.add(token);return result;
+}

@@ -1,4 +1,4 @@
-import {reviewedRetainedPagesSourceHash} from './reviewed-retained-pages-20261220-source.mjs';
+import {withRetainedResolutionProof,reviewedRetainedPagesSourceHash} from './reviewed-retained-pages-20261220-source.mjs';
 import {assertReviewedSidebarInteraction,reviewedSidebarInteractionSourceHash,sidebarInteractionProofFiles} from './reviewed-sidebar-interaction-20261220-source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
@@ -9,8 +9,10 @@ const stamp=f=>{const s=statSync(f,{bigint:true});return [s.dev,s.ino,s.size,s.m
 function digest(f){const identity=stamp(f),old=snapshots.get(f);if(old?.identity===identity)return old.hash;const value=hash(readFileSync(f));assert.equal(stamp(f),identity,f+' changed during public chrome verification');snapshots.set(f,{identity,hash:value});return value;}
 let manifest,clearanceManifest;
 const clearancePath="docs/design-system/public-chrome-20261219/sticky-clearance-continuation.json",clearanceSeal="bbe694edcb8c2f6ad94f4b7dc400b0af451d0d368985c66bd749c775c074aaf9";
-export const publicChromeProofFiles=[...sidebarInteractionProofFiles,path,"docs/design-system/public-chrome-20261219/sticky-clearance-continuation.json",'scripts/lib/reviewed-public-chrome-20261219-source.mjs','tests/help-source-scope.test.ts','apps/web/components/public-header.tsx','apps/web/components/public-scroll-controls.tsx','apps/web/components/public-scroll-controls.css'];
-export function assertReviewedPublicChrome(){
+export const publicChromeProofFiles=Object.freeze([...sidebarInteractionProofFiles,path,"docs/design-system/public-chrome-20261219/sticky-clearance-continuation.json",'scripts/lib/reviewed-public-chrome-20261219-source.mjs','tests/help-source-scope.test.ts','apps/web/components/public-header.tsx','apps/web/components/public-scroll-controls.tsx','apps/web/components/public-scroll-controls.css']);
+const leafProof=Symbol('PublicChrome');
+export function assertReviewedPublicChrome(){return withRetainedResolutionProof(leafProof,publicChromeProofFiles,verifyPublicChrome);}
+function verifyPublicChrome(){
  assertReviewedSidebarInteraction();
  assert.equal(digest(path),seal,'public chrome manifest cannot be altered');const m=manifest??=JSON.parse(readFileSync(path));
  assert.equal(m.baseCommit,'12fe2dd5cf4907eb13a9109d95df8cea918925e2');assert.deepEqual(Object.keys(m.sourceFiles),['apps/web/components/public-header.tsx']);assert.deepEqual(Object.keys(m.operatorFiles),['scripts/lib/reviewed-home-polish-20261219-source.mjs','scripts/lib/reviewed-help-centre-20261219-source.mjs','tests/help-source-scope.test.ts']);assert.deepEqual(Object.keys(m.newFiles),['apps/web/components/public-scroll-controls.tsx','apps/web/components/public-scroll-controls.css']);
