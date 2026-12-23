@@ -48,9 +48,23 @@
       "apps/web/app/admin/[[...section]]/page.tsx",
       "apps/web/components/admin.tsx",
       "apps/web/components/admin-overview.tsx",
-      "apps/web/components/admin-overview-period.ts"
+      "apps/web/components/admin-overview-period.ts",
+      "apps/web/app/commerce.css"
     ],
     "noHydrationWarningSuppression": true,
     "noBusinessOrNativeSourceChange": true
+  },
+  "visualRemedy": {
+    "status": "IMPLEMENTING",
+    "requirements": [
+      "COL16-11",
+      "COL16-13",
+      "COL16-23"
+    ],
+    "beforeSource": "c56e2fcb9acce0804d3ea004632ade8ac978d7e9",
+    "beforeDeployment": "dpl_3V5dN6mwt4aKHR2wEuYmtdWwNe6T",
+    "problem": "Data-ready desktop screenshot reveals four quick-action columns inside a narrow panel, causing adjacent labels to overlap; recent-order references/customer names break within words. Prior date/table/modal geometry checks did not assert these visual conditions.",
+    "fix": "Use panel-width auto-fit action tracks with normal wrapping; keep a readable table minimum width inside its existing scroll container; preserve data/links/status/authorisation and document width.",
+    "shippingFile": "apps/web/app/commerce.css"
   }
 }
