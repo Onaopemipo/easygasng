@@ -1,12 +1,17 @@
 {
   "status": "PASS",
   "baseCommit": "66fc1ca19f7f73639845014eb32c221f80db8ec4",
-  "sourceCommit": "17d78fdf7d224c35295e64e22aff8a8b1a57a3af",
-  "originalAssertions": 105,
+  "sourceCommit": "fa4d595d940d1369641681ac1733466815d192bc",
+  "originalAssertions": 132,
   "records": [
     {
       "file": "scripts/lib/reviewed-no-build-partials-20261222-source.mjs",
       "originalAssertions": 14,
+      "allRetained": true
+    },
+    {
+      "file": "scripts/lib/reviewed-retained-pages-20261220-source.mjs",
+      "originalAssertions": 27,
       "allRetained": true
     },
     {
@@ -20,7 +25,7 @@
       "allRetained": true
     }
   ],
-  "normalization": "Original expected hashes advance only through explicit exact leaf mapping; the old incoming condition retains both old hashes and adds the exact sealed current hash.",
+  "normalization": "Expected source hashes advance only through the exact leaf mapping; all old incoming/negative assertions remain. Historical zero-diff witnesses additionally require the exact approved predecessor.",
   "oldManifestUnchanged": true,
   "workflowUnchanged": true,
   "noMobileBuildOrExport": true
