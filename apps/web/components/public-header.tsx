@@ -240,13 +240,14 @@ export default function PublicHeader({
                   setSearchState("idle");
                   searchRun.current++;
                 }}
-                aria-controls="public-search-results"
-                aria-expanded={searchState !== "idle"}
+                aria-controls={searchState !== "idle" ? "public-search-results" : undefined}
               />
               <button
                 type="submit"
                 className="icon-button"
                 aria-label="Submit public search"
+                aria-controls={searchState !== "idle" ? "public-search-results" : undefined}
+                aria-expanded={searchState !== "idle"}
               >
                 <Search size={22} />
               </button>

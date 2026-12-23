@@ -26,6 +26,7 @@ import "./aurora.css";
 import "./auth-access.css";
 import "./colours.generated.css";
 import "./colours.css";
+import "./browser-accessibility.css";
 
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };

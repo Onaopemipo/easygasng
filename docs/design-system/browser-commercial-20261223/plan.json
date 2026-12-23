@@ -1,0 +1,70 @@
+{
+  "status": "IMPLEMENTING",
+  "baseCommit": "795ac9d5eb87308213381ed3b1623604a0fb60c2",
+  "approvedRequirements": [
+    "COL16-06",
+    "COL16-09",
+    "COL16-10",
+    "COL16-11",
+    "COL16-12",
+    "COL16-13",
+    "COL16-23"
+  ],
+  "scope": [
+    "Resolve hosted commercial QA access using the actual existing controlled hosted-demo register; never reuse isolated-local credentials or reset accounts.",
+    "Run Chromium/Firefox/WebKit web checks in isolated profiles: seven role landings, commercial canonical navigation, theme bootstrap/storage-failure states, keyboard/focus/dialog/error/contrast and responsive cases.",
+    "Test narrow portrait, tablet, landscape and enlarged browser text where supported. Record authoritative populated/empty data, unsupported APIs and remaining provider/physical/native limitations explicitly.",
+    "Repair demonstrated web defects with exact reviewed source seals and unchanged security assertions, then full17-job CI and exact-upload guarded Vercel release for shipping changes.",
+    "Update only original seven partial requirements/gates; preserve18 other rows/gates,25-denominator, production NO-GO and explicit VoiceOver deferral."
+  ],
+  "gates": [
+    "BC23-G01 valid hosted commercial identity and own-role authority/negative reads",
+    "BC23-G02 three browser engines across light/dark and desktop/mobile",
+    "BC23-G03 commercial canonical menu coverage with actual loaded/empty/error states",
+    "BC23-G04 pre-hydration theme/storage/media failure checks by engine with accurate capture limitations",
+    "BC23-G05 keyboard, detail modal, contrast, large-text and responsive checks",
+    "BC23-G06 source/security/preservation/matrix validation and guarded push/deploy for actual fixes"
+  ],
+  "engines": [
+    "Chromium/Chrome",
+    "Firefox",
+    "WebKit"
+  ],
+  "primaryViewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "extraViewports": [
+    {
+      "width": 320,
+      "height": 740
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 844,
+      "height": 390
+    }
+  ],
+  "noMobileBuildExportOTAInstall": true,
+  "noDeviceOrSystemSettingsChanges": true,
+  "noAccountResetOrAuthorityBypass": true,
+  "noBusinessOrProviderActivation": true,
+  "operationalProductionDecision": "NO-GO unchanged",
+  "requirements": 25,
+  "verifiedBaseline": 18,
+  "partialBaseline": 7,
+  "excluded": 0,
+  "demonstratedDefects": [
+    "Dark inline paragraph links lack a non-colour identifying cue.",
+    "Public search input carries aria-expanded unsupported by its native textbox role; associate the existing search-results disclosure with its submit button instead."
+  ]
+}
