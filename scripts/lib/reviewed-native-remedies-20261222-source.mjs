@@ -3,7 +3,7 @@ import {readFileSync,lstatSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const path='docs/design-system/native-source-remedies-20261222/source-changes.json';
-const seal='7566da27c366f1b31ebd53f2bdeeac207870ac860b2d479434495b3b29cd2206';
+const seal='9b1cd512bb00da265925f4528871271b4bd614376a75e89a60833830699d2ef6';
 const root='scripts/lib/reviewed-native-remedies-20261222-source.mjs';
 const base='66fc1ca19f7f73639845014eb32c221f80db8ec4';
 const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -17,7 +17,7 @@ function readManifest(){assert.equal(digest(path),seal,'native remedies manifest
 export function nativeRemediesProofFiles(){return[path,root,...Object.keys(readManifest().files)];}
 export function assertReviewedNativeRemedies(){
  assert.equal(digest(root),original(head,root),'native remedies reviewer differs from checked-out commit');
- const m=readManifest();assert.equal(m.version,1);assert.equal(m.baseCommit,base);assert.equal(Object.keys(m.files).length,6);
+ const m=readManifest();assert.equal(m.version,1);assert.equal(m.baseCommit,base);assert.equal(Object.keys(m.files).length,7);
  const identities=nativeRemediesProofFiles().map(f=>[f,stamp(f)]);
  for(const[f,e]of Object.entries(m.files)){assert.equal(original(base,f,e.before===null),e.before,f+' committed native remedies predecessor');assert.equal(digest(f),e.after,f+' unreviewed native remedies source');}
  for(const[f,s]of identities)assert.equal(stamp(f),s,f+' changed during native verification');
@@ -26,3 +26,11 @@ export function reviewedNativeRemediesSourceHash(file,incoming){assertReviewedNa
 // Reverse only an already resolved exact current proof for older witnesses.
 export function nativeRemediesPredecessorHash(file,incoming){assertReviewedNativeRemedies();const e=manifest.files[file];return e?.after===incoming?e.before:incoming;}
 export function reviewedNativeRemediesPredecessorSource(file,current){assertReviewedNativeRemedies();const e=manifest.files[file];if(!e)return current;assert.equal(hash(current),e.after,file+' unreviewed native predecessor-source request');return e.before?execFileSync('git',['show',base+':'+file],{encoding:'utf8',maxBuffer:2**24}):current;}
+
+// A historical zero-diff witness may advance only when its exact committed file
+// equals this independently approved predecessor; current bytes are sealed above.
+export function nativeRemediesPreservesHistoricalFile(file,baseCommit){
+ assertReviewedNativeRemedies();const e=manifest.files[file];if(!e?.before)return false;
+ assert.match(baseCommit,/^[0-9a-f]{40}$/,'native historical witness requires an exact commit');
+ return original(baseCommit,file)===e.before;
+}

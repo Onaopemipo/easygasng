@@ -11,6 +11,7 @@ import {
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import {
+  nativeRemediesPreservesHistoricalFile,
   assertReviewedNativeRemedies,
   reviewedNativeRemediesSourceHash,
   reviewedNativeRemediesPredecessorSource,
@@ -38,6 +39,18 @@ test("NR22-SOURCE: exact native continuation verifies committed history and reje
         /unknown native remedies baseline/,
       );
   }
+  assert.equal(nativeRemediesPreservesHistoricalFile(file, m.baseCommit), true);
+  assert.equal(
+    nativeRemediesPreservesHistoricalFile("apps/mobile/App.tsx", m.baseCommit),
+    false,
+  );
+  assert.equal(
+    nativeRemediesPreservesHistoricalFile(
+      file,
+      "5087ae944ac7126519536590b33d7bf566fad9e6",
+    ),
+    false,
+  );
   const original = execFileSync("git", ["show", m.baseCommit + ":" + file]);
   assert.equal(hash(original), m.files[file].before);
   assert.equal(

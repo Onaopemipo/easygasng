@@ -1,3 +1,4 @@
+import {nativeRemediesPreservesHistoricalFile} from './reviewed-native-remedies-20261222-source.mjs';
 import {assertReviewedNoBuildPartials,noBuildPartialsProofFiles,withNoBuildPartialsVerificationScope,reviewedNoBuildPartialsSourceHash,noBuildPartialsPredecessorHash,reviewedNoBuildPartialsPredecessorSource} from './reviewed-no-build-partials-20261222-source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync,lstatSync} from 'node:fs';
@@ -48,7 +49,7 @@ export function assertRetainedRemoval(file){assertReviewedRetainedPages();const 
 export function retainedUnreviewedChangedPaths(base,paths){
  assertReviewedRetainedPages();
  return execFileSync('git',['diff','--name-only',base,'--',...paths],{encoding:'utf8'}).trim().split('\n').filter(Boolean).filter(file=>{
-  const e=manifest.files[file];if(!e?.before||e.after===null)return true;
+  const e=manifest.files[file];if(!e?.before||e.after===null)return !nativeRemediesPreservesHistoricalFile(file,base);
   const before=hash(execFileSync('git',['show',base+':'+file],{maxBuffer:2**24}));
   return before!==e.before;
  });

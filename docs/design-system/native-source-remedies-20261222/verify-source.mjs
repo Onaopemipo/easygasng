@@ -9,7 +9,7 @@ const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const plan=read(`${phase}/plan.json`),source=plan.implementationCommit;
 assert.match(source,/^[0-9a-f]{40}$/);assert.equal(plan.newMobileBuildOrExport,false);
-const manifest=read(`${phase}/source-changes.json`);assert.equal(manifest.baseCommit,plan.baseCommit);assert.equal(Object.keys(manifest.files).length,6);
+const manifest=read(`${phase}/source-changes.json`);assert.equal(manifest.baseCommit,plan.baseCommit);assert.equal(Object.keys(manifest.files).length,7);
 for(const[f,e]of Object.entries(manifest.files)){assert.equal(hash(fs.readFileSync(f)),e.after,f);assert.equal(hash(execFileSync('git',['show',source+':'+f],{maxBuffer:2**24})),e.after,f+' tested Git source');}
 const changed=execFileSync('git',['diff','--name-only',plan.baseCommit,'--','apps','packages','database','.github'],{encoding:'utf8'}).trim().split('\n');assert.deepEqual(changed,['apps/mobile/MobileNextUI.tsx']);
 assert.equal(execFileSync('git',['diff','--name-only',source,'--','apps','packages','database','scripts','tests','.github'],{encoding:'utf8'}).trim(),'');
