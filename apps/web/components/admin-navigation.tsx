@@ -205,7 +205,9 @@ export default function AdminNavigation({
   }, [ready, user?.id, scrollKey, path, activeExpanded, mobile, open]);
   useEffect(() => {
     if (!mobile || !open) return;
-    const previous = document.activeElement as HTMLElement | null,
+    // Safari does not focus a button on pointer activation; return to the drawer opener explicitly.
+    const previous = (document.getElementById("workspace-menu-toggle") ??
+        document.activeElement) as HTMLElement | null,
       releaseScroll = lockDialogScroll(),
       main = document.querySelector(".admin-main");
     main?.setAttribute("inert", "");

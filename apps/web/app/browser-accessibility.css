@@ -4,3 +4,16 @@ main p a[href]:not(.button):not(.btn):not([role="button"]) {
   text-decoration-thickness: max(1px, 0.07em);
   text-underline-offset: 0.18em;
 }
+
+/* Activity metadata can reflow when a customer enlarges browser text. */
+.customer-activity li > div {
+  min-width: 0;
+  flex-shrink: 1;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .customer-activity li > div {
+    flex-wrap: wrap;
+    max-width: calc(100% - 50px);
+  }
+}
