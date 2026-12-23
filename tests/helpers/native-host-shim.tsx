@@ -16,3 +16,5 @@ export const cacheDirectory='/unavailable-test-cache/',isAvailableAsync=async()=
 export const printToFileAsync=async()=>{throw Error('Native print requires device acceptance')},shareAsync=async()=>{throw Error('Native share requires device acceptance')},writeAsStringAsync=async()=>{},deleteAsync=async()=>{};
 
 export const launchImageLibraryAsync=async()=>({canceled:true});
+
+export const useWindowDimensions=()=>({width:390,height:844,scale:3,fontScale:1});

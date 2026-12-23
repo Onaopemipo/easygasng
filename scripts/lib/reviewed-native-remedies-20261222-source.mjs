@@ -3,7 +3,7 @@ import {readFileSync,lstatSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const path='docs/design-system/native-source-remedies-20261222/source-changes.json';
-const seal='a713100b0c602590cd1cd34b00160783dc6ca7cba2fad4d39fa829885c7c99b5';
+const seal='7566da27c366f1b31ebd53f2bdeeac207870ac860b2d479434495b3b29cd2206';
 const root='scripts/lib/reviewed-native-remedies-20261222-source.mjs';
 const base='66fc1ca19f7f73639845014eb32c221f80db8ec4';
 const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -17,7 +17,7 @@ function readManifest(){assert.equal(digest(path),seal,'native remedies manifest
 export function nativeRemediesProofFiles(){return[path,root,...Object.keys(readManifest().files)];}
 export function assertReviewedNativeRemedies(){
  assert.equal(digest(root),original(head,root),'native remedies reviewer differs from checked-out commit');
- const m=readManifest();assert.equal(m.version,1);assert.equal(m.baseCommit,base);assert.equal(Object.keys(m.files).length,5);
+ const m=readManifest();assert.equal(m.version,1);assert.equal(m.baseCommit,base);assert.equal(Object.keys(m.files).length,6);
  const identities=nativeRemediesProofFiles().map(f=>[f,stamp(f)]);
  for(const[f,e]of Object.entries(m.files)){assert.equal(original(base,f,e.before===null),e.before,f+' committed native remedies predecessor');assert.equal(digest(f),e.after,f+' unreviewed native remedies source');}
  for(const[f,s]of identities)assert.equal(stamp(f),s,f+' changed during native verification');
