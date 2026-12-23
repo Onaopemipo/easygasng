@@ -17,3 +17,8 @@ main p a[href]:not(.button):not(.btn):not([role="button"]) {
     max-width: calc(100% - 50px);
   }
 }
+
+/* Semantic error text uses its approved foreground rather than on-primary text. */
+html[data-theme="dark"] body .notice.error {
+  color: var(--eg-error);
+}
