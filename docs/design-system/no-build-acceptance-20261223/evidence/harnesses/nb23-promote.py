@@ -1,0 +1,19 @@
+from pathlib import Path
+import json,subprocess,hashlib,datetime
+private=Path('.data/no-build-acceptance-20261223');out=Path('docs/design-system/no-build-acceptance-20261223/release');r=json.loads((private/'release.json').read_text());ci=json.loads((out/f"ci-{r['ciRun']}.json").read_text());remote=json.loads((out/'deployed-source.json').read_text());host=json.loads((out/'candidate-hosted.json').read_text())
+assert ci['status']=='PASS'and ci['conclusion']=='success'and ci['totals']['tests']==ci['totals']['passed']==1826
+assert ci['totals']['failed']==ci['totals']['skipped']==ci['totals']['cancelled']==0
+assert ci['allJobs']==len(ci['jobs'])==17 and all(j['conclusion']=='success'for j in ci['jobs'])and ci['mobileExportSkipped']and not ci['newMobileBuildOrExport']
+browser=json.loads((out/'candidate-date-browser-corrected.json').read_text());assert browser['status']=='PASS'and browser['total']==browser['passed']==12 and browser['failed']==0 and browser['webSource']==r['sourceCommit']and all(c['invalidated']for c in browser['cleanup']);assert browser['deployment']==r['candidateDeployment']
+paint=json.loads((out/'candidate-paint-analysis.json').read_text());assert paint['status']=='PASS'and paint['acceptedCases']==4 and paint['wrongThemeContentFrames']==0 and paint['webSource']==r['sourceCommit']and paint['sourceDeployment']==r['candidateDeployment']
+for x in [ci,remote,host]:assert x['sourceCommit']==r['sourceCommit']and x['status']=='PASS'
+assert remote['deployment']==r['candidateDeployment']and remote['verifiedFiles']==len(remote['files'])==580
+assert host['base']==r['candidateUrl']and host['total']==host['passed']==4 and host['failed']==0
+assert not subprocess.check_output(['git','diff','--name-only',r['sourceCommit'],'--','apps','packages','database','scripts','tests','.github']).strip(),'Source changed after final CI'
+for x in remote['files']:assert hashlib.sha256(Path(x['path']).read_bytes()).hexdigest()==x['sha256'],x['path']
+def inspect(url):
+ p=subprocess.run(['/opt/homebrew/bin/vercel','inspect',url,'--scope','onaopemipos-projects','--format','json'],capture_output=True,text=True,check=True);return json.loads(p.stdout[p.stdout.index('{'):])
+a=inspect(r['stableUrl']);b=inspect(r['candidateUrl']);assert a['id']==r['rollbackDeployment'],'Stable deployment changed concurrently';assert b['id']==r['candidateDeployment']and b['readyState']=='READY';meta=subprocess.run(['/opt/homebrew/bin/vercel','api','/v13/deployments/'+b['id'],'--scope','onaopemipos-projects'],capture_output=True,text=True,check=True);assert json.loads(meta.stdout)['meta']['noBuildAcceptanceSource']==r['sourceCommit']
+(out/'promotion-guard.json').write_text(json.dumps(dict(status='PASS',sourceCommit=r['sourceCommit'],ciRun=r['ciRun'],previousStable=a['id'],readyCandidate=b['id'],verifiedFiles=580,allJobsPassed=17,webTestsPassed=1826,mobileExportSkipped=True,newMobileBuildOrExport=False),indent=2)+'\n')
+p=subprocess.run(['/opt/homebrew/bin/vercel','promote',r['candidateUrl'],'--scope','onaopemipos-projects'],capture_output=True,text=True);(out/'promotion.txt').write_text(p.stdout+p.stderr);assert p.returncode==0,'Vercel promotion failed'
+s=inspect(r['stableUrl']);assert s['id']==r['candidateDeployment']and s['readyState']=='READY';(out/'stable-deployment.json').write_text(json.dumps(dict(status='PASS',deployment=s['id'],readyState=s['readyState'],sourceCommit=r['sourceCommit'],url=r['stableUrl'],rollbackDeployment=r['rollbackDeployment'],ciRun=r['ciRun'],verifiedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),newMobileBuildOrExport=False,operationalProductionDecision='NO-GO unchanged; client demo release only'),indent=2)+'\n');r['status']='PROMOTED_LIVE_ACCEPTANCE_PENDING';(private/'release.json').write_text(json.dumps(r,indent=2)+'\n');print('Stable client demo promoted and confirmed READY:',s['id'])
