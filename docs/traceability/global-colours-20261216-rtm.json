@@ -2515,6 +2515,30 @@
       "partialRequirements": 7,
       "excluded": 0,
       "status": "BOUNDED_SECURITY_AND_CI_COMPLETE_INSTALLED_GATES_OPEN"
+    },
+    {
+      "date": "2026-12-23",
+      "scope": "User authorises further feasible no-build acceptance, traceability/blocker update, and push/deploy of any web fixes. No requirement or security gate removed.",
+      "requirements": [
+        "COL16-06",
+        "COL16-09",
+        "COL16-10",
+        "COL16-11",
+        "COL16-12",
+        "COL16-13",
+        "COL16-23"
+      ],
+      "status": "IMPLEMENTING",
+      "plan": "docs/design-system/no-build-acceptance-20261223/plan.json"
+    },
+    {
+      "date": "2026-12-23",
+      "scope": "Clock-skew/midnight dashboard SSR date mismatch reproduced in actual hosted Chrome and actual component initial HTML. Add server date seed and bounded exact source continuation; no suppression of hydration warnings or security checks. Existing date ranges and later refresh semantics preserved.",
+      "requirements": [
+        "COL16-06",
+        "COL16-11"
+      ],
+      "status": "IMPLEMENTING"
     }
   ],
   "coverage": {
@@ -2696,5 +2720,38 @@
     "supersededCandidate": "docs/design-system/native-security-audit-20261223/ci/ci-51218952294.json",
     "newMobileBuildOrExport": false,
     "installedNativeAcceptance": "OPEN"
+  },
+  "noBuildAcceptance20261223": {
+    "status": "IMPLEMENTING",
+    "plan": "docs/design-system/no-build-acceptance-20261223/plan.json",
+    "baseCommit": "f698b9baf594612b3ee2749e5fb6a9afb9767505",
+    "approvedRequirements": [
+      "COL16-06",
+      "COL16-09",
+      "COL16-10",
+      "COL16-11",
+      "COL16-12",
+      "COL16-13",
+      "COL16-23"
+    ],
+    "noNewMobileBuild": true,
+    "operationalProductionDecision": "NO-GO unchanged",
+    "webRemedy": {
+      "status": "IMPLEMENTING",
+      "requirementIds": [
+        "COL16-06",
+        "COL16-11"
+      ],
+      "problem": "Controlled cold reload with differing browser/server day produces React418 hydration mismatch in dashboard date/time and scope text. Actual initial React-render before fixture confirms unequal HTML at the same supplied seed.",
+      "fix": "Serialize one initial Africa/Lagos day from the server through Admin to AdminOverview; keep it for the first render, then refresh the client day normally after hydration/focus/30-second timer. Existing inclusive ranges/query contracts/authorisation remain unchanged.",
+      "shippingFiles": [
+        "apps/web/app/admin/[[...section]]/page.tsx",
+        "apps/web/components/admin.tsx",
+        "apps/web/components/admin-overview.tsx",
+        "apps/web/components/admin-overview-period.ts"
+      ],
+      "noHydrationWarningSuppression": true,
+      "noBusinessOrNativeSourceChange": true
+    }
   }
 }

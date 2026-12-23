@@ -1,4 +1,5 @@
 import Admin from "@/components/admin";
+import { dashboardDay } from "@/components/admin-overview-period";
 import { notFound, redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { dispatch } from "@/lib/service";
@@ -41,6 +42,7 @@ export default async function Page({
       section={key}
       initialAccess={access}
       initialCollapsed={initialCollapsed}
+      initialToday={dashboardDay()}
     />
   );
 }

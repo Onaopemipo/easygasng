@@ -1,4 +1,5 @@
 "use client";
+import { dashboardDay, dashboardPeriod } from "./admin-overview-period";
 import { useRetainedReadState } from "./retained-read-state";
 import { RecordTable } from "./record-table";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -28,18 +29,6 @@ import { api, money, Notice, Loading } from "./ui";
 import { readOverviewSnapshot, type OverviewSnapshot } from "./admin-overview-snapshot";
 const labels = (s: string) =>
   s.replaceAll("_", " ").replace(/^./, (v) => v.toUpperCase());
-function period(range: string) {
-  const end = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Lagos",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-  const start = new Date(end + "T00:00:00Z");
-  if (range === "month") start.setUTCDate(1);
-  else start.setUTCDate(start.getUTCDate() - (range === "7" ? 6 : 29));
-  return { from: start.toISOString().slice(0, 10), to: end };
-}
 const colours = [
   "var(--eg-chart1)",
   "var(--eg-chart2)",
@@ -130,7 +119,18 @@ function Trend({ rows, from, to }: { rows: any[]; from: string; to: string }) {
     </>
   );
 }
-export default function AdminOverview({ user }: { user: any }) {
+export default function AdminOverview({ user, initialToday }: { user: any; initialToday: string }) {
+  const [today, setToday] = useState(initialToday);
+  useEffect(() => {
+    const update = () => setToday(dashboardDay());
+    update();
+    const timer = setInterval(update, 30000);
+    window.addEventListener("focus", update);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", update);
+    };
+  }, []);
   const requestVersion = useRef(0);
   const automaticReadBlocked = useRef(false);
   const [branchId, setBranchId] = useState("");
@@ -142,7 +142,7 @@ export default function AdminOverview({ user }: { user: any }) {
     [last, setLast] = useState("");
   const identity = JSON.stringify([user.id, user.role, user.branchId ?? null]);
   const data = snapshot?.identity === identity ? snapshot.data : null;
-  const dates = period(range);
+  const dates = dashboardPeriod(range, today);
   const ownerQuery = new URLSearchParams({ ...dates, ...(branchId ? { branchId } : {}) }).toString();
   const scopeMatches = data && snapshot?.query === ownerQuery &&
     (user.role !== "owner" || (data.scope.branchId ?? "") === branchId) &&
@@ -163,7 +163,7 @@ export default function AdminOverview({ user }: { user: any }) {
           {
             role: user.role,
             query: ownerQuery,
-            dashboardQuery: new URLSearchParams({ ...period(range), ...(branchId ? { branchId } : {}), page: String(page) }).toString(),
+            dashboardQuery: new URLSearchParams({ ...dashboardPeriod(range, today), ...(branchId ? { branchId } : {}), page: String(page) }).toString(),
             previous: previous?.identity === identity && previous.query === ownerQuery ? previous : undefined,
           },
         );

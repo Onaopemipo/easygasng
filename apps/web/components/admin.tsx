@@ -119,10 +119,12 @@ export default function Admin({
   section,
   initialAccess,
   initialCollapsed = false,
+  initialToday,
 }: {
   section: string;
   initialAccess: any;
   initialCollapsed?: boolean;
+  initialToday: string;
 }) {
   const [user, setUser] = useState<any>(initialAccess.user),
     [access, setAccess] = useState<any>(initialAccess),
@@ -365,7 +367,7 @@ export default function Admin({
               mode={section === "services" ? "catalogue" : section}
             />
           ) : section === "dashboard" ? (
-            <AdminOverview user={user} />
+            <AdminOverview user={user} initialToday={initialToday} />
           ) : section === "campaigns" ? (
             <Campaigns />
           ) : section === "pos" ? (
