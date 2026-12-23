@@ -49,7 +49,7 @@
       "apps/web/components/admin.tsx",
       "apps/web/components/admin-overview.tsx",
       "apps/web/components/admin-overview-period.ts",
-      "apps/web/app/commerce.css"
+      "apps/web/app/dashboard-acceptance.css"
     ],
     "noHydrationWarningSuppression": true,
     "noBusinessOrNativeSourceChange": true
@@ -65,6 +65,7 @@
     "beforeDeployment": "dpl_3V5dN6mwt4aKHR2wEuYmtdWwNe6T",
     "problem": "Data-ready desktop screenshot reveals four quick-action columns inside a narrow panel, causing adjacent labels to overlap; recent-order references/customer names break within words. Prior date/table/modal geometry checks did not assert these visual conditions.",
     "fix": "Use panel-width auto-fit action tracks with normal wrapping; keep a readable table minimum width inside its existing scroll container; preserve data/links/status/authorisation and document width.",
-    "shippingFile": "apps/web/app/commerce.css"
+    "shippingFile": "apps/web/app/dashboard-acceptance.css",
+    "sourceAuditResolution": "Original commerce stylesheet restored byte-for-byte. A new admin-prefixed stylesheet is imported by the existing admin page. All historical resolver results, assertions and rejection diagnostics are unchanged."
   }
 }

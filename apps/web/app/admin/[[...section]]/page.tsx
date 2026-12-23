@@ -1,3 +1,4 @@
+import "../../dashboard-acceptance.css";
 import Admin from "@/components/admin";
 import { dashboardDay } from "@/components/admin-overview-period";
 import { notFound, redirect } from "next/navigation";

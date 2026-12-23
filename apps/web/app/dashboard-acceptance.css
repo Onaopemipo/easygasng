@@ -1,0 +1,25 @@
+/* Keep dashboard controls readable at the actual panel width. */
+html[data-theme] body .admin-command .ac-actions {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,120px),1fr));
+  align-items: stretch;
+}
+html[data-theme] body .admin-command .ac-actions > a,
+html[data-theme] body .admin-command .ac-actions > a > span {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.4;
+}
+html[data-theme] body .admin-command .ac-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+html[data-theme] body .admin-command .ac-table-scroll table { min-width: 760px; }
+html[data-theme] body .admin-command .ac-table-scroll :is(td,.record-name-link) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+html[data-theme] body .admin-command .ac-table-scroll td:first-child .record-name-link { white-space: nowrap; }
