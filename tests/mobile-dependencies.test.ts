@@ -98,6 +98,16 @@ test("MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected 
 
 // CI tooling security maintenance only; this does not export or build a mobile app.
 test("RC20-PLIST: exact patched tooling override preserves every other lock entry, SDK version and security override; actual XML/xcode APIs remain compatible", () => {
+  // Native CI intentionally starts from a shallow checkout. Fetch only the exact
+  // sealed predecessor when absent; Git object verification and every assertion
+  // still run. Never accept a missing historical object or an unpinned ref.
+  const repository=fileURLToPath(new URL('../',import.meta.url));
+  const security=JSON.parse(readFileSync(new URL('../docs/design-system/native-security-audit-20261223/source-changes.json',import.meta.url),'utf8'));
+  assert.equal(security.baseCommit,'0fcbd2cb7f5c38877b548cfcee37cdba1f71e44c');
+  if(spawnSync('git',['cat-file','-e',security.baseCommit+'^{commit}'],{cwd:repository}).status!==0){
+    const fetched=spawnSync('git',['fetch','--no-tags','--depth=1','origin',security.baseCommit],{cwd:repository,encoding:'utf8',timeout:60000});
+    assert.ifError(fetched.error);assert.equal(fetched.status,0,'Exact reviewed native predecessor must be available');
+  }
   const review=JSON.parse(readFileSync(new URL('../docs/design-system/retained-pages-contrast-20261220/plist-security-continuation.json',import.meta.url),'utf8'));
   const manifest=JSON.parse(reviewedNativeSecurityPredecessorSource('apps/mobile/package.json',readFileSync(join(mobile,'package.json'),'utf8')));
   const lock=JSON.parse(reviewedNativeSecurityPredecessorSource('apps/mobile/package-lock.json',readFileSync(join(mobile,'package-lock.json'),'utf8')));

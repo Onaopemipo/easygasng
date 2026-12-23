@@ -2,17 +2,20 @@ import assert from 'node:assert/strict';
 import {readFileSync,lstatSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+const repository=fileURLToPath(new URL('../../',import.meta.url));
 const path='docs/design-system/native-security-audit-20261223/source-changes.json';
-const seal='e4dc1c14f4ba99b392b89e8cd258dfd6efa92fbb81db23f5eaaef1fe3af2b33f';
+const seal='8a17728aadc59de39ea0af7c1ce7b995da5e2baa4c277c1cd3b5e88138180b61';
 const root='scripts/lib/reviewed-native-security-20261223-source.mjs';
 const base='0fcbd2cb7f5c38877b548cfcee37cdba1f71e44c';
-const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',cwd:repository}).trim();
 const hash=b=>createHash('sha256').update(b).digest('hex'),snapshots=new Map(),committed=new Map();
-function stamp(f){const s=lstatSync(f,{bigint:true});assert(s.isFile()&&!s.isSymbolicLink(),f+' must be a regular reviewed security input');return[s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}
-function digest(f){const identity=stamp(f),prior=snapshots.get(f);if(prior?.identity===identity)return prior.hash;const value=hash(readFileSync(f));assert.equal(stamp(f),identity,f+' changed during security verification');snapshots.set(f,{identity,hash:value});return value;}
-function original(commit,file,absent=false){const key=commit+':'+file;if(!committed.has(key)){if(absent){assert.equal(execFileSync('git',['ls-tree',commit,'--',file],{encoding:'utf8'}),'',file+' security addition existed in predecessor');committed.set(key,null);}else committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24})));}return committed.get(key);}
+function stamp(f){const s=lstatSync(resolve(repository,f),{bigint:true});assert(s.isFile()&&!s.isSymbolicLink(),f+' must be a regular reviewed security input');return[s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}
+function digest(f){const identity=stamp(f),prior=snapshots.get(f);if(prior?.identity===identity)return prior.hash;const value=hash(readFileSync(resolve(repository,f)));assert.equal(stamp(f),identity,f+' changed during security verification');snapshots.set(f,{identity,hash:value});return value;}
+function original(commit,file,absent=false){const key=commit+':'+file;if(!committed.has(key)){if(absent){assert.equal(execFileSync('git',['ls-tree',commit,'--',file],{encoding:'utf8',cwd:repository}),'',file+' security addition existed in predecessor');committed.set(key,null);}else committed.set(key,hash(execFileSync('git',['show',key],{maxBuffer:2**24,cwd:repository})));}return committed.get(key);}
 let manifest;
-function readManifest(){assert.equal(digest(path),seal,'native security manifest cannot be altered');return manifest??=JSON.parse(readFileSync(path));}
+function readManifest(){assert.equal(digest(path),seal,'native security manifest cannot be altered');return manifest??=JSON.parse(readFileSync(resolve(repository,path)));}
 export function nativeSecurityProofFiles(){return[path,root,...Object.keys(readManifest().files)];}
 export function assertReviewedNativeSecurity(){
  assert.equal(digest(root),original(head,root),'native security reviewer differs from checked-out commit');
@@ -23,4 +26,4 @@ export function assertReviewedNativeSecurity(){
 }
 export function reviewedNativeSecuritySourceHash(file,incoming){assertReviewedNativeSecurity();const e=manifest.files[file];if(!e)return incoming;assert(incoming===e.before||incoming===e.after,file+' unknown native security baseline');return e.after;}
 export function nativeSecurityPredecessorHash(file,incoming){assertReviewedNativeSecurity();const e=manifest.files[file];return e?.after===incoming?e.before:incoming;}
-export function reviewedNativeSecurityPredecessorSource(file,current){assertReviewedNativeSecurity();const e=manifest.files[file];if(!e)return current;assert.equal(hash(current),e.after,file+' unreviewed security predecessor-source request');return e.before?execFileSync('git',['show',base+':'+file],{encoding:'utf8',maxBuffer:2**24}):current;}
+export function reviewedNativeSecurityPredecessorSource(file,current){assertReviewedNativeSecurity();const e=manifest.files[file];if(!e)return current;assert.equal(hash(current),e.after,file+' unreviewed security predecessor-source request');return e.before?execFileSync('git',['show',base+':'+file],{encoding:'utf8',maxBuffer:2**24,cwd:repository}):current;}

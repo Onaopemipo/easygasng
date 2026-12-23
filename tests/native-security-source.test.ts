@@ -7,7 +7,13 @@ import {
   utimes,
   rename,
   unlink,
+  mkdtemp,
+  symlink,
+  rm,
 } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import {
@@ -94,6 +100,47 @@ test("NS23-SOURCE: exact dependency/security continuation rejects unknown histor
     await writeFile(root, bytes);
   }
   assertReviewedNoBuildPartials();
+  // Reproduce native CI: shallow clone, actual app working directory and plain
+  // Node dependency test command. Installed packages are reused without builds.
+  const clone = await mkdtemp(join(tmpdir(), "easygas-ns23-shallow-"));
+  try {
+    execFileSync("git", [
+      "clone",
+      "--quiet",
+      "--no-local",
+      "--depth=1",
+      pathToFileURL(process.cwd()).href,
+      clone,
+    ]);
+    assert.equal(
+      execFileSync("git", ["rev-parse", "--is-shallow-repository"], {
+        cwd: clone,
+        encoding: "utf8",
+      }).trim(),
+      "true",
+    );
+    await symlink(
+      join(process.cwd(), "apps/mobile/node_modules"),
+      join(clone, "apps/mobile/node_modules"),
+      "dir",
+    );
+    const result = execFileSync(
+      process.execPath,
+      ["--test", "../../tests/mobile-dependencies.test.ts"],
+      { cwd: join(clone, "apps/mobile"), encoding: "utf8", timeout: 90000 },
+    );
+    assert.match(result, /# pass 4|ℹ pass 4/);
+    assert.match(result, /# fail 0|ℹ fail 0/);
+    assert.equal(
+      execFileSync("git", ["rev-parse", m.baseCommit + "^{commit}"], {
+        cwd: clone,
+        encoding: "utf8",
+      }).trim(),
+      m.baseCommit,
+    );
+  } finally {
+    await rm(clone, { recursive: true, force: true });
+  }
 });
 test("NS23-SCOPE: original closing identity checks also reject dependency restored-time/bytes edits and atomic replacement; clean later scopes still work", async () => {
   const f = "apps/mobile/package-lock.json",
