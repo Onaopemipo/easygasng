@@ -1,0 +1,196 @@
+{
+  "status": "RESOURCE_FAILURE_RETAINED",
+  "deployment": "dpl_7mpSBJpXruKJ775DxuTn8skBDgEL",
+  "sourceCommit": "181a759e10f6378ccee744d595d53f94123303c6",
+  "rawPrivateLogSha256": "453156f9471a9b2dc2159c5f14bee8a4e44f3e871acec6b5f3c5fab216d7f332",
+  "observations": [
+    {
+      "path": "/api/me",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/me",
+      "categories": [
+        "Connection terminated"
+      ]
+    },
+    {
+      "path": "/api/catalogue",
+      "categories": [
+        "Connection terminated"
+      ]
+    },
+    {
+      "path": "/api/me",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/account",
+      "categories": [
+        "PostgreSQL out of memory",
+        "SQLSTATE 53200"
+      ]
+    },
+    {
+      "path": "/api/driver.snapshot",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/bulk.summary",
+      "categories": [
+        "SQLSTATE XX000"
+      ]
+    },
+    {
+      "path": "/api/orders",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/logout",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/account",
+      "categories": [
+        "Compute unavailable",
+        "SQLSTATE XX000"
+      ]
+    },
+    {
+      "path": "/account",
+      "categories": [
+        "Compute unavailable",
+        "SQLSTATE XX000"
+      ]
+    },
+    {
+      "path": "/api/customer.dashboard",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/refill.profiles",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/customer.dashboard",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/wallet",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/schedules",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/customer.dashboard",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/me",
+      "categories": [
+        "SQLSTATE XX000"
+      ]
+    },
+    {
+      "path": "/api/catalogue",
+      "categories": [
+        "SQLSTATE XX000"
+      ]
+    },
+    {
+      "path": "/api/customer.dashboard",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/refill.profiles",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/wallet",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/customer.dashboard",
+      "categories": [
+        "SQLSTATE XX000"
+      ]
+    },
+    {
+      "path": "/api/schedules",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/customer.dashboard",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/customer.dashboard",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/customer.dashboard",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/customer.dashboard",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/catalogue",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    },
+    {
+      "path": "/api/me",
+      "categories": [
+        "Incident persistence unavailable"
+      ]
+    }
+  ],
+  "conditions": "Observed during six simultaneous isolated browser QA processes against the existing hosted demo compute. This is a bounded observation, not a quantified load benchmark.",
+  "recovery": "Subsequent anonymous candidate /api/status 200, /api/me 401 and homepage catalogue 200; authenticated repeat remains pending.",
+  "acceptance": "Affected cases and failed session cleanup are not accepted. Reduce QA concurrency, retain resource blocker, and rerun; do not change memory/paid service configuration, retry away the incident, or claim capacity acceptance.",
+  "operationalProductionDecision": "NO-GO unchanged",
+  "newMobileBuildOrExport": false
+}

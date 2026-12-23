@@ -1,0 +1,1546 @@
+{
+  "status": "PASS",
+  "sourceCommit": "3f42529faf05f87b286f7d86fbadedc945a9e139",
+  "run": 51316515194,
+  "url": "https://github.com/Onaopemipo/easygasng/actions/runs/51316515194",
+  "conclusion": "success",
+  "allJobs": 17,
+  "jobs": [
+    {
+      "id": 158528688264,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install shared workspace types",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx expo export --platform all --output-dir ../../artifacts/native",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=moderate",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/native.txt.gz",
+      "rawSha256": "b139d2fb7e8c53555fb84f2b3f3327e10fce6e35cdf036c1738da4be33a1a914",
+      "compressedSha256": "a44b82e8f7d519d13749cd8321819aff3bb53ba9a4fcd5548c50687a590c1375"
+    },
+    {
+      "id": 158528688895,
+      "name": "web (14/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 166,
+        "passed": 166,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-14.txt.gz",
+      "rawSha256": "7a1ef9208b41b9b1ed2c028ff3fdb763fc85a85dac323283949093df64eefb94",
+      "compressedSha256": "761255d5fad0ab17f854085a457c316254460bb05393406600c626c26a247ed2"
+    },
+    {
+      "id": 158528689005,
+      "name": "web (8/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 120,
+        "passed": 120,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-8.txt.gz",
+      "rawSha256": "4fe81e0fe7b9638ed24aaba200481641b310a009ae9749fa7c1bf3eeab861c78",
+      "compressedSha256": "0825fa485c9934ec16f343d16f4395f548155592e7e2b723632bfac4db527906"
+    },
+    {
+      "id": 158528689049,
+      "name": "web (6/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 116,
+        "passed": 116,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-6.txt.gz",
+      "rawSha256": "bfa763f660d8883daa8eb9bbe69a027fae76a7b779ae1a9358e7cff9a58aea9c",
+      "compressedSha256": "bd4732aff2d906bbd33418600a419b1eda58f4c828933e5465d1af073485cfe9"
+    },
+    {
+      "id": 158528689145,
+      "name": "web (1/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 73,
+        "passed": 73,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-1.txt.gz",
+      "rawSha256": "d3975d3f8875659651424f8515243397cbedfb9873697372682ef3fd1e8d6972",
+      "compressedSha256": "5d6840a3f0754f9ffe01c5c369e0970c92833a57f511fcbbc0cf46bbdc0fa8e8"
+    },
+    {
+      "id": 158528689148,
+      "name": "web (10/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 96,
+        "passed": 96,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-10.txt.gz",
+      "rawSha256": "7b412076b8ab8e008b6eb72b0a2d89c47a97f9c2e1390e50e4e92f02f22f9b33",
+      "compressedSha256": "9d9f2bac8631912f6ed69a1420a0e95804b2439e81ded3ee15d0cc4531401b44"
+    },
+    {
+      "id": 158528689222,
+      "name": "web (15/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 74,
+        "passed": 74,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-15.txt.gz",
+      "rawSha256": "addf1ac06696a70259b0ca69172fb3357324e5baf94fb9d5349bb6bc88eea9f2",
+      "compressedSha256": "fd6e6cd77021259fa9fa19574094ddc6d6f1db9d7b0fee2112dc84b76354b707"
+    },
+    {
+      "id": 158528689229,
+      "name": "web (16/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 106,
+        "passed": 106,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-16.txt.gz",
+      "rawSha256": "7c5bd9886d280c525f09d08669b0cd54610f932b96af9aea3b2175e823cc5b0d",
+      "compressedSha256": "c7ad3aeb1c775b85dcfc4a49a0b8bfb71650103e8d5111b1f56ba9dec35ee089"
+    },
+    {
+      "id": 158528689249,
+      "name": "web (7/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 260,
+        "passed": 260,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-7.txt.gz",
+      "rawSha256": "4e20d1244c5c34fcf9c1d142ef6a2acd3c39438fe6139b9293f6406ad7d3c3ef",
+      "compressedSha256": "31d16a507261156050c2f762b1113462151eabf4fe97eda497b48dd4d7322720"
+    },
+    {
+      "id": 158528689293,
+      "name": "web (11/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 93,
+        "passed": 93,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-11.txt.gz",
+      "rawSha256": "52931730e37de54d1213f0499162906cbb4bab3dd2022d0cc92a1b9fdd5c542b",
+      "compressedSha256": "e1bb205ddfc161b42987aac400a481bd6e7fc2cdf7a2064140f60db31e936480"
+    },
+    {
+      "id": 158528689334,
+      "name": "web (2/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 77,
+        "passed": 77,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-2.txt.gz",
+      "rawSha256": "38f9a04b0c5ec4c54de212a7c8693cca4189764aa58137ca17ca710196da6a77",
+      "compressedSha256": "cf3ac98a2bd91958526dd8de7292e0cb025ed5a19e1bedbcd3a1810731b5cd02"
+    },
+    {
+      "id": 158528689402,
+      "name": "web (12/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 98,
+        "passed": 98,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-12.txt.gz",
+      "rawSha256": "2c10ef9a9d3f1f24a955261d827063e328f01d6e295b105c4ac9647b9e84c555",
+      "compressedSha256": "455d2421d6f1b3691697367c1bfaee69db635bf4355a21b8e65165084c285c72"
+    },
+    {
+      "id": 158528689449,
+      "name": "web (5/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 81,
+        "passed": 81,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-5.txt.gz",
+      "rawSha256": "4100798caced9eba3b04aa753bcd61ef635fa9f40758f63e761f363e6972da2b",
+      "compressedSha256": "e6ab4a2e91a0499346b4d054772cfb2ce0c6e2581ea2f052871a2961007e9b2e"
+    },
+    {
+      "id": 158528689450,
+      "name": "web (13/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 99,
+        "passed": 99,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-13.txt.gz",
+      "rawSha256": "2935b5942005b41b601ee6215228263fe9b35f2f8af294c4170d5d73038434aa",
+      "compressedSha256": "e160fef6f26d4769691c513db5bbd52947a38eca775e498b358253dbf544870f"
+    },
+    {
+      "id": 158528689508,
+      "name": "web (9/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 100,
+        "passed": 100,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-9.txt.gz",
+      "rawSha256": "d6f77a8e4cc47f887eb396f8590a773d11efc22624ef739f0af55dfd3648decd",
+      "compressedSha256": "8603c11b5983c2eecef9e1198e53006fd37984a57f3141c16dacdc4fb909a0b7"
+    },
+    {
+      "id": 158528689588,
+      "name": "web (3/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 158,
+        "passed": 158,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-3.txt.gz",
+      "rawSha256": "c1d7222c2a7c942924d552a389c1e3b9306506e6778b8c43a320474000daa2ea",
+      "compressedSha256": "d6f5a0816b3a0684bcd939804c506637d74b3e10a2e400634fe290bf5e84cec8"
+    },
+    {
+      "id": 158528689689,
+      "name": "web (4/16)",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": [],
+      "counts": {
+        "tests": 112,
+        "passed": 112,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y postgresql-client-16",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run echo /usr/lib/postgresql/16/bin >> \"$GITHUB_PATH\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix apps/mobile --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned native component test renderer",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run web regression tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build > artifacts/build.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck > artifacts/types.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high > artifacts/dependency-audit.txt 2>&1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "log": "docs/design-system/browser-commercial-20261223/release/ci-51316515194-logs/web-4.txt.gz",
+      "rawSha256": "9840ed5be1a70439fe1bbc5402fd35d71fa5c33e0eb1afa841db43b27c1c8ebb",
+      "compressedSha256": "7069946c9f1879075aa5be1fdebdadf5fa9c349d932f361bc27b616ed2a47efb"
+    }
+  ],
+  "completeWebCounts": true,
+  "totals": {
+    "tests": 1829,
+    "passed": 1829,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "webRegressionSourceAccepted": true,
+  "fullCiAccepted": true,
+  "mobileExportSkipped": true,
+  "newMobileBuildOrExport": false,
+  "workflowUnchanged": true
+}

@@ -1,0 +1,23 @@
+{
+  "status": "REVIEWED_READ_ONLY_CONTRACT",
+  "operation": "POST /api/doorstep.list",
+  "requestShape": "Exact {orderId: existing UUID}; own scope independently checked using normal GET /api/orders?id before forwarding.",
+  "effects": "Authorised SELECT of the existing order with transaction row lock, then SELECT of existing amendments/executions; returns before any business-operation branch. No business mutation, proposal, consent, reserve, dispense, payment or media-upload call permitted.",
+  "security": "Normal actor/RBAC/CSRF remain enforced. Candidate forwards the genuine server response with canonical Origin only for this exact authorised read; live requests use ordinary browser Origin.",
+  "sourceFiles": [
+    {
+      "path": "apps/web/lib/doorstep-amendments.ts",
+      "sha256": "df5c090af0fc60ebb3c5d5b4b84c68b71fd5a05262aabf71ae4c72e68dae1803"
+    },
+    {
+      "path": "apps/web/lib/service.ts",
+      "sha256": "0b6edbbed736877922ebf86ac6940676067656c745fffc8d99abdebc35ee1bb5"
+    },
+    {
+      "path": "apps/web/components/order-operations.tsx",
+      "sha256": "3e11e4e55ec97f62bc07bbed56f0fa06f5b727fe0ae1922149b955f905b971c9"
+    }
+  ],
+  "businessWrites": 0,
+  "newMobileBuildOrExport": false
+}

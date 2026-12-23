@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "role": "commercial",
+  "credentialSource": "Existing isolated-vercel-client-demo hosted account register; credential values private",
+  "businessWrites": 0,
+  "newMobileBuildOrExport": false,
+  "loginStatus": 200,
+  "meRole": "commercial",
+  "accountIdentityMatched": true,
+  "ownOrderCount": 1,
+  "ordersOwnScope": true,
+  "denials": [
+    {
+      "action": "staff",
+      "status": 403
+    },
+    {
+      "action": "audit",
+      "status": 403
+    },
+    {
+      "action": "inventory",
+      "status": 403
+    },
+    {
+      "action": "finance.ledger?limit=1",
+      "status": 403
+    }
+  ],
+  "cleanup": {
+    "logout": 200,
+    "me": 401,
+    "invalidated": true
+  },
+  "harnessSha256": "79acb2f60127ff7c759fd9341f40d20cdaf74e0c2b07f47e8df7a8a2bd00ddff"
+}

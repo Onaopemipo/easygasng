@@ -1,0 +1,5573 @@
+{
+  "status": "PASS",
+  "engine": "webkit",
+  "total": 12,
+  "passed": 12,
+  "results": [
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-light-320-1",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 320,
+      "theme": "light",
+      "browserTextScale": 1,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 130,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 130,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 130,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 130,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 126,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 126,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 256,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          16,
+          39,
+          30
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 15.77776594504126,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(16, 39, 30)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 320,
+          "client": 320,
+          "viewport": 320
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "screenshot": {
+        "path": "docs/design-system/browser-commercial-20261223/fresh-3f42529f/candidate/order-controls-webkit-light-320.png",
+        "sha256": "e0507b22ce762ca036d5e6675d04f7d5699b3a6c36b3ae96fed07a02ef19e72a"
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 25,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 709.859375,
+        "bottom": 750.5625,
+        "viewport": 844,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": false,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          255,
+          255,
+          255
+        ],
+        "bg": [
+          8,
+          124,
+          53
+        ],
+        "ratio": 5.323472266036956,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(8, 124, 53)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 320,
+          "client": 320,
+          "viewport": 320
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-light-320-2",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 320,
+      "theme": "light",
+      "browserTextScale": 2,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 264,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 264,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 264,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 264,
+          "height": 52,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 256,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 256,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 256,
+          "height": 90.015625,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          16,
+          39,
+          30
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 15.77776594504126,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(16, 39, 30)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 28,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              },
+              {
+                "target": [
+                  "p[data-bc-original-line=\"18px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1) > span[data-bc-original-line=\"14.146px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 320,
+          "client": 320,
+          "viewport": 320
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 26,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              },
+              {
+                "target": [
+                  "p[data-bc-original-line=\"18px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1) > span[data-bc-original-line=\"14.146px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "#_r_1_"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 694.875,
+        "bottom": 735.578125,
+        "viewport": 844,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": true,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          255,
+          255,
+          255
+        ],
+        "bg": [
+          8,
+          124,
+          53
+        ],
+        "ratio": 5.323472266036956,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(8, 124, 53)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 1px 2px 0px"
+      },
+      "focusScreenshot": {
+        "path": "docs/design-system/browser-commercial-20261223/fresh-3f42529f/candidate/order-controls-focus-webkit-light-320.png",
+        "sha256": "c3da1bf74fbc978f4b2fb0da4eb3afe12982de98230e8ea1db6d34fbe3732b4f"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 320,
+          "client": 320,
+          "viewport": 320
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-dark-320-1",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 320,
+      "theme": "dark",
+      "browserTextScale": 1,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 130,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 130,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 130,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 130,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 126,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 126,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 256,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          242,
+          247,
+          243
+        ],
+        "bg": [
+          26,
+          48,
+          37
+        ],
+        "ratio": 12.972906343544896,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(242, 247, 243)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 320,
+          "client": 320,
+          "viewport": 320
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "screenshot": {
+        "path": "docs/design-system/browser-commercial-20261223/fresh-3f42529f/candidate/order-controls-webkit-dark-320.png",
+        "sha256": "358cc0632507ace731c0b16610717300d61bcf20a6d1c70955e42036c314d8e8"
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 25,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 709.859375,
+        "bottom": 750.5625,
+        "viewport": 844,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": false,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          6,
+          27,
+          16
+        ],
+        "bg": [
+          36,
+          166,
+          83
+        ],
+        "ratio": 5.677827569681096,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(121, 221, 153)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 320,
+          "client": 320,
+          "viewport": 320
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-dark-320-2",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 320,
+      "theme": "dark",
+      "browserTextScale": 2,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 264,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 264,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 264,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 264,
+          "height": 52,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 256,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 256,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 256,
+          "height": 90.015625,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          242,
+          247,
+          243
+        ],
+        "bg": [
+          26,
+          48,
+          37
+        ],
+        "ratio": 12.972906343544896,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(242, 247, 243)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 28,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              },
+              {
+                "target": [
+                  "p[data-bc-original-line=\"18px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1) > span[data-bc-original-line=\"14.146px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 320,
+          "client": 320,
+          "viewport": 320
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 26,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              },
+              {
+                "target": [
+                  "p[data-bc-original-line=\"18px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1) > span[data-bc-original-line=\"14.146px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "#_r_1_"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 694.875,
+        "bottom": 735.578125,
+        "viewport": 844,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": true,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          6,
+          27,
+          16
+        ],
+        "bg": [
+          36,
+          166,
+          83
+        ],
+        "ratio": 5.677827569681096,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(121, 221, 153)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 1px 2px 0px"
+      },
+      "focusScreenshot": {
+        "path": "docs/design-system/browser-commercial-20261223/fresh-3f42529f/candidate/order-controls-focus-webkit-dark-320.png",
+        "sha256": "6d33b1b4678f6cf821ee242b8bac2052d6c7b5a0b7a348cad3e0cebc399108ac"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 320,
+          "client": 320,
+          "viewport": 320
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-light-390-1",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 390,
+      "theme": "light",
+      "browserTextScale": 1,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 165,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 165,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 165,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 165,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 106,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 106,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 106,
+          "height": 54,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          16,
+          39,
+          30
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 15.77776594504126,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(16, 39, 30)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 390,
+          "client": 390,
+          "viewport": 390
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "screenshot": {
+        "path": "docs/design-system/browser-commercial-20261223/fresh-3f42529f/candidate/order-controls-webkit-light-390.png",
+        "sha256": "6dcbb2372d2ca50adf72c7f25a6de34c54db267cbdac2afc996fd0332609e5e9"
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 25,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 643.328125,
+        "bottom": 684.03125,
+        "viewport": 844,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": false,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          255,
+          255,
+          255
+        ],
+        "bg": [
+          8,
+          124,
+          53
+        ],
+        "ratio": 5.323472266036956,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(8, 124, 53)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 390,
+          "client": 390,
+          "viewport": 390
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-light-390-2",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 390,
+      "theme": "light",
+      "browserTextScale": 2,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 334,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 334,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 334,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 334,
+          "height": 52,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 326,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 326,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 326,
+          "height": 54,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          16,
+          39,
+          30
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 15.77776594504126,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(16, 39, 30)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 28,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              },
+              {
+                "target": [
+                  "p[data-bc-original-line=\"18px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1) > span[data-bc-original-line=\"14.146px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 390,
+          "client": 390,
+          "viewport": 390
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 26,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              },
+              {
+                "target": [
+                  "p[data-bc-original-line=\"18px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1) > span[data-bc-original-line=\"14.146px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 694.96875,
+        "bottom": 735.671875,
+        "viewport": 844,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": true,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          255,
+          255,
+          255
+        ],
+        "bg": [
+          8,
+          124,
+          53
+        ],
+        "ratio": 5.323472266036956,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(8, 124, 53)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 390,
+          "client": 390,
+          "viewport": 390
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-dark-390-1",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 390,
+      "theme": "dark",
+      "browserTextScale": 1,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 165,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 165,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 165,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 165,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 106,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 106,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 106,
+          "height": 54,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          242,
+          247,
+          243
+        ],
+        "bg": [
+          26,
+          48,
+          37
+        ],
+        "ratio": 12.972906343544896,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(242, 247, 243)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 390,
+          "client": 390,
+          "viewport": 390
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "screenshot": {
+        "path": "docs/design-system/browser-commercial-20261223/fresh-3f42529f/candidate/order-controls-webkit-dark-390.png",
+        "sha256": "9eab609ee81783ecc3ec6b85a527d4a2634e5c6335b2edbe5686094944684fdc"
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 25,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 643.328125,
+        "bottom": 684.03125,
+        "viewport": 844,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": false,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          6,
+          27,
+          16
+        ],
+        "bg": [
+          36,
+          166,
+          83
+        ],
+        "ratio": 5.677827569681096,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(121, 221, 153)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 390,
+          "client": 390,
+          "viewport": 390
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-dark-390-2",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 390,
+      "theme": "dark",
+      "browserTextScale": 2,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 334,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 334,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 334,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 334,
+          "height": 52,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 326,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 326,
+          "height": 54,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 326,
+          "height": 54,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          242,
+          247,
+          243
+        ],
+        "bg": [
+          26,
+          48,
+          37
+        ],
+        "ratio": 12.972906343544896,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(242, 247, 243)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 28,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              },
+              {
+                "target": [
+                  "p[data-bc-original-line=\"18px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1) > span[data-bc-original-line=\"14.146px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 390,
+          "client": 390,
+          "viewport": 390
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 26,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              },
+              {
+                "target": [
+                  "p[data-bc-original-line=\"18px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(1) > span[data-bc-original-line=\"14.146px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  ".co-view-switch > button:nth-child(2)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 694.96875,
+        "bottom": 735.671875,
+        "viewport": 844,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": true,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          6,
+          27,
+          16
+        ],
+        "bg": [
+          36,
+          166,
+          83
+        ],
+        "ratio": 5.677827569681096,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(121, 221, 153)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 390,
+          "client": 390,
+          "viewport": 390
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-light-1440-1",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 1440,
+      "theme": "light",
+      "browserTextScale": 1,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 103.71875,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 87.671875,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 109.359375,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 109.671875,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 65.1875,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 114.84375,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 137.21875,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          16,
+          39,
+          30
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 15.77776594504126,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(16, 39, 30)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 29,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-orders\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".active > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"My Wallet\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Credit & Redemption\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-plans\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"EasyRewards\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Refill Plans\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 1440,
+          "client": 1440,
+          "viewport": 1440
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "screenshot": {
+        "path": "docs/design-system/browser-commercial-20261223/fresh-3f42529f/candidate/order-controls-webkit-light-1440.png",
+        "sha256": "a8a313da707f34c017230fe3525df26db8c4c2944a8baa318b693b0215078fdf"
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-orders\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".active > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"My Wallet\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Credit & Redemption\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-plans\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"EasyRewards\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Refill Plans\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 628.03125,
+        "bottom": 670.734375,
+        "viewport": 900,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": false,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          255,
+          255,
+          255
+        ],
+        "bg": [
+          8,
+          124,
+          53
+        ],
+        "ratio": 5.323472266036956,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(8, 124, 53)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 1440,
+          "client": 1440,
+          "viewport": 1440
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-light-1440-2",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 1440,
+      "theme": "light",
+      "browserTextScale": 2,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 171.4375,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 139.3125,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 182.6875,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 183.34375,
+          "height": 52,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              16,
+              39,
+              30
+            ],
+            "bg": [
+              240,
+              245,
+              241
+            ],
+            "ratio": 14.302312555816101,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(16, 39, 30)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 130.375,
+          "height": 62,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 229.6875,
+          "height": 62,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 274.4375,
+          "height": 62,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          16,
+          39,
+          30
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 15.77776594504126,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(16, 39, 30)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 29,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span[data-bc-original-line=\"17.6px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 1440,
+          "client": 1440,
+          "viewport": 1440
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "strong[data-bc-original-line=\"20.800001px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span[data-bc-original-line=\"17.6px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 689.828125,
+        "bottom": 732.53125,
+        "viewport": 900,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": false,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          255,
+          255,
+          255
+        ],
+        "bg": [
+          8,
+          124,
+          53
+        ],
+        "ratio": 5.323472266036956,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(8, 124, 53)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 26, 16, 0.12) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "light",
+        "geometry": {
+          "document": 1440,
+          "client": 1440,
+          "viewport": 1440
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-dark-1440-1",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 1440,
+      "theme": "dark",
+      "browserTextScale": 1,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 103.71875,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 87.671875,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 109.359375,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 109.671875,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 65.1875,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 114.84375,
+          "height": 44,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 137.21875,
+          "height": 44,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          242,
+          247,
+          243
+        ],
+        "bg": [
+          26,
+          48,
+          37
+        ],
+        "ratio": 12.972906343544896,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(242, 247, 243)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 29,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-orders\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".active > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"My Wallet\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Credit & Redemption\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-plans\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"EasyRewards\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Refill Plans\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 1440,
+          "client": 1440,
+          "viewport": 1440
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "screenshot": {
+        "path": "docs/design-system/browser-commercial-20261223/fresh-3f42529f/candidate/order-controls-webkit-dark-1440.png",
+        "sha256": "94897e716ccec7e1bd2b31dd25f257bdbc2433b90d09ea72d32374fe9eb737d4"
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-orders\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".active > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"My Wallet\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Credit & Redemption\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-plans\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"EasyRewards\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Refill Plans\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 628.03125,
+        "bottom": 670.734375,
+        "viewport": 900,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": false,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          6,
+          27,
+          16
+        ],
+        "bg": [
+          36,
+          166,
+          83
+        ],
+        "ratio": 5.677827569681096,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(121, 221, 153)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 1440,
+          "client": 1440,
+          "viewport": 1440
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    },
+    {
+      "id": "BC23-ORDER-CONTROLS-webkit-dark-1440-2",
+      "engine": "webkit",
+      "role": "commercial",
+      "width": 1440,
+      "theme": "dark",
+      "browserTextScale": 2,
+      "status": "PASS",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/doorstep.list",
+          "status": 200
+        },
+        {
+          "path": "/api/delivery.photos",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "filters": [
+        {
+          "text": "All orders1",
+          "width": 171.4375,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Active0",
+          "width": 139.3125,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Delivered0",
+          "width": 182.6875,
+          "height": 52,
+          "outside": false
+        },
+        {
+          "text": "Cancelled1",
+          "width": 183.34375,
+          "height": 52,
+          "outside": false
+        }
+      ],
+      "filterStates": [
+        {
+          "label": "Active",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Active0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Delivered",
+          "expectedRecords": 0,
+          "empty": true,
+          "selected": true,
+          "contrast": {
+            "text": "Delivered0",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "Cancelled",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "Cancelled1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        },
+        {
+          "label": "All orders",
+          "expectedRecords": 1,
+          "empty": false,
+          "selected": true,
+          "contrast": {
+            "text": "All orders1",
+            "fg": [
+              242,
+              247,
+              243
+            ],
+            "bg": [
+              26,
+              48,
+              37
+            ],
+            "ratio": 12.972906343544896,
+            "opacity": 1,
+            "gradient": false,
+            "focusVisible": false,
+            "outline": "3px none rgb(242, 247, 243)",
+            "outlineWidth": 3,
+            "boxShadow": "none"
+          }
+        }
+      ],
+      "realOwnedOrder": true,
+      "tabs": [
+        {
+          "text": "Overview",
+          "width": 130.375,
+          "height": 62,
+          "outside": false
+        },
+        {
+          "text": "Delivery updates",
+          "width": 229.6875,
+          "height": 62,
+          "outside": false
+        },
+        {
+          "text": "Visit & photo history",
+          "width": 274.4375,
+          "height": 62,
+          "outside": false
+        }
+      ],
+      "overviewWholeWord": true,
+      "opacity": {
+        "text": "Order detailsEG-2026-20FACF960.5 kg gas · 6 kg cylinderCancelledOverviewDelivery",
+        "fg": [
+          242,
+          247,
+          243
+        ],
+        "bg": [
+          26,
+          48,
+          37
+        ],
+        "ratio": 12.972906343544896,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": false,
+        "outline": "3px none rgb(242, 247, 243)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 12px 36px 0px"
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 29,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span[data-bc-original-line=\"17.6px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "modalSnapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 1440,
+          "client": 1440,
+          "viewport": 1440
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "keyboardFocusContained": true,
+      "readOnlyPosts": [
+        {
+          "path": "/api/doorstep.list",
+          "orderSelectorSha256": "f806ccdf653a1097f7a2c1b8676a341681dd3e6bbf2d342419c81e23a53506cc",
+          "authorisedExistingOrderRead": true,
+          "realResponseStatus": 200
+        }
+      ],
+      "historyAxe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".client-demo-notice"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "strong[data-bc-original-line=\"20.800001px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span[data-bc-original-line=\"17.6px\"][data-bc-original-font=\"11px\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "summary > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+              }
+            ]
+          }
+        ],
+        "violations": []
+      },
+      "authorisedHistoryReadReady": true,
+      "sectionsSelected": 3,
+      "finalActionKeyboardSequence": [
+        "Alt+Shift+Tab",
+        "Alt+Tab"
+      ],
+      "focusedAction": {
+        "top": 689.828125,
+        "bottom": 732.53125,
+        "viewport": 900,
+        "modalZ": 1001,
+        "noticeZ": 1000,
+        "rectangleIntersectsNotice": false,
+        "visuallyObscured": false,
+        "noticeContentPreserved": true
+      },
+      "focusedActionOutline": {
+        "text": "Order again",
+        "fg": [
+          6,
+          27,
+          16
+        ],
+        "bg": [
+          36,
+          166,
+          83
+        ],
+        "ratio": 5.677827569681096,
+        "opacity": 1,
+        "gradient": false,
+        "focusVisible": true,
+        "outline": "3px solid rgb(121, 221, 153)",
+        "outlineWidth": 3,
+        "boxShadow": "rgba(0, 0, 0, 0.25) 0px 1px 2px 0px"
+      },
+      "focusReturned": true,
+      "snapshot": {
+        "path": "/orders",
+        "headings": [
+          "My Orders"
+        ],
+        "theme": "dark",
+        "geometry": {
+          "document": 1440,
+          "client": 1440,
+          "viewport": 1440
+        },
+        "alerts": [],
+        "empty": [],
+        "tables": [],
+        "loading": [
+          "Live updates connected"
+        ]
+      },
+      "expectedAnonymousDenials": []
+    }
+  ],
+  "cleanup": {
+    "role": "commercial",
+    "logout": 200,
+    "me": 401,
+    "invalidated": true,
+    "attempts": [
+      {
+        "logout": 200,
+        "me": 401
+      }
+    ],
+    "privateRecoveryReceiptRetained": false
+  },
+  "harnessSha256": "2d196ad1ff418b5c61a2a849fcd5dda37cbbafadd770ae7f1840769eff0e6cf2",
+  "limits": [
+    "Actual hosted own orders; viewport and computed browser text emulation only, no native or physical device acceptance.",
+    "No business mutation; actual authorised history reads and normal own-session logout."
+  ],
+  "sourceCommit": "3f42529faf05f87b286f7d86fbadedc945a9e139",
+  "deployment": "dpl_5RavsBpUbF2c2rKwgfQ4rBWFreLN",
+  "base": "https://easygas-client-demo-eyhpajqk6-onaopemipos-projects.vercel.app",
+  "runId": "BC23-FRESH-3F42529F",
+  "runStartedAt": "2026-12-23T11:11:40.121Z",
+  "commonHarnessSha256": "023cea4d5e0d167e3a2b0aaa488a0b2a69d36f58ccaa2749dd3274d1d18c4352",
+  "noMobileBuildOrExport": true
+}

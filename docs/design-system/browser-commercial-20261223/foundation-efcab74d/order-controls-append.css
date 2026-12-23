@@ -1,0 +1,26 @@
+
+/* Order filters and detail sections keep whole labels readable on narrow screens. */
+@media (max-width: 650px) {
+  .customer-workspace .co-filters,
+  .co-dialog .co-detail-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .customer-workspace .co-filters button {
+    flex: 1 1 9em;
+    min-width: min(100%, 9em);
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .co-dialog .co-detail-tabs button {
+    flex: 1 1 6em;
+    min-width: min(100%, 6em);
+    min-height: 44px;
+    padding: 8px;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}

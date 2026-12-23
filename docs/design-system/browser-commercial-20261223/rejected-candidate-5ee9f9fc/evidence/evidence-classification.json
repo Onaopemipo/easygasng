@@ -1,0 +1,70 @@
+{
+  "status": "FINAL_RETEST_IN_PROGRESS",
+  "baseCommit": "795ac9d5eb87308213381ed3b1623604a0fb60c2",
+  "entries": [
+    {
+      "kind": "CREDENTIAL_PROVENANCE",
+      "status": "RESOLVED",
+      "detail": "Previous commercial 401 used a loopback-only fixture account. Actual existing isolated hosted-demo register authenticates and matches /api/me. No account reset, creation or authority bypass.",
+      "evidence": "evidence/commercial-access.json"
+    },
+    {
+      "kind": "WEBKIT_KEYBOARD_ORACLE",
+      "status": "SUPERSEDED_ORACLE",
+      "detail": "macOS WebKit ordinary Tab skips links. Its standard Option-Tab sequence reaches links and displays the focus ring. Initial false keyboard findings remain retained; they receive no application-defect credit.",
+      "evidence": "evidence/navigation-webkit.json"
+    },
+    {
+      "kind": "GENUINE_INLINE_LINK",
+      "status": "FIXED_SOURCE_RETEST_PENDING",
+      "detail": "Dark paragraph links on Overview/Recurring require a non-colour identifying cue; original palette retained.",
+      "evidence": "evidence/commercial-webkit.json"
+    },
+    {
+      "kind": "GENUINE_SEARCH_ARIA",
+      "status": "FIXED_SOURCE_RETEST_PENDING",
+      "detail": "Expanded state was invalid on a native textbox. Existing submit button now owns it; existing search and status workflows retained.",
+      "evidence": "evidence/commercial-firefox.json"
+    },
+    {
+      "kind": "GENUINE_LARGE_TEXT_REFLOW",
+      "status": "FIXED_SOURCE_RETEST_PENDING",
+      "detail": "Actual recent activity date/status metadata exceeds the 390px document under 200% computed text scaling. Wrapping/max width repaired without truncation.",
+      "evidence": "rejected-candidate-3c1e2ce0/reflow-diagnostic.txt"
+    },
+    {
+      "kind": "GENUINE_SAFARI_FOCUS_RETURN",
+      "status": "FIXED_SOURCE_RETEST_PENDING",
+      "detail": "Safari pointer activation does not focus the opener; restoring captured activeElement therefore missed the trigger after Escape. Existing explicit opener now receives focus.",
+      "evidence": "rejected-candidate-3c1e2ce0/candidate/navigation-webkit.json"
+    },
+    {
+      "kind": "GENUINE_ERROR_CONTRAST",
+      "status": "FIXED_SOURCE_RETEST_PENDING",
+      "detail": "Dark Notice error text used on-primary on the dark error surface and measured 1.23:1. Existing semantic error foreground restored; no palette edit.",
+      "evidence": "rejected-candidate-3c1e2ce0/candidate/navigation-webkit.json"
+    },
+    {
+      "kind": "ANONYMOUS_IDENTITY_ORACLE",
+      "status": "SUPERSEDED_ORACLE",
+      "detail": "Anonymous /api/me 401 on login/register is correct. Only this exact anonymous identity read is classified expected; authenticated-role and all other HTTP errors remain failures.",
+      "evidence": "rejected-candidate-3c1e2ce0/candidate/responsive-chromium.json"
+    },
+    {
+      "kind": "CANDIDATE_ORIGIN_SECURITY",
+      "status": "EXPECTED_DENIAL_RETAINED",
+      "detail": "Unapproved preview Origin correctly rejects driver/technician own-session narrowing with 403. Candidate positive QA uses canonical Origin solely on known empty-body own-session narrowing, same as authorised test login. Live retests use ordinary browser Origin; explicit negative-Origin tests retain 403 acceptance. No business write or security allowlist change.",
+      "evidence": "rejected-candidate-3c1e2ce0/candidate/navigation-chromium.json"
+    },
+    {
+      "kind": "PAINT_API_LIMIT",
+      "status": "LIMIT_RETAINED",
+      "detail": "Record PerformanceObserver paint timing only where the engine supports it. Held-script DOM observations and actual screenshots are browser evidence; no physical first-frame or native certificate."
+    },
+    {
+      "kind": "NATIVE_PROVIDER_LIMIT",
+      "status": "OPEN_UNCHANGED",
+      "detail": "No mobile build/export/OTA/install. Current installed native/physical/assistive/provider acceptance remains partial; spoken VoiceOver explicitly deferred; operational production NO-GO retained."
+    }
+  ]
+}

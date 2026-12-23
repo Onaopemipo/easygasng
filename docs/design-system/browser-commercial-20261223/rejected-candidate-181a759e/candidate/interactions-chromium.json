@@ -1,0 +1,1103 @@
+{
+  "status": "FAIL",
+  "engine": "chromium",
+  "total": 7,
+  "passed": 1,
+  "results": [
+    {
+      "id": "BC23-OWNERSHIP-chromium",
+      "status": "PASS",
+      "ownOrderCount": 1,
+      "ownIdMatches": true,
+      "foreignOrderInvisible": true,
+      "foreignReadStatus": 200,
+      "foreignRows": 0,
+      "businessWrites": 0
+    },
+    {
+      "id": "BC23-MODAL-chromium-light-390",
+      "engine": "chromium",
+      "width": 390,
+      "theme": "light",
+      "status": "FAIL",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "orderReferenceMatches": true,
+      "dialog": {
+        "x": 16,
+        "y": 135.96875,
+        "width": 358,
+        "height": 572.0625
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          }
+        ],
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  "#_r_1_"
+                ],
+                "html": "<h2 id=\"_r_1_\">Order details</h2>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #f0f1f1, background color: #ffffff, font size: 15.0pt (20px), font weight: bold). Expected contrast ratio of 3:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > strong"
+                ],
+                "html": "<strong>EG-2026-20FACF96</strong>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #f0f1f1, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > p"
+                ],
+                "html": "<p>0.5 kg gas · 6 kg cylinder</p>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.09 (foreground color: #f4f5f5, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > .co-badge.cancelled"
+                ],
+                "html": "<span class=\"co-badge cancelled\">Cancelled</span>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.12 (foreground color: #f0f1f1, background color: #fefefe, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(1)"
+                ],
+                "html": "<button aria-pressed=\"true\">Overview</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #f0f1f1, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(2)"
+                ],
+                "html": "<button aria-pressed=\"false\">Delivery updates</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.09 (foreground color: #f4f5f5, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(3)"
+                ],
+                "html": "<button aria-pressed=\"false\">Visit &amp; photo history</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.09 (foreground color: #f4f5f5, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(1) > dt"
+                ],
+                "html": "<dt>Delivery address</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.09 (foreground color: #f4f5f5, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(1) > dd"
+                ],
+                "html": "<dd>DEMO-QA-ROLE-20261121 — synthetic QA address<br>Victoria Island</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #f0f1f1, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(2) > dt"
+                ],
+                "html": "<dt>Scheduled delivery</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.09 (foreground color: #f4f5f5, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(2) > dd"
+                ],
+                "html": "<dd>21 Nov 2026<br>14:00–18:00 (Lagos)</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #f0f1f1, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(3) > dt"
+                ],
+                "html": "<dt>Order total</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.09 (foreground color: #f4f5f5, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(3) > dd"
+                ],
+                "html": "<dd>₦5,900</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #f0f1f1, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(4) > dt"
+                ],
+                "html": "<dt>Payment</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.09 (foreground color: #f4f5f5, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(4) > dd"
+                ],
+                "html": "<dd>unpaid</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #f0f1f1, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-actions > .secondary.button"
+                ],
+                "html": "<a class=\"button secondary\" href=\"/support?orderId=8ae84d18-2892-4660-b4b9-c0ee6aaeff28\">Get help or change delivery</a>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.12 (foreground color: #f0f1f1, background color: #fefefe, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-actions > .button:nth-child(2)"
+                ],
+                "html": "<button class=\"button\">Order again</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.09 (foreground color: #ffffff, background color: #eff7f2, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ]
+      },
+      "failure": "dialog axe: color-contrast\n\n1 !== 0\n"
+    },
+    {
+      "id": "BC23-MODAL-chromium-dark-390",
+      "engine": "chromium",
+      "width": 390,
+      "theme": "dark",
+      "status": "FAIL",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "orderReferenceMatches": true,
+      "dialog": {
+        "x": 16,
+        "y": 135.96875,
+        "width": 358,
+        "height": 572.0625
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 27,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          }
+        ],
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  "#_r_1_"
+                ],
+                "html": "<h2 id=\"_r_1_\">Order details</h2>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.69 (foreground color: #394841, background color: #12231b, font size: 15.0pt (20px), font weight: bold). Expected contrast ratio of 3:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > strong"
+                ],
+                "html": "<strong>EG-2026-20FACF96</strong>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > p"
+                ],
+                "html": "<p>0.5 kg gas · 6 kg cylinder</p>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > .co-badge.cancelled"
+                ],
+                "html": "<span class=\"co-badge cancelled\">Cancelled</span>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(1)"
+                ],
+                "html": "<button aria-pressed=\"true\">Overview</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(2)"
+                ],
+                "html": "<button aria-pressed=\"false\">Delivery updates</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(3)"
+                ],
+                "html": "<button aria-pressed=\"false\">Visit &amp; photo history</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(1) > dt"
+                ],
+                "html": "<dt>Delivery address</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(1) > dd"
+                ],
+                "html": "<dd>DEMO-QA-ROLE-20261121 — synthetic QA address<br>Victoria Island</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(2) > dt"
+                ],
+                "html": "<dt>Scheduled delivery</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(2) > dd"
+                ],
+                "html": "<dd>21 Nov 2026<br>14:00–18:00 (Lagos)</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(3) > dt"
+                ],
+                "html": "<dt>Order total</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(3) > dd"
+                ],
+                "html": "<dd>₦5,900</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(4) > dt"
+                ],
+                "html": "<dt>Payment</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(4) > dd"
+                ],
+                "html": "<dd>unpaid</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-actions > .secondary.button"
+                ],
+                "html": "<a class=\"button secondary\" href=\"/support?orderId=8ae84d18-2892-4660-b4b9-c0ee6aaeff28\">Get help or change delivery</a>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-actions > .button:nth-child(2)"
+                ],
+                "html": "<button class=\"button\">Order again</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.31 (foreground color: #102219, background color: #153a25, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ]
+      },
+      "failure": "dialog axe: color-contrast\n\n1 !== 0\n"
+    },
+    {
+      "id": "BC23-MODAL-chromium-light-1440",
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "light",
+      "status": "FAIL",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "orderReferenceMatches": true,
+      "dialog": {
+        "x": 360,
+        "y": 205.265625,
+        "width": 720,
+        "height": 489.46875
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 29,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-orders\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".active > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"My Wallet\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Credit & Redemption\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-plans\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"EasyRewards\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Refill Plans\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  "#_r_1_"
+                ],
+                "html": "<h2 id=\"_r_1_\">Order details</h2>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.42 (foreground color: #d5d9d8, background color: #ffffff, font size: 15.0pt (20px), font weight: bold). Expected contrast ratio of 3:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > strong"
+                ],
+                "html": "<strong>EG-2026-20FACF96</strong>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.42 (foreground color: #d5d9d8, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > p"
+                ],
+                "html": "<p>0.5 kg gas · 6 kg cylinder</p>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.27 (foreground color: #e1e4e3, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > .co-badge.cancelled"
+                ],
+                "html": "<span class=\"co-badge cancelled\">Cancelled</span>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #d5d9d8, background color: #fcfdfd, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(1)"
+                ],
+                "html": "<button aria-pressed=\"true\">Overview</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.42 (foreground color: #d5d9d8, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(2)"
+                ],
+                "html": "<button aria-pressed=\"false\">Delivery updates</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.27 (foreground color: #e1e4e3, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(3)"
+                ],
+                "html": "<button aria-pressed=\"false\">Visit &amp; photo history</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.27 (foreground color: #e1e4e3, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(1) > dt"
+                ],
+                "html": "<dt>Delivery address</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.27 (foreground color: #e1e4e3, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(1) > dd"
+                ],
+                "html": "<dd>DEMO-QA-ROLE-20261121 — synthetic QA address<br>Victoria Island</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.42 (foreground color: #d5d9d8, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(2) > dt"
+                ],
+                "html": "<dt>Scheduled delivery</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.27 (foreground color: #e1e4e3, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(2) > dd"
+                ],
+                "html": "<dd>21 Nov 2026<br>14:00–18:00 (Lagos)</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.42 (foreground color: #d5d9d8, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(3) > dt"
+                ],
+                "html": "<dt>Order total</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.27 (foreground color: #e1e4e3, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(3) > dd"
+                ],
+                "html": "<dd>₦5,900</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.42 (foreground color: #d5d9d8, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(4) > dt"
+                ],
+                "html": "<dt>Payment</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.27 (foreground color: #e1e4e3, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(4) > dd"
+                ],
+                "html": "<dd>unpaid</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.42 (foreground color: #d5d9d8, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-actions > .secondary.button"
+                ],
+                "html": "<a class=\"button secondary\" href=\"/support?orderId=8ae84d18-2892-4660-b4b9-c0ee6aaeff28\">Get help or change delivery</a>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #d5d9d8, background color: #fcfdfd, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-actions > .button:nth-child(2)"
+                ],
+                "html": "<button class=\"button\">Order again</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.28 (foreground color: #ffffff, background color: #d4e8dc, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ]
+      },
+      "failure": "dialog axe: color-contrast\n\n1 !== 0\n"
+    },
+    {
+      "id": "BC23-MODAL-chromium-dark-1440",
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "dark",
+      "status": "FAIL",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/catalogue",
+          "status": 200
+        },
+        {
+          "path": "/api/orders",
+          "status": 200
+        },
+        {
+          "path": "/api/tracking/stream",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "orderReferenceMatches": true,
+      "dialog": {
+        "x": 360,
+        "y": 205.265625,
+        "width": 720,
+        "height": 489.46875
+      },
+      "axe": {
+        "axeVersion": "4.14.1",
+        "passes": 29,
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".co-filters"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              },
+              {
+                "target": [
+                  ".co-detail-tabs"
+                ],
+                "summary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".customer-sidebar-identity > .customer-avatar"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > strong"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-sidebar-identity > div > span"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Overview\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Notifications\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".customer-nav-badge"
+                ],
+                "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+              },
+              {
+                "target": [
+                  "a[title=\"Account & Privacy\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-gas\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Professional Services\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Service Appointments\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Cooking Gas Profiles\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-orders\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  ".active > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"My Wallet\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Credit & Redemption\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "button[aria-controls=\"customer-group-plans\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"EasyRewards\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              },
+              {
+                "target": [
+                  "a[title=\"Refill Plans\"] > .customer-nav-label"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+              }
+            ]
+          }
+        ],
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  "#_r_1_"
+                ],
+                "html": "<h2 id=\"_r_1_\">Order details</h2>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.69 (foreground color: #394841, background color: #12231b, font size: 15.0pt (20px), font weight: bold). Expected contrast ratio of 3:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > strong"
+                ],
+                "html": "<strong>EG-2026-20FACF96</strong>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > div > p"
+                ],
+                "html": "<p>0.5 kg gas · 6 kg cylinder</p>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-heading > .co-badge.cancelled"
+                ],
+                "html": "<span class=\"co-badge cancelled\">Cancelled</span>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(1)"
+                ],
+                "html": "<button aria-pressed=\"true\">Overview</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(2)"
+                ],
+                "html": "<button aria-pressed=\"false\">Delivery updates</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-tabs > button:nth-child(3)"
+                ],
+                "html": "<button aria-pressed=\"false\">Visit &amp; photo history</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(1) > dt"
+                ],
+                "html": "<dt>Delivery address</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(1) > dd"
+                ],
+                "html": "<dd>DEMO-QA-ROLE-20261121 — synthetic QA address<br>Victoria Island</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(2) > dt"
+                ],
+                "html": "<dt>Scheduled delivery</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(2) > dd"
+                ],
+                "html": "<dd>21 Nov 2026<br>14:00–18:00 (Lagos)</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(3) > dt"
+                ],
+                "html": "<dt>Order total</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(3) > dd"
+                ],
+                "html": "<dd>₦5,900</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(4) > dt"
+                ],
+                "html": "<dt>Payment</dt>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.39 (foreground color: #2c3d35, background color: #13251d, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "div:nth-child(4) > dd"
+                ],
+                "html": "<dd>unpaid</dd>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-actions > .secondary.button"
+                ],
+                "html": "<a class=\"button secondary\" href=\"/support?orderId=8ae84d18-2892-4660-b4b9-c0ee6aaeff28\">Get help or change delivery</a>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #394841, background color: #13251d, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".co-detail-actions > .button:nth-child(2)"
+                ],
+                "html": "<button class=\"button\">Order again</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.31 (foreground color: #102219, background color: #153a25, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ]
+      },
+      "failure": "dialog axe: color-contrast\n\n1 !== 0\n"
+    },
+    {
+      "id": "BC23-SEARCH-chromium-light",
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "light",
+      "status": "FAIL",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "failure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Search products, services or help' })\u001b[22m\n"
+    },
+    {
+      "id": "BC23-SEARCH-chromium-dark",
+      "engine": "chromium",
+      "width": 1440,
+      "theme": "dark",
+      "status": "FAIL",
+      "errors": [],
+      "apiResponses": [
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/me",
+          "status": 200
+        },
+        {
+          "path": "/api/customer.dashboard",
+          "status": 200
+        }
+      ],
+      "forbiddenWrites": [],
+      "sessionRestrictions": [],
+      "failure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Search products, services or help' })\u001b[22m\n"
+    }
+  ],
+  "cleanup": [
+    {
+      "role": "owner",
+      "logout": 200,
+      "me": 401,
+      "invalidated": true
+    },
+    {
+      "role": "commercial",
+      "logout": 200,
+      "me": 401,
+      "invalidated": true
+    }
+  ],
+  "harnessSha256": "fccc858d9cf81cee0d71f3704ce0e7ec5b28eb421d6cd7d307391b0244e024a0",
+  "limits": [
+    "Real existing orders; no order, payment, refund or provider mutation. Controlled GET failures exist only in this owned browser tab.",
+    "Cross-account id read returns its authorised empty array, not an invented 403 requirement."
+  ],
+  "sourceCommit": "181a759e10f6378ccee744d595d53f94123303c6",
+  "deployment": "dpl_7mpSBJpXruKJ775DxuTn8skBDgEL",
+  "base": "https://easygas-client-demo-ckkko5x86-onaopemipos-projects.vercel.app",
+  "noMobileBuildOrExport": true
+}
