@@ -124,7 +124,7 @@ export default function Admin({
   section: string;
   initialAccess: any;
   initialCollapsed?: boolean;
-  initialToday: string;
+  initialToday?: string;
 }) {
   const [user, setUser] = useState<any>(initialAccess.user),
     [access, setAccess] = useState<any>(initialAccess),

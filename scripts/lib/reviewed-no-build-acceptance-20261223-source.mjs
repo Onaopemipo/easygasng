@@ -5,7 +5,7 @@ import {execFileSync,spawnSync}from'node:child_process';
 import {fileURLToPath}from'node:url';
 import {resolve}from'node:path';
 const repository=fileURLToPath(new URL('../../',import.meta.url)),path='docs/design-system/no-build-acceptance-20261223/source-changes.json',root='scripts/lib/reviewed-no-build-acceptance-20261223-source.mjs';
-const base='f698b9baf594612b3ee2749e5fb6a9afb9767505',seal='84818cd2eb563c1b5599fc6a9de255b38199c84b9c914f038bac55cbdd0937ca';
+const base='f698b9baf594612b3ee2749e5fb6a9afb9767505',seal='82a6123572629febfc41d53de4598e7feffd58f33f0820b1b93b5e3f9137beda';
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:repository,encoding:'utf8'}).trim(),hash=b=>createHash('sha256').update(b).digest('hex'),snapshots=new Map(),committed=new Map();let manifest,historyReady=false;
 function stamp(f){const s=lstatSync(resolve(repository,f),{bigint:true});assert(s.isFile()&&!s.isSymbolicLink(),f+' must be a regular reviewed no-build acceptance input');return[s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}
 function digest(f){const identity=stamp(f),prior=snapshots.get(f);if(prior?.identity===identity)return prior.hash;const value=hash(readFileSync(resolve(repository,f)));assert.equal(stamp(f),identity,f+' changed during no-build acceptance verification');snapshots.set(f,{identity,hash:value});return value;}

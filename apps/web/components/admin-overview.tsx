@@ -119,7 +119,7 @@ function Trend({ rows, from, to }: { rows: any[]; from: string; to: string }) {
     </>
   );
 }
-export default function AdminOverview({ user, initialToday }: { user: any; initialToday: string }) {
+export default function AdminOverview({ user, initialToday = dashboardDay() }: { user: any; initialToday?: string }) {
   const [today, setToday] = useState(initialToday);
   useEffect(() => {
     const update = () => setToday(dashboardDay());
