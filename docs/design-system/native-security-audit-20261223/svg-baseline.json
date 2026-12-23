@@ -1,0 +1,327 @@
+[
+  {
+    "id": "plain",
+    "xml": "<svg viewBox=\"0 0 24 24\"><path id=\"flame\" fill=\"#087C35\" d=\"M1 1h2v2z\"/></svg>",
+    "result": {
+      "tag": "svg",
+      "props": {
+        "viewBox": "0 0 24 24"
+      },
+      "style": null,
+      "children": [
+        {
+          "tag": "path",
+          "props": {
+            "id": "flame",
+            "fill": "#087C35",
+            "d": "M1 1h2v2z"
+          },
+          "style": null,
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "selectors",
+    "xml": "<svg><style>rect {fill:#FF7900}.fuel {stroke:#003D2B} #gas {fill:#087C35} g > rect[data-kind=\"gas\"] {stroke-width:2}</style><g><rect id=\"gas\" class=\"fuel\" data-kind=\"gas\"/><rect id=\"other\"/></g></svg>",
+    "result": {
+      "tag": "svg",
+      "props": {},
+      "style": null,
+      "children": [
+        {
+          "tag": "style",
+          "props": {},
+          "style": null,
+          "children": [
+            "rect {fill:#FF7900}.fuel {stroke:#003D2B} #gas {fill:#087C35} g > rect[data-kind=\"gas\"] {stroke-width:2}"
+          ]
+        },
+        {
+          "tag": "g",
+          "props": {},
+          "style": null,
+          "children": [
+            {
+              "tag": "rect",
+              "props": {
+                "id": "gas",
+                "dataKind": "gas",
+                "style": {
+                  "fill": "#087C35",
+                  "stroke": "#003D2B"
+                },
+                "className": "fuel"
+              },
+              "style": {
+                "fill": "#087C35",
+                "stroke": "#003D2B"
+              },
+              "children": []
+            },
+            {
+              "tag": "rect",
+              "props": {
+                "id": "other",
+                "style": {
+                  "fill": "#FF7900"
+                }
+              },
+              "style": {
+                "fill": "#FF7900"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cascade",
+    "xml": "<svg><style>rect{fill:red;stroke:blue}.fuel{fill:green}#gas{fill:orange!important}</style><rect id=\"gas\" class=\"fuel\" style=\"fill:purple;stroke:black\"/></svg>",
+    "result": {
+      "tag": "svg",
+      "props": {},
+      "style": null,
+      "children": [
+        {
+          "tag": "style",
+          "props": {},
+          "style": null,
+          "children": [
+            "rect{fill:red;stroke:blue}.fuel{fill:green}#gas{fill:orange!important}"
+          ]
+        },
+        {
+          "tag": "rect",
+          "props": {
+            "id": "gas",
+            "style": {
+              "fill": "orange",
+              "stroke": "black"
+            },
+            "className": "fuel"
+          },
+          "style": {
+            "fill": "orange",
+            "stroke": "black"
+          },
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "siblings",
+    "xml": "<svg><style>g rect+circle{fill:#96C619}g>path~rect{stroke:#003D2B}rect:first-child{opacity:.7}</style><g><rect/><circle/><path/><rect/></g></svg>",
+    "result": {
+      "tag": "svg",
+      "props": {},
+      "style": null,
+      "children": [
+        {
+          "tag": "style",
+          "props": {},
+          "style": null,
+          "children": [
+            "g rect+circle{fill:#96C619}g>path~rect{stroke:#003D2B}rect:first-child{opacity:.7}"
+          ]
+        },
+        {
+          "tag": "g",
+          "props": {},
+          "style": null,
+          "children": [
+            {
+              "tag": "rect",
+              "props": {},
+              "style": null,
+              "children": []
+            },
+            {
+              "tag": "circle",
+              "props": {
+                "style": {
+                  "fill": "#96C619"
+                }
+              },
+              "style": {
+                "fill": "#96C619"
+              },
+              "children": []
+            },
+            {
+              "tag": "path",
+              "props": {},
+              "style": null,
+              "children": []
+            },
+            {
+              "tag": "rect",
+              "props": {
+                "style": {
+                  "stroke": "#003D2B"
+                }
+              },
+              "style": {
+                "stroke": "#003D2B"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "variables",
+    "xml": "<svg><style>:root{--brand:#087C35;--edge:#003D2B}.fuel{fill:var(--brand);stroke:var(--edge)}</style><path class=\"fuel\" fill=\"var(--brand)\"/></svg>",
+    "result": {
+      "tag": "svg",
+      "props": {},
+      "style": null,
+      "children": [
+        {
+          "tag": "style",
+          "props": {},
+          "style": null,
+          "children": [
+            ":root{--brand:#087C35;--edge:#003D2B}.fuel{fill:var(--brand);stroke:var(--edge)}"
+          ]
+        },
+        {
+          "tag": "path",
+          "props": {
+            "fill": "#087C35",
+            "style": {
+              "fill": "var(--brand)",
+              "stroke": "var(--edge)"
+            },
+            "className": "fuel"
+          },
+          "style": {
+            "fill": "var(--brand)",
+            "stroke": "var(--edge)"
+          },
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "media",
+    "xml": "<svg><style>@media screen{rect{fill:green}}@media print{rect{fill:red}}path:hover{fill:blue}</style><rect/><path/></svg>",
+    "result": {
+      "tag": "svg",
+      "props": {},
+      "style": null,
+      "children": [
+        {
+          "tag": "style",
+          "props": {},
+          "style": null,
+          "children": [
+            "@media screen{rect{fill:green}}@media print{rect{fill:red}}path:hover{fill:blue}"
+          ]
+        },
+        {
+          "tag": "rect",
+          "props": {
+            "style": {
+              "fill": "green"
+            }
+          },
+          "style": {
+            "fill": "green"
+          },
+          "children": []
+        },
+        {
+          "tag": "path",
+          "props": {},
+          "style": null,
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "foreign",
+    "xml": "<svg><foreignObject><style>rect{fill:red}</style></foreignObject><rect fill=\"green\"/></svg>",
+    "result": {
+      "tag": "svg",
+      "props": {},
+      "style": null,
+      "children": [
+        {
+          "tag": "foreignObject",
+          "props": {},
+          "style": null,
+          "children": [
+            {
+              "tag": "style",
+              "props": {},
+              "style": null,
+              "children": [
+                "rect{fill:red}"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "rect",
+          "props": {
+            "fill": "green"
+          },
+          "style": null,
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "attributes",
+    "xml": "<svg><style>[data-unit^=\"kg\"]{fill:#087C35}g .fuel:not(.empty){stroke:#003D2B}</style><g><path class=\"fuel\" data-unit=\"kg12.5\"/><path class=\"empty\"/></g></svg>",
+    "result": {
+      "tag": "svg",
+      "props": {},
+      "style": null,
+      "children": [
+        {
+          "tag": "style",
+          "props": {},
+          "style": null,
+          "children": [
+            "[data-unit^=\"kg\"]{fill:#087C35}g .fuel:not(.empty){stroke:#003D2B}"
+          ]
+        },
+        {
+          "tag": "g",
+          "props": {},
+          "style": null,
+          "children": [
+            {
+              "tag": "path",
+              "props": {
+                "dataUnit": "kg12.5",
+                "className": "fuel"
+              },
+              "style": null,
+              "children": []
+            },
+            {
+              "tag": "path",
+              "props": {
+                "className": "empty"
+              },
+              "style": null,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,3 +1,4 @@
+import {reviewedNativeSecurityPredecessorSource} from '../scripts/lib/reviewed-native-security-20261223-source.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -98,7 +99,8 @@ test("MOBILE-DEP-03: Metro glob APIs and codegen file discovery retain expected 
 // CI tooling security maintenance only; this does not export or build a mobile app.
 test("RC20-PLIST: exact patched tooling override preserves every other lock entry, SDK version and security override; actual XML/xcode APIs remain compatible", () => {
   const review=JSON.parse(readFileSync(new URL('../docs/design-system/retained-pages-contrast-20261220/plist-security-continuation.json',import.meta.url),'utf8'));
-  const manifest=JSON.parse(readFileSync(join(mobile,'package.json'),'utf8'));
+  const manifest=JSON.parse(reviewedNativeSecurityPredecessorSource('apps/mobile/package.json',readFileSync(join(mobile,'package.json'),'utf8')));
+  const lock=JSON.parse(reviewedNativeSecurityPredecessorSource('apps/mobile/package-lock.json',readFileSync(join(mobile,'package-lock.json'),'utf8')));
   assert.equal(manifest.overrides.plist,review.patchedVersion);delete manifest.overrides.plist;assert.deepEqual(manifest,review.manifestBefore);
   function canonical(value:any):any {return value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):Array.isArray(value)?value.map(canonical):value;}
   const sha=(value:any)=>createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');

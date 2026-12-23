@@ -1,0 +1,21 @@
+{
+  "status": "IMPLEMENTING",
+  "baseCommit": "0fcbd2cb7f5c38877b548cfcee37cdba1f71e44c",
+  "approvedRequirements": [
+    "COL16-09",
+    "COL16-12",
+    "COL16-13",
+    "COL16-23"
+  ],
+  "scope": "User authorises fixing native security audit, completing CI, updating traceability and pushing. Target only compatible patched selector dependencies and exact source/security tests. No mobile binary/export/OTA or deployment.",
+  "noNewMobileBuild": true,
+  "noWeakenedChecks": true,
+  "preserve": [
+    "Expo/React Native and direct app dependencies",
+    "Existing actions, business/API/auth/data sources",
+    "All previous security overrides, original assertions and source seals",
+    "25 stable COL16 IDs;18 verified/7 partial/0 excluded",
+    "All17 CI jobs, thresholds, timeouts and mobile-export dispatch guard",
+    "Operational production NO-GO and installed-native acceptance holds"
+  ]
+}
