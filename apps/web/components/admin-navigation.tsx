@@ -125,7 +125,7 @@ export default function AdminNavigation({
           !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
       const target = event.target;
       if (!(target instanceof HTMLElement) ||
-          target.closest('input,select,textarea,[contenteditable],[role="combobox"],[role="slider"],[role="spinbutton"]')) return;
+          target.closest('input,select,textarea,[contenteditable],[role="combobox"],[role="slider"],[role="spinbutton"],[role="dialog"],[aria-modal="true"]')) return;
       const table = target.closest<HTMLElement>(".admin-command .ac-table-scroll");
       if (!table || table.scrollWidth <= table.clientWidth) return;
       const step = Math.max(40, Math.min(table.clientWidth / 2, 240));
