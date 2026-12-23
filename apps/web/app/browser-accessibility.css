@@ -18,6 +18,16 @@ main p a[href]:not(.button):not(.btn):not([role="button"]) {
   }
 }
 
+/* Keep mobile quick actions in two columns when they fit, and one at larger text sizes. */
+@media (max-width: 600px) {
+  .customer-quick-actions {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11em, calc((100% - 10px) / 2))), 1fr));
+  }
+}
+.customer-quick :is(strong, small) {
+  overflow-wrap: anywhere;
+}
+
 /* Semantic error text uses its approved foreground rather than on-primary text. */
 html[data-theme="dark"] body .notice.error {
   color: var(--eg-error);

@@ -118,6 +118,27 @@ export default function AdminNavigation({
     ),
     activeExpanded = !activeGroup || expanded[activeGroup.id] !== false,
     scrollKey = `easygas.navigation.scroll.v1:${user?.id}:${mobile ? "mobile" : collapsed ? "compact" : "expanded"}`;
+  // Record buttons remain keyboard entry points to wide dashboard tables in Safari.
+  useEffect(() => {
+    const panTable = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+          !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      const target = event.target;
+      if (!(target instanceof HTMLElement) ||
+          target.closest('input,select,textarea,[contenteditable],[role="combobox"],[role="slider"],[role="spinbutton"]')) return;
+      const table = target.closest<HTMLElement>(".admin-command .ac-table-scroll");
+      if (!table || table.scrollWidth <= table.clientWidth) return;
+      const step = Math.max(40, Math.min(table.clientWidth / 2, 240));
+      const next = Math.max(0, Math.min(table.scrollWidth - table.clientWidth,
+        table.scrollLeft + (event.key === "ArrowRight" ? step : -step)));
+      if (next !== table.scrollLeft) {
+        event.preventDefault();
+        table.scrollLeft = next;
+      }
+    };
+    document.addEventListener("keydown", panTable);
+    return () => document.removeEventListener("keydown", panTable);
+  }, []);
   const saveScroll = () => {
     if (!ready || !nav.current?.clientHeight || (mobile && !open)) return;
     try {
