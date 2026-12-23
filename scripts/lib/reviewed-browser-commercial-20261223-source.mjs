@@ -5,7 +5,7 @@ import {execFileSync,spawnSync}from'node:child_process';
 import {fileURLToPath}from'node:url';
 import {resolve}from'node:path';
 const repository=fileURLToPath(new URL('../../',import.meta.url)),path='docs/design-system/browser-commercial-20261223/source-changes.json',root='scripts/lib/reviewed-browser-commercial-20261223-source.mjs';
-const base='795ac9d5eb87308213381ed3b1623604a0fb60c2',seal='ddd12f752642e6c124e7b8325d51be5be598912919c589fe710e2841b17057e0';
+const base='795ac9d5eb87308213381ed3b1623604a0fb60c2',seal='869f5178ffb3f86daae3a29c02d504e747d8e7bcd36119a89762f321169e0aa3';
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:repository,encoding:'utf8'}).trim(),hash=b=>createHash('sha256').update(b).digest('hex'),snapshots=new Map(),committed=new Map();let manifest,historyReady=false;
 function stamp(f){const s=lstatSync(resolve(repository,f),{bigint:true});assert(s.isFile()&&!s.isSymbolicLink(),f+' must be a regular reviewed browser commercial input');return[s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join(':');}
 function digest(f){const identity=stamp(f),prior=snapshots.get(f);if(prior?.identity===identity)return prior.hash;const value=hash(readFileSync(resolve(repository,f)));assert.equal(stamp(f),identity,f+' changed during browser commercial verification');snapshots.set(f,{identity,hash:value});return value;}
