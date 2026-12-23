@@ -131,7 +131,12 @@ test("NS23-SOURCE: exact dependency/security continuation rejects unknown histor
     const result = execFileSync(
       process.execPath,
       ["--test", "../../tests/mobile-dependencies.test.ts"],
-      { cwd: join(clone, "apps/mobile"), encoding: "utf8", timeout: 90000 },
+      {
+        cwd: join(clone, "apps/mobile"),
+        encoding: "utf8",
+        timeout: 90000,
+        env: isolatedEnvironment,
+      },
     );
     assert.match(result, /# pass 4|ℹ pass 4/);
     assert.match(result, /# fail 0|ℹ fail 0/);
