@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 const repository=fileURLToPath(new URL('../../',import.meta.url));
 const path='docs/design-system/native-security-audit-20261223/source-changes.json';
-const seal='8a17728aadc59de39ea0af7c1ce7b995da5e2baa4c277c1cd3b5e88138180b61';
+const seal='a241397c806c161e7229992d2cff5146bae649fd001b6acc24f9f556b9e5f2ee';
 const root='scripts/lib/reviewed-native-security-20261223-source.mjs';
 const base='0fcbd2cb7f5c38877b548cfcee37cdba1f71e44c';
 const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',cwd:repository}).trim();

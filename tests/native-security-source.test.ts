@@ -124,6 +124,10 @@ test("NS23-SOURCE: exact dependency/security continuation rejects unknown histor
       join(clone, "apps/mobile/node_modules"),
       "dir",
     );
+    const isolatedEnvironment = { ...process.env };
+    delete isolatedEnvironment.NODE_TEST_CONTEXT;
+    isolatedEnvironment.NODE_OPTIONS =
+      `${isolatedEnvironment.NODE_OPTIONS ?? ""} --preserve-symlinks`.trim();
     const result = execFileSync(
       process.execPath,
       ["--test", "../../tests/mobile-dependencies.test.ts"],
