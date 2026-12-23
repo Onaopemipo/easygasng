@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "sourceCommit": "a16bb89932af3f89d3152447a73ec0b8654d9242",
+  "nodeVersion": "v22.23.1",
+  "checks": [
+    {
+      "status": "PASS",
+      "sourceCommit": "a16bb89932af3f89d3152447a73ec0b8654d9242",
+      "command": "/opt/homebrew/opt/node@22/bin/node --import tsx --test --test-concurrency=1 tests/native-security-source.test.ts tests/native-selector-security.test.ts",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "raw": "docs/design-system/native-security-audit-20261223/evidence/node22.txt",
+      "rawSha256": "55bbedf43298219486f42d56b6d47601b4d2325f5e6f03a4cf51be8783a69826",
+      "mobileBuildOrExport": false
+    },
+    {
+      "status": "PASS",
+      "sourceCommit": "a16bb89932af3f89d3152447a73ec0b8654d9242",
+      "command": "Node22 --test ../../tests/mobile-dependencies.test.ts (cwd apps/mobile)",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "raw": "docs/design-system/native-security-audit-20261223/evidence/native-ci-command.txt",
+      "rawSha256": "a441843a9b71b2eacc358fee1f8f8aad7c868b71882f17593d58c1604557aa54",
+      "mobileBuildOrExport": false
+    }
+  ],
+  "shallowCheckoutReproduction": "PASS: clone contains only current commit initially; exact sealed predecessor is fetched on demand and all4 native checks pass from apps/mobile. Private fixture symlinks reuse installed dependencies with Node preserve-symlinks only in that child process.",
+  "newMobileBuildOrExport": false
+}

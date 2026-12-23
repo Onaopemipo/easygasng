@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "baseCommit": "0fcbd2cb7f5c38877b548cfcee37cdba1f71e44c",
+  "sourceCommit": "a16bb89932af3f89d3152447a73ec0b8654d9242",
+  "originalAssertions": 54,
+  "records": [
+    {
+      "file": "tests/mobile-dependencies.test.ts",
+      "originalAssertions": 40,
+      "allRetained": true
+    },
+    {
+      "file": "scripts/lib/reviewed-native-remedies-20261222-source.mjs",
+      "originalAssertions": 14,
+      "allRetained": true
+    }
+  ],
+  "workflowUnchanged": true,
+  "explanation": "Every original assertion remains. The historical plist witness uses the exact Git-bound predecessor while new sealed checks verify the current entire locked tree. Native shallow CI fetches only the exact pinned predecessor if absent; unavailable history fails closed."
+}
