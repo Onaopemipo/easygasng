@@ -46,7 +46,16 @@ test("NS23-SOURCE: exact dependency/security continuation rejects unknown histor
   ]) {
     const bytes = await readFile(f);
     assert.equal(
-      await reviewedCurrentSourceHash(f, m.files[f].before),
+      await reviewedCurrentSourceHash(
+        f,
+        JSON.parse(
+          (
+            await readFile(
+              "docs/settings-simple-20261129/current-source-seal.json",
+            )
+          ).toString(),
+        ).files[f],
+      ),
       hash(bytes),
     );
     assert.equal(

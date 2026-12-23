@@ -3,7 +3,7 @@ import {readFileSync,lstatSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const path='docs/design-system/native-security-audit-20261223/source-changes.json';
-const seal='898bdba05921b716d0607fae5a92d2608e3a1969199cb3ab43b3affd4c720df7';
+const seal='e4dc1c14f4ba99b392b89e8cd258dfd6efa92fbb81db23f5eaaef1fe3af2b33f';
 const root='scripts/lib/reviewed-native-security-20261223-source.mjs';
 const base='0fcbd2cb7f5c38877b548cfcee37cdba1f71e44c';
 const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
